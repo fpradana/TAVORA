@@ -1,0 +1,94 @@
+TAP version 13
+# (node:22971) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Business date boundaries in WIB WITA WIT; month/year and leap day
+ok 1 - Business date boundaries in WIB WITA WIT; month/year and leap day
+  ---
+  duration_ms: 2.143732
+  type: 'test'
+  ...
+# Subtest: Policy is owner-only, explicit, immutable, idempotent; invalid requests do not activate
+ok 2 - Policy is owner-only, explicit, immutable, idempotent; invalid requests do not activate
+  ---
+  duration_ms: 1250.473454
+  type: 'test'
+  ...
+# Subtest: Legacy ledger remains unchanged; nonempty outlet cannot activate
+ok 3 - Legacy ledger remains unchanged; nonempty outlet cannot activate
+  ---
+  duration_ms: 1157.360723
+  type: 'test'
+  ...
+# Subtest: Unactivated nonzero cutoff fails closed; empty outlet can explicitly activate
+ok 4 - Unactivated nonzero cutoff fails closed; empty outlet can explicitly activate
+  ---
+  duration_ms: 782.819081
+  type: 'test'
+  ...
+# Subtest: QA-X-022 03:59 and 04:00 sales use separate business dates and posting months; UTC and amounts preserved
+ok 5 - QA-X-022 03:59 and 04:00 sales use separate business dates and posting months; UTC and amounts preserved
+  ---
+  duration_ms: 1263.558013
+  type: 'test'
+  ...
+# Subtest: Period close follows business month; closed period rejects backdated posting atomically
+ok 6 - Period close follows business month; closed period rejects backdated posting atomically
+  ---
+  duration_ms: 1031.035032
+  type: 'test'
+  ...
+# Subtest: Policy mismatch with outlet config blocks financial posting and reports
+ok 7 - Policy mismatch with outlet config blocks financial posting and reports
+  ---
+  duration_ms: 711.908316
+  type: 'test'
+  ...
+# Subtest: Activated unified profile persists through restart and verified snapshot/restore; refund posted in new period
+ok 8 - Activated unified profile persists through restart and verified snapshot/restore; refund posted in new period
+  ---
+  duration_ms: 890.585821
+  type: 'test'
+  ...
+# (node:22972) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: RC42 report fails closed on invalid policy; malformed JSON values are 409 not 500
+ok 9 - RC42 report fails closed on invalid policy; malformed JSON values are 409 not 500
+  ---
+  duration_ms: 1335.584852
+  type: 'test'
+  ...
+# Subtest: RC42 balanced but wrong journal period cannot be reported
+ok 10 - RC42 balanced but wrong journal period cannot be reported
+  ---
+  duration_ms: 811.689008
+  type: 'test'
+  ...
+# Subtest: RC42 legacy historical preview identifies reclassification of closed month without changing snapshot bytes
+ok 11 - RC42 legacy historical preview identifies reclassification of closed month without changing snapshot bytes
+  ---
+  duration_ms: 667.652364
+  type: 'test'
+  ...
+# (node:22977) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: RC48 all date-sensitive finance reads reject a balanced journal with incorrect period
+ok 12 - RC48 all date-sensitive finance reads reject a balanced journal with incorrect period
+  ---
+  duration_ms: 1223.324152
+  type: 'test'
+  ...
+# Subtest: RC48 cutover review quantifies period account deltas and flags closed periods without changing snapshot bytes
+ok 13 - RC48 cutover review quantifies period account deltas and flags closed periods without changing snapshot bytes
+  ---
+  duration_ms: 1016.872593
+  type: 'test'
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 13
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 7330.723003

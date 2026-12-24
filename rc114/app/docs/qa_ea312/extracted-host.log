@@ -1,0 +1,3 @@
+PASS verified extracted source and read-only preflight
+PASS localhost landing and three workspaces on fresh extracted source
+PASS graceful shutdown, existing preflight and cold integrity

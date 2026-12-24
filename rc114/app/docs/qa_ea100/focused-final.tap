@@ -1,0 +1,42 @@
+TAP version 13
+# (node:30655) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: EA100 clean profile customer LAN order reaches single settlement and inventory deduction
+ok 1 - EA100 clean profile customer LAN order reaches single settlement and inventory deduction
+  ---
+  duration_ms: 1389.011423
+  type: 'test'
+  ...
+# Subtest: EA100 explicit upgrade creates one dedicated pair; restart and restore preserve configuration but revoke sessions
+ok 2 - EA100 explicit upgrade creates one dedicated pair; restart and restore preserve configuration but revoke sessions
+  ---
+  duration_ms: 750.737629
+  type: 'test'
+  ...
+# Subtest: EA100 provisioning resumes after committed pair but failed metadata publication; no duplicate rows
+ok 3 - EA100 provisioning resumes after committed pair but failed metadata publication; no duplicate rows
+  ---
+  duration_ms: 586.321668
+  type: 'test'
+  ...
+# Subtest: EA100 launcher requires explicit profile and private LAN opt-in
+ok 4 - EA100 launcher requires explicit profile and private LAN opt-in
+  ---
+  duration_ms: 0.56159
+  type: 'test'
+  ...
+# Subtest: EA100 revocation of dedicated device disables ordering immediately
+ok 5 - EA100 revocation of dedicated device disables ordering immediately
+  ---
+  duration_ms: 591.529013
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3535.157355

@@ -1,0 +1,5 @@
+TAVORA EA218 — native recovery / synthetic web pilot candidate
+1. Extract to new folder. Run VERIFY_TAVORA.cmd, CHECK_TAVORA.cmd, START_TAVORA.cmd for web pilot (manual login). See EA206 pilot guide.
+2. Android: CHECK_ANDROID_READINESS.cmd --registry. Do not build while prerequisites blocked. See docs/EA218_NATIVE_RECOVERY.md for bootstrap, build and isolated lab install.
+3. Existing native version 0.90.27; no APK supplied. Never reuse device evidence from another source marker.
+4. Keep EA212 and verified pre-upgrade database snapshot. Independent UAT remains NOT_RUN. No production use.

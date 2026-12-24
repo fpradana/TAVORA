@@ -1,0 +1,26 @@
+{
+  "milestone": "0.92.3 increment 2",
+  "status": "PARTIAL",
+  "dedicated": {
+    "pass": 5,
+    "fail": 0
+  },
+  "focused": {
+    "pass": 139,
+    "fail": 0
+  },
+  "full": {
+    "pass": 956,
+    "fail": 0,
+    "tapSummaryComplete": true,
+    "wrapperExitStatus": "unavailable"
+  },
+  "coreTypecheck": "PASS",
+  "browserInteraction": "NOT_RUN",
+  "androidBuild": "NOT_RUN",
+  "formalAcceptance": {
+    "executed": 0,
+    "total": 186
+  },
+  "production": "NO_GO"
+}

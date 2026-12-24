@@ -1,0 +1,12 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {mediaCompatible} from '../packages/catalog-core/media-compatibility.js';
+const scope={tenantId:'tenant-a',outletId:'outlet-a'};
+const base={items:[{id:'rice',price:35000,groupIds:[],imageKey:'rice'}],tax:{serviceBps:500,taxBps:1000}};
+const photo={...base,items:[{...base.items[0],imageKey:'upload-123'}]};
+const rows=(...bodies)=>bodies.map((body,i)=>({version:i+1,body:JSON.stringify(body)}));
+const db=data=>({all:async(sql,...args)=>{assert.match(sql,/tenant_id=\? AND outlet_id=\?/);assert.deepEqual(args.slice(0,2),['tenant-a','outlet-a']);return data.filter(r=>r.version>=args[2]&&r.version<=args[3]);}});
+test('media compatibility accepts consecutive actual photo changes and keeps equality fast path',async()=>{assert.equal(await mediaCompatible(db(rows(base,photo,base)),scope,1,3),true);assert.equal(await mediaCompatible({all(){throw Error('unneeded query')}},scope,2,2),true);});
+test('media compatibility rejects substantive edits, no-op, gaps and revert after substantive change',async()=>{for(const changed of [{...base,tax:{...base.tax,taxBps:1100}},{...base,items:[{...base.items[0],price:36000,imageKey:'upload-123'}]},{...base,items:[{...base.items[0],groupIds:['extra']}]},base])assert.equal(await mediaCompatible(db(rows(base,changed,photo)),scope,1,3),false);assert.equal(await mediaCompatible(db([{version:1,body:JSON.stringify(base)},{version:3,body:JSON.stringify(photo)}]),scope,1,3),false);});
+test('media compatibility rejects bad or oversized ranges without reading database',async()=>{const q={all(){throw Error('unexpected query')}};for(const [a,b] of [[0,1],[2,1],[1,130],[1.5,2]])assert.equal(await mediaCompatible(q,scope,a,b),false);});
+test('recipe-only compatibility accepts actual rate changes but orders remain strict',async()=>{const {recipeCompatible}=await import('../packages/catalog-core/media-compatibility.js');const rates={...base,tax:{serviceBps:750,taxBps:1100}},both={...photo,tax:rates.tax};assert.equal(await recipeCompatible(db(rows(base,rates,both)),scope,1,3),true);assert.equal(await mediaCompatible(db(rows(base,rates,both)),scope,1,3),false);for(const bad of [base,{...rates,items:[{...base.items[0],price:36000}]}])assert.equal(await recipeCompatible(db(rows(base,bad)),scope,1,2),false);});

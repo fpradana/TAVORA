@@ -1,0 +1,10 @@
+(node:1942) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+{
+  "status": "VERIFIED",
+  "code": "JOURNAL_AND_SUBLEDGER_CHECKS_OK",
+  "scope": "COLD_SELECTED_OUTLET_FINANCE",
+  "financeVerified": true,
+  "journalEntries": 794,
+  "mainDatabaseHashUnchanged": true
+}

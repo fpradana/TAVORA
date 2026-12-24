@@ -1,0 +1,66 @@
+TAP version 13
+# (node:14589) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: explicit activation only by manager; scoped read, immutable toggle and deep links
+ok 1 - explicit activation only by manager; scoped read, immutable toggle and deep links
+  ---
+  duration_ms: 1093.038115
+  type: 'test'
+  ...
+# Subtest: payment requires open shift; invalid float and roles rejected; open replay and competing opens
+ok 2 - payment requires open shift; invalid float and roles rejected; open replay and competing opens
+  ---
+  duration_ms: 56.859952
+  type: 'test'
+  ...
+# Subtest: settlement and shift link rollback atomically on link failure; exact replay updates once
+ok 3 - settlement and shift link rollback atomically on link failure; exact replay updates once
+  ---
+  duration_ms: 25.028808
+  type: 'test'
+  ...
+# Subtest: shortage requires reason, locks payment, independent review can reject and recount
+ok 4 - shortage requires reason, locks payment, independent review can reject and recount
+  ---
+  duration_ms: 38.886232
+  type: 'test'
+  ...
+# Subtest: review approval is versioned, concurrent approval single-winner, no accounting adjustment
+ok 5 - review approval is versioned, concurrent approval single-winner, no accounting adjustment
+  ---
+  duration_ms: 13.987309
+  type: 'test'
+  ...
+# Subtest: remittance after closed shift transfers only recorded sales, no double revenue; next shift zero count
+ok 6 - remittance after closed shift transfers only recorded sales, no double revenue; next shift zero count
+  ---
+  duration_ms: 19.91003
+  type: 'test'
+  ...
+# Subtest: second device cannot read or close first terminal shift; same device other actor cannot pay
+ok 7 - second device cannot read or close first terminal shift; same device other actor cannot pay
+  ---
+  duration_ms: 166.527159
+  type: 'test'
+  ...
+# Subtest: close vs settlement race never permits stale cash count; restart preserves active shift
+ok 8 - close vs settlement race never permits stale cash count; restart preserves active shift
+  ---
+  duration_ms: 28.779934
+  type: 'test'
+  ...
+# Subtest: legacy v1 unified profile is refused before mutation
+ok 9 - legacy v1 unified profile is refused before mutation
+  ---
+  duration_ms: 4.86167
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1734.423977

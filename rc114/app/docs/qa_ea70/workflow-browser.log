@@ -1,0 +1,13 @@
+PASS Back Office read retry without route reload
+PASS waiter search and status survive active polling
+PASS average chart, keyboard navigation, selected day and density toggle
+PASS daily analytics values and sort
+PASS daily CSV, period refresh and mobile width
+PASS table density persists across navigation
+PASS stock combined filters, reset, sort, mobile width
+PASS kitchen age filter and refresh continuity
+PASS receipt search and sort survive auto refresh
+PASS cashier filtered totals, sort, empty, reset and polling continuity
+PASS checkout total contrast 11.49:1
+PASS checkout invalid cash disabled, exact tender enabled and mobile
+SUMMARY 9 scenarios PASS + checkout contrast

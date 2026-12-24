@@ -1,0 +1,19 @@
+TAP version 13
+# (node:4373) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# EA16 live service: 6 tables, 4 active orders, 1 pending, 1 available, actual settlement, no reseed
+# Subtest: live demo creates real active service states, supports completing an order, and never reseeds on restart
+ok 1 - live demo creates real active service states, supports completing an order, and never reseeds on restart
+  ---
+  duration_ms: 6166.364561
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6269.098312

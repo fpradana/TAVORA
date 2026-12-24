@@ -1,0 +1,3 @@
+// Local simulator only; records byte count and SHA-256, never prints or stores receipt content.
+import net from 'node:net';import {createHash} from 'node:crypto';
+const server=net.createServer(s=>{let n=0;const hash=createHash('sha256');s.setTimeout(5000,()=>s.destroy());s.on('error',()=>{});s.on('data',b=>{n+=b.length;if(n>65536)s.destroy();else hash.update(b)});s.on('end',()=>{console.log(JSON.stringify({mode:'TCP_SIMULATOR',bytes:n,sha256:hash.digest('hex')}));s.end()});});server.on('error',()=>{console.error('Simulator port unavailable');process.exitCode=1});server.listen(49100,'127.0.0.1',()=>console.log('TCP simulator listening: 127.0.0.1:49100'));for(const signal of ['SIGINT','SIGTERM'])process.once(signal,()=>server.close());

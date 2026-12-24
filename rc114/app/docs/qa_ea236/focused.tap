@@ -1,0 +1,246 @@
+TAP version 13
+# (node:19500) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:19500) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/ea236work/tavora_dev_0924/apps/mobile/src/transport-deadline.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/ea236work/tavora_dev_0924/apps/mobile/package.json.
+# Subtest: deadline covers delayed JSON body even if fetch adapter ignores abort; no retry
+ok 1 - deadline covers delayed JSON body even if fetch adapter ignores abort; no retry
+  ---
+  duration_ms: 26.723893
+  type: 'test'
+  ...
+# Subtest: cancelled request never starts when already aborted and in-flight cancellation is bounded
+ok 2 - cancelled request never starts when already aborted and in-flight cancellation is bounded
+  ---
+  duration_ms: 0.975386
+  type: 'test'
+  ...
+# Subtest: valid response is consumed once and authorization denial does not depend on body
+ok 3 - valid response is consumed once and authorization denial does not depend on body
+  ---
+  duration_ms: 1.894054
+  type: 'test'
+  ...
+# Subtest: ambiguous timeout retains durable command and explicit replay uses exactly original ID
+ok 4 - ambiguous timeout retains durable command and explicit replay uses exactly original ID
+  ---
+  duration_ms: 27.871035
+  type: 'test'
+  ...
+# Subtest: authorization denial clears cached pending reference and data without deleting journal
+ok 5 - authorization denial clears cached pending reference and data without deleting journal
+  ---
+  duration_ms: 0.817686
+  type: 'test'
+  ...
+# Subtest: offline sync messages never present retry, conflict or authorization denial as success
+ok 6 - offline sync messages never present retry, conflict or authorization denial as success
+  ---
+  duration_ms: 0.62222
+  type: 'test'
+  ...
+# Subtest: Android evidence must match exact source marker even with same app version
+ok 7 - Android evidence must match exact source marker even with same app version
+  ---
+  duration_ms: 2.892307
+  type: 'test'
+  ...
+# (node:19501) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:19501) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/ea236work/tavora_dev_0924/apps/mobile/src/native-readiness.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/ea236work/tavora_dev_0924/apps/mobile/package.json.
+# Subtest: offline close readiness distinguishes unpaid orders, held draft, active draft and no shift
+ok 8 - offline close readiness distinguishes unpaid orders, held draft, active draft and no shift
+  ---
+  duration_ms: 1.903311
+  type: 'test'
+  ...
+# Subtest: local seal is not a server acknowledgement; retry remains available after local seal
+ok 9 - local seal is not a server acknowledgement; retry remains available after local seal
+  ---
+  duration_ms: 0.604453
+  type: 'test'
+  ...
+# Subtest: shift variance previews integer rupiah only, including exact, shortage and surplus
+ok 10 - shift variance previews integer rupiah only, including exact, shortage and surplus
+  ---
+  duration_ms: 0.513632
+  type: 'test'
+  ...
+# Subtest: recovery cycle blocks overlapping actions and invalidates stale focus generation
+ok 11 - recovery cycle blocks overlapping actions and invalidates stale focus generation
+  ---
+  duration_ms: 0.516642
+  type: 'test'
+  ...
+# Subtest: recovery must target exact displayed durable record including payload and scope
+ok 12 - recovery must target exact displayed durable record including payload and scope
+  ---
+  duration_ms: 16.919253
+  type: 'test'
+  ...
+# (node:19502) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:19502) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/ea236work/tavora_dev_0924/apps/mobile/src/native-worklists.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/ea236work/tavora_dev_0924/apps/mobile/package.json.
+# Subtest: multi-token cashier matching is case and whitespace tolerant
+ok 13 - multi-token cashier matching is case and whitespace tolerant
+  ---
+  duration_ms: 1.72351
+  type: 'test'
+  ...
+# Subtest: waiter category and search exclude inactive items and categories
+ok 14 - waiter category and search exclude inactive items and categories
+  ---
+  duration_ms: 1.687534
+  type: 'test'
+  ...
+# Subtest: waiter area filtering is read-only and does not mutate source
+ok 15 - waiter area filtering is read-only and does not mutate source
+  ---
+  duration_ms: 0.551876
+  type: 'test'
+  ...
+# Subtest: kitchen counts stay global within role and service cannot see non-ready tickets
+ok 16 - kitchen counts stay global within role and service cannot see non-ready tickets
+  ---
+  duration_ms: 0.803344
+  type: 'test'
+  ...
+# Subtest: station remains a strict filter even after a polling snapshot loses that station
+ok 17 - station remains a strict filter even after a polling snapshot loses that station
+  ---
+  duration_ms: 0.614659
+  type: 'test'
+  ...
+# Subtest: offline diagnostics keep global counts and preserve event identity
+ok 18 - offline diagnostics keep global counts and preserve event identity
+  ---
+  duration_ms: 0.643467
+  type: 'test'
+  ...
+# Subtest: report selection requires a current exact positive integer sequence
+ok 19 - report selection requires a current exact positive integer sequence
+  ---
+  duration_ms: 0.582072
+  type: 'test'
+  ...
+# (node:19533) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:19533) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/ea236work/tavora_dev_0924/apps/mobile/src/native-presentation.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/ea236work/tavora_dev_0924/apps/mobile/package.json.
+# Subtest: receipt list validates scope envelope and cash arithmetic without mutating source
+ok 20 - receipt list validates scope envelope and cash arithmetic without mutating source
+  ---
+  duration_ms: 1.740097
+  type: 'test'
+  ...
+# Subtest: reject invalid list envelope, duplicate IDs, oversized history
+ok 21 - reject invalid list envelope, duplicate IDs, oversized history
+  ---
+  duration_ms: 2.252441
+  type: 'test'
+  ...
+# Subtest: receipt filtering keeps server order, exact source identity and bounded loaded scope
+ok 22 - receipt filtering keeps server order, exact source identity and bounded loaded scope
+  ---
+  duration_ms: 0.564192
+  type: 'test'
+  ...
+# Subtest: adaptive grid chooses phone/tablet columns from inner width, not orientation
+ok 23 - adaptive grid chooses phone/tablet columns from inner width, not orientation
+  ---
+  duration_ms: 0.578049
+  type: 'test'
+  ...
+# Subtest: grid never exceeds available measured width across breakpoints and font scales
+ok 24 - grid never exceeds available measured width across breakpoints and font scales
+  ---
+  duration_ms: 5.32065
+  type: 'test'
+  ...
+# Subtest: queue diagnostics handle large loaded queues without variadic stack overflow
+ok 25 - queue diagnostics handle large loaded queues without variadic stack overflow
+  ---
+  duration_ms: 108.463456
+  type: 'test'
+  ...
+# Subtest: duplicate pending sequence cannot be chosen for exception report
+ok 26 - duplicate pending sequence cannot be chosen for exception report
+  ---
+  duration_ms: 0.357008
+  type: 'test'
+  ...
+# (node:19534) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:19534) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/ea236work/tavora_dev_0924/apps/mobile/src/native-presentation.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/ea236work/tavora_dev_0924/apps/mobile/package.json.
+# (node:19534) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# Subtest: receipt validates snapshot arithmetic and COPY output with historical modifier
+ok 27 - receipt validates snapshot arithmetic and COPY output with historical modifier
+  ---
+  duration_ms: 805.88335
+  type: 'test'
+  ...
+# Subtest: wrong identity, malformed line, totals, voucher, cash and control characters rejected
+ok 28 - wrong identity, malformed line, totals, voucher, cash and control characters rejected
+  ---
+  duration_ms: 0.448147
+  type: 'test'
+  ...
+# Subtest: void reason and version validated
+ok 29 - void reason and version validated
+  ---
+  duration_ms: 1.027699
+  type: 'test'
+  ...
+# Subtest: actual discounted paid receipt detail matches immutable settlement; copy is read-only
+ok 30 - actual discounted paid receipt detail matches immutable settlement; copy is read-only
+  ---
+  duration_ms: 50.744143
+  type: 'test'
+  ...
+# Subtest: detail access is cash actor/device scoped, no mutation, missing ID and supervisor denied
+ok 31 - detail access is cash actor/device scoped, no mutation, missing ID and supervisor denied
+  ---
+  duration_ms: 60.398172
+  type: 'test'
+  ...
+# Subtest: actual native receipt list parses with scoped search and cannot read another device
+ok 32 - actual native receipt list parses with scoped search and cannot read another device
+  ---
+  duration_ms: 14.852292
+  type: 'test'
+  ...
+# Subtest: cashier cannot make or send void, supervisor cannot settle, paid order cannot be voided
+ok 33 - cashier cannot make or send void, supervisor cannot settle, paid order cannot be voided
+  ---
+  duration_ms: 5.710161
+  type: 'test'
+  ...
+# Subtest: supervisor void commits once after response loss, forged response stays pending, exact replay clears
+ok 34 - supervisor void commits once after response loss, forged response stays pending, exact replay clears
+  ---
+  duration_ms: 24.929055
+  type: 'test'
+  ...
+# Subtest: stale void command stays pending until distinct manager fence; late command blocked
+ok 35 - stale void command stays pending until distinct manager fence; late command blocked
+  ---
+  duration_ms: 21.056051
+  type: 'test'
+  ...
+1..35
+# tests 35
+# suites 0
+# pass 35
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1600.294255

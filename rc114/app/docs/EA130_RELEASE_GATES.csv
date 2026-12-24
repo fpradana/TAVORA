@@ -1,0 +1,12 @@
+Gate,Status,Scope
+Opening cash stock and supplier AP,TESTED,Pristine outlet only; documented payable residual and capital
+Read-only CSV preview,TESTED,Four accounts and matched stock/AP detail
+Maker-checker and atomic posting,TESTED,Independent approval replay rollback and supplier revalidation
+Supplier payment and ledger reconciliation,TESTED,Partial payment overpayment protection and AP mismatch detection
+Bank account management,NOT_IMPLEMENTED,Separate bank subledger and transfer design required
+Opening evidence upload,NOT_IMPLEMENTED,External reference only
+Full trial balance migration,PARTIAL,No AR bank retained earnings other assets or historical dates
+Windows and phone LAN,NOT_RUN,Physical acceptance
+Android APK and iOS,BLOCKED,Inherited toolchain gate not rechecked
+Physical printer,NOT_RUN,No physical output test
+Independent UAT and production,NO_GO,Synthetic pilot only

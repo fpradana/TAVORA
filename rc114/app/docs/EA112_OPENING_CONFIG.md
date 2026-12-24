@@ -1,0 +1,13 @@
+# EA112 — Capital-funded opening inventory & outlet receipt defaults
+Synthetic local web pilot only. Backup existing data before upgrading. Use Node 22.13+ (22.x).
+
+## Opening inventory (EA107–108)
+Owner/manager: Back Office > Stok bahan > Persiapan stok > Migrasi persediaan awal. Register ingredients first, then enter base-unit quantity and **total historical value per ingredient in integer rupiah**, and a reason. The batch is limited to 100 lines at API level and 20 rows in the current form. This is for inventory contributed as owner capital, not inventory acquired on credit, outstanding debts, historical cash, or a full opening trial balance. The outlet must have strict inventory and finance enabled and no stock movements, finance journals/closes, purchase orders, shared orders, waiter requests, shifts, offline grants/sales or transfers. Submit is read-only to stock/finance; immutable draft with actor and audit. Another authorized owner/manager reviews the lines and types SETUJU in the UI to post. Eligibility is checked again inside the authorized transaction. No edits or cancellation of immutable drafts; alternative drafts are possible before posting, then all other drafts become blocked. No reversal flow; synthetic pilot only.
+
+The approval posts OPENING stock movements and Dr INVENTORY / Cr CAPITAL for each ingredient atomically. The weighted average carrying value includes OPENING movements; recipe estimate uses latest receipt or opening contribution. Consumption uses existing COGS posting. No fabricated purchase, supplier obligation or cash movement. One batch per outlet; cannot add historical inventory after operational activity. Do not use it for a real business migration without accounting review and independent UAT.
+
+## Shared receipt defaults (EA109)
+Back Office > Profil outlet > Standar salinan struk outlet. Owner/manager can save heading, optional footer (enter '-' to clear), and width 58/80 mm. Version conflicts and audit/replay protected. Cashier with registered device can read own outlet defaults. Browser-local preference overrides defaults; reset uses outlet standard fetched when opening receipt. If read fails, UI explicitly indicates fallback. No changes to immutable payment snapshots, native receipts, print worker or physical printer output. Settings stored in an additive SQLite table, created on unified lab open.
+
+## EA110–112
+Mutable tax and service charge and unrestricted operational policy changes are deferred: catalog publication and historical recipe/order compatibility need separate design and regression. No full opening-balance or GL migration. No native implementation. See EA112_RELEASE_GATES.csv and qa_ea112/RESULTS.md.

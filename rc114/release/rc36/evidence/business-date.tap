@@ -1,0 +1,60 @@
+TAP version 13
+# (node:16559) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Business date boundaries in WIB WITA WIT; month/year and leap day
+ok 1 - Business date boundaries in WIB WITA WIT; month/year and leap day
+  ---
+  duration_ms: 1.429575
+  type: 'test'
+  ...
+# Subtest: Policy is owner-only, explicit, immutable, idempotent; invalid requests do not activate
+ok 2 - Policy is owner-only, explicit, immutable, idempotent; invalid requests do not activate
+  ---
+  duration_ms: 864.695039
+  type: 'test'
+  ...
+# Subtest: Legacy ledger remains unchanged; nonempty outlet cannot activate
+ok 3 - Legacy ledger remains unchanged; nonempty outlet cannot activate
+  ---
+  duration_ms: 961.898649
+  type: 'test'
+  ...
+# Subtest: Unactivated nonzero cutoff fails closed; empty outlet can explicitly activate
+ok 4 - Unactivated nonzero cutoff fails closed; empty outlet can explicitly activate
+  ---
+  duration_ms: 657.930664
+  type: 'test'
+  ...
+# Subtest: QA-X-022 03:59 and 04:00 sales use separate business dates and posting months; UTC and amounts preserved
+ok 5 - QA-X-022 03:59 and 04:00 sales use separate business dates and posting months; UTC and amounts preserved
+  ---
+  duration_ms: 1048.991323
+  type: 'test'
+  ...
+# Subtest: Period close follows business month; closed period rejects backdated posting atomically
+ok 6 - Period close follows business month; closed period rejects backdated posting atomically
+  ---
+  duration_ms: 1022.729503
+  type: 'test'
+  ...
+# Subtest: Policy mismatch with outlet config blocks financial posting and reports
+ok 7 - Policy mismatch with outlet config blocks financial posting and reports
+  ---
+  duration_ms: 686.450004
+  type: 'test'
+  ...
+# Subtest: Activated unified profile persists through restart and verified snapshot/restore; refund posted in new period
+ok 8 - Activated unified profile persists through restart and verified snapshot/restore; refund posted in new period
+  ---
+  duration_ms: 1106.925556
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6513.234572

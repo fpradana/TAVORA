@@ -1,0 +1,90 @@
+TAP version 13
+# (node:14984) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: bridge actual HTTP readiness explicitly lab only
+ok 1 - bridge actual HTTP readiness explicitly lab only
+  ---
+  duration_ms: 143.429541
+  type: 'test'
+  ...
+# Subtest: bridge unauthorized catalog and me
+ok 2 - bridge unauthorized catalog and me
+  ---
+  duration_ms: 5.82034
+  type: 'test'
+  ...
+# Subtest: bridge incorrect device key denied
+ok 3 - bridge incorrect device key denied
+  ---
+  duration_ms: 74.905668
+  type: 'test'
+  ...
+# Subtest: bridge actual device login and role
+ok 4 - bridge actual device login and role
+  ---
+  duration_ms: 82.167609
+  type: 'test'
+  ...
+# Subtest: bridge cashier catalog, no private suppliers or customers
+ok 5 - bridge cashier catalog, no private suppliers or customers
+  ---
+  duration_ms: 2.936549
+  type: 'test'
+  ...
+# Subtest: bridge cross tenant request denied
+ok 6 - bridge cross tenant request denied
+  ---
+  duration_ms: 1.846936
+  type: 'test'
+  ...
+# Subtest: bridge cashier catalog write denied
+ok 7 - bridge cashier catalog write denied
+  ---
+  duration_ms: 3.356687
+  type: 'test'
+  ...
+# Subtest: bridge owner publication and stale version rejection
+ok 8 - bridge owner publication and stale version rejection
+  ---
+  duration_ms: 45.472058
+  type: 'test'
+  ...
+# Subtest: bridge actual HTTP catalog to SQLite POS, network stopped, pay and recover
+ok 9 - bridge actual HTTP catalog to SQLite POS, network stopped, pay and recover
+  ---
+  duration_ms: 28.819166
+  type: 'test'
+  ...
+# Subtest: bridge logout revokes token
+ok 10 - bridge logout revokes token
+  ---
+  duration_ms: 4.660244
+  type: 'test'
+  ...
+# Subtest: bridge no provision and no sync routes
+ok 11 - bridge no provision and no sync routes
+  ---
+  duration_ms: 3.741033
+  type: 'test'
+  ...
+# Subtest: bridge foreign Origin and Host rejected
+ok 12 - bridge foreign Origin and Host rejected
+  ---
+  duration_ms: 6.288599
+  type: 'test'
+  ...
+# Subtest: bridge credentials not returned in health or catalog
+ok 13 - bridge credentials not returned in health or catalog
+  ---
+  duration_ms: 4.064208
+  type: 'test'
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 13
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 498.806695

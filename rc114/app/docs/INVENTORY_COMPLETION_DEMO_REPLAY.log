@@ -1,0 +1,24 @@
+{
+  "purchaseTotal": 60000,
+  "transferStatus": "RECEIVED",
+  "transferValue": 10000,
+  "countStatus": "APPLIED",
+  "source": {
+    "id": "demo-rice",
+    "name": "Beras demo",
+    "base": "g",
+    "qty": 2400,
+    "value": 48000,
+    "knownConsumptionCost": 0,
+    "unknownConsumedQty": 0
+  },
+  "destination": {
+    "id": "demo-rice",
+    "name": "Beras demo",
+    "base": "g",
+    "qty": 500,
+    "value": 10000,
+    "knownConsumptionCost": 0,
+    "unknownConsumedQty": 0
+  }
+}

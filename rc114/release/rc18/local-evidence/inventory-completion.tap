@@ -1,0 +1,186 @@
+TAP version 13
+# (node:13490) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: strict profile enabled and cannot be enabled twice; buyer denied profile management
+ok 1 - strict profile enabled and cannot be enabled twice; buyer denied profile management
+  ---
+  duration_ms: 1043.310857
+  type: 'test'
+  ...
+# Subtest: purchase pending approval and stock cannot be received early
+ok 2 - purchase pending approval and stock cannot be received early
+  ---
+  duration_ms: 13.502039
+  type: 'test'
+  ...
+# Subtest: buyer cannot approve; owner cannot self approve
+ok 3 - buyer cannot approve; owner cannot self approve
+  ---
+  duration_ms: 12.498654
+  type: 'test'
+  ...
+# Subtest: approval idempotency and stale version
+ok 4 - approval idempotency and stale version
+  ---
+  duration_ms: 6.754263
+  type: 'test'
+  ...
+# Subtest: partial receive and exact moving average opening value
+ok 5 - partial receive and exact moving average opening value
+  ---
+  duration_ms: 7.817308
+  type: 'test'
+  ...
+# Subtest: partial cancellation preserves received stock and blocks late receipt
+ok 6 - partial cancellation preserves received stock and blocks late receipt
+  ---
+  duration_ms: 6.53952
+  type: 'test'
+  ...
+# Subtest: supplier return references receipt and caps cumulative returns
+ok 7 - supplier return references receipt and caps cumulative returns
+  ---
+  duration_ms: 13.020943
+  type: 'test'
+  ...
+# Subtest: return missing receipt and buyer restriction
+ok 8 - return missing receipt and buyer restriction
+  ---
+  duration_ms: 3.790211
+  type: 'test'
+  ...
+# Subtest: moving weighted average across different purchase prices
+ok 9 - moving weighted average across different purchase prices
+  ---
+  duration_ms: 11.547888
+  type: 'test'
+  ...
+# Subtest: transfer rejects same outlet and mismatched base, rollback all lines
+ok 10 - transfer rejects same outlet and mismatched base, rollback all lines
+  ---
+  duration_ms: 6.063372
+  type: 'test'
+  ...
+# Subtest: dispatch reduces source but not destination and preserves in-transit value
+ok 11 - dispatch reduces source but not destination and preserves in-transit value
+  ---
+  duration_ms: 7.024402
+  type: 'test'
+  ...
+# Subtest: transfer visibility and receive scope
+ok 12 - transfer visibility and receive scope
+  ---
+  duration_ms: 4.493081
+  type: 'test'
+  ...
+# Subtest: concurrent arrival receives exactly once
+ok 13 - concurrent arrival receives exactly once
+  ---
+  duration_ms: 16.593615
+  type: 'test'
+  ...
+# Subtest: transfer after insufficient stock rejected
+ok 14 - transfer after insufficient stock rejected
+  ---
+  duration_ms: 2.129184
+  type: 'test'
+  ...
+# Subtest: direct count disabled; INV waste requires manager
+ok 15 - direct count disabled; INV waste requires manager
+  ---
+  duration_ms: 4.397577
+  type: 'test'
+  ...
+# Subtest: stock count submit does not change stock; approved atomic batch
+ok 16 - stock count submit does not change stock; approved atomic batch
+  ---
+  duration_ms: 14.250748
+  type: 'test'
+  ...
+# Subtest: count self approval and reject by another actor
+ok 17 - count self approval and reject by another actor
+  ---
+  duration_ms: 29.945396
+  type: 'test'
+  ...
+# Subtest: count conflict after stock movement, atomic rollback of earlier ingredient
+ok 18 - count conflict after stock movement, atomic rollback of earlier ingredient
+  ---
+  duration_ms: 12.301225
+  type: 'test'
+  ...
+# Subtest: unknown valuation is not zero; depletion restores known zero
+ok 19 - unknown valuation is not zero; depletion restores known zero
+  ---
+  duration_ms: 5.706052
+  type: 'test'
+  ...
+# Subtest: audit failure rolls back transfer and command
+ok 20 - audit failure rolls back transfer and command
+  ---
+  duration_ms: 6.789427
+  type: 'test'
+  ...
+# Subtest: restart preserves completed and in-transit transfers, count and valuation
+ok 21 - restart preserves completed and in-transit transfers, count and valuation
+  ---
+  duration_ms: 24.482241
+  type: 'test'
+  ...
+# Subtest: stock movement immutable and strict profile persists
+ok 22 - stock movement immutable and strict profile persists
+  ---
+  duration_ms: 0.460415
+  type: 'test'
+  ...
+# Subtest: cross-tenant access denied even with valid session
+ok 23 - cross-tenant access denied even with valid session
+  ---
+  duration_ms: 106.912549
+  type: 'test'
+  ...
+# Subtest: concurrent cancellation and receipt cannot both change PO version
+ok 24 - concurrent cancellation and receipt cannot both change PO version
+  ---
+  duration_ms: 10.562251
+  type: 'test'
+  ...
+# Subtest: receive transfer audit failure rolls back destination and preserves in-transit status
+ok 25 - receive transfer audit failure rolls back destination and preserves in-transit status
+  ---
+  duration_ms: 9.810466
+  type: 'test'
+  ...
+# Subtest: strict kitchen consumption posts moving-average consumption cost once
+ok 26 - strict kitchen consumption posts moving-average consumption cost once
+  ---
+  duration_ms: 198.209713
+  type: 'test'
+  ...
+# Subtest: procurement diagnostics reconcile completed and partial/cancelled purchase, return, transfer and count documents
+ok 27 - procurement diagnostics reconcile completed and partial/cancelled purchase, return, transfer and count documents
+  ---
+  duration_ms: 3.426451
+  type: 'test'
+  ...
+# Subtest: procurement diagnostics detect receipt quantity corruption in PO and invalid count delta
+ok 28 - procurement diagnostics detect receipt quantity corruption in PO and invalid count delta
+  ---
+  duration_ms: 3.504079
+  type: 'test'
+  ...
+# Subtest: procurement diagnostics detect transfer value mismatch from source and destination
+ok 29 - procurement diagnostics detect transfer value mismatch from source and destination
+  ---
+  duration_ms: 2.375225
+  type: 'test'
+  ...
+1..29
+# tests 29
+# suites 0
+# pass 29
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1814.525287

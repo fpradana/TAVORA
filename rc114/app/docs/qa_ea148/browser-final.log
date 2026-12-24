@@ -1,0 +1,7 @@
+PASS interbank validation and submission
+PASS interbank approval
+PASS FEE maker checker
+PASS INTEREST maker checker
+PASS period matching and closing balance
+PASS reporting
+PASS mobile viewport

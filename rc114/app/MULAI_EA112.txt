@@ -1,0 +1,9 @@
+TAVORA EA112 — Synthetic local web pilot
+1. Extract ZIP to a new directory. Install Node.js 22.x >=22.13 if needed.
+2. Run VERIFY_TAVORA.cmd before running the app.
+3. START_TAVORA.cmd for demo; for new empty restaurant use START_TAVORA.cmd --clean "C:\TavoraData\restaurant-test".
+4. For existing data make a verified cold backup before upgrade; use --existing-data as documented in MULAI_EA100.txt. Never overwrite a real restaurant database.
+5. Back Office > Stok bahan > Persiapan stok: opening inventory only for capital contribution before any activity. Create another manager to approve.
+6. Back Office > Profil outlet: configure receipt defaults. On cashier receipt, reset local preferences to use defaults.
+7. Read docs/EA112_OPENING_CONFIG.md, docs/EA112_RELEASE_GATES.csv, docs/qa_ea112/RESULTS.md.
+No actual payments, physical printer, Android build or production certification.

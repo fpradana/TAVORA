@@ -1,0 +1,32 @@
+TAP version 13
+# (node:8700) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: customer menu, scoped request, replay and full cash workflow on beta database
+ok 1 - customer menu, scoped request, replay and full cash workflow on beta database
+  ---
+  duration_ms: 1735.408227
+  type: 'test'
+  ...
+# (node:8701) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: seeded image metadata, same-origin assets, missing image and legacy fallback survive restart without catalog mutation
+ok 2 - seeded image metadata, same-origin assets, missing image and legacy fallback survive restart without catalog mutation
+  ---
+  duration_ms: 1455.100162
+  type: 'test'
+  ...
+# Subtest: expanded beta items can be ordered, prepared, served and paid using the existing cash workflow
+ok 3 - expanded beta items can be ordered, prepared, served and paid using the existing cash workflow
+  ---
+  duration_ms: 1311.296836
+  type: 'test'
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 3
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2915.487527

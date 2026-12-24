@@ -1,0 +1,48 @@
+{
+  "version": "0.10.5",
+  "executed": 372,
+  "passed": 372,
+  "failed": 0,
+  "skipped": 0,
+  "suites": {
+    "regression": 359,
+    "native_bridge": 13
+  },
+  "stress_legacy_cash_only": {
+    "newSales": 10000,
+    "retries": 0,
+    "localSales": 10002,
+    "cloudSales": 10002,
+    "localCash": 1409381820,
+    "cloudCash": 1409381820,
+    "pending": 0
+  },
+  "static": {
+    "domain_strict": "PASS",
+    "ts_tsx_syntax_relative_imports": 42
+  },
+  "prd_acceptance": {
+    "total": 186,
+    "related_desktop_evidence": 102,
+    "executed": 0,
+    "passed": 0
+  },
+  "blocked": [
+    "npm registry EAI_AGAIN",
+    "Docker absent",
+    "ADB absent",
+    "Android SDK absent",
+    "dependency installation and lockfile",
+    "PostgreSQL RLS",
+    "framework typecheck/build",
+    "Windows scripts runtime",
+    "Android/iOS native",
+    "physical hardware",
+    "production lifecycle synchronization"
+  ],
+  "extra_cli_checks": {
+    "loopback_startup": "PASS",
+    "explicit_lab_readiness": "PASS",
+    "production_smoke_refuses_lab": "PASS"
+  }
+}

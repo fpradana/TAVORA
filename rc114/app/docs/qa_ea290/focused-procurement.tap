@@ -1,0 +1,210 @@
+TAP version 13
+# Subtest: valid EA290 report and EA284 legacy counts accepted without inventing counts
+ok 1 - valid EA290 report and EA284 legacy counts accepted without inventing counts
+  ---
+  duration_ms: 2.3774
+  type: 'test'
+  ...
+# Subtest: blocked report preserves independent check statuses and new procurement codes
+ok 2 - blocked report preserves independent check statuses and new procurement codes
+  ---
+  duration_ms: 1.928978
+  type: 'test'
+  ...
+# Subtest: server-running and finance-not-ready are valid non-pass states
+ok 3 - server-running and finance-not-ready are valid non-pass states
+  ---
+  duration_ms: 0.326749
+  type: 'test'
+  ...
+# Subtest: reject unknown keys, raw data, bad counts, unknown codes, partial expanded counts and oversized input
+ok 4 - reject unknown keys, raw data, bad counts, unknown codes, partial expanded counts and oversized input
+  ---
+  duration_ms: 0.953138
+  type: 'test'
+  ...
+# (node:6278) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: strict profile enabled and cannot be enabled twice; buyer denied profile management
+ok 5 - strict profile enabled and cannot be enabled twice; buyer denied profile management
+  ---
+  duration_ms: 770.186175
+  type: 'test'
+  ...
+# Subtest: purchase pending approval and stock cannot be received early
+ok 6 - purchase pending approval and stock cannot be received early
+  ---
+  duration_ms: 14.256109
+  type: 'test'
+  ...
+# Subtest: buyer cannot approve; owner cannot self approve
+ok 7 - buyer cannot approve; owner cannot self approve
+  ---
+  duration_ms: 9.373929
+  type: 'test'
+  ...
+# Subtest: approval idempotency and stale version
+ok 8 - approval idempotency and stale version
+  ---
+  duration_ms: 6.566303
+  type: 'test'
+  ...
+# Subtest: partial receive and exact moving average opening value
+ok 9 - partial receive and exact moving average opening value
+  ---
+  duration_ms: 6.771551
+  type: 'test'
+  ...
+# Subtest: partial cancellation preserves received stock and blocks late receipt
+ok 10 - partial cancellation preserves received stock and blocks late receipt
+  ---
+  duration_ms: 6.474807
+  type: 'test'
+  ...
+# Subtest: supplier return references receipt and caps cumulative returns
+ok 11 - supplier return references receipt and caps cumulative returns
+  ---
+  duration_ms: 9.421109
+  type: 'test'
+  ...
+# Subtest: return missing receipt and buyer restriction
+ok 12 - return missing receipt and buyer restriction
+  ---
+  duration_ms: 5.463331
+  type: 'test'
+  ...
+# Subtest: moving weighted average across different purchase prices
+ok 13 - moving weighted average across different purchase prices
+  ---
+  duration_ms: 8.255123
+  type: 'test'
+  ...
+# Subtest: transfer rejects same outlet and mismatched base, rollback all lines
+ok 14 - transfer rejects same outlet and mismatched base, rollback all lines
+  ---
+  duration_ms: 5.561503
+  type: 'test'
+  ...
+# Subtest: dispatch reduces source but not destination and preserves in-transit value
+ok 15 - dispatch reduces source but not destination and preserves in-transit value
+  ---
+  duration_ms: 6.432673
+  type: 'test'
+  ...
+# Subtest: transfer visibility and receive scope
+ok 16 - transfer visibility and receive scope
+  ---
+  duration_ms: 5.100628
+  type: 'test'
+  ...
+# Subtest: concurrent arrival receives exactly once
+ok 17 - concurrent arrival receives exactly once
+  ---
+  duration_ms: 12.21951
+  type: 'test'
+  ...
+# Subtest: transfer after insufficient stock rejected
+ok 18 - transfer after insufficient stock rejected
+  ---
+  duration_ms: 1.961838
+  type: 'test'
+  ...
+# Subtest: direct count disabled; INV waste requires manager
+ok 19 - direct count disabled; INV waste requires manager
+  ---
+  duration_ms: 4.323034
+  type: 'test'
+  ...
+# Subtest: stock count submit does not change stock; approved atomic batch
+ok 20 - stock count submit does not change stock; approved atomic batch
+  ---
+  duration_ms: 12.677376
+  type: 'test'
+  ...
+# Subtest: count self approval and reject by another actor
+ok 21 - count self approval and reject by another actor
+  ---
+  duration_ms: 13.852775
+  type: 'test'
+  ...
+# Subtest: count conflict after stock movement, atomic rollback of earlier ingredient
+ok 22 - count conflict after stock movement, atomic rollback of earlier ingredient
+  ---
+  duration_ms: 11.234465
+  type: 'test'
+  ...
+# Subtest: unknown valuation is not zero; depletion restores known zero
+ok 23 - unknown valuation is not zero; depletion restores known zero
+  ---
+  duration_ms: 5.375069
+  type: 'test'
+  ...
+# Subtest: audit failure rolls back transfer and command
+ok 24 - audit failure rolls back transfer and command
+  ---
+  duration_ms: 5.970711
+  type: 'test'
+  ...
+# Subtest: restart preserves completed and in-transit transfers, count and valuation
+ok 25 - restart preserves completed and in-transit transfers, count and valuation
+  ---
+  duration_ms: 20.70716
+  type: 'test'
+  ...
+# Subtest: stock movement immutable and strict profile persists
+ok 26 - stock movement immutable and strict profile persists
+  ---
+  duration_ms: 0.348352
+  type: 'test'
+  ...
+# Subtest: cross-tenant access denied even with valid session
+ok 27 - cross-tenant access denied even with valid session
+  ---
+  duration_ms: 91.520258
+  type: 'test'
+  ...
+# Subtest: concurrent cancellation and receipt cannot both change PO version
+ok 28 - concurrent cancellation and receipt cannot both change PO version
+  ---
+  duration_ms: 8.68811
+  type: 'test'
+  ...
+# Subtest: receive transfer audit failure rolls back destination and preserves in-transit status
+ok 29 - receive transfer audit failure rolls back destination and preserves in-transit status
+  ---
+  duration_ms: 6.9771
+  type: 'test'
+  ...
+# Subtest: strict kitchen consumption posts moving-average consumption cost once
+ok 30 - strict kitchen consumption posts moving-average consumption cost once
+  ---
+  duration_ms: 149.263881
+  type: 'test'
+  ...
+# Subtest: procurement diagnostics reconcile completed and partial/cancelled purchase, return, transfer and count documents
+ok 31 - procurement diagnostics reconcile completed and partial/cancelled purchase, return, transfer and count documents
+  ---
+  duration_ms: 2.676829
+  type: 'test'
+  ...
+# Subtest: procurement diagnostics detect receipt quantity corruption in PO and invalid count delta
+ok 32 - procurement diagnostics detect receipt quantity corruption in PO and invalid count delta
+  ---
+  duration_ms: 2.473805
+  type: 'test'
+  ...
+# Subtest: procurement diagnostics detect transfer value mismatch from source and destination
+ok 33 - procurement diagnostics detect transfer value mismatch from source and destination
+  ---
+  duration_ms: 1.78298
+  type: 'test'
+  ...
+1..33
+# tests 33
+# suites 0
+# pass 33
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1394.057786

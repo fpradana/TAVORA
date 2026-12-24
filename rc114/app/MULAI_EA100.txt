@@ -1,0 +1,32 @@
+TAVORA EA100 — CLEAN RESTAURANT SELF-ORDER PILOT (SYNTHETIC ONLY)
+Node.js 22.x, minimum 22.13. No real money or production data.
+1. Extract into a new directory. Run VERIFY_TAVORA.cmd.
+2. Default rich demo: START_TAVORA.cmd. Empty restaurant (staff-mediated):
+   .\START_TAVORA.cmd --clean "C:\TavoraData\restaurant-test"
+3. For a NEW or EXISTING clean profile with customer self-order, use the actual
+   private IPv4 of this computer (ipconfig). Example:
+   .\START_TAVORA.cmd --clean "C:\TavoraData\restaurant-test" --lan 192.168.1.10 --customer-orders
+   Existing EA94 clean profile: stop server, verified cold backup, then:
+   .\START_TAVORA.cmd --existing-data "C:\TavoraData\restaurant-test" --lan 192.168.1.10 --customer-orders
+   A dedicated WAIT identity and WAITER device are created atomically once.
+   They consume one user and device quota. Do not use them as a human account.
+   Subsequent runs with --existing-data and --lan reuse the configured service.
+   To stop serving LAN orders, stop the server and launch without --lan.
+   Revoking the service device or changing its role disables new orders; do not
+   reissue credentials automatically. Existing order recovery is still scoped.
+   Use only the customer URL and access code from terminal, on trusted private
+   network. HTTP not encrypted; do not expose to internet or real customers.
+   The clean profile menu at localhost remains read-only even when LAN enabled.
+4. Owner login: OPS_DEMO_LOCAL.json in selected data folder. Never share this
+   file, backup, or customer service credentials. Create human staff/device
+   accounts manually. Quick login and offline grants are not enabled in clean mode.
+5. Back Office > Profil outlet: follow setup checklist; create category, supplier,
+   area/table, import menu/ingredients; receive stock with PO and save recipes.
+   Structural catalog publications require review/re-save of old recipes.
+6. Link menu per meja: enter actual LAN origin, generate QR, download plain SVG
+   or label SVG. Print from viewer; confirm scan on the actual phone. A QR is
+   not proof of physical presence or authorization. Code is separate from QR.
+7. Cashier opens shift, accepts request; kitchen prepares; waiter serves;
+   cashier settles once. No real payments. Physical printer still untested.
+8. Read docs/EA100_PILOT.md and docs/EA100_RELEASE_GATES.csv. Native APK, iOS,
+   Windows host, physical phone LAN, printer and production security are open.

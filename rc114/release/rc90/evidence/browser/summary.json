@@ -1,0 +1,36 @@
+{
+  "group": "rc90-browser",
+  "independent_uat": "NOT_RUN",
+  "results": [
+    {
+      "id": "GROUP-START",
+      "status": "BLOCKED",
+      "detail": "Blocked at navigate beta",
+      "evidence": ""
+    },
+    {
+      "id": "HOST-STOP",
+      "status": "PASS",
+      "detail": "Graceful isolated shutdown",
+      "evidence": ""
+    },
+    {
+      "id": "RC90-UI-01-expense-selector",
+      "status": "BLOCKED",
+      "detail": "Scenario not reached",
+      "evidence": ""
+    },
+    {
+      "id": "RC90-UI-02-overallocation-validation",
+      "status": "BLOCKED",
+      "detail": "Scenario not reached",
+      "evidence": ""
+    },
+    {
+      "id": "RC90-UI-03-post-and-refresh",
+      "status": "BLOCKED",
+      "detail": "Scenario not reached",
+      "evidence": ""
+    }
+  ]
+}

@@ -1,0 +1,419 @@
+{
+  "scope": "Injected Chromium DOM with mocked fetch/storage/navigation; actual HTTP separately tested",
+  "passed": 103,
+  "failed": 0,
+  "results": [
+    {
+      "name": "Unauthenticated login form",
+      "status": "PASS"
+    },
+    {
+      "name": "Login required fields inline",
+      "status": "PASS"
+    },
+    {
+      "name": "Dashboard renders actual report fixture",
+      "status": "PASS"
+    },
+    {
+      "name": "Default stock list and search",
+      "status": "PASS"
+    },
+    {
+      "name": "No search match",
+      "status": "PASS"
+    },
+    {
+      "name": "Stock deep-link simulated reinitialization",
+      "status": "PASS"
+    },
+    {
+      "name": "Required markers and inline invalid ingredient",
+      "status": "PASS"
+    },
+    {
+      "name": "Negative minimum rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "Valid ingredient sends correct command and destination",
+      "status": "PASS"
+    },
+    {
+      "name": "Buyer PO dropdowns and submit payload",
+      "status": "PASS"
+    },
+    {
+      "name": "PO detail and review on route",
+      "status": "PASS"
+    },
+    {
+      "name": "Self-approval unavailable",
+      "status": "PASS"
+    },
+    {
+      "name": "Finance expense form decimal rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "Approval center includes independent review",
+      "status": "PASS"
+    },
+    {
+      "name": "Expense approval detail posts decision",
+      "status": "PASS"
+    },
+    {
+      "name": "Finance restricted admin route",
+      "status": "PASS"
+    },
+    {
+      "name": "Error and retry state",
+      "status": "PASS"
+    },
+    {
+      "name": "Read page /finance",
+      "status": "PASS"
+    },
+    {
+      "name": "Read page /sales",
+      "status": "PASS"
+    },
+    {
+      "name": "Read page /invoices",
+      "status": "PASS"
+    },
+    {
+      "name": "Read page /journal",
+      "status": "PASS"
+    },
+    {
+      "name": "Read page /recipes",
+      "status": "PASS"
+    },
+    {
+      "name": "Read page /transfers",
+      "status": "PASS"
+    },
+    {
+      "name": "Read page /counts",
+      "status": "PASS"
+    },
+    {
+      "name": "Read page /kitchen",
+      "status": "PASS"
+    },
+    {
+      "name": "Read page /catalog",
+      "status": "PASS"
+    },
+    {
+      "name": "Unknown nested route",
+      "status": "PASS"
+    },
+    {
+      "name": "Responsive dashboard 390",
+      "status": "PASS"
+    },
+    {
+      "name": "Responsive dashboard 768",
+      "status": "PASS"
+    },
+    {
+      "name": "Responsive dashboard 1440",
+      "status": "PASS"
+    },
+    {
+      "name": "PO repeatable rows and duplicate ingredient inline",
+      "status": "PASS"
+    },
+    {
+      "name": "Incompatible purchase unit field validation",
+      "status": "PASS"
+    },
+    {
+      "name": "Multi-line PO payload",
+      "status": "PASS"
+    },
+    {
+      "name": "Removing repeated row leaves single valid row",
+      "status": "PASS"
+    },
+    {
+      "name": "PO review action route",
+      "status": "PASS"
+    },
+    {
+      "name": "Transfer create payload",
+      "status": "PASS"
+    },
+    {
+      "name": "Transfer receive route uses exact version",
+      "status": "PASS"
+    },
+    {
+      "name": "Stock opname includes revision snapshot",
+      "status": "PASS"
+    },
+    {
+      "name": "Stock opname review route",
+      "status": "PASS"
+    },
+    {
+      "name": "Invoice excludes existing receipt",
+      "status": "PASS"
+    },
+    {
+      "name": "Supplier payment enforces outstanding inline",
+      "status": "PASS"
+    },
+    {
+      "name": "Supplier payment request retains expected paid",
+      "status": "PASS"
+    },
+    {
+      "name": "Recipe edit preloads components and expected version",
+      "status": "PASS"
+    },
+    {
+      "name": "Menu edit preserves groupIds and expected catalog version",
+      "status": "PASS"
+    },
+    {
+      "name": "Journal period filter only displays matching loaded rows",
+      "status": "PASS"
+    },
+    {
+      "name": "CSV formula injection protection",
+      "status": "PASS"
+    },
+    {
+      "name": "Unknown action route unavailable",
+      "status": "PASS"
+    },
+    {
+      "name": "Unauthorized count creation rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "Actual Chromium CSV download of filtered rows",
+      "status": "PASS"
+    },
+    {
+      "name": "Multi-line form responsive mobile",
+      "status": "PASS"
+    },
+    {
+      "name": "Membership navigation hidden in old profile",
+      "status": "PASS"
+    },
+    {
+      "name": "Membership list loads data by default",
+      "status": "PASS"
+    },
+    {
+      "name": "Membership consent mandatory",
+      "status": "PASS"
+    },
+    {
+      "name": "Enrollment payload has no PII fields",
+      "status": "PASS"
+    },
+    {
+      "name": "Member history and nonredeemable points",
+      "status": "PASS"
+    },
+    {
+      "name": "Deactivation exact version",
+      "status": "PASS"
+    },
+    {
+      "name": "Finance cannot browse members",
+      "status": "PASS"
+    },
+    {
+      "name": "Membership mobile layout",
+      "status": "PASS"
+    },
+    {
+      "name": "Voucher menu hidden outside promotion profile",
+      "status": "PASS"
+    },
+    {
+      "name": "Voucher list default fetch",
+      "status": "PASS"
+    },
+    {
+      "name": "Voucher required validation",
+      "status": "PASS"
+    },
+    {
+      "name": "Voucher form cross-field rules and exact payload",
+      "status": "PASS"
+    },
+    {
+      "name": "Voucher disable dedicated route",
+      "status": "PASS"
+    },
+    {
+      "name": "Finance denied voucher access",
+      "status": "PASS"
+    },
+    {
+      "name": "Voucher form mobile layout",
+      "status": "PASS"
+    },
+    {
+      "name": "Payment menu hidden without profile",
+      "status": "PASS"
+    },
+    {
+      "name": "Finance sees payment intent and expired lock",
+      "status": "PASS"
+    },
+    {
+      "name": "Review read only and role denied",
+      "status": "PASS"
+    },
+    {
+      "name": "Unified login has tenant and outlet inputs, no unauthenticated outlet enumeration",
+      "status": "PASS"
+    },
+    {
+      "name": "Unified login requires correct UUID format",
+      "status": "PASS"
+    },
+    {
+      "name": "Unified login exact scope and no password in session storage",
+      "status": "PASS"
+    },
+    {
+      "name": "Unified dashboard uses authenticated outlets and scoped API",
+      "status": "PASS"
+    },
+    {
+      "name": "Unified deep link fetches data without redirect",
+      "status": "PASS"
+    },
+    {
+      "name": "Mismatched stored outlet clears session before fetching operational data",
+      "status": "PASS"
+    },
+    {
+      "name": "Unified login mobile no horizontal overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "Unified setup links available for fresh catalog",
+      "status": "PASS"
+    },
+    {
+      "name": "Unified category creation validates duplicate and publishes versioned catalog",
+      "status": "PASS"
+    },
+    {
+      "name": "Unified table setup validates capacity and selected area",
+      "status": "PASS"
+    },
+    {
+      "name": "Shift enable confirmation and exact payload",
+      "status": "PASS"
+    },
+    {
+      "name": "Manager shift review exact command and variance display",
+      "status": "PASS"
+    },
+    {
+      "name": "Finance cannot review shift",
+      "status": "PASS"
+    },
+    {
+      "name": "Administration directory auto-load and role-based links",
+      "status": "PASS"
+    },
+    {
+      "name": "Create user required and minimum password validation",
+      "status": "PASS"
+    },
+    {
+      "name": "Manager cannot see peer role edit or assign manager",
+      "status": "PASS"
+    },
+    {
+      "name": "Role change posts expected role and reason",
+      "status": "PASS"
+    },
+    {
+      "name": "One-time device credential display without storage",
+      "status": "PASS"
+    },
+    {
+      "name": "Device revoke confirmation and expected version",
+      "status": "PASS"
+    },
+    {
+      "name": "Finance sees audit but cannot administer users",
+      "status": "PASS"
+    },
+    {
+      "name": "Administration mobile layout",
+      "status": "PASS"
+    },
+    {
+      "name": "Handover listing fetches remaining physical cash",
+      "status": "PASS"
+    },
+    {
+      "name": "Handover request validates amount and carries snapshot",
+      "status": "PASS"
+    },
+    {
+      "name": "Handover review requires manager and posts request ID",
+      "status": "PASS"
+    },
+    {
+      "name": "Offline sales default fetch and separate cash status",
+      "status": "PASS"
+    },
+    {
+      "name": "Offline exact remittance inline validation and payload",
+      "status": "PASS"
+    },
+    {
+      "name": "Finance can see offline detail but cannot remit",
+      "status": "PASS"
+    },
+    {
+      "name": "Offline exception default list separates reported evidence from sales",
+      "status": "PASS"
+    },
+    {
+      "name": "Offline exception review validates note and preserves evidence identity",
+      "status": "PASS"
+    },
+    {
+      "name": "Finance reads exception but cannot record manager review",
+      "status": "PASS"
+    },
+    {
+      "name": "Offline costs distinguish recorded COGS and unknown legacy cost",
+      "status": "PASS"
+    },
+    {
+      "name": "Unified stock separates allocated from free stock",
+      "status": "PASS"
+    },
+    {
+      "name": "Offline shift handover validates exact net cash and manager permission",
+      "status": "PASS"
+    },
+    {
+      "name": "Shift-mode sales cannot use legacy per-sale remit",
+      "status": "PASS"
+    },
+    {
+      "name": "No uncaught browser errors",
+      "status": "PASS"
+    }
+  ]
+}

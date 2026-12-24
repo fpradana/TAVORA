@@ -1,0 +1,9 @@
+# EA100 QA results
+
+Node v22.16.0 / Linux / synthetic data only. Full Node regression: critical 139/139, media 4/4, extended 942/942, total 1085/1085. No failures, skips, cancellations or todos. Five new focused tests pass separately, included in critical; do not count twice. The EA94 report was an earlier checkpoint, before its final focused additions. Evidence: summary.json, TAP files, focused-final.tap.
+
+New end-to-end synthetic test: dedicated service provisions once, clean profile staff manually enrolled, menu and ingredients imported, stock received through PO, recipe saved, customer joins isolated LAN listener and places order. Replays and cross-session access checked, local staff listener lookup denied, order accepted, kitchen and waiter transition, single cash settlement of Rp25,000 and receipt; stock 2,000g to 1,900g. Tests also cover upgrade, restart, restore and session revocation, recovery after commit but before READY publication, explicit launch flag and service device revocation. Private-interface smoke in Linux validates integrated listener binding and staff port isolation, not physical phone.
+
+Browser: six workflow scenarios using actual assets and HTTP bridge. Clean checklist, menu import, ingredient import, plain QR and printable table label, mobile layout. QR label decoded independently from rendered SVG; no external QR service. Evidence: browser.log, visual/, qr-decode.log. No browser-direct network/device QA claim.
+
+Android fresh inspect is BLOCKED (lockfile, Android SDK, JDK 17). APK NOT_BUILT. Windows physical, iOS, printer, phone LAN and independent UAT NOT_RUN. No production use. The six numbered workstreams are only partially complete: full provisioning wizard, opening stock wizard, receipt customization and full feature-parity audit remain open. No financial algorithm or schema change. Package integrity is a source byte check, not a digital signature.

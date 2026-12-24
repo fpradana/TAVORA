@@ -1,0 +1,54 @@
+{
+  "group": "visual",
+  "independent_uat": "NOT_RUN",
+  "results": [
+    {
+      "id": "GROUP-START",
+      "status": "BLOCKED",
+      "detail": "Blocked at navigate beta",
+      "evidence": ""
+    },
+    {
+      "id": "HOST-STOP",
+      "status": "PASS",
+      "detail": "Graceful isolated shutdown",
+      "evidence": ""
+    },
+    {
+      "id": "V01-landing",
+      "status": "BLOCKED",
+      "detail": "Group did not reach scenario",
+      "evidence": ""
+    },
+    {
+      "id": "V02-customer",
+      "status": "BLOCKED",
+      "detail": "Group did not reach scenario",
+      "evidence": ""
+    },
+    {
+      "id": "V03-owner-catalog",
+      "status": "BLOCKED",
+      "detail": "Group did not reach scenario",
+      "evidence": ""
+    },
+    {
+      "id": "V04-cashier",
+      "status": "BLOCKED",
+      "detail": "Group did not reach scenario",
+      "evidence": ""
+    },
+    {
+      "id": "V05-kitchen",
+      "status": "BLOCKED",
+      "detail": "Group did not reach scenario",
+      "evidence": ""
+    },
+    {
+      "id": "V06-reduced-motion",
+      "status": "BLOCKED",
+      "detail": "Group did not reach scenario",
+      "evidence": ""
+    }
+  ]
+}

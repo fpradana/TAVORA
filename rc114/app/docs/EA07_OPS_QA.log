@@ -1,0 +1,4 @@
+PASS 3 device identities with actual backend
+PASS strict beta shift opening and invalid opening amount
+PASS required and capacity inline errors
+PASS waiter multi-item modifier, actual submit and acknowledgement

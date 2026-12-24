@@ -1,0 +1,132 @@
+{
+  "node": "v22.16.0",
+  "platform": "Linux",
+  "mode": "independent targeted test files, not full integrated RC12 run",
+  "new_host_tests": 3,
+  "existing_regression_rechecks": 34,
+  "total_pass": 37,
+  "groups": [
+    {
+      "group": "beta-demo-login",
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "todo": 0,
+      "sha256": "a1df08362b1bbd3bb69b39a13fd7647b5446a14a7d3d0981cf87753cc2b7dd98",
+      "log": "local-evidence/beta-demo-login.tap",
+      "status": "PASS"
+    },
+    {
+      "group": "ea112-opening-config",
+      "tests": 3,
+      "pass": 3,
+      "fail": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "todo": 0,
+      "sha256": "6cf862f53750fb1a4eb8943d5699da3274a8a238b408585c96eb23336c526b0c",
+      "log": "local-evidence/ea112-opening-config.tap",
+      "status": "PASS"
+    },
+    {
+      "group": "ea118-charge-config",
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "todo": 0,
+      "sha256": "feea3ff85841db094b306d2e38fb6241de4b5b32f155d48439801f669727ae15",
+      "log": "local-evidence/ea118-charge-config.tap",
+      "status": "PASS"
+    },
+    {
+      "group": "ea124-financial-opening",
+      "tests": 4,
+      "pass": 4,
+      "fail": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "todo": 0,
+      "sha256": "e5322bec38c9f1f6d9c7ccf31853e4c3776294df48e88448bfbc61f7b788c5de",
+      "log": "local-evidence/ea124-financial-opening.tap",
+      "status": "PASS"
+    },
+    {
+      "group": "ea142-bank-cutover",
+      "tests": 4,
+      "pass": 4,
+      "fail": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "todo": 0,
+      "sha256": "b37622f19b8f5cb87f7beed9d37d9a8ee35098fa20fad57b6604a5bc7bb1267b",
+      "log": "local-evidence/ea142-bank-cutover.tap",
+      "status": "PASS"
+    },
+    {
+      "group": "ea154-bank-review",
+      "tests": 4,
+      "pass": 4,
+      "fail": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "todo": 0,
+      "sha256": "93ae47c819f405c4252dc6ed7a24271046b05edb3ee62056075b2c116be3b389",
+      "log": "local-evidence/ea154-bank-review.tap",
+      "status": "PASS"
+    },
+    {
+      "group": "ea76-outlet-backup",
+      "tests": 2,
+      "pass": 2,
+      "fail": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "todo": 0,
+      "sha256": "1a759bad9aec7ce59402b19a0169b582c3d967edc00d5e42d44e25243fd2f771",
+      "log": "local-evidence/ea76-outlet-backup.tap",
+      "status": "PASS"
+    },
+    {
+      "group": "ea94-clean-import",
+      "tests": 5,
+      "pass": 5,
+      "fail": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "todo": 0,
+      "sha256": "6aa57fbe3979f4483f4a079d93bdd0daaf02a3f0595cefed571a361d0a99e8c2",
+      "log": "local-evidence/ea94-clean-import.tap",
+      "status": "PASS"
+    },
+    {
+      "group": "handover",
+      "tests": 10,
+      "pass": 10,
+      "fail": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "todo": 0,
+      "sha256": "3c28f44df38e25c10ab8528c1cc323f157d82f42625f349780f302428a4e4240",
+      "log": "local-evidence/handover.tap",
+      "status": "PASS"
+    },
+    {
+      "group": "rc12-host",
+      "tests": 3,
+      "pass": 3,
+      "fail": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "todo": 0,
+      "sha256": "86d56ccc2155da6768cf918ecae5b2027ebeb97a6722b088ae7aad8b4d757845",
+      "log": "local-evidence/rc12-host.tap",
+      "status": "PASS"
+    }
+  ],
+  "independent_uat": "NOT_RUN",
+  "formal_acceptance": "NOT_RUN"
+}

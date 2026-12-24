@@ -1,0 +1,38 @@
+{
+  "release": "RC108",
+  "platform": "Linux",
+  "checks": {
+    "package": {
+      "status": "PASS",
+      "files": 3206
+    },
+    "node_sqlite": {
+      "status": "PASS",
+      "version": "v22.16.0"
+    },
+    "package_disk": {
+      "status": "PASS",
+      "free_bytes": 28429238272,
+      "advisory_minimum_bytes": 1073741824
+    },
+    "temp_disk": {
+      "status": "PASS",
+      "free_bytes": 28429238272,
+      "advisory_minimum_bytes": 1073741824
+    },
+    "pillow": {
+      "status": "PASS"
+    },
+    "browser_probe": {
+      "status": "NOT_RUN"
+    },
+    "destination_disk": {
+      "status": "PASS",
+      "free_bytes": 28429238272,
+      "advisory_minimum_bytes": 1073741824
+    }
+  },
+  "status": "BROWSER_NOT_RUN",
+  "windows_acceptance": false,
+  "release_authorized": false
+}

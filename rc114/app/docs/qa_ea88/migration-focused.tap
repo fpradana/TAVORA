@@ -1,0 +1,64 @@
+TAP version 13
+# (node:24712) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: private IPv4 policy rejects wildcard, public, loopback and link-local addresses
+ok 1 - private IPv4 policy rejects wildcard, public, loopback and link-local addresses
+  ---
+  duration_ms: 2.477319
+  type: 'test'
+  ...
+# Subtest: customer-only listener: pairing, exact routes, scope, order and session expiry
+ok 2 - customer-only listener: pairing, exact routes, scope, order and session expiry
+  ---
+  duration_ms: 1825.132059
+  type: 'test'
+  ...
+# (node:24713) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: branding: authenticated scoped writes, validation, version conflicts, replay, audit, unchanged catalog, restart and backup
+ok 3 - branding: authenticated scoped writes, validation, version conflicts, replay, audit, unchanged catalog, restart and backup
+  ---
+  duration_ms: 2165.221658
+  type: 'test'
+  ...
+# (node:24714) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: verified v8 snapshot migrates to v9 preserving full historical rows and revoking sessions, source remains unchanged
+ok 4 - verified v8 snapshot migrates to v9 preserving full historical rows and revoking sessions, source remains unchanged
+  ---
+  duration_ms: 1428.792245
+  type: 'test'
+  ...
+# Subtest: checksum tampering and existing destination rejected before migration
+ok 5 - checksum tampering and existing destination rejected before migration
+  ---
+  duration_ms: 20.612978
+  type: 'test'
+  ...
+# Subtest: snapshot with unexpected v8 DDL rejected even when checksums are valid
+ok 6 - snapshot with unexpected v8 DDL rejected even when checksums are valid
+  ---
+  duration_ms: 61.979153
+  type: 'test'
+  ...
+# Subtest: v9 snapshot is valid for backup but not for v8 migration
+ok 7 - v9 snapshot is valid for backup but not for v8 migration
+  ---
+  duration_ms: 45.10965
+  type: 'test'
+  ...
+# Subtest: verified v9 copy upgrades to v10, preserves historical data and remains independent
+ok 8 - verified v9 copy upgrades to v10, preserves historical data and remains independent
+  ---
+  duration_ms: 172.297521
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2421.31133

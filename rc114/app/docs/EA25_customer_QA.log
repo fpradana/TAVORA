@@ -1,0 +1,4 @@
+PASS customer mixed photo, artwork, placeholder and responsive layout
+PASS original photo in detail and cart
+PASS failed photo switches to category placeholder
+SUMMARY 3 PASS 0 FAIL

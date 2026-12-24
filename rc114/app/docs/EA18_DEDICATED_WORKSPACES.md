@@ -1,0 +1,8 @@
+# EA18 — Dedicated Workspace Design
+Baseline EA17. Three application files changed: owner app/style and ops style. No DB, API, business logic, credential, seed or launcher change.
+- Unified catalog defaults to a product gallery with local images, category/status filters, name/SKU search, edit links and table/CSV view. Existing table remains available; gallery filters and table filters are independent. Master-data links moved beneath the gallery. External image upload remains unsupported.
+- Purchase list shows loaded PO count and face value by lifecycle stage, not payable balance or cash. Status filter combines with existing search/sort/CSV. Demo has four POs (one pending, three received). If API truncates, summaries cover only loaded records.
+- Journal list includes read-only detail drawer with original journal lines, total debit and credit and equality check. Escape restores focus, list period is preserved. Drawer reads the current list snapshot, not a new server query.
+- Cashier landscape tablet 900–1180 CSS px has separate inbox/bills columns and floor under inbox. No change to checkout. OS-native font stack with Windows Segoe UI Variable preference; no bundled font.
+- Final critical Node regression 73/73, exit 0; new browser tests 5/5, exit 0, via injected assets and HTTP bridge on actual live demo. One early assertion assumed three POs, corrected to compare actual API counts. Browser tests do not exercise CSV download, actual edit submission or full transaction flows. Full regression, direct browser network, Windows, native devices and printer not rerun.
+- Screenshots contain synthetic local demo identifiers only. No demo database or credentials bundled.

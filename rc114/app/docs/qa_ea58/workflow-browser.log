@@ -1,0 +1,8 @@
+PASS daily analytics values and sort
+PASS daily CSV, period refresh and mobile width
+PASS stock combined filters, reset, sort, mobile width
+PASS kitchen age filter and refresh continuity
+PASS receipt search and sort survive auto refresh
+PASS checkout total contrast 11.49:1
+PASS checkout invalid cash disabled, exact tender enabled and mobile
+SUMMARY 6 PASS

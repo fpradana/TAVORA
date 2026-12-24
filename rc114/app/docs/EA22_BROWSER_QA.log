@@ -1,0 +1,5 @@
+PASS upload, preview and publish
+PASS restore original on reopen
+PASS asset reuse and reprocessing
+PASS mobile layout
+SUMMARY 4 PASS 0 FAIL

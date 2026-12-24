@@ -1,0 +1,6 @@
+PASS 3 device identities with actual backend
+PASS required and capacity inline errors
+PASS storage failure preserves waiter cart and re-enables submit
+PASS waiter retries same cart after storage recovery
+PASS cashier overview prioritises incoming order and fits phone
+SUMMARY 5 0

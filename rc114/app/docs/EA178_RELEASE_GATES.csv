@@ -1,0 +1,13 @@
+Gate,Status,Scope
+Asset composition,TESTED,Bank and transfer clearing from report; bank transfer synthetic verification
+Trend chart,TESTED_PARTIAL,7 14 30 day metric and retry via bridge
+Shared owner form,TESTED_PARTIAL,Required summary and invalid focus; bank approval workflow
+Customer menu,TESTED_PARTIAL,18 checkpoints including stale cart and actual settlement
+Visual audit,PARTIAL,Dashboard shared form customer menu only
+Responsive QA,TESTED_PARTIAL,Targeted 390px and 1440px views
+Performance,NOT_RUN,No new benchmark
+Actual page transition,NOT_RUN,Inherited direct navigation limitation
+Windows phone LAN printer,NOT_RUN,Physical acceptance required
+Native Android/iOS,BLOCKED_INHERITED,Toolchain not rechecked
+Independent UAT,NOT_RUN,Synthetic pilot only
+Production,NO_GO,Separate acceptance

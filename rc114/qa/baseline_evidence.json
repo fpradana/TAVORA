@@ -1,0 +1,2082 @@
+{
+  "manifest": "a98919bc87c2d249647dc6469fc56a7076152ef6bb7894d6edaf160afbafa91b",
+  "node": "v26.14.0",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "regression_archive": "20261214-221408-30752.zip",
+  "regression_archive_sha256": "e869026b487058f2d6c16b5c918799b2883ba6bf9873240df5ea23c74c1d5803",
+  "regression": {
+    "tests/customer-beta.test.mjs": {
+      "sha256": "910c03080d192bb4a12f5ca76859ff6db9f7b5744c9b4f6c384a53eec7ea5d9b",
+      "tests": 1,
+      "titles": [
+        "customer menu, scoped request, replay and full cash workflow on beta database"
+      ]
+    },
+    "tests/customer-media.test.mjs": {
+      "sha256": "7cd90ec4f5eae920ad37ffb70b317bdc35e6b0a531adf3e5ddf94372af1c5982",
+      "tests": 2,
+      "titles": [
+        "seeded image metadata, same-origin assets, missing image and legacy fallback survive restart without catalog mutation",
+        "expanded beta items can be ordered, prepared, served and paid using the existing cash workflow"
+      ]
+    },
+    "tests/beta-local.test.mjs": {
+      "sha256": "7542f29b9c95a4c548b8635b851803f5f4047acceab539cf2d20dc6c59199832",
+      "tests": 4,
+      "titles": [
+        "single launcher provisions both lanes, complete shared cash flow, preserves ledger on restart and protects credentials",
+        "incomplete setup and nonempty foreign directory fail closed without deleting data",
+        "occupied port fails before provisioning; same directory can retry without manual reset",
+        "EA34: preflight is read-only, detects port conflict and incomplete or locked data"
+      ]
+    },
+    "tests/beta-data.test.mjs": {
+      "sha256": "2b0687605c247c34581ebef91ee128286d8c8b1d79efe533e54ef5ebc4224b4e",
+      "tests": 3,
+      "titles": [
+        "existing-data mode never provisions missing or empty directory",
+        "backup and restore preserve identity and open shift, revoke restored sessions and allow restart",
+        "tampered backup rejected, existing destination never overwritten, nested destination refused"
+      ]
+    },
+    "tests/unified.test.mjs": {
+      "sha256": "c23dcba4367d28de9c8a6635751b2ec049d81cb4e832a09f76ec6ea507f820c8",
+      "tests": 9,
+      "titles": [
+        "same operator provision creates operational profiles atomically and replay is identical",
+        "operational profile failure rolls back tenant, subscription and command",
+        "new outlet profile creation participates in quota and rollback",
+        "configure restaurant via existing APIs, without direct seed or fixture writes to DB",
+        "starter admission denied and cross-tenant operational access denied",
+        "suspension preserves in-flight orders and replay; rejects new waiter request and provisioning",
+        "resume then expiry prevents new admission at exact boundary; owner can still read reports",
+        "restart preserves shared sales and SaaS state; digital and single-tenant UI endpoints absent",
+        "legacy control-plane database rejected without adding operational schema"
+      ]
+    },
+    "tests/unified-workspace.test.mjs": {
+      "sha256": "291a72040d9530280da85baf8df220d47cb4835ac7c0f9f1ec532d5186e22695",
+      "tests": 9,
+      "titles": [
+        "public bootstrap discloses only capabilities, not tenant identities or operator secrets",
+        "deep links and assets served with restrictive CSP",
+        "same-origin login works for independently provisioned merchants and scopes outlets",
+        "foreign origin and browser operator access denied even with correct token",
+        "owner can provision another outlet and re-login with independent outlet scope",
+        "same-origin mutation affects only active merchant ledger",
+        "snapshot from live WAL DB verifies and restore creates independent copy with revoked sessions",
+        "existing destination never overwritten; tampered snapshot rejected",
+        "fresh merchant catalog can be configured without seed; stale version and invalid reference rejected"
+      ]
+    },
+    "tests/ops-workspace.test.mjs": {
+      "sha256": "c4eb1dcdfc2646541b63b35e98f91e4d75a19a007cadfc838958c4c907dcf95b",
+      "tests": 8,
+      "titles": [
+        "ops deep links and assets are served, CSP present, no credential path",
+        "real device login capability and scope",
+        "waiter sends multi-line modifier order, stable replay and cashier accepts",
+        "unserved checkout blocked, kitchen and service role enforcement",
+        "cooking and serving are versioned, replay consumes stock only once",
+        "cash checkout and lost-response replay have single journal and release table",
+        "receipt history scoped to settling actor and device; excludes member identity",
+        "unified member voucher quote, stale quote rejection, atomic settlement and receipt"
+      ]
+    },
+    "tests/shift-controls.test.mjs": {
+      "sha256": "185b3abe8211e0fc81be2062ec22af91d500f63b63f1b27ccc41956b22faa24e",
+      "tests": 9,
+      "titles": [
+        "explicit activation only by manager; scoped read, immutable toggle and deep links",
+        "payment requires open shift; invalid float and roles rejected; open replay and competing opens",
+        "settlement and shift link rollback atomically on link failure; exact replay updates once",
+        "shortage requires reason, locks payment, independent review can reject and recount",
+        "review approval is versioned, concurrent approval single-winner, no accounting adjustment",
+        "remittance after closed shift transfers only recorded sales, no double revenue; next shift zero count",
+        "second device cannot read or close first terminal shift; same device other actor cannot pay",
+        "close vs settlement race never permits stale cash count; restart preserves active shift",
+        "legacy v1 unified profile is refused before mutation"
+      ]
+    },
+    "tests/handover.test.mjs": {
+      "sha256": "83e37baf01db06303790c20a387a023246ae9b256a02d7354141e1092a0cf217",
+      "tests": 10,
+      "titles": [
+        "strict mode opt-in, role and preconditions",
+        "closed shortage, reject legacy remit and overpayments; request is not posting",
+        "partial handover concurrency, replay and drawer reconciliation",
+        "rejection does not post; final shortage correction atomic rollback and replay",
+        "overage credited only at final; cap partial at drawer amount",
+        "float shortage blocked; zero cash shift needs zero finalization",
+        "all sales cash missing: zero remittance with full variance posting",
+        "scope, immutable history, restart",
+        "v2 database rejected before mutation",
+        "refund after final handover affects treasury only and keeps variance and shift intact"
+      ]
+    },
+    "tests/drawer-refund.test.mjs": {
+      "sha256": "fab07f07a7198432c27750be35b9e7db5dbcf14a026dc849dec68830c75024da",
+      "tests": 4,
+      "titles": [
+        "strict active shift and original shift binding",
+        "pending blocks close; independent approval, replay and rollback",
+        "refund cannot spend opening float; rejection unlocks closing",
+        "net handover then remaining treasury refund reconcile across sources"
+      ]
+    },
+    "tests/drawer-expense.test.mjs": {
+      "sha256": "67f108540eb341682ff93cdf7801afd9658d64cee068eab421da60f64e4420ce",
+      "tests": 4,
+      "titles": [
+        "strict shift, role and evidence validation; pending has no financial effect",
+        "journal rollback and independent approval exactly once",
+        "cannot spend opening float; competing approvals and rejection",
+        "handover reconciles after drawer expense and restart; treasury expenses unchanged"
+      ]
+    },
+    "tests/transfer-approval.test.mjs": {
+      "sha256": "2fd386ff7fcf94685323fd86024fe707a594a75e7e2a2fb0f62ac7d0bbed14f9",
+      "tests": 5,
+      "titles": [
+        "policy owner-only and permanent; direct path blocked; exact request replay and treasury reservation",
+        "treasury reservation blocks expenses; approval rolls back on command write failure; concurrent reviews post once",
+        "drawer reservations block competing requests and expense approval; rejection releases; stale approval rejected",
+        "approval history survives restart and shift handover reconciles without new revenue",
+        "pending drawer cash-out protects reserved funds against refund and survives rejection"
+      ]
+    },
+    "tests/beta-demo-login.test.mjs": {
+      "sha256": "6d98ab59feece4d34311aa244b06c1188bdc9c047af0578fd060011de08d8414",
+      "tests": 1,
+      "titles": [
+        "quick login is explicit opt-in, role scoped and secrets never returned"
+      ]
+    },
+    "tests/beta-rich-history.test.mjs": {
+      "sha256": "99f7db71e3b15df778d97818b79e6e9aacfb268ba9254f5ffd19bcf544deb642",
+      "tests": 1,
+      "titles": [
+        "isolated rich demo produces 34 settled orders across 7 WIB dates, balances and persists without reseeding"
+      ]
+    },
+    "tests/beta-cashier-order.test.mjs": {
+      "sha256": "e48362f7b7737d0cc843d8dea64329022a16fd5dad27de5857c4bf4b826e56a0",
+      "tests": 1,
+      "titles": [
+        "cashier catalog request uses own actor, scoped replay and existing acceptance, without granting waiter access"
+      ]
+    },
+    "tests/beta-commercial-history.test.mjs": {
+      "sha256": "c44dc2204c941d60ef470bbe37cb7a79676156ea76162a89911c21d6fd074412",
+      "tests": 1,
+      "titles": [
+        "commercial demo uses real scoped commands, period totals and rankings, balanced ledger and no reseed"
+      ]
+    },
+    "tests/beta-premium-demo.test.mjs": {
+      "sha256": "41860d21125801d054431e307f910ba0b1b111013ef00280d2a6e330c9c2e0b8",
+      "tests": 1,
+      "titles": [
+        "premium demo 14 days, new items and local images, balanced ledger, image publishing RBAC and no reseed"
+      ]
+    },
+    "tests/beta-live-demo.test.mjs": {
+      "sha256": "b162f46247b156bc5c19dc24d5fdbd4194ca2bddb604ee16d7bc44bf73d18923",
+      "tests": 1,
+      "titles": [
+        "live demo creates real active service states, supports completing an order, and never reseeds on restart"
+      ]
+    },
+    "tests/beta-restaurant-demo.test.mjs": {
+      "sha256": "33b680be94944066e7423587bebca0e2ab71f7790cc30573cc849a89f1edf80b",
+      "tests": 1,
+      "titles": [
+        "EA28 isolated restaurant profile: 28 days, 136 receipts, 14 sold items, balanced ledger and restart without reseeding"
+      ]
+    },
+    "tests/catalog-media-compatibility.test.mjs": {
+      "sha256": "2ca0696cef4a8d65f6f8b2f7f1f434e3bffd0f81cac6807ff79a959480402959",
+      "tests": 4,
+      "titles": [
+        "media compatibility accepts consecutive actual photo changes and keeps equality fast path",
+        "media compatibility rejects substantive edits, no-op, gaps and revert after substantive change",
+        "media compatibility rejects bad or oversized ranges without reading database",
+        "recipe-only compatibility accepts actual rate changes but orders remain strict"
+      ]
+    },
+    "tests/ea35-customer-lan.test.mjs": {
+      "sha256": "d5cfe395587d8abc431371aaa85e7460d900ae2ed93a61151f90ffd5597dbc0c",
+      "tests": 2,
+      "titles": [
+        "private IPv4 policy rejects wildcard, public, loopback and link-local addresses",
+        "customer-only listener: pairing, exact routes, scope, order and session expiry"
+      ]
+    },
+    "tests/ea36-launch.test.mjs": {
+      "sha256": "0e01334fd3480e54992d8ed481f22e9dd2049b6466a41ec4ec362153b820061c",
+      "tests": 5,
+      "titles": [
+        "EA36 accepts explicit launch options only; LAN cannot be accidentally public",
+        "EA36 reports private adapter IPs and blocks unassigned LAN address before provisioning",
+        "EA36 explicit existing directory never provisions missing data; checks remain read-only",
+        "EA36 blocks occupied staff port and preserves foreign data",
+        "EA36 actual launcher rejects non-synthetic marker and retains database and lock state"
+      ]
+    },
+    "tests/ea37-lan-recovery.test.mjs": {
+      "sha256": "642e6715dd083a7013e52c2c7c91995e7be12e7e0ef76ef6ea5163b1caae564c",
+      "tests": 2,
+      "titles": [
+        "EA37: actual database restart preserves session and committed order, rejects cross-session replay and mismatched payload",
+        "EA37: reserved request survives database reopen; restore revokes LAN credentials and reservations"
+      ]
+    },
+    "tests/ea40-package-integrity.test.mjs": {
+      "sha256": "8015cbc9beccb6623199836efc2dbdac8017fb4554a42cdf084e125d135f2d02",
+      "tests": 4,
+      "titles": [
+        "distribution verifier accepts exact source and ignores generated demo data",
+        "changed, missing and extra source are distinguished",
+        "wrong release, empty manifest, and untracked private files fail closed",
+        "symlink sources cannot be silently included"
+      ]
+    },
+    "tests/ea46-package-integrity.test.mjs": {
+      "sha256": "9830899e118bca165fd725fe616c5eaf7424090f90dfcd771294e4d1c1a32c63",
+      "tests": 4,
+      "titles": [
+        "distribution verifier accepts exact source and ignores generated demo data",
+        "changed, missing and extra source are distinguished",
+        "wrong release, empty manifest, and untracked private files fail closed",
+        "symlink sources cannot be silently included"
+      ]
+    },
+    "tests/ea52-package-integrity.test.mjs": {
+      "sha256": "669c20f85d701a4c50d518ef15ac1f345b670e24ffd4d9cab8f82ff01e432cfd",
+      "tests": 4,
+      "titles": [
+        "distribution verifier accepts exact source and ignores generated demo data",
+        "changed, missing and extra source are distinguished",
+        "wrong release, empty manifest, and untracked private files fail closed",
+        "symlink sources cannot be silently included"
+      ]
+    },
+    "tests/ea58-package-integrity.test.mjs": {
+      "sha256": "7590bfa452827729391458d15c797b386de31735a33b2e2286bb3541acf3bb4a",
+      "tests": 4,
+      "titles": [
+        "distribution verifier accepts exact source and ignores generated demo data",
+        "changed, missing and extra source are distinguished",
+        "wrong release, empty manifest, and untracked private files fail closed",
+        "symlink sources cannot be silently included"
+      ]
+    },
+    "tests/ea64-package-integrity.test.mjs": {
+      "sha256": "a4d3c0f8f602ba3bb91ff2200ae30de8304d8c445a05839d06ad406790ba4f12",
+      "tests": 4,
+      "titles": [
+        "distribution verifier accepts exact source and ignores generated demo data",
+        "changed, missing and extra source are distinguished",
+        "wrong release, empty manifest, and untracked private files fail closed",
+        "symlink sources cannot be silently included"
+      ]
+    },
+    "tests/ea70-customer-brand.test.mjs": {
+      "sha256": "4eba1ce08497584ca6b893ca58415c7481f1da1d39440b755597474c3223e69a",
+      "tests": 1,
+      "titles": [
+        "customer branding is scoped to active outlet display name and leaks no identity or secrets"
+      ]
+    },
+    "tests/ea70-package-integrity.test.mjs": {
+      "sha256": "b107b02a27ff5b3440e0e392bd0bf37851241db8e313ccbcd426e3fef8133997",
+      "tests": 4,
+      "titles": [
+        "distribution verifier accepts exact source and ignores generated demo data",
+        "changed, missing and extra source are distinguished",
+        "wrong release, empty manifest, and untracked private files fail closed",
+        "symlink sources cannot be silently included"
+      ]
+    },
+    "tests/ea76-outlet-backup.test.mjs": {
+      "sha256": "8e0bfdf3f357ab6e4485d26b6dccd564ace1bdd8a584509397333bea39717bd9",
+      "tests": 2,
+      "titles": [
+        "outlet branding: RBAC, version conflict, replay, audit, public menu, rollback and restart",
+        "cold backup: rejects active server, snapshots complete beta, restores new usable directory, revokes sessions"
+      ]
+    },
+    "tests/ea76-package-integrity.test.mjs": {
+      "sha256": "af6189fd8fcab53aede21f27ef98dde04eaca80c2ab724f4af31c4dd9376da62",
+      "tests": 4,
+      "titles": [
+        "distribution verifier accepts exact source and ignores generated demo data",
+        "changed, missing and extra source are distinguished",
+        "wrong release, empty manifest, and untracked private files fail closed",
+        "symlink sources cannot be silently included"
+      ]
+    },
+    "tests/ea82-branding.test.mjs": {
+      "sha256": "a6bd5ef57245d8d05e31ee3838f55ddb74fdd2b039d60cd8b0767c27ecaf4511",
+      "tests": 1,
+      "titles": [
+        "branding: authenticated scoped writes, validation, version conflicts, replay, audit, unchanged catalog, restart and backup"
+      ]
+    },
+    "tests/ea82-package-integrity.test.mjs": {
+      "sha256": "b077624f5dd83a30193918b734f7f88a8224dd26a24f3c630e63d29182eb48cb",
+      "tests": 4,
+      "titles": [
+        "distribution verifier accepts exact source and ignores generated demo data",
+        "changed, missing and extra source are distinguished",
+        "wrong release, empty manifest, and untracked private files fail closed",
+        "symlink sources cannot be silently included"
+      ]
+    },
+    "tests/ea88-menu-setup.test.mjs": {
+      "sha256": "dc788e88b8424186661c6aeaa1585dab1e778b0ad977cf16f31b742f86e04a79",
+      "tests": 1,
+      "titles": [
+        "menu preferences, logo publication, scope, replay, audit and LAN table links"
+      ]
+    },
+    "tests/ea88-qr.test.mjs": {
+      "sha256": "334b623de24051236ff45167b45692ab60c91d83639fe5c68c92119e810d4069",
+      "tests": 1,
+      "titles": [
+        "QR generator validates private origin and table identifier; produces square deterministic matrix"
+      ]
+    },
+    "tests/ea88-package-integrity.test.mjs": {
+      "sha256": "c557ae15c4507a059fe2eeb741a8151f2929e8f84a62e947a40b81c083904a39",
+      "tests": 4,
+      "titles": [
+        "distribution verifier accepts exact source and ignores generated demo data",
+        "changed, missing and extra source are distinguished",
+        "wrong release, empty manifest, and untracked private files fail closed",
+        "symlink sources cannot be silently included"
+      ]
+    },
+    "tests/ea94-clean-import.test.mjs": {
+      "sha256": "836152b076adb2c857e7198ec4a448326178be0fa9bfdfa90726b176c266a9c1",
+      "tests": 5,
+      "titles": [
+        "clean profile starts empty, does not enable quick login or offline grant, and survives restart and restore",
+        "clean launch options fail closed",
+        "catalog import preview is read-only, append-only, scoped and version checked; atomic save preserves rows",
+        "ingredient CSV preview, atomic batch, scoped access and immutable replay",
+        "clean profile supports manual staff/device setup and first staff-mediated sale"
+      ]
+    },
+    "tests/ea100-clean-customer.test.mjs": {
+      "sha256": "3079c319077dd00378e58b68329045afb7b1f3c7d414640e85fdabe6e28743e5",
+      "tests": 5,
+      "titles": [
+        "EA100 clean profile customer LAN order reaches single settlement and inventory deduction",
+        "EA100 explicit upgrade creates one dedicated pair; restart and restore preserve configuration but revoke sessions",
+        "EA100 provisioning resumes after committed pair but failed metadata publication; no duplicate rows",
+        "EA100 launcher requires explicit profile and private LAN opt-in",
+        "EA100 revocation of dedicated device disables ordering immediately"
+      ]
+    },
+    "tests/ea106-receipt-preferences.test.mjs": {
+      "sha256": "7a991214aa5e56672f95ffea22c9f2069d25f9a7489792d10c023451d43b4ca3",
+      "tests": 3,
+      "titles": [
+        "receipt defaults and safe local preferences normalize correctly",
+        "unsafe or malformed receipt preferences fall back without HTML or control characters",
+        "receipt preference keys are isolated across tenant, outlet, user and device"
+      ]
+    },
+    "tests/ea112-opening-config.test.mjs": {
+      "sha256": "22932b74993c6aa48bdd8b6108c1d3d1a3ea4492fbbc64957e1242ea16a413e3",
+      "tests": 3,
+      "titles": [
+        "opening inventory: immutable maker/checker, atomic valuation and balanced capital posting; replay and subsequent batch blocked",
+        "receipt defaults: authorized write, cash device read, replay, conflict and unsafe text rejection",
+        "opening capital stock supports actual first sale, consumption and COGS"
+      ]
+    },
+    "tests/ea118-charge-config.test.mjs": {
+      "sha256": "5d202aee53960e11a4f5ae93185be589538a1436381f3a0e7a5fc04ceb87844a",
+      "tests": 1,
+      "titles": [
+        "versioned rate publication preserves historical settlement and recipe consumption; owner only and idle guard"
+      ]
+    },
+    "tests/ea124-financial-opening.test.mjs": {
+      "sha256": "4a22b236a064a40d7adfb9f6f4d3b689f8008d64dc524ba2cfe1aa29d2cbfa91",
+      "tests": 4,
+      "titles": [
+        "balanced cutover: preview is read-only, maker-checker, atomic rollback, replay, report reconciliation",
+        "invalid CSV, unsupported accounts, wrong sides, mismatched stock and unauthorized reads cannot post",
+        "reject is terminal, cash-only works, competing activity invalidates pending draft",
+        "cash-only cutover posts without stock movement"
+      ]
+    },
+    "tests/ea130-opening-payables.test.mjs": {
+      "sha256": "91da189e7b4c065f2aeba9c246a641630638dadc712c8afab5fabad17f7abefb",
+      "tests": 3,
+      "titles": [
+        "opening AP is atomic, distinct from receiving, paid through independent approval and reconciles",
+        "opening AP rejects mismatched amounts, inactive suppliers, duplicate invoices and malformed input",
+        "opening AP is revalidated at approval when supplier is no longer active"
+      ]
+    },
+    "tests/ea136-bank.test.mjs": {
+      "sha256": "73aed8c612f8977240742153be5884535e421b56e74458a5542a7e377b1f7b63",
+      "tests": 4,
+      "titles": [
+        "bank deposit and withdrawal post exactly once, segregate accounts and preserve cash and balance sheet",
+        "RBAC, validation, stale source balances, reject and competing approvals",
+        "rollback on journal failure; discrepancy observation does not alter cash, bank or journal",
+        "bank book survives cold backup and restore, revoked old sessions and scope isolation"
+      ]
+    },
+    "tests/ea142-bank-cutover.test.mjs": {
+      "sha256": "b6718662e53aeedd8a5fc11a2d997fdf94fd7600154ffbb4fa85a1093c8cfeb5",
+      "tests": 4,
+      "titles": [
+        "bank cutover reconciles two bank balances and capital, rolls back whole batch and cannot replay twice",
+        "invalid bank details fail before posting, including duplicates, unknown IDs and mismatch",
+        "bank supplier payment leaves cash unchanged, detects concurrent invoice conflicts and overpayment, and rolls back failure",
+        "statement CSV stores exact scoped match, conflict and unmatched rows without changing journals or balances"
+      ]
+    },
+    "tests/ea148-bank.test.mjs": {
+      "sha256": "551bdb073b2fc32e32e347c0547799e15075c8d093b734d33b4fe5d9ecbfe81f",
+      "tests": 3,
+      "titles": [
+        "interbank, fee, interest preserve journals and distinguish operating result from non-sales interest",
+        "reject invalid destination and stale destination, rollback failed journal, approve once and detect unmatched book lines",
+        "period matching is historical, UTC inclusive, account scoped and validates invalid dates/cutover"
+      ]
+    },
+    "tests/ea154-bank-review.test.mjs": {
+      "sha256": "bf27a50e6200587782e3a94701fc3588678743391e4ac24dacd0902d25fc6031",
+      "tests": 4,
+      "titles": [
+        "period evidence is immutable, scoped, hashed and requires distinct authorized sign-off, with no journal writes",
+        "today, unbalanced observations and duplicate concurrent reviews cannot be signed; rejected evidence is retained",
+        "revalidate exact historical snapshot before signoff and reject evidence tampering",
+        "signed evidence survives cold backup and restore with session revocation and access controls"
+      ]
+    },
+    "tests/ea160-profile.test.mjs": {
+      "sha256": "2fd6cb9c783cc666190d96e48aba93f8f70cf91683446c2219d12cc86f96a676",
+      "tests": 2,
+      "titles": [
+        "EA160 menu profile is explicit; clean local stays browse-only and no demo products or private identity leak",
+        "EA160 clean LAN profile remains CLEAN after explicit provisioning and cannot access staff route"
+      ]
+    },
+    "tests/ea200-pilot.test.mjs": {
+      "sha256": "a8149e56a875374b3bcc73817bbb1b4cbc94f805af528b991618d8db3b6525ac",
+      "tests": 2,
+      "titles": [
+        "EA200 preflight blocks incompatible and unknown profiles without mutation",
+        "EA200 manual login flag is explicit, and clean profile never offers quick demo login"
+      ]
+    },
+    "tests/ea206-pilot-safety.test.mjs": {
+      "sha256": "620a62d6447fe565ccf049a258feffde29a0bd82fd5686b6b8931eeec146c3b8",
+      "tests": 3,
+      "titles": [
+        "EA206 quick login requires explicit local demo selection, never existing-data or LAN",
+        "EA206 existing-data refuses quick login and mismatched metadata before database mutation",
+        "EA206 branded LAN entry escapes outlet name, retains table and offers safe accessible retry without exposing code"
+      ]
+    },
+    "tests/ea206-uat-review.test.mjs": {
+      "sha256": "cc59c6abb92c4f27acd761bc9a731c89184b3dfaee054464dc2f1be7cc92fbbe",
+      "tests": 3,
+      "titles": [
+        "EA206 untouched independent UAT stays incomplete, never passes automatically",
+        "EA206 UAT reviewer blocks altered IDs, missing rows, fabricated blank pass and reports P0 without notes",
+        "EA206 even all reported passes require human review"
+      ]
+    },
+    "tests/ea218-native-recovery.test.mjs": {
+      "sha256": "b357f4f5e46686b5283274f530573e60212da318b49c1928c08b613c9aed0472",
+      "tests": 7,
+      "titles": [
+        "deadline covers delayed JSON body even if fetch adapter ignores abort; no retry",
+        "cancelled request never starts when already aborted and in-flight cancellation is bounded",
+        "valid response is consumed once and authorization denial does not depend on body",
+        "ambiguous timeout retains durable command and explicit replay uses exactly original ID",
+        "authorization denial clears cached pending reference and data without deleting journal",
+        "offline sync messages never present retry, conflict or authorization denial as success",
+        "Android evidence must match exact source marker even with same app version"
+      ]
+    },
+    "tests/ea224-native-readiness.test.mjs": {
+      "sha256": "6665b326948bc3014800890ca7d7b97909f875f8eb7b4d5e7de3794367e952b3",
+      "tests": 5,
+      "titles": [
+        "offline close readiness distinguishes unpaid orders, held draft, active draft and no shift",
+        "local seal is not a server acknowledgement; retry remains available after local seal",
+        "shift variance previews integer rupiah only, including exact, shortage and surplus",
+        "recovery cycle blocks overlapping actions and invalidates stale focus generation",
+        "recovery must target exact displayed durable record including payload and scope"
+      ]
+    },
+    "tests/ea230-native-worklists.test.mjs": {
+      "sha256": "a63fabebd8d05a9fe3a3a2cacd72ab913e2d1fd6e87b3130ba4c9f9478aa1a95",
+      "tests": 7,
+      "titles": [
+        "multi-token cashier matching is case and whitespace tolerant",
+        "waiter category and search exclude inactive items and categories",
+        "waiter area filtering is read-only and does not mutate source",
+        "kitchen counts stay global within role and service cannot see non-ready tickets",
+        "station remains a strict filter even after a polling snapshot loses that station",
+        "offline diagnostics keep global counts and preserve event identity",
+        "report selection requires a current exact positive integer sequence"
+      ]
+    },
+    "tests/ea236-native-presentation.test.mjs": {
+      "sha256": "3c66301b9cfcbd851b52cafad1c1768c52ede283df6762ae48d129b26cfad713",
+      "tests": 7,
+      "titles": [
+        "receipt list validates scope envelope and cash arithmetic without mutating source",
+        "reject invalid list envelope, duplicate IDs, oversized history",
+        "receipt filtering keeps server order, exact source identity and bounded loaded scope",
+        "adaptive grid chooses phone/tablet columns from inner width, not orientation",
+        "grid never exceeds available measured width across breakpoints and font scales",
+        "queue diagnostics handle large loaded queues without variadic stack overflow",
+        "duplicate pending sequence cannot be chosen for exception report"
+      ]
+    },
+    "tests/ea242-native-operations.test.mjs": {
+      "sha256": "f60449d9fa5c7c7367476dab784c3f10557fed7dbc27e4b64d885098e327745f",
+      "tests": 6,
+      "titles": [
+        "tablet split uses measured width and respects large font scale",
+        "paging clamps on shrinking source and invalid pages, never mutates rows",
+        "queue rendering limited to 50, reporting still uses complete source",
+        "local order filters maintain full counts and preserve original selected object",
+        "cash preview distinguishes shortage, exact and change; rejects invalid values",
+        "preview and exact cash do not replace existing settlement validation"
+      ]
+    },
+    "tests/ea248-native-draft-receipt.test.mjs": {
+      "sha256": "f0cac7070a4d36f1a0cc7a8e41fe54a7c26dffcd0a41a01ddc439d3ea2f3da66",
+      "tests": 6,
+      "titles": [
+        "modifier maximum prevents additional selections but allows deselection and independent groups",
+        "subtotal preview uses same quote as actual line and rejects incomplete selection",
+        "held draft labels match core trim and control character validation",
+        "held draft filtering preserves actual reference and full count",
+        "paper previews preserve all original text including COPY and synthetic disclaimer",
+        "paper preview cannot bypass existing receipt validation"
+      ]
+    },
+    "tests/ea254-native-gates.test.mjs": {
+      "sha256": "8650a81add924b182a8172aff6dbd17dfd6da46afb592217f7dc0522c82af93b",
+      "tests": 6,
+      "titles": [
+        "stage rejects unexpected route and root npm configuration without deleting them",
+        "stage permits known build output but rejects an artifact-shaped directory outside allowed scope",
+        "lock requires actual npm registry tarball URL without credentials, query, fragment or backslash",
+        "activation cannot report success if secure persistence crosses expiry",
+        "unlock rejects expiry during final successful-attempt write and persists observed expiry",
+        "unlock rejects clock rollback during final write and never returns active access"
+      ]
+    },
+    "tests/ea260-offline-sync.test.mjs": {
+      "sha256": "844a52fdf1e9ba1939fc7440b76d748047a19ade80634a7b1bc8c4fd334d852d",
+      "tests": 10,
+      "titles": [
+        "two SQLite connections: delayed duplicate ACK counts only newly persisted ACK",
+        "stale successful ACK does not overwrite a conflict or count it as acknowledged",
+        "late failed response does not recreate retry row after ACK; restart stays idle",
+        "local body changed before ACK prevents all writes in the batch",
+        "local hash corruption is never signed or pushed; evidence preserved across reconnect",
+        "later retry deadline prevents premature send without dropping earlier event",
+        "concurrent pull of same page is idempotent; invalid limits never hit network",
+        "refresh-required feedback does not claim newly accepted event",
+        "failure during second ACK rolls back first ACK, restart exact replay completes both",
+        "late conflicting ACK cannot demote completed event"
+      ]
+    },
+    "tests/ea266-deployment.test.mjs": {
+      "sha256": "0f127820ee9713cb4faca9ebb1bf6df06447c264ef4e364a8258f509eb7635f3",
+      "tests": 7,
+      "titles": [
+        "preflight and direct launch reject redirected ancestor before creating data",
+        "dangling directory symlink is blocked, not treated as new profile",
+        "hardlinked SQLite and sidecar cannot be opened by launcher",
+        "interrupted metadata staging file is preserved and blocks launch",
+        "support report excludes paths and contents and does not claim acceptance",
+        "real synthetic clean profile remains launchable, lock and profile correctly reported",
+        "noncanonical owned names and redirected SQLite sidecars are blocked"
+      ]
+    },
+    "tests/ea272-recovery-security.test.mjs": {
+      "sha256": "a28d37fbfa41a698675f08fe84aa0f56c75339057946b661a6300ee5b755c2ed",
+      "tests": 6,
+      "titles": [
+        "LAN order ownership and recovery recheck lease at exact expiry and clock rollback",
+        "cold diagnostic refuses running server and does not remove active lock",
+        "backup and restore reject redirected ancestors and nested destination without writing external files",
+        "hardlinked backup metadata rejected before reading or restoring",
+        "cold diagnostic blocks scope mismatch and preserves corrupt metadata without leaking details",
+        "verified restore remains usable and source remains verified after rejection scenarios"
+      ]
+    },
+    "tests/ea278-finance-diagnostics.test.mjs": {
+      "sha256": "00f1897861cbfb5e41a2ff34171c9d7867711a015024372a1c4c644b19559570",
+      "tests": 7,
+      "titles": [
+        "cold financial diagnostics refuses running instance, retaining lock",
+        "clean profile with real funded ledger passes report and read-only cold diagnostics",
+        "balanced aggregate cannot conceal individually unbalanced journal entries",
+        "balanced journal with unbacked payable fails existing subledger reconciliation",
+        "balanced journal with unbacked bank fails bank reconciliation",
+        "invalid journal line type fails without raw content disclosure",
+        "cold verified backup and restore keep financial diagnostic valid"
+      ]
+    },
+    "tests/ea284-health-diagnostics.test.mjs": {
+      "sha256": "1d6eefc9ab7d3dcc446927109c850a3c628b0f46d45e35adfb089295c14f199a",
+      "tests": 7,
+      "titles": [
+        "health check blocks active server without removing existing lock",
+        "rich restaurant selected checks pass one snapshot and preserve source hash",
+        "balanced but incorrect stock journal fails independent stock replay",
+        "malformed receipt quantity is blocked even if its journal remains balanced",
+        "extra unbacked balanced stock journal fails despite structural integrity",
+        "over-reservation is detected without changing the stored allocation",
+        "invalid profile reports all checks NOT_RUN rather than a false pass"
+      ]
+    },
+    "tests/ea290-health-report.test.mjs": {
+      "sha256": "afaf6d17f82952baaece5454d7341eefa80bca1c580cac71a141aa979870f67c",
+      "tests": 4,
+      "titles": [
+        "valid EA290 report and EA284 legacy counts accepted without inventing counts",
+        "blocked report preserves independent check statuses and new procurement codes",
+        "server-running and finance-not-ready are valid non-pass states",
+        "reject unknown keys, raw data, bad counts, unknown codes, partial expanded counts and oversized input"
+      ]
+    },
+    "tests/ea296-invoice-worklist.test.mjs": {
+      "sha256": "0083733af9ecdbe9114088a8d85d66fcd91421a266856b88a13c3c8d11954ff8",
+      "tests": 6,
+      "titles": [
+        "invoice totals reflect posted payment state; input stays unchanged",
+        "empty invoice list is zero and not a ledger balance",
+        "inconsistent amount, duplicate identity and overpayment rejected",
+        "aggregate overflow and out-of-contract maximum fail closed",
+        "receipt candidates deduplicate and omit already invoiced and non-receive rows",
+        "opening source and invoice metadata remain intact"
+      ]
+    },
+    "tests/ea300-pilot-freeze.test.mjs": {
+      "sha256": "98cd438ea40600427a6fe37b2a71ff6b105e09a37ca7e7715efa5b5a0759a545",
+      "tests": 7,
+      "titles": [
+        "untouched pilot template is HOLD with all 60 required checks open",
+        "reported local scope completion is review only, not approval",
+        "required P41 and browser printing P15 cannot be silently deferred",
+        "reported blocked excluded capability still requires investigation",
+        "tampering, missing rows and unsupported status invalidate report",
+        "local pilot Windows entry explicitly verifies and checks, no option passthrough",
+        "actual HTTP landing uses EA300 guidance, safe navigation and no private credentials"
+      ]
+    },
+    "tests/ea306-stabilization.test.mjs": {
+      "sha256": "607c80e1c3e34d479fc5842d3698c552c25a526982ee4bcf61833899690108ff",
+      "tests": 3,
+      "titles": [
+        "preflight rejects malformed or mismatched credentials before starting demo profile",
+        "preflight rejects malformed or mismatched credentials before starting clean profile",
+        "synthetic shift to receipt to independent handover survives cold backup and restored login"
+      ]
+    },
+    "tests/ea312-distribution.test.mjs": {
+      "sha256": "1e18b4624026a0637144014c46e3b1a901e04131be7c781e1bdc901b1c283794",
+      "tests": 2,
+      "titles": [
+        "EA312 demo: reject matching-but-wrong metadata and operator mismatch without database writes",
+        "EA312 clean: reject matching-but-wrong metadata and operator mismatch without database writes"
+      ]
+    },
+    "tests/beta-image-studio.test.mjs": {
+      "sha256": "875a44bbff9d3ce910fab655b7c27c8d5a58f6e900e6b5539e27536ce8a6925a",
+      "tests": 3,
+      "titles": [
+        "image studio auth, safe raster upload, original preservation, local cutout, publication and restart",
+        "EA22: scoped library, engine diagnosis, framing validation and reuse of original",
+        "EA23: identical results reuse storage, different variants remain immutable, quota allows reuse"
+      ]
+    },
+    "tests/ea33-catalog-photo-order.test.mjs": {
+      "sha256": "a3e24895c691183918beeed30f1f572c7988b40a55100d428cde9efc30de501d",
+      "tests": 1,
+      "titles": [
+        "EA33 actual photo upload after customer submission, recipe preservation and full cash workflow"
+      ]
+    },
+    "tests/admin-controls.test.mjs": {
+      "sha256": "3840c607e93cab76d8c4b18b65d48ecbdd2eaca79ab50f242c29e563ea4fcb63",
+      "tests": 11,
+      "titles": [
+        "admin lists scoped and sanitized, audit readable only by entitled back office; deep links",
+        "user creation validates fields, idempotent replay, duplicate username and no raw password in command",
+        "device secret one-time, exact replay without secret, duplicate active name and no plaintext storage",
+        "manager cannot grant manager role or edit peer or self; owner changes role and revokes previous session",
+        "device revoke is version checked, concurrent single winner and previous device session invalidated",
+        "active cashier shift prevents role change and device revocation atomically",
+        "audit failure rolls back enrollment and command; audit rows and command history retained",
+        "cross outlet owner scope and revoked device secret cannot authenticate",
+        "claimed print job blocks device revoke and role change until resolved",
+        "supervisor void is separately authorized, atomic and replayable; cashier denied",
+        "closed shift with unremitted cash prevents revocation until exact handover; served order cannot be voided"
+      ]
+    },
+    "tests/advanced.test.mjs": {
+      "sha256": "a462513dd19ca0a12c1dbe49fbe5720e711e549287f8852d52a9dc6b3cdac237",
+      "tests": 50,
+      "titles": [
+        "Advanced partial cash",
+        "Advanced second cash settles",
+        "Advanced partial survives restart",
+        "Advanced same command replay",
+        "Advanced changed replay rejected",
+        "Advanced stale version denied",
+        "Advanced concurrent requests",
+        "Advanced overpayment allocation denied",
+        "Advanced insufficient cash denied",
+        "Advanced zero tender denied",
+        "Advanced fraction rejected",
+        "Advanced negative tender rejected",
+        "Advanced unknown method",
+        "Advanced legacy checkout blocked",
+        "Advanced void after partial blocked",
+        "Advanced close with partial blocked",
+        "Advanced hold after partial blocked",
+        "Advanced held not payable",
+        "Advanced edit quantity with quote",
+        "Advanced edit after payment denied",
+        "Advanced edit after catalog update denied",
+        "Advanced discount default denied",
+        "Advanced item split preserves totals",
+        "Advanced empty split blocked",
+        "Advanced oversplit blocked",
+        "Advanced split replay no new child",
+        "Advanced merge restores exact amount",
+        "Advanced self merge blocked",
+        "Advanced external default denied",
+        "Advanced event separate from legacy outbox",
+        "Advanced audit rollback atomic",
+        "Advanced ledger immutable",
+        "Advanced refund requires approval",
+        "Advanced legacy remains readable",
+        "Advanced approved discount computes totals",
+        "Advanced discount exceeding gross rejected",
+        "Advanced synthetic mixed tender keeps external out of drawer",
+        "Advanced partial refund and replay",
+        "Advanced full cash refund and shift close",
+        "Advanced over refund denied",
+        "Advanced refund after cash out denied",
+        "Advanced split rounding difference rejected",
+        "Advanced zero-total discount blocked until complimentary workflow",
+        "Advanced event cannot be overwritten or deleted",
+        "Advanced draft submit replay after restart returns original",
+        "Advanced cash movement retry after shift close does not duplicate",
+        "Advanced refund in next shift reconciles independently",
+        "Advanced optional selection properties generate valid JSON event",
+        "Advanced duplicate manual external reference rejected atomically",
+        "Advanced full old checkout and partial race does not double charge"
+      ]
+    },
+    "tests/android-acceptance.test.mjs": {
+      "sha256": "9ffe90953be7ba842b8e68d8d625a74011ff4a392252e2709458f72eb6a2085b",
+      "tests": 16,
+      "titles": [
+        "normal app configuration does not enable acceptance plugin",
+        "acceptance build requires fixed local profile and distinct package",
+        "missing lock fails closed",
+        "workspace lock with integrity and registry references gets stable hash",
+        "changed workspace manifest cannot reuse lock",
+        "external package registry and absent integrity denied",
+        "unapproved external workspace link denied",
+        "only correct non-debuggable package with embedded bundle passes metadata gate",
+        "SDK inspection requires platform 37 and both artifact verification tools",
+        "explicit lock import verifies hash, matches workspace and refuses overwrite",
+        "valid hash does not allow a lock from a different workspace manifest",
+        "installed APK path rejects split packages, shell metacharacters and traversal",
+        "installed APK hash must exactly match verified artifact",
+        "shared acceptance package is isolated from offline package and uses shared profile",
+        "offline acceptance refuses shared environment and unknown profiles fail closed",
+        "shared APK gate rejects offline and dev binaries, debug, wrong version, missing bundle"
+      ]
+    },
+    "tests/android-toolchain.test.mjs": {
+      "sha256": "929bc264f1f48828099cc130c48a9f2508664d62fb6d493e1893331e0116ffcb",
+      "tests": 10,
+      "titles": [
+        "runtime Node policy rejects older, newer and pre-release Node",
+        "JDK version from stdout or stderr is parsed without storing vendor output",
+        "explicit SDK roots must agree, even if an alternate is available",
+        "invalid configured SDK does not silently fall back to a standard location",
+        "standard Windows SDK directory is found with spaces in paths",
+        "Linux auto-discovery refuses multiple distinct SDK candidates",
+        "SDK platform-tools ADB is required instead of an unrelated executable on PATH",
+        "JAVA_HOME explicit invalid path blocks; otherwise PATH fallback",
+        "child process SDK variables match, no parent mutation",
+        "sanitized diagnostic excludes raw local paths and command output"
+      ]
+    },
+    "tests/auth.test.mjs": {
+      "sha256": "45b2f5bc6f164f111d1d706830d399c9781078fd24a9925f620ea51b710d2dca",
+      "tests": 39,
+      "titles": [
+        "invalid provisioning fields rejected",
+        "password is salted hash and not returned",
+        "session stored as digest, no raw token",
+        "owner session excludes transactional workspace without device",
+        "tenant token substitution forbidden",
+        "invalid token forbidden",
+        "unknown tenant login generic denial",
+        "foreign outlet login generic denial",
+        "owner creates second outlet",
+        "duplicate outlet code is rejected case insensitive",
+        "invalid outlet mode rejected",
+        "company rename is tenant isolated",
+        "owner cannot update foreign outlet",
+        "manager employee created",
+        "manager sees assigned outlet only",
+        "manager cannot create outlet",
+        "manager cannot edit different outlet",
+        "manager cannot edit company",
+        "manager cannot create owner or manager",
+        "manager cannot change own role",
+        "manager creates cashier",
+        "staff username unique across outlet",
+        "cashier cannot log in without registered device",
+        "enrollment returns one-time random device secret, list excludes it",
+        "incorrect device secret denied",
+        "device ID cannot be used across outlet",
+        "cashier device login is scoped",
+        "cashier cannot list staff or devices, change role, read audit",
+        "cashier cannot access other outlet",
+        "manager access change invalidates prior session",
+        "device role capability intersection removes admin rights",
+        "device revocation terminates live sessions and new login",
+        "logout revokes token",
+        "five invalid passwords lock account, persists in SQL",
+        "audit only scoped and no credentials",
+        "foreign key rejects membership crossing tenant",
+        "foreign key rejects device credential crossing outlet",
+        "removed membership revokes new and existing access",
+        "expiry exact boundary rejects session"
+      ]
+    },
+    "tests/cash-refund.test.mjs": {
+      "sha256": "9962abe9d2de0e39308133f674460e4aaed8a4d3b0c50d3a77dab8bc9287e835",
+      "tests": 11,
+      "titles": [
+        "integer allocation is monotonic, bounded, balanced and exact at full refund",
+        "invalid amounts rejected",
+        "cashier access denied and unremitted sale blocked",
+        "exact scoped refund sale read and permissions",
+        "invalid, stale, overlimit and missing orders",
+        "maker-checker, rejection and concurrent pending request",
+        "journal failure rolls back approval",
+        "concurrent approval, partial reversal and reconciliation",
+        "full cumulative reversal, replay, immutable original and unchanged stock",
+        "restart preserves state",
+        "HTTP/SQLite cash refund lifecycle"
+      ]
+    },
+    "tests/catalog.test.mjs": {
+      "sha256": "9c6177f5e02445aa3f170cc88b8561a2f88d879ca570a1ac5576f22ad5d77254",
+      "tests": 43,
+      "titles": [
+        "empty catalog valid, no hardcoded demo items and cash available",
+        "full catalog valid",
+        "normalizes SKU and trims name",
+        "duplicate ID rejected",
+        "case insensitive duplicate SKU rejected",
+        "category cycle rejected",
+        "missing category rejected",
+        "active child cannot reference inactive category",
+        "missing variant parent rejected",
+        "missing modifier group rejected",
+        "modifier range invalid",
+        "modifier minimum must be satisfiable",
+        "invalid table capacity and area rejected",
+        "invalid monetary values rejected",
+        "tax and service boundaries enforced",
+        "cash payment method required",
+        "missing required text rejected",
+        "variant and modifier quote",
+        "required modifier cannot be skipped",
+        "duplicate modifier selection rejected",
+        "foreign variant and option rejected",
+        "inactive menu and zero quantity rejected",
+        "CSV quotes and CRLF",
+        "malformed CSV header, quote and number rejected",
+        "customer and supplier omitted from operational projection",
+        "owner sees empty initial catalog then publishes v1",
+        "cashier can read own outlet but private master omitted",
+        "cashier cannot write catalog",
+        "manager cannot access other outlet",
+        "other tenant cannot read or write catalog",
+        "owner can publish independent second outlet price",
+        "manager may publish own outlet, old version preserved",
+        "stale expected version rejected",
+        "concurrent publishes only one succeeds",
+        "invalid publish atomic, no new version",
+        "CSV batch invalid reference rolls back all",
+        "CSV upsert preserves modifiers and publishes atomically",
+        "catalog audit published for successful versions only",
+        "cache empty then persists after close and reopen; private records excluded",
+        "cache downgrade and same-version substitution rejected",
+        "catalog snapshot historical quote accepted by signed receiver",
+        "forged catalog-tagged price rejected despite correct totals/signature",
+        "revocation blocks catalog access"
+      ]
+    },
+    "tests/drawer-transfer.test.mjs": {
+      "sha256": "6168729191505aa9c7e34887ca05e19eb7c945caa0e86aeb6d7e5c30614ff29e",
+      "tests": 5,
+      "titles": [
+        "strict profile required; supervisor only; fund and open shift",
+        "cash-in posts transfer, exact replay, stale version and changed payload rejected",
+        "cash-out cannot consume excluded float; concurrent version only one succeeds",
+        "failed command storage rolls back journal and shift revision",
+        "sale and net drawer handover reconcile; closed shift rejects transfer; restart preserves history"
+      ]
+    },
+    "tests/finance-completion.test.mjs": {
+      "sha256": "be0a7ead030a4ba8e23e0ed8f704d7e87aa38ba5c409e4648beeb50834aa269a",
+      "tests": 25,
+      "titles": [
+        "completion profile starts balanced",
+        "prepare purchase and recipe; pending shared order has no revenue",
+        "unserved order settlement blocked",
+        "cash settlement denies other roles and outlet",
+        "serve posts cost, no revenue yet",
+        "underpayment, invalid tender and stale version rejected",
+        "stale epoch rejected",
+        "tampered stored totals rejected before posting",
+        "tampered line price plus matching totals rejected against historical catalog",
+        "audit failure rolls back settlement journal and table release",
+        "cash settlement posts revenue liabilities and change exactly",
+        "lost response exact replay, altered payload conflict",
+        "paid table released; paid order cannot be voided or amended",
+        "remittance rejects mismatched counted cash and nonmanager",
+        "concurrent remittance posts once and never recognizes revenue twice",
+        "new order on same table; concurrent settlement once",
+        "direct supplier payment bypass disabled",
+        "request does not post and self approval rejected",
+        "approval concurrent and replay safe",
+        "stale invoice payment request blocked; can reject",
+        "payment approval journal failure rolls back status and cash",
+        "drawer remittance journal failure rolls back",
+        "immutable settlement and remittance",
+        "balance sheet and cash remain reconciled after restart",
+        "old profile cannot open completion database"
+      ]
+    },
+    "tests/finance.test.mjs": {
+      "sha256": "60058902d8c941f745b55880b03f708f1f4822fb01d7bf43b5b89440fe4cf85d",
+      "tests": 26,
+      "titles": [
+        "finance profile and zero balanced opening",
+        "finance reports and funding reject cashier, buyer and unauthenticated session",
+        "funding integer bounds and idempotent replay",
+        "expense proposal does not post; self approval rejected",
+        "concurrent expense approval posts once",
+        "insufficient funds leaves expense pending; independent rejection",
+        "expense audit failure rolls back cash and journal",
+        "approved PO not posted; receipt creates inventory and GRNI",
+        "receipt replay does not double accrual",
+        "return before invoice reverses GRNI and inventory",
+        "invoice match to receipt net of returns; invalid receipt or amount rejected",
+        "duplicate invoice rejected; same command replays",
+        "invoiced supplier return blocked without credit workflow",
+        "partial supplier payment, duplicate replay, stale and overpay",
+        "concurrent final invoice settlement once",
+        "transfer clearing conserves value across outlets",
+        "kitchen consumption posts moving average cost once",
+        "stock gain with unknown cost rejected atomically",
+        "stock loss posts expense and journal is immutable",
+        "inventory journal insert failure rolls back stock receipt",
+        "period close rejects current month and duplicate close",
+        "cross-outlet invoice not visible, wrong tenant token denied",
+        "restart preserves journals, invoice and trial balance",
+        "cash flow reconciles funding, operating expenses and supplier payments",
+        "supplier return cost variance after new receipt at higher cost",
+        "finance and nonfinance outlet transfer cannot mix ledgers"
+      ]
+    },
+    "tests/financial-hardening.test.mjs": {
+      "sha256": "91ff8814670cabc3f95ed8f51de78c926c349119245ebea978d77fc10ca14262",
+      "tests": 38,
+      "titles": [
+        "Hardening valid manager grant consumed atomically; command replay safe",
+        "Hardening cashier cannot approve",
+        "Hardening self approval denied",
+        "Hardening missing device denied",
+        "Hardening invalid TTL rejected",
+        "Hardening unknown action denied",
+        "Hardening zero amount denied",
+        "Hardening altered body denied",
+        "Hardening wrong key denied",
+        "Hardening wrong cashier denied",
+        "Hardening wrong outlet denied",
+        "Hardening expiry exact boundary denied",
+        "Hardening future-issued grant denied",
+        "Hardening amount substitution denied",
+        "Hardening command substitution denied",
+        "Hardening reason substitution denied",
+        "Hardening audit rollback restores unused approval",
+        "Hardening grant expiry between import and use",
+        "Hardening grant consumption immutable",
+        "Hardening revoked approver session denied issuance",
+        "Hardening rounding conservation exhaustive small inputs",
+        "Hardening largest remainder stable tie",
+        "Hardening invalid allocation bounds",
+        "Hardening unified legacy cash flow",
+        "Hardening unified advanced cash and refund",
+        "Hardening external tender not in drawer",
+        "Hardening closed variance matches stored shift",
+        "Hardening signed journal quarantines and replays without marking local sync",
+        "Hardening gap blocked",
+        "Hardening tampered signature rollback entire batch",
+        "Hardening signed conflicting event rejected",
+        "Hardening bounded incremental export",
+        "Hardening signed refund binds original payment",
+        "Hardening signed external grant binds payment reference",
+        "Hardening direct second approval consumption denied",
+        "Hardening report combines two sale paths within same shift",
+        "Hardening valid signed but divergent journal event quarantined conflict",
+        "Hardening report shift list default populated"
+      ]
+    },
+    "tests/foundation.test.mjs": {
+      "sha256": "c8a263c2d46fbf9bc78ff81b9a4ea932c14642841e8c758e7d08ffeab7d491b4",
+      "tests": 28,
+      "titles": [
+        "catalog visible by default",
+        "search case insensitive and category filter",
+        "search empty state",
+        "cart add and remove immutable",
+        "unknown product rejected",
+        "qty boundary",
+        "invalid cart quantity 0",
+        "invalid cart quantity -1",
+        "invalid cart quantity 1.5",
+        "invalid cart quantity 10001",
+        "invalid cart quantity NaN",
+        "shared engine calculation fixture from cart",
+        "invalid cash \"\"",
+        "invalid cash \" \"",
+        "invalid cash \"1.5\"",
+        "invalid cash \"-1\"",
+        "invalid cash \"1e5\"",
+        "invalid cash \"9007199254740992\"",
+        "invalid cash \"1000000000001\"",
+        "invalid cash \"149999\"",
+        "cash exact",
+        "cash over",
+        "invalid total rejected",
+        "route id scalar only",
+        "role routes distinct",
+        "sqlite migration creates tables and repeat is safe",
+        "migration rollback leaves version and schema untouched",
+        "future local schema fails closed"
+      ]
+    },
+    "tests/growth.test.mjs": {
+      "sha256": "bb58d47edfe9bb679e7c4c0595900b2b0f33d9c69b55093b8f815a033b5dc69e",
+      "tests": 14,
+      "titles": [
+        "growth profile and opt-in required, no contact input",
+        "enroll unique code, exact replay, altered command rejected",
+        "role and outlet isolation, cashier exact lookup only",
+        "prepare inventory, order before payment awards no points",
+        "unknown member and invalid ID cannot settle",
+        "loyalty write failure rolls back payment and journal",
+        "settlement earns seven points from net, not tender or tax",
+        "replay cannot double points or change member",
+        "anonymous checkout remains supported",
+        "concurrent checkout awards once",
+        "deactivate protects member, retains historical pseudonymous data",
+        "settlement/deactivation race serializes, no after-deactivation award",
+        "loyalty history immutable, restart preserves history and command",
+        "growth profile mismatch rejected"
+      ]
+    },
+    "tests/hardware.test.mjs": {
+      "sha256": "5977656e822652dc1c58c355635e97a6d86fb243fd370c92a3c9145f5462e224",
+      "tests": 17,
+      "titles": [
+        "ESC/POS kitchen formatting includes quantities and variant/modifier IDs, no prices or cut by default",
+        "copy and cancellation distinct labels with optional cut",
+        "additional orders distinct from original",
+        "untrusted menu text cannot inject ESC/POS control codes or new lines",
+        "invalid qty, oversized text, option fields and layout rejected",
+        "receipt renderer reconciles cash, discount, service and tax",
+        "explicit printer target policy, no public IP, DNS, IPv6 or LAN default",
+        "actual TCP simulator receives exact bytes and returns transport outcome",
+        "refused connection and unclosed socket produce UNKNOWN",
+        "actual HTTP claim, TCP send, resolution and repeated poll do not print twice",
+        "station routing ignores unknown station without claiming or sending",
+        "claim response lost: actual server commits but worker never sends; supervisor recovery is UNKNOWN",
+        "authorized copy with concurrent workers prints exactly one copy",
+        "lost resolution response retries same command, never TCP send again",
+        "transport failure resolved UNKNOWN and never auto-retried",
+        "stale epoch does not send or claim",
+        "cancellation after claim but before recheck suppresses send and prints separate cancel intent"
+      ]
+    },
+    "tests/integration-gates.test.mjs": {
+      "sha256": "e80e9b8023a89f30902ffb1e1987539f975f59f38199173985f83a1a456431a2",
+      "tests": 16,
+      "titles": [
+        "signed lifecycle bootstrap creates receiver order from independent catalog then advanced replay succeeds",
+        "lifecycle lost ACK replay does not duplicate shift/order",
+        "lifecycle gap rejected",
+        "lifecycle signature rejected",
+        "lifecycle forged total rolls back entire batch",
+        "lifecycle foreign scope rejected even with valid signature",
+        "lifecycle unknown trusted catalog rejected",
+        "lifecycle forged future timestamp rejected",
+        "lifecycle source key substitution rejected",
+        "lifecycle event journal immutable",
+        "lifecycle source journal failure rolls back order submission",
+        "workspace versions resolve and router peers explicit",
+        "bootstrap-only source blocks unsupported cash movement and state changes",
+        "lifecycle signed selection with extraneous price rejected",
+        "lifecycle replay conflict cannot replace original",
+        "concurrent lifecycle replay posts once"
+      ]
+    },
+    "tests/inventory-completion.test.mjs": {
+      "sha256": "a034d1612fdc960315077a0d6b2819edc7da2d9b056c391b8be9af3f534a767a",
+      "tests": 29,
+      "titles": [
+        "strict profile enabled and cannot be enabled twice; buyer denied profile management",
+        "purchase pending approval and stock cannot be received early",
+        "buyer cannot approve; owner cannot self approve",
+        "approval idempotency and stale version",
+        "partial receive and exact moving average opening value",
+        "partial cancellation preserves received stock and blocks late receipt",
+        "supplier return references receipt and caps cumulative returns",
+        "return missing receipt and buyer restriction",
+        "moving weighted average across different purchase prices",
+        "transfer rejects same outlet and mismatched base, rollback all lines",
+        "dispatch reduces source but not destination and preserves in-transit value",
+        "transfer visibility and receive scope",
+        "concurrent arrival receives exactly once",
+        "transfer after insufficient stock rejected",
+        "direct count disabled; INV waste requires manager",
+        "stock count submit does not change stock; approved atomic batch",
+        "count self approval and reject by another actor",
+        "count conflict after stock movement, atomic rollback of earlier ingredient",
+        "unknown valuation is not zero; depletion restores known zero",
+        "audit failure rolls back transfer and command",
+        "restart preserves completed and in-transit transfers, count and valuation",
+        "stock movement immutable and strict profile persists",
+        "cross-tenant access denied even with valid session",
+        "concurrent cancellation and receipt cannot both change PO version",
+        "receive transfer audit failure rolls back destination and preserves in-transit status",
+        "strict kitchen consumption posts moving-average consumption cost once",
+        "procurement diagnostics reconcile completed and partial/cancelled purchase, return, transfer and count documents",
+        "procurement diagnostics detect receipt quantity corruption in PO and invalid count delta",
+        "procurement diagnostics detect transfer value mismatch from source and destination"
+      ]
+    },
+    "tests/inventory.test.mjs": {
+      "sha256": "d87f4fb7803ded78f3e2753e11810cf8e11d9b1b9b3e62a9e25255bb9d8ccb3d",
+      "tests": 28,
+      "titles": [
+        "inventory read scoped to authorized non-device roles",
+        "ingredient base units, minimum and duplicate guard",
+        "role separation: buyer cannot receive or count; inventory cannot create PO",
+        "purchase rejects unknown supplier, incompatible unit, duplicate ingredient, fractional or overflowing amounts",
+        "PO freezes conversion and cost without changing stock",
+        "receive batch rollback on overreceipt",
+        "partial receiving updates base stock and preserves cost",
+        "concurrent goods receiving accepts one same-version command",
+        "recipe validation and estimate from latest purchase cost",
+        "missing exact selection recipe rolls back order acceptance and tickets",
+        "ticket snapshot frozen at acceptance; stock unchanged until cooking",
+        "concurrent cooking and replay consume frozen recipe once",
+        "insufficient stock rejects start without consuming other ingredients",
+        "audit failure during preparation rolls back stock, marker and status",
+        "void after preparation never adds consumed materials back",
+        "queued cancellation consumes no stock",
+        "stock count and waste enforce optimistic balance and valid direction",
+        "stock ledger and recipe snapshots immutable",
+        "restart retains stock and purchase state; ledger totals reconcile",
+        "another outlet cannot read or mutate enabled inventory",
+        "same quantity after intervening movements is not the same stock revision",
+        "latest recipe listing and unknown acquisition cost",
+        "additional order uses a new frozen recipe without touching original snapshot",
+        "stock deduction rolls back earlier ingredient if later ingredient unavailable",
+        "catalog publish requires refreshed recipe on new order",
+        "idempotency payload mismatch and actor mismatch do not mutate stock",
+        "EA33 image-only publications preserve pending orders and frozen recipe versions across multiple revisions",
+        "EA33 price change and later revert cannot restore old request or recipe compatibility"
+      ]
+    },
+    "tests/kitchen-completion.test.mjs": {
+      "sha256": "4fb884254eaca4c7f95c1c6775584d3cf2cc645baf608957f2e74d716c955de6",
+      "tests": 20,
+      "titles": [
+        "configure routes and create initial tickets and print intents atomically",
+        "additional request creates only delta ticket for same station and recomputes totals",
+        "addition replay returns original result without duplicate tickets",
+        "waiter sees additional request linked to original order and cannot cancel",
+        "wrong table, stale version, waiter mutation, and initial request reuse rejected",
+        "concurrent additions at same order version commit exactly once",
+        "cancelled additional request rejected",
+        "print insert failure rolls back addition order, tickets, and request",
+        "print list requires kitchen device and denies waiter and cashier",
+        "two workers claim same job only once",
+        "ambiguous job cannot be automatically claimed or reset",
+        "supervisor copy is explicitly marked and idempotent, does not create kitchen ticket",
+        "acknowledgment is a reported outcome only and command payload is bound",
+        "pause blocks new print command; claim survives server restart without resend",
+        "void cancels pending jobs, marks claimed uncertain, creates one cancellation per ticket",
+        "print job snapshot and command log cannot be edited or deleted",
+        "initial dispatch fails atomically when print intent cannot be saved",
+        "performance report restricted to manager and counts served tickets without counting copies",
+        "stale catalog blocks addition before any financial or kitchen mutation",
+        "print endpoint scoped to outlet; foreign KDS cannot claim existing job"
+      ]
+    },
+    "tests/kitchen.test.mjs": {
+      "sha256": "6d2873ce19e3943fb9b87a93c18b5761efaf1a1cfa7834e1b627a50c53abb9e7",
+      "tests": 27,
+      "titles": [
+        "queue starts empty and requires authenticated operational device",
+        "route mapping initially empty; KDS cannot configure",
+        "unknown category, duplicate route, invalid station rejected",
+        "configure stations with optimistic version",
+        "pending request does not generate tickets",
+        "accept generates exactly two routed tickets with no price data",
+        "accept replay never duplicates tickets",
+        "route change does not reroute existing tickets",
+        "skip queued to ready rejected",
+        "cashier or waiter cannot start cooking",
+        "two kitchen devices race on same ticket; one succeeds",
+        "idempotency key bound to payload and actor",
+        "kitchen cannot mark served; waiter can",
+        "served ticket prevents order void and preserves other ticket",
+        "history provides ordered immutable status transitions",
+        "unknown ticket and malformed input rejected",
+        "new order uses changed routing and GENERAL fallback",
+        "void cancels all unserved tickets and stores reason",
+        "audit failure rolls back transition and history",
+        "failure dispatching second station rolls back entire acceptance",
+        "pause and stale epoch reject new transition",
+        "restart preserves tickets and history",
+        "cross tenant denied and snapshot not mutable",
+        "other outlet KDS cannot see or mutate original tickets",
+        "concurrent serve and void cannot both commit",
+        "fresh kitchen profile enrolls KDS and preserves seed on reopen",
+        "legacy lab has no kitchen endpoints"
+      ]
+    },
+    "tests/merge-bill.test.mjs": {
+      "sha256": "e3f72b27322c8bf09693d9235351315d69f7546ea4ecf362b3b1b1130fdde5c8",
+      "tests": 4,
+      "titles": [
+        "reject duplicate, malformed, forbidden, stale and unserved orders",
+        "quote preserves original totals and blocks pending waiter request",
+        "second receipt failure rolls back first sale, journal, and command",
+        "atomic combined payment, concurrent exact replay, historical receipts and balanced journal"
+      ]
+    },
+    "tests/migration.test.mjs": {
+      "sha256": "8f92ddfbd3d7ad655387469a3e16a9d9c80ac0e5d8082a686f5d8bc7d1a9c100",
+      "tests": 5,
+      "titles": [
+        "verified v8 snapshot migrates to v9 preserving full historical rows and revoking sessions, source remains unchanged",
+        "checksum tampering and existing destination rejected before migration",
+        "snapshot with unexpected v8 DDL rejected even when checksums are valid",
+        "v9 snapshot is valid for backup but not for v8 migration",
+        "verified v9 copy upgrades to v10, preserves historical data and remains independent"
+      ]
+    },
+    "tests/native-bridge.test.mjs": {
+      "sha256": "8c5b6e53593a8948219b0cff37657cd4d79fb07829f5afb77c899c9805722daf",
+      "tests": 13,
+      "titles": [
+        "bridge actual HTTP readiness explicitly lab only",
+        "bridge unauthorized catalog and me",
+        "bridge incorrect device key denied",
+        "bridge actual device login and role",
+        "bridge cashier catalog, no private suppliers or customers",
+        "bridge cross tenant request denied",
+        "bridge cashier catalog write denied",
+        "bridge owner publication and stale version rejection",
+        "bridge actual HTTP catalog to SQLite POS, network stopped, pay and recover",
+        "bridge logout revokes token",
+        "bridge no provision and no sync routes",
+        "bridge foreign Origin and Host rejected",
+        "bridge credentials not returned in health or catalog"
+      ]
+    },
+    "tests/native-commerce.test.mjs": {
+      "sha256": "19c12457d7c0986971ba0a361451e9190d209bc97eca7c7f304c56b139e1e72d",
+      "tests": 8,
+      "titles": [
+        "selection uses real catalog price; separate modifiers and merged quantities",
+        "required variant and modifier rules; invalid or duplicate options rejected",
+        "cart capacity and stale/unavailable catalog rejected",
+        "voucher quote validates identities and arithmetic; member must match",
+        "payment requires current quote: codes, order, version, epoch and refresh generation",
+        "actual HTTP modifier order and served kitchen ticket",
+        "actual member and voucher read-only quote via native query helper",
+        "actual discounted settlement response loss retains exact command, replay once with points"
+      ]
+    },
+    "tests/native-offline-access.test.mjs": {
+      "sha256": "9438e42a45f77c3e1c44e911a10bc8a9acb43fc58ebfdc62b936481ca4f74ee4",
+      "tests": 13,
+      "titles": [
+        "online activation requires successful online check twice and persists no PIN or bearer; local restart works",
+        "failed online check never provisions permit; weak PIN and noncash scope rejected",
+        "five invalid attempts persist across restarts; correct PIN cannot bypass lock; new online activation resets",
+        "expiry is capped at eight hours and at original online session; expiry observation persists across clock rollback",
+        "checkpoint persists time before transaction; backwards clock denies restart",
+        "missing/malformed permit and missing local database/key are fail closed",
+        "failure to persist an attempt prevents PIN verification and grants no local access",
+        "concurrent invalidation while local binding verified never unlocks and clears permit",
+        "SQLite rolls back if secure checkpoint fails before commit; no financial mutation persists",
+        "existing-only offline workspace cannot register or install new lane if database missing",
+        "verified local access and nested scope cannot be mutated by UI or verifier",
+        "vault failure or permit replacement during checkpoint locks current access",
+        "clock observed by synchronous guard cannot regress at checkpoint"
+      ]
+    },
+    "tests/native-offline-adapter.test.mjs": {
+      "sha256": "b4f6debd0d7924b20c18ef6480e4434130e53cb05fe5e52ec2e4ac661bf681b0",
+      "tests": 25,
+      "titles": [
+        "lease HTTP requires registered dedicated CASH lane, not owner or shared device",
+        "native-shaped SQLite adapter installs strict signed lane and immutable catalog",
+        "registered strict lane receives signed lease with correct device fingerprint and audit",
+        "workspace status returns detached catalog and grant snapshots",
+        "missing or replaced signing key blocks new payment before any ledger mutation",
+        "cashier draft validates selections and persists with no network or stock reservation",
+        "restart restores draft, stale edit cannot overwrite, scope change fails closed",
+        "stock rejection and injected draft-write failure roll back order and preserve cart",
+        "atomic handoff, duplicate submission and restart do not duplicate order or clear newer cart",
+        "hold multiple named carts offline without reserving stock or consuming quota",
+        "held drafts survive restart and block shift closing even with empty active cart",
+        "recall rejects stale revision and nonempty active cart; fresh revision prevents stale submission",
+        "hold and recall roll back both sides when SQLite write fails",
+        "concurrent recall and discard serialize; repeated stale IDs do not modify newer cart",
+        "held list bounded to 20, rejection preserves active cart; explicit discard does not touch ledger",
+        "offline sale, cancellation restores quota and stock, local payment persists without HTTP",
+        "reopen SQLite without network using same authenticated scope and key, close freezes sales",
+        "response loss after actual commit, exact replay, seal and financial handover",
+        "sealed lane refuses fresh PIN lease without undoing accepted sales",
+        "expired session denies local read and write; secure key mismatch fails closed",
+        "lost SQLite with retained key never opens fresh lane",
+        "portable signing envelope exactly matches Node Ed25519 implementation",
+        "dedicated demo setup provisions independent terminal with stock allocation and no private key",
+        "scope change in SQLite transaction rolls back rather than committing",
+        "offline PIN restart opens existing lane, records local sale, never sends bearer, then online replay settles exactly once"
+      ]
+    },
+    "tests/native-receipt-void.test.mjs": {
+      "sha256": "a626233d72fc091c0276ef4a279fdb1ad50500ec7900e0e864354d25238af9af",
+      "tests": 9,
+      "titles": [
+        "receipt validates snapshot arithmetic and COPY output with historical modifier",
+        "wrong identity, malformed line, totals, voucher, cash and control characters rejected",
+        "void reason and version validated",
+        "actual discounted paid receipt detail matches immutable settlement; copy is read-only",
+        "detail access is cash actor/device scoped, no mutation, missing ID and supervisor denied",
+        "actual native receipt list parses with scoped search and cannot read another device",
+        "cashier cannot make or send void, supervisor cannot settle, paid order cannot be voided",
+        "supervisor void commits once after response loss, forged response stays pending, exact replay clears",
+        "stale void command stays pending until distinct manager fence; late command blocked"
+      ]
+    },
+    "tests/native-stage.test.mjs": {
+      "sha256": "9ddae171f135cecf705d8315ce6a8ae2bce7e10c03c7d2b0833bf6bcc73ec1ca",
+      "tests": 20,
+      "titles": [
+        "mobile stage includes only required workspace packages",
+        "stage retry preserves installed lock and generated platform directory",
+        "stage refuses modified source file",
+        "stage refuses source revision changes without overwrite",
+        "stage refuses unmanaged destination",
+        "stage excludes secrets, database, build artifacts and installed packages",
+        "missing or mismatched internal dependency rejected",
+        "stage refuses symlink in source",
+        "stage refuses destination inside canonical mobile source",
+        "ADB accepts exactly one emulator",
+        "ADB accepts exactly one USB device",
+        "ADB rejects no device",
+        "ADB rejects unauthorized",
+        "ADB rejects offline",
+        "ADB rejects multiple",
+        "ADB rejects wrong target",
+        "ADB rejects physical instead of emulator",
+        "ADB rejects wireless",
+        "ADB rejects bad mode",
+        "preflight accepts only explicit SQLite lab health"
+      ]
+    },
+    "tests/native-unified.test.mjs": {
+      "sha256": "9f0375590798833e1174da6176c0e79d14b52b4b19bdc75835f098070ce77ad3",
+      "tests": 18,
+      "titles": [
+        "native handshake validates actual unified runtime and rejects wrong service and remote origin",
+        "command allowlist and exact scoped identity; never reserves foreign or wrong role",
+        "native shift opening through durable transport",
+        "waiter creates request, cashier accepts using shared authority not local engine",
+        "kitchen and waiter serve through durable command protocol",
+        "journal reservation failure prevents all network writes",
+        "response lost after actual commit, persisted SQLite record survives reopen and blocks new command",
+        "close shift matches backend sales, journal clear only after successful response",
+        "session change before transmission retains pending without request; scope isolation across devices",
+        "authenticated business rejection retains pending for manual reconciliation, not silent replacement",
+        "malformed 200 response cannot clear original pending command",
+        "unknown and review do not release native pending command; manager fence does",
+        "late valid waiter delivery with fenced ID cannot create an order; fence immutable",
+        "already committed command cannot be fenced; committed status requires exact original replay",
+        "fences guard shared, kitchen and shift namespaces, including other actions sharing an ID",
+        "wrong identity, wrong path, cross-tenant and forged status cannot release command",
+        "manager approval versus delayed valid waiter write serializes: only commit or fence wins",
+        "actual cash settlement and manager fence race: at most one ledger posting, no late write"
+      ]
+    },
+    "tests/offline-allocation.test.mjs": {
+      "sha256": "4735931ab102e76da75c7f0c05ec63ef5909f121d6e1f5f899b7062cfe6a3e36",
+      "tests": 7,
+      "titles": [
+        "grant reserves quantities without stock movement; exact replay, conflict, invalid ingredient, over-allocation rollback",
+        "concurrent allocations compete only for unreserved stock; exactly one succeeds",
+        "ordinary waste and direct negative stock movement cannot consume reserved stock",
+        "local allocation includes open orders and modifiers, cancellation releases reservation, quota persists after restart",
+        "sync consumes allocation and stock atomically; replay not double charged; release remainder at verified seal",
+        "bypassed local enforcement cannot exceed grant; no partial inventory or revenue",
+        "independent stock replay verifies real allocation usage and sealed remainder"
+      ]
+    },
+    "tests/offline-auth.test.mjs": {
+      "sha256": "c3fb2b50a92e5fe387f09a612e0479ed3596c3920ed82a676a669ed28e85379b",
+      "tests": 12,
+      "titles": [
+        "unlock without grant fails",
+        "unsigned payload tamper rejected",
+        "grant cannot be used by other device",
+        "grant cannot include admin permission",
+        "grant maximum lifetime enforced",
+        "short PIN rejected",
+        "install and offline unlock",
+        "replay same signed grant cannot reset PIN",
+        "five wrong attempts lock, persists after reopen",
+        "clock rollback detected",
+        "renewal requires newer signed grant",
+        "expired exact boundary denied"
+      ]
+    },
+    "tests/offline-inventory.test.mjs": {
+      "sha256": "222048c919b3e93da2c920f1c39d7cd128d36fd1dc4ecb295d6607789d788b55",
+      "tests": 10,
+      "titles": [
+        "strict grant frozen at issuance, exact replay, immutable snapshot; no downgrade",
+        "historical recipe unchanged after recipe update; atomic revenue and COGS, exact replay",
+        "modifier and multi-item recipe quantities aggregated at frozen version",
+        "insufficient stock on later event rolls back complete batch and keeps signed paid evidence",
+        "journal failure rolls back consumption, cost snapshot and sale; retry succeeds once",
+        "stale recipes reject new grant; exact missing selection rejects paid event without inventory or revenue changes",
+        "legacy revenue-only grant reports cost unknown, not fabricated zero; strict mode cannot be toggled",
+        "concurrent dedicated terminals cannot consume the same insufficient stock",
+        "authenticated strict lane carries frozen selections; local Node engine rejects missing recipe before payment",
+        "stock diagnostic verifies frozen recipe sales and detects missing cost snapshot while allowing legacy sales"
+      ]
+    },
+    "tests/offline-lease.test.mjs": {
+      "sha256": "d4bbde51a043345261d722cd2ee338d301bf556682ef87121a1bb40ff173d727",
+      "tests": 5,
+      "titles": [
+        "server signature binds strict identity, catalog, key and expiry; stable issuer after process recreation",
+        "changed payload, signature, key or scope fail verification",
+        "signed lease rejects future issue and exact expiration",
+        "signed-policy core refuses legacy unsigned PIN, clamps expiry, persists proof and verifies on restart",
+        "altered persisted expiry and substituted issuer fail closed"
+      ]
+    },
+    "tests/offline-ledger.test.mjs": {
+      "sha256": "27d6f35687efb9fc07b4b989284adbefb9119ae03cd305221964260048ae5974",
+      "tests": 23,
+      "titles": [
+        "explicit owner approval, active CASH binding, immutable lane and key registration",
+        "offline engine creates cash locally; lost acknowledgment and restart replay once into finance",
+        "scope, signature and price tampering rejected; no arbitrary untagged sale",
+        "batch journal failure rolls back inbox, sequence and all previous postings",
+        "historical catalog accepted after price changes; new catalog not authorized",
+        "concurrent push yields one financial effect; sequence gap and duplicate sale conflict",
+        "manager exact remittance once; wrong amount and unauthorized review rejected",
+        "partition stress: 115 additional local sales, batches and replay; grant cap fail closed",
+        "unremitted offline cash blocks device revocation; journal survives server restart",
+        "shared order coexists with offline cash, collision rejected, used terminal cannot enter offline lane",
+        "amount ceiling independent of count; revoked terminal cannot upload even with valid signing key",
+        "local grant is immutable, rejects unauthorized catalogue and reserves count and amount atomically",
+        "seal requires server manifest match and valid signature; pending local records remain intact",
+        "sync and freeze locally, exact seal replay, reject late signed sale, allow duplicate upload",
+        "retirement requires manager and full cash handover; immutable receipt and restart",
+        "count quota independent of amount, immutable local order and event evidence",
+        "signed empty manifest racing delayed upload admits exactly one outcome",
+        "cancel unpaid order releases count and amount quota without deleting evidence, supports exact replay and restart",
+        "concurrent cancellation and cash payment produces exactly one outcome, never reuses payment command ID",
+        "cancelled orders permit empty seal; invalid reason and unknown order are rejected",
+        "signed exception preserves paid evidence, denies unauthorized review and allows only exact ingestion to clear seal gate",
+        "conflicting signed evidence never advances stream or posts journal, even after review",
+        "actual over-limit paid sale can be reported without clearing pending or posting unauthorized revenue"
+      ]
+    },
+    "tests/offline-shift.test.mjs": {
+      "sha256": "239daadf1fad38a58b74fb300009c7152351406b4c6408ba863cb953c9d357a3",
+      "tests": 5,
+      "titles": [
+        "single shift opt-in immutable; local open required, replay and open-order guard",
+        "signed close requires matching sealed manifest; prevents per-sale remit and premature retire",
+        "manager verifies exact counted cash; shortage journal, concurrent approval and replay",
+        "empty shift with zero handover must be approved; overage and zero cash shortage reconcile",
+        "journal failure rolls back handover; admin blocked until retirement"
+      ]
+    },
+    "tests/owner-web.test.mjs": {
+      "sha256": "fbc9a50b8dca959e8059a74702542d559d468184e5d5ec063ec6b49bf5baeb7f",
+      "tests": 20,
+      "titles": [
+        "Owner deep-link returns shell with CSP, no cache",
+        "Bootstrap exposes only synthetic outlet metadata",
+        "Assets available and arbitrary filesystem paths denied",
+        "Reports require authenticated session",
+        "Owner report and all read modules respond with expected shape",
+        "Owner catalog is scoped and available",
+        "Ingredient creation replay and default list",
+        "Finance cannot add ingredients or view kitchen admin report",
+        "Expense review independent identity and financial report update",
+        "Wrong origin denied",
+        "Owner web origin allows same-origin API call",
+        "Logout revokes session",
+        "Buyer can read scoped supplier list and make PO without catalog administrator permissions",
+        "Action deep links serve same shell",
+        "Multi-line PO contract, duplicate ingredient and unit rejection",
+        "Recipe editor exact contract and version conflict",
+        "Transfer dispatch and destination receipt preserve scoped balance",
+        "Count payload includes expected revisions, independent review",
+        "Invoice and payment request workflow uses receipt, not PO id",
+        "Menu editing retains historical catalog and rejects stale publication"
+      ]
+    },
+    "tests/partial-void.test.mjs": {
+      "sha256": "6eb4f833a6437598e9d9ecd00abd4fb6a1311ad19eeb42b718529a708c436068",
+      "tests": 6,
+      "titles": [
+        "reject cashier/waiter/owner, invalid and stale payloads, queued order",
+        "partial quantity, identical replay, changed payload and stale version; kitchen, stock and finance unchanged",
+        "remove entire line, preserve original identity, reject zero remainder and additions",
+        "cash settlement uses revised total and immutable original kitchen; paid cannot be corrected",
+        "two distinct concurrent corrections serialize and only one can commit",
+        "failure writing immutable command rolls back snapshot and audit; same key safely retries"
+      ]
+    },
+    "tests/payment.test.mjs": {
+      "sha256": "4aa0a8b31b1be26ed9711e7e7753c7810efdb7641c0440ca1603faa24a9c257a",
+      "tests": 23,
+      "titles": [
+        "profile gated, auth and unserved order rejected",
+        "server recomputes amount and refuses arbitrary fields",
+        "concurrent intent creation and exact replay",
+        "pending intent cannot be reconciled, paid in cash or amended",
+        "webhook forgery, tenant/outlet mismatch and wrong currency rejected",
+        "signed wrong amount retained for review, never captured",
+        "local expiry does not unlock or reject late provider capture",
+        "duplicate events and conflicting terminal event do not alter capture",
+        "authority paused blocks reconciliation but retains verified capture",
+        "journal failure rolls back settlement but not verified capture",
+        "concurrent reconciliation exactly once; separate clearing and no cash remittance",
+        "restart preserves terminal event and intent, wrong profile refused",
+        "signed cancellation permits cash fallback; later conflicting event flagged",
+        "review queue available only to authorized finance and outlet scope",
+        "digital receipt explicitly synthetic, not cash receipt",
+        "owner shell bootstraps payment profile without exposing signing secret",
+        "mixed: strict positive integer digital allocation below total",
+        "mixed: unconfirmed and wrong capture cannot post a partial sale",
+        "mixed: missing cash, insufficient cash, invalid input and unauthorized role rejected",
+        "mixed: forced journal failure is atomic; retry exactly once",
+        "mixed: independent cash and clearing, only cash remits, journal balances",
+        "mixed: receipt labels synthetic clearing and rejects mismatched allocation",
+        "mixed: persisted settlement and original replay survive restart"
+      ]
+    },
+    "tests/poc.test.mjs": {
+      "sha256": "576f194f4ae99f24722358bd96f3cc163840dcae0c6e759d452136f35b7c92df",
+      "tests": 39,
+      "titles": [
+        "fixture A exact totals",
+        "half up 105 × 10%",
+        "modifier and discount",
+        "zero payable valid",
+        "negative",
+        "fractional",
+        "qty zero",
+        "discount too high",
+        "overflow",
+        "bad rate",
+        "empty lines",
+        "cash and change ledger exact",
+        "insufficient cash no effects",
+        "same payment command returns same result",
+        "same key changed body rejected",
+        "second payment different key rejected",
+        "stale version rejected",
+        "order snapshot immutable across retry",
+        "shared order denied in standalone",
+        "rollback after outbox insert",
+        "process exit before commit",
+        "process exit after commit",
+        "1000 offline sales, real HTTP replay, no duplicates",
+        "lost ACK after actual HTTP commit, retry",
+        "offline transport error retains pending",
+        "sequence gap does not advance",
+        "tampered body hash rejected",
+        "forged total even with recalculated hash rejected",
+        "wrong stream token denied",
+        "duplicate event ID changed payload conflicts",
+        "collision across allowed streams quarantined, sender stops",
+        "invalid ACK cannot clear outbox",
+        "two simultaneous HTTP cashiers only one pays shared bill",
+        "hub can sell with cloud absent, reconcile later",
+        "database stream mismatch fails closed",
+        "ESC/POS receipt fixture contains totals and init/cut",
+        "TCP printer simulator receives exact bytes",
+        "unreachable printer leaves paid sale intact",
+        "database mode mismatch fails closed"
+      ]
+    },
+    "tests/pos.test.mjs": {
+      "sha256": "37127123e84a53563d79827d77b3b7caf9caffe6997ca3f8b1020df78228bc4b",
+      "tests": 38,
+      "titles": [
+        "POS shift starts empty",
+        "POS opening cash and active shift",
+        "POS zero opening accepted",
+        "POS negative opening rejected",
+        "POS duplicate shift blocked",
+        "POS shift retry idempotent",
+        "POS draft requires shift",
+        "POS draft persists across reopen",
+        "POS stale draft rejected",
+        "POS forged price rejected",
+        "POS forged catalog rejected",
+        "POS tax mismatch rejected",
+        "POS old draft survives catalog update",
+        "POS order type validation",
+        "POS submit draft atomically",
+        "POS draft revision cannot be reused",
+        "POS hold recall",
+        "POS held payment rolls back",
+        "POS direct legacy payment blocked",
+        "POS cash payment atomic and change",
+        "POS payment replay does not increase drawer",
+        "POS underpayment rejected",
+        "POS concurrent payment only one succeeds",
+        "POS void requires reason",
+        "POS void retained and cannot pay",
+        "POS paid cannot void",
+        "POS cash moves reconcile",
+        "POS cash out above drawer rejected",
+        "POS cash movement replay no duplicate",
+        "POS close blocks open order",
+        "POS close blocks nonempty draft",
+        "POS close records variance and retains audit",
+        "POS close replay no duplicate",
+        "POS shift state persists after restart",
+        "POS new sale event compatible with legacy receiving engine",
+        "POS audit failure rolls back payment ledger and state",
+        "POS submission failure retains draft and no order",
+        "POS legacy rows preserved and excluded from managed shifts"
+      ]
+    },
+    "tests/projection.test.mjs": {
+      "sha256": "7bc3cf9f6a2e11ccc26c9b6e4e931b53756269da07d2d99f75d9d970057fb6b8",
+      "tests": 33,
+      "titles": [
+        "projection replays two cash captures and reconciles report",
+        "projection denies unstaged input",
+        "projection rejects validly signed forged result and rolls back",
+        "projection rejects trusted baseline mismatch",
+        "projection batch rolls back earlier successful replay",
+        "projection refuses out-of-order staged events",
+        "projection rejects signed future event",
+        "projection rejects wrong event signature",
+        "projection validates independent approval and discount",
+        "projection missing approval remains quarantined",
+        "projection refuses tampered approval",
+        "projection refuses correctly signed approval for different outlet",
+        "projection refuses expired approval at claimed event time",
+        "projection rolls back approval consumption on result mismatch",
+        "projection replays amend, item split and merge",
+        "projection replays refund with signed evidence",
+        "allocation conserves each component and exact nominal",
+        "allocation handles one-rupiah parts and zero tax",
+        "allocation refuses inconsistent nominal sum",
+        "allocation refuses negative and fractional parts",
+        "refund preview conserves cumulative component limits",
+        "refund preview rejects excessive prior and amount",
+        "projection replays approved manual external tender without adding cash",
+        "projection refuses unrecognized baseline order",
+        "projection reinitialization refuses different scope",
+        "projection refuses unexpected approval on cash capture",
+        "projection refuses mismatched approval command even when signature valid",
+        "allocation property sweep conserves all components",
+        "projection key substitution denied on reopen and before staging",
+        "projection approval key substitution denied",
+        "projection rejects baseline already containing source journal",
+        "projection concurrent replay posts once",
+        "projection denies event before trusted shift opening"
+      ]
+    },
+    "tests/promotion.test.mjs": {
+      "sha256": "0b480a0965266276528aeeb70cfbfdba2a6b04ae674be5630ca4bdf7d34bb8f7",
+      "tests": 14,
+      "titles": [
+        "promotion profile and authorization",
+        "immutable rules, exact replay, code uniqueness, outlet scope",
+        "prepare inventory and unserved order blocked",
+        "quote is read-only and full calculation recomputed",
+        "invalid voucher, amount mismatch, stacking rejected",
+        "minimum, future, member eligibility and oversized fixed discount",
+        "voucher ledger write failure rolls back settlement and loyalty",
+        "fixed payment earns net points and balances journal",
+        "disable blocks new redemption but exact committed replay survives",
+        "percentage discount and half-up rounding",
+        "member use restriction applies at payment",
+        "last voucher use contested across two tables, no over-redemption",
+        "expiry between quote and payment rejects without consumption",
+        "restart preserves redemption and rejects profile mismatch"
+      ]
+    },
+    "tests/saas.test.mjs": {
+      "sha256": "4c365c8c623356b20665670deda4f923799fe68a86948513862a7688955886ee",
+      "tests": 16,
+      "titles": [
+        "operator auth, plan metadata explicit simulator only, no unauthenticated provisioning",
+        "atomic provisioning, duplicate replay, conflict, invalid input and separate tenant identity",
+        "failure of subscription insert rolls back tenant, outlet, owner, audit and command",
+        "tenant auth isolation and operator/merchant credentials cannot cross domains",
+        "starter outlet quota and independent restaurant outlet quota",
+        "concurrent user creation cannot exceed plan, includes owner",
+        "concurrent device enrollment enforces quota and returns secrets once",
+        "downgrade below usage rejected without charging or changing subscription",
+        "suspension restricts new resources but preserves existing sessions and data",
+        "renewal simulation, replay, reference uniqueness across tenants, plan upgrade",
+        "concurrent renewals with same expected version only post one billing record",
+        "billing or command journal failure rolls back subscription change",
+        "exact expiry boundary, renewed expired plan starts from current time; sessions can re-login",
+        "immutable command and billing ledger; no real payment fields permitted",
+        "origin and host restrictions; secret and unsupported operational endpoints not served",
+        "restart preserves tenant, billing, credentials and session; mismatched operator file fails closed"
+      ]
+    },
+    "tests/shared-authority.test.mjs": {
+      "sha256": "c1015f5a0b193f0735e2467a401f2e04b1a83093305ea052e9cae173437621bd",
+      "tests": 28,
+      "titles": [
+        "authority initially unconfigured",
+        "accept fails closed without authority",
+        "unauthenticated and cashier authority configuration rejected",
+        "owner activates epoch once",
+        "waiter cannot accept or list shared orders",
+        "accept recalculates quote and creates one order",
+        "waiter sees accepted order and cannot cancel or replay as pending",
+        "lost response recovery and command mutation rejection",
+        "different command cannot accept same request",
+        "different request cannot occupy active table",
+        "two cashiers race for same free table",
+        "cancel versus accept race leaves exactly one outcome",
+        "cancelled request cannot be accepted",
+        "pause fences new commands, replay still returns prior result",
+        "resume increments epoch and rejects stale writes",
+        "cashier cannot void, supervisor stale version denied",
+        "void retains history, releases table, command replay safe",
+        "stale catalog request not silently repriced",
+        "audit failure rolls back order and command",
+        "cross tenant denied",
+        "authority and shared order persist on restart",
+        "stopped authority gives no offline fallback; resume keeps orders",
+        "cross outlet cashier cannot read or accept another outlet request",
+        "authority change audit failure leaves epoch unchanged",
+        "forged request quote is rejected and creates no order",
+        "shared command journal immutable and no payment ledger exists",
+        "revoked cashier denied even replay",
+        "legacy lab does not expose shared mutation endpoints"
+      ]
+    },
+    "tests/split-bill.test.mjs": {
+      "sha256": "c34a0479db273f3f4c0b8084349fe80da44a724ce205c73b64ef8d270b4d4b7d",
+      "tests": 5,
+      "titles": [
+        "allocation preserves integer components and modifier quantities, including rounding",
+        "not served, actor and authority gates",
+        "quote is read-only; rejects unallocated, overallocated, fractional, empty and stale quantities",
+        "stale quote and underpaid group cannot be subsidized by another group",
+        "atomic cash settlement, concurrent retry, unchanged inventory, one journal and original receipt"
+      ]
+    },
+    "tests/sync.test.mjs": {
+      "sha256": "447c9d0be4299265889da29afcce5893fa0ea7652710be7f34340efac471aa87",
+      "tests": 23,
+      "titles": [
+        "invalid registration key denied",
+        "non-device admin cannot register",
+        "cross tenant session denied",
+        "register and repeat same public key",
+        "key substitution blocked",
+        "empty/oversized batch denied",
+        "offline sale, bad hash and signature rejected",
+        "signed forged total rejected",
+        "signed foreign stream and shared bill rejected",
+        "future sequence gap does not insert",
+        "lost HTTP acknowledgment retains pending; retry is duplicate safe",
+        "pull incremental, mirror survives restart",
+        "invalid pull cursor or page size denied",
+        "other tenant cannot pull alpha data",
+        "malformed ack leaves event pending and durable backoff survives restart",
+        "retry delay caps at five minutes",
+        "10,000 offline sales through signed HTTP batch replay",
+        "concurrent retries yield one sale effect",
+        "event ID conflict blocks mutation",
+        "same tenant different terminal cannot read or replay original stream",
+        "batch with invalid signature rolls back preceding valid event",
+        "sale conflict persists local queue and prevents later events from sending",
+        "revoked device cannot push or pull"
+      ]
+    },
+    "tests/table-move.test.mjs": {
+      "sha256": "62caa8f6fd9bde16f01a1a2799b8f2355dcce25ee479410d7a92cfa9f0fbd0ae",
+      "tests": 5,
+      "titles": [
+        "create order and reject unauthorized, malformed, same table and stale version",
+        "reject unresolved kitchen and occupied target",
+        "served order cannot move until print jobs and waiter requests resolved",
+        "atomic move replay, immutable original ticket, unchanged stock and finance, stale version conflict",
+        "settlement uses new table and old version rejected; former table reusable"
+      ]
+    },
+    "tests/tables.test.mjs": {
+      "sha256": "a32f50edbadeedb1c6f0c781c556e46e4f823cdcb5d22a9dbfdfe304b7b4381b",
+      "tests": 24,
+      "titles": [
+        "tables catalog list",
+        "tables assign and replay",
+        "tables mismatched replay",
+        "tables capacity",
+        "tables zero guests",
+        "tables invalid table",
+        "tables takeaway denied",
+        "tables stale catalog",
+        "tables stale order",
+        "tables concurrent assignment",
+        "tables move and history",
+        "tables stale move",
+        "tables occupied destination leaves source intact",
+        "tables restart persists",
+        "tables void releases",
+        "tables hold retains",
+        "tables payment releases",
+        "tables audit rollback preserves table",
+        "tables removed catalog table remains visible",
+        "tables split attached order denied",
+        "tables merge attached order denied",
+        "tables separate terminals are not shared authority",
+        "tables stale assignment ABA rejected",
+        "tables advanced partial payment retains assignment and full payment releases"
+      ]
+    },
+    "tests/waiter-draft.test.mjs": {
+      "sha256": "5477819ad09363f9338f9bfa99487f0dc3299305e85212faa87bdf63665db67d",
+      "tests": 11,
+      "titles": [
+        "empty, saved table, guests, menu configuration, update and clear survive reopen",
+        "scope separation for each identity dimension",
+        "reject stale revision and stale insert; unchanged durable draft",
+        "invalid values fail closed, canonical option order and no duplicate lines",
+        "atomic draft handoff persists command and removes draft across restart",
+        "stale revision and mismatched payload never consume draft or reserve command",
+        "SQLite failure after INSERT rolls back command and preserves draft",
+        "legacy pending replay is allowed; new waiter send without saved draft rejected",
+        "kitchen command never consumes waiter draft, blocks edits until acknowledged",
+        "completed handoff cannot be repeated with same stale draft revision",
+        "no network write on local rollback, then actual lost HTTP response and reopen replay creates exactly one request"
+      ]
+    },
+    "tests/waiter.test.mjs": {
+      "sha256": "e1db3cd962be56c1c0f7c2ff0f94cf1de0630f1b930b9e5dbf1a27e809f9d402",
+      "tests": 17,
+      "titles": [
+        "waiter unauthorized",
+        "waiter creates quoted request",
+        "waiter same request replay",
+        "waiter altered replay rejected",
+        "cashier read-only inbox",
+        "owner without operational device denied",
+        "cross tenant denied",
+        "capacity denied",
+        "stale catalog denied",
+        "invalid menu denied",
+        "cashier cannot cancel",
+        "waiter cancellation idempotent",
+        "concurrent duplicate request stored once",
+        "request not financial sale",
+        "waiter from different outlet cannot read or cancel request",
+        "waiter same outlet other user cannot cancel or replay another request",
+        "waiter requests persist after server restart"
+      ]
+    },
+    "tests/workspace-poll.test.mjs": {
+      "sha256": "ed4f8fff368b0b4d5cc129a3884d5b21ff3ce8b80fdf7aea13f3bf4555a29565",
+      "tests": 12,
+      "titles": [
+        "poll starts immediately, updates snapshot and schedules exactly one subsequent read",
+        "manual refresh replaces timer, in-flight requests cannot overlap",
+        "late read discarded on blur and restart waits for old request to settle",
+        "backgrounded in-flight error does not update hidden screen or schedule work",
+        "network outage retains last snapshot but locks actions, backs off, and recovers",
+        "authorization failure clears cached snapshot and stops polling until explicit refresh",
+        "journal read failure fails closed even before network read",
+        "mutations reject stale revision, serialize double taps and refresh automatically",
+        "ambiguous mutation remains pending; auto-refresh never resends mutation",
+        "mutation finishing after background and refocus refreshes once, no old notice",
+        "manual-only payment workspace has no periodic timer and refreshes after mutation",
+        "actual HTTP/SQLite shared workflow: polling sees waiter request, new kitchen ticket, ready and served, without duplicate writes"
+      ]
+    },
+    "tests/ea38-android-readiness.test.mjs": {
+      "sha256": "826d7a2f0d0a07141749001bf03ec39bf2c63cb837e1588d55b7fb310ccb4b80",
+      "tests": 4,
+      "titles": [
+        "two passing profiles never assert an APK or device pass",
+        "one missing lock blocks the combined gate with actionable advice",
+        "missing, duplicate, mislabeled and inconsistent profile checks fail closed",
+        "registry failure stays distinct from dependency resolution"
+      ]
+    }
+  },
+  "browser": {
+    "smoke": {
+      "archive": "20261214-225852-20832.zip",
+      "archive_sha256": "9d09d20278911a937185bc9f95d617eae1fe6010659c9fbf8aeeeff9c91a72b3",
+      "checks": [
+        "SOURCE-INTEGRITY",
+        "COPY-INTEGRITY",
+        "NODE-VERSION",
+        "SQLITE-RUNTIME",
+        "HOST-START",
+        "BROWSER-DIRECT",
+        "UI-01-landing-keyboard",
+        "UI-02-landing-mobile",
+        "UI-03-owner-login-validation",
+        "UI-04-owner-catalog-filter",
+        "UI-05-owner-mobile",
+        "UI-06-CASH-login",
+        "UI-07-CASH-denied",
+        "UI-06-WAIT-login",
+        "UI-07-WAIT-denied",
+        "UI-06-KIT-login",
+        "UI-07-KIT-denied",
+        "UI-08-customer-render",
+        "HOST-STOP",
+        "HOST-COLD-INTEGRITY"
+      ]
+    },
+    "shift": {
+      "archive": "20261214-225852-20832.zip",
+      "archive_sha256": "9d09d20278911a937185bc9f95d617eae1fe6010659c9fbf8aeeeff9c91a72b3",
+      "checks": [
+        "S01-shift-open",
+        "S02-shift-close",
+        "HOST-STOP"
+      ]
+    },
+    "negative": {
+      "archive": "20261214-225852-20832.zip",
+      "archive_sha256": "9d09d20278911a937185bc9f95d617eae1fe6010659c9fbf8aeeeff9c91a72b3",
+      "checks": [
+        "N01-owner-empty",
+        "N02-customer-capacity",
+        "N03-waiter-empty",
+        "N04-waiter-capacity",
+        "N05-cash-denied",
+        "N06-waiter-denied",
+        "N07-kitchen-denied",
+        "HOST-STOP"
+      ]
+    },
+    "management": {
+      "archive": "20261214-225852-20832.zip",
+      "archive_sha256": "9d09d20278911a937185bc9f95d617eae1fe6010659c9fbf8aeeeff9c91a72b3",
+      "checks": [
+        "M01-stock-search",
+        "M02-finance",
+        "M03-journal-drawer",
+        "M04-invoice-filter",
+        "M05-invoice-detail",
+        "M06-buyer-purchase-scope",
+        "HOST-STOP"
+      ]
+    },
+    "visual": {
+      "archive": "20261214-225852-20832.zip",
+      "archive_sha256": "9d09d20278911a937185bc9f95d617eae1fe6010659c9fbf8aeeeff9c91a72b3",
+      "checks": [
+        "V01-landing",
+        "V02-customer",
+        "V03-owner-catalog",
+        "V04-cashier",
+        "V05-kitchen",
+        "V06-reduced-motion",
+        "HOST-STOP"
+      ]
+    },
+    "recovery": {
+      "archive": "20261214-231041-8388.zip",
+      "archive_sha256": "3dc35dc9a21799b1eeeccc9b75d10bd74e30b65d9f7a87ef3a584baa0fe8b769",
+      "checks": [
+        "R01-owner-read-outage",
+        "R02-owner-retry",
+        "R03-waiter-poll-filter",
+        "R04-kitchen-poll-filter",
+        "R05-receipt-poll-filter",
+        "R06-waiter-lost-response",
+        "R07-outlet-stale-write",
+        "HOST-STOP"
+      ]
+    },
+    "workflow": {
+      "archive": "20261214-232056-36784.zip",
+      "archive_sha256": "36c04484b0970a8601a84f8b8750627fc5b8d58d8b41b43e37888d65b93b7a7d",
+      "checks": [
+        "W01-customer-cart",
+        "W02-customer-submit",
+        "W03-cashier-accept",
+        "W04-kitchen-prepare",
+        "W05-kitchen-ready",
+        "W06-waiter-serve",
+        "W07-underpayment",
+        "W08-cashier-settle",
+        "W09-customer-paid-reload",
+        "HOST-STOP"
+      ]
+    }
+  }
+}

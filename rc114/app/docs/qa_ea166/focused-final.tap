@@ -1,0 +1,68 @@
+TAP version 13
+# (node:28046) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: cashier catalog request uses own actor, scoped replay and existing acceptance, without granting waiter access
+ok 1 - cashier catalog request uses own actor, scoped replay and existing acceptance, without granting waiter access
+  ---
+  duration_ms: 1637.28988
+  type: 'test'
+  ...
+# (node:28047) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: ops deep links and assets are served, CSP present, no credential path
+ok 2 - ops deep links and assets are served, CSP present, no credential path
+  ---
+  duration_ms: 1191.188577
+  type: 'test'
+  ...
+# Subtest: real device login capability and scope
+ok 3 - real device login capability and scope
+  ---
+  duration_ms: 8.496173
+  type: 'test'
+  ...
+# Subtest: waiter sends multi-line modifier order, stable replay and cashier accepts
+ok 4 - waiter sends multi-line modifier order, stable replay and cashier accepts
+  ---
+  duration_ms: 19.134011
+  type: 'test'
+  ...
+# Subtest: unserved checkout blocked, kitchen and service role enforcement
+ok 5 - unserved checkout blocked, kitchen and service role enforcement
+  ---
+  duration_ms: 6.926457
+  type: 'test'
+  ...
+# Subtest: cooking and serving are versioned, replay consumes stock only once
+ok 6 - cooking and serving are versioned, replay consumes stock only once
+  ---
+  duration_ms: 24.436079
+  type: 'test'
+  ...
+# Subtest: cash checkout and lost-response replay have single journal and release table
+ok 7 - cash checkout and lost-response replay have single journal and release table
+  ---
+  duration_ms: 15.910152
+  type: 'test'
+  ...
+# Subtest: receipt history scoped to settling actor and device; excludes member identity
+ok 8 - receipt history scoped to settling actor and device; excludes member identity
+  ---
+  duration_ms: 99.316036
+  type: 'test'
+  ...
+# Subtest: unified member voucher quote, stale quote rejection, atomic settlement and receipt
+ok 9 - unified member voucher quote, stale quote rejection, atomic settlement and receipt
+  ---
+  duration_ms: 43.256921
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1762.87148

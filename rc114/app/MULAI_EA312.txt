@@ -1,0 +1,13 @@
+TAVORA BETA 0.1 | EA312 - CLOSED WEB PILOT CANDIDATE
+
+1. Extract ZIP ke folder baru milik pengguna. Jangan timpa instalasi/data lama.
+2. Node.js 22.x (minimum 22.13) baseline; Node 26.x web compatibility candidate, run host QA first. Tidak perlu npm install untuk pilot web.
+3. Buka START_PILOT.cmd. Jika verifikasi gagal, hentikan dan catat kode error.
+4. Buka http://127.0.0.1:4310/beta saat terminal menunjukkan READY.
+5. Gunakan akun lokal dari OPS_DEMO_LOCAL.json (jangan bagikan file ini).
+6. Salin docs/EA312_PILOT_UAT.csv ke luar folder aplikasi untuk mencatat hasil.
+7. Ctrl+C untuk berhenti. Jangan paksa tutup atau hapus RUNNING.lock.
+
+Panduan: docs/EA312_RELEASE_HANDOFF.md.
+Status: kandidat evaluasi; belum lulus independent UAT atau Windows fisik.
+Hanya localhost, data sintetis. Tidak untuk transaksi nyata, LAN atau publik.

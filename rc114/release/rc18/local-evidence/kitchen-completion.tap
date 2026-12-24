@@ -1,0 +1,132 @@
+TAP version 13
+# (node:13452) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: configure routes and create initial tickets and print intents atomically
+ok 1 - configure routes and create initial tickets and print intents atomically
+  ---
+  duration_ms: 864.184112
+  type: 'test'
+  ...
+# Subtest: additional request creates only delta ticket for same station and recomputes totals
+ok 2 - additional request creates only delta ticket for same station and recomputes totals
+  ---
+  duration_ms: 14.221714
+  type: 'test'
+  ...
+# Subtest: addition replay returns original result without duplicate tickets
+ok 3 - addition replay returns original result without duplicate tickets
+  ---
+  duration_ms: 9.677736
+  type: 'test'
+  ...
+# Subtest: waiter sees additional request linked to original order and cannot cancel
+ok 4 - waiter sees additional request linked to original order and cannot cancel
+  ---
+  duration_ms: 10.066222
+  type: 'test'
+  ...
+# Subtest: wrong table, stale version, waiter mutation, and initial request reuse rejected
+ok 5 - wrong table, stale version, waiter mutation, and initial request reuse rejected
+  ---
+  duration_ms: 11.502882
+  type: 'test'
+  ...
+# Subtest: concurrent additions at same order version commit exactly once
+ok 6 - concurrent additions at same order version commit exactly once
+  ---
+  duration_ms: 16.263125
+  type: 'test'
+  ...
+# Subtest: cancelled additional request rejected
+ok 7 - cancelled additional request rejected
+  ---
+  duration_ms: 8.786241
+  type: 'test'
+  ...
+# Subtest: print insert failure rolls back addition order, tickets, and request
+ok 8 - print insert failure rolls back addition order, tickets, and request
+  ---
+  duration_ms: 22.959672
+  type: 'test'
+  ...
+# Subtest: print list requires kitchen device and denies waiter and cashier
+ok 9 - print list requires kitchen device and denies waiter and cashier
+  ---
+  duration_ms: 4.623398
+  type: 'test'
+  ...
+# Subtest: two workers claim same job only once
+ok 10 - two workers claim same job only once
+  ---
+  duration_ms: 13.478963
+  type: 'test'
+  ...
+# Subtest: ambiguous job cannot be automatically claimed or reset
+ok 11 - ambiguous job cannot be automatically claimed or reset
+  ---
+  duration_ms: 3.596848
+  type: 'test'
+  ...
+# Subtest: supervisor copy is explicitly marked and idempotent, does not create kitchen ticket
+ok 12 - supervisor copy is explicitly marked and idempotent, does not create kitchen ticket
+  ---
+  duration_ms: 13.330199
+  type: 'test'
+  ...
+# Subtest: acknowledgment is a reported outcome only and command payload is bound
+ok 13 - acknowledgment is a reported outcome only and command payload is bound
+  ---
+  duration_ms: 8.425466
+  type: 'test'
+  ...
+# Subtest: pause blocks new print command; claim survives server restart without resend
+ok 14 - pause blocks new print command; claim survives server restart without resend
+  ---
+  duration_ms: 44.376011
+  type: 'test'
+  ...
+# Subtest: void cancels pending jobs, marks claimed uncertain, creates one cancellation per ticket
+ok 15 - void cancels pending jobs, marks claimed uncertain, creates one cancellation per ticket
+  ---
+  duration_ms: 12.537262
+  type: 'test'
+  ...
+# Subtest: print job snapshot and command log cannot be edited or deleted
+ok 16 - print job snapshot and command log cannot be edited or deleted
+  ---
+  duration_ms: 1.314654
+  type: 'test'
+  ...
+# Subtest: initial dispatch fails atomically when print intent cannot be saved
+ok 17 - initial dispatch fails atomically when print intent cannot be saved
+  ---
+  duration_ms: 18.524042
+  type: 'test'
+  ...
+# Subtest: performance report restricted to manager and counts served tickets without counting copies
+ok 18 - performance report restricted to manager and counts served tickets without counting copies
+  ---
+  duration_ms: 14.42371
+  type: 'test'
+  ...
+# Subtest: stale catalog blocks addition before any financial or kitchen mutation
+ok 19 - stale catalog blocks addition before any financial or kitchen mutation
+  ---
+  duration_ms: 10.708061
+  type: 'test'
+  ...
+# Subtest: print endpoint scoped to outlet; foreign KDS cannot claim existing job
+ok 20 - print endpoint scoped to outlet; foreign KDS cannot claim existing job
+  ---
+  duration_ms: 178.230984
+  type: 'test'
+  ...
+1..20
+# tests 20
+# suites 0
+# pass 20
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1601.80794

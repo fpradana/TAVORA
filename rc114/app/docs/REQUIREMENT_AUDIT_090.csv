@@ -1,0 +1,68 @@
+﻿requirement_id,priority,screen,implementation_review,related_source_or_lab_evidence,remaining_gate,product_acceptance
+AUTH-001,P0,Device enrollment,PARTIAL,auth-core enrollment/revocation,"Signed configuration, native enrollment and PostgreSQL integration",NOT_RUN
+AUTH-002,P0,Sign in and unlock,PARTIAL,offline-auth desktop signed PIN grant,Native secure storage and restart offline PIN,NOT_RUN
+AUTH-003,P0,Session and lock,PARTIAL,auth session and local queue engine,"Native lock, logout, session recovery integration",NOT_RUN
+ORG-001,P0,Business settings,PARTIAL,tenant/outlet defaults in auth-core,"Editable business settings, timezone validation and UX",NOT_RUN
+ORG-002,P0,Outlet list,PARTIAL,SaaS outlet query and unified afterOutlet,Live owner UI and outlet switching,NOT_RUN
+ORG-003,P0,Outlet editor,PARTIAL,auth outlet creation and quota,Archive/restore lifecycle and history UI,NOT_RUN
+ORG-004,P0,Users and permissions,PARTIAL,auth revocation tests,Native offline expiry and admin UI,NOT_RUN
+ORG-005,P0,Role editor,PARTIAL,fixed role capability enforcement,Role editor and configurable permission grants,NOT_RUN
+ORG-006,P0,Device management,PARTIAL,device revocation tests,Native sync revocation and device key binding,NOT_RUN
+CAT-001,P0,Menu list,PARTIAL,"catalog-core, mobile source, owner DOM",Live native/browser default fetch,NOT_RUN
+CAT-002,P0,Menu editor,PARTIAL,versioned catalog and owner editor,Full master data workflow and native history,NOT_RUN
+CAT-003,P0,Category editor,PARTIAL,catalog category validator,Complete category editor and native/owner acceptance,NOT_RUN
+CAT-004,P0,Variants and modifiers,PARTIAL,quote validation and catalog version,Complete variant/modifier UI and integrated offline validation,NOT_RUN
+CAT-005,P0,Price and availability,PARTIAL,catalog quote and frozen snapshot,"Native cache refresh, historical source and sync",NOT_RUN
+CAT-006,P0,Tax and service profiles,PARTIAL,integer quote and financial journal,Production tax policy and configurable profile acceptance,NOT_RUN
+CAT-007,P0,Import catalog,PARTIAL,catalog CSV parser and atomic save,"Row-level report, UI, repeated submission workflow",NOT_RUN
+POS-001,P0,Cashier workspace,PARTIAL,local SQLite engine and mobile source,"Native app restart, offline cache, actual cashier UI",NOT_RUN
+POS-002,P0,Order details,PARTIAL,CAS draft and mobile routes,"Native deep-link restore, local/shared integration",NOT_RUN
+POS-003,P0,Order list and hold,PARTIAL,hold/recall local SQLite,App kill/restart and access acceptance,NOT_RUN
+POS-004,P0,Discount,PARTIAL,advanced POS approval and shared vouchers,Native supervisor approval and shared discretionary discounts,NOT_RUN
+POS-005,P0,Split bill,PARTIAL,advanced local split,"Shared split, native UI and allocation/refund",NOT_RUN
+POS-006,P0,Merge bill,PARTIAL,advanced local merge,"Shared merge, native UI, rounding acceptance",NOT_RUN
+POS-007,P0,Cancel or void item,PARTIAL,shared full void and cancellation ticket,"Partial item cancellation, re-fire and native integration",NOT_RUN
+TAB-001,P0,Table map,PARTIAL,local table binding and shared orders,Actual shared floor map and native status UI,NOT_RUN
+TAB-002,P0,Table configuration,PARTIAL,catalog areas/tables,"Interactive floor plan editor, preview and persistence",NOT_RUN
+TAB-003,P0,Assign or move table,PARTIAL,local assign/move and shared exclusive accept,Shared move and physical multi-device concurrency,NOT_RUN
+TAB-004,P1,Reservations,MISSING,No reservation engine,Reservation scheduling and overlap policy,NOT_RUN
+PAY-001,P0,Checkout,PARTIAL,local cash engine; unified cash settlement,"Native checkout, shared/local financial sync and outbox",NOT_RUN
+PAY-002,P0,Partial and mixed payments,PARTIAL,advanced local partial/mixed,Shared and native partial/mixed payment,NOT_RUN
+PAY-003,P0,Transaction receipt,PARTIAL,receipt formatter and print queue,Automatic receipt enqueue and physical printer acceptance,NOT_RUN
+PAY-004,P0,Refund,PARTIAL,advanced local refund and approval,"Shared refund/reversal, tax allocation and native UI",NOT_RUN
+PAY-005,P1,Electronic payment,PARTIAL,separate synthetic payment lab,"Provider integration, real verification and unified payment",NOT_RUN
+PAY-006,P1,Payment reconciliation,PARTIAL,simulated digital review list,"Provider reconciliation, payout and review resolution",NOT_RUN
+SHIFT-001,P0,Open shift,PARTIAL,local shift engine,Native shift open and shared settlement reconciliation,NOT_RUN
+SHIFT-002,P0,Cash movement,PARTIAL,local cash moves,Native shift operations and treasury integration,NOT_RUN
+SHIFT-003,P0,Close shift,PARTIAL,local close variance,"Native UI, unsynced completeness and shared close",NOT_RUN
+SHIFT-004,P0,Shift history,PARTIAL,local report engine,"Integrated shift history, unresolved shifts and GL",NOT_RUN
+PRT-001,P0,Printer settings,PARTIAL,TCP loopback printer worker,Physical device settings/discovery and test feedback UI,NOT_RUN
+PRT-002,P0,Print queue,PARTIAL,persistent kitchen print queue,"Physical printer, worker recovery and receipt queue",NOT_RUN
+SYN-001,P0,Sync status,PARTIAL,signed legacy cash sync simulator,"Native dispatch/pull, status and PostgreSQL sync",NOT_RUN
+SYN-002,P0,Conflict reconciliation,PARTIAL,journal quarantine and semantic replay,Production conflict resolution and admin workflow,NOT_RUN
+HUB-001,P0,Local hub setup,PARTIAL,single authority SQLite and legacy hub lab,"Authenticated physical LAN, WAN partition and fencing",NOT_RUN
+KDS-001,P1,Kitchen board,PARTIAL,kitchen ticket dispatch and KDS source,Native KDS and physical LAN delivery,NOT_RUN
+KDS-002,P1,Kitchen ticket,PARTIAL,kitchen version and cancellation,Waste workflow and partial cancellation UI,NOT_RUN
+KDS-003,P1,Station configuration,PARTIAL,category station routing,Station ACL and configuration warnings UI,NOT_RUN
+INV-001,P1,Stock overview,PARTIAL,"stock ledger, unified inventory API",Live UI and native/production ledger reconciliation,NOT_RUN
+INV-002,P1,Ingredient editor,PARTIAL,integer unit conversion and owner form,Full ingredient lifecycle and actual browser acceptance,NOT_RUN
+INV-003,P1,Recipe editor,PARTIAL,frozen recipes and kitchen consumption,Direct POS consumption and complete modifier recipe UI,NOT_RUN
+INV-004,P1,Stock movement,PARTIAL,immutable inventory movements,Integrated production and live browser tests,NOT_RUN
+INV-005,P1,Waste,PARTIAL,consumption not restored on void; waste adjustment,Waste classification tied to cancelled item and reporting,NOT_RUN
+INV-006,P1,Stock count,PARTIAL,atomic opname approval,"Blind count/recount, live UI, production concurrency",NOT_RUN
+RPT-001,P0,Sales and payment reports,PARTIAL,shared finance report and legacy local report,Unified local/shared ledger and completeness/period reporting,NOT_RUN
+RPT-002,P0,Shift and transaction reports,PARTIAL,local shift report and shared remittance,Unified cash drawer/treasury/shift reporting,NOT_RUN
+RPT-003,P1,"Menu, margin and inventory reports",PARTIAL,moving-average inventory and provisional result,Full cost/recipe coverage and period reports,NOT_RUN
+RPT-004,P1,Export reports,PARTIAL,owner CSV export DOM test,"Server-side complete export, XLSX and expiring links",NOT_RUN
+AUD-001,P0,Audit log,PARTIAL,auth and command audit journals,"Unified searchable audit UI, redaction and export",NOT_RUN
+PROC-001,P2,Supplier editor,PARTIAL,catalog supplier master,Supplier editor and duplicate code lifecycle,NOT_RUN
+PROC-002,P2,Purchase order,PARTIAL,strict purchase approval; unified API,Live browser workflow and production approval,NOT_RUN
+PROC-003,P2,Goods receipt,PARTIAL,idempotent goods receiving,Live multi-line receiving UI and production API,NOT_RUN
+PROC-004,P2,Stock transfer,PARTIAL,two-stage transfer and valuation,"Partial/lost shipment handling, live UI and migration",NOT_RUN
+PROD-001,P2,Production batch,MISSING,No production batch/yield engine,Batch production and yield/cost ledger,NOT_RUN
+CRM-001,P2,Customer directory,PARTIAL,pseudonymous membership and deactivation,Consent/retention/export lifecycle and native privacy,NOT_RUN
+CRM-002,P2,Loyalty and vouchers,PARTIAL,loyalty earning and voucher redemption,"Point redemption, refund and reversal",NOT_RUN
+WEB-001,P2,QR menu and self-order,MISSING,No QR menu/self-order workflow,"Token lifecycle, public menu and secure order admission",NOT_RUN
+WEB-002,P2,External delivery orders,MISSING,No delivery integration,"Provider event verification, SKU mapping and review",NOT_RUN
+SAAS-001,P2,Subscription,PARTIAL,unified new waiter admission and provisioning limits,"All feature entitlements, grace policy and billing",NOT_RUN
+SAAS-002,P2,Platform tenant admin,PARTIAL,unified SaaS tenant isolation HTTP tests,"Operator identities/RBAC/MFA, PostgreSQL RLS and UI",NOT_RUN

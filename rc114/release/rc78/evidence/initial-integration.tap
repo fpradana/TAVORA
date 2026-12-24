@@ -1,0 +1,74 @@
+TAP version 13
+# (node:3886) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: RC78 hold visible without private guest data, pending request blocks arrival, cancellation releases table
+not ok 1 - RC78 hold visible without private guest data, pending request blocks arrival, cancellation releases table
+  ---
+  duration_ms: 770.618026
+  type: 'test'
+  location: '/mnt/data/rc78_work/TAVORA_BETA_0.1_RC72/qa/rc78-integration.test.mjs:23:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    {"code":"LAB_ROUTE_NOT_SUPPORTED"}
+    
+    404 !== 200
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 200
+  actual: 404
+  operator: 'strictEqual'
+  stack: |-
+    Object.ok (file:///mnt/data/rc78_work/TAVORA_BETA_0.1_RC72/qa/rc78-integration.test.mjs:10:1096)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async file:///mnt/data/rc78_work/TAVORA_BETA_0.1_RC72/qa/rc78-integration.test.mjs:23:601
+    async fixture (file:///mnt/data/rc78_work/TAVORA_BETA_0.1_RC72/qa/rc78-integration.test.mjs:10:2307)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: RC78 arrived seating requires explicit reservation and matching party, concurrent replay creates one bill, closure waits for settlement
+not ok 2 - RC78 arrived seating requires explicit reservation and matching party, concurrent replay creates one bill, closure waits for settlement
+  ---
+  duration_ms: 593.268738
+  type: 'test'
+  location: '/mnt/data/rc78_work/TAVORA_BETA_0.1_RC72/qa/rc78-integration.test.mjs:24:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    {"code":"LAB_ROUTE_NOT_SUPPORTED"}
+    
+    404 !== 200
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 200
+  actual: 404
+  operator: 'strictEqual'
+  stack: |-
+    Object.ok (file:///mnt/data/rc78_work/TAVORA_BETA_0.1_RC72/qa/rc78-integration.test.mjs:10:1096)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async file:///mnt/data/rc78_work/TAVORA_BETA_0.1_RC72/qa/rc78-integration.test.mjs:24:372
+    async fixture (file:///mnt/data/rc78_work/TAVORA_BETA_0.1_RC72/qa/rc78-integration.test.mjs:10:2307)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: RC78 reserved destination prevents moving an existing open bill; future booking outside hold remains available
+ok 3 - RC78 reserved destination prevents moving an existing open bill; future booking outside hold remains available
+  ---
+  duration_ms: 599.506791
+  type: 'test'
+  ...
+# Subtest: RC78 production output used in actual menu recipe, estimated weighted cost matches kitchen consumption and replay
+ok 4 - RC78 production output used in actual menu recipe, estimated weighted cost matches kitchen consumption and replay
+  ---
+  duration_ms: 631.331743
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 2
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2735.610576

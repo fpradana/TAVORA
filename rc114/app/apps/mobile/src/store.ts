@@ -1,0 +1,13 @@
+import {requirePOS} from './auth';
+import * as SQLite from 'expo-sqlite';
+import * as Crypto from 'expo-crypto';
+import {Engine,schema,type DB,type Tx} from '@tavora/poc-core/core';
+import {migrateLocal} from '@tavora/domain';
+const openings=new Map<string,Promise<Engine>>();
+async function open(key:string,stream:string){const raw=await SQLite.openDatabaseAsync(`tavora-auth-${key}.db`);try{await raw.execAsync('PRAGMA foreign_keys=ON; PRAGMA journal_mode=WAL; PRAGMA synchronous=FULL; PRAGMA busy_timeout=1000;');await migrateLocal({exec:s=>raw.execAsync(s),version:async()=> (await raw.getFirstAsync<{user_version:number}>('PRAGMA user_version'))?.user_version??-1},schema);let tail:Promise<unknown>=Promise.resolve();const t:Tx={run:(s,...p)=>raw.runAsync(s,...p),get:<T,>(s:string,...p:(string|number|null)[])=>raw.getFirstAsync<T>(s,...p),all:<T,>(s:string,...p:(string|number|null)[])=>raw.getAllAsync<T>(s,...p)};const db:DB={init(s){const task=tail.then(()=>{const active=requirePOS();if([active.tenantId,active.outletId,active.userId,active.deviceId].join('_')!==key)throw Error('Sesi berubah.');return raw.execAsync(s);});tail=task.catch(()=>{});return task;},tx<T>(fn:(q:Tx)=>Promise<T>){const task=tail.then(async()=>{const active=requirePOS();if([active.tenantId,active.outletId,active.userId,active.deviceId].join('_')!==key)throw Error('Sesi berubah.');await raw.execAsync('BEGIN IMMEDIATE');try{const result=await fn(t);await raw.execAsync('COMMIT');return result;}catch(e){await raw.execAsync('ROLLBACK');throw e;}});tail=task.catch(()=>{});return task;}};const e=new Engine(db,{stream,hash:s=>Crypto.digestStringAsync(Crypto.CryptoDigestAlgorithm.SHA256,s),id:Crypto.randomUUID});await e.init();return e;}catch(e){await raw.closeAsync();throw e;}}
+export async function openEngine(){const s=requirePOS();const key=[s.tenantId,s.outletId,s.userId,s.deviceId].join("_");let opening=openings.get(key);if(!opening){opening=Crypto.digestStringAsync(Crypto.CryptoDigestAlgorithm.SHA256,key).then(hash=>open(key,hash.slice(0,40))).catch(e=>{openings.delete(key);throw e;});openings.set(key,opening);}const engine=await opening;const latest=requirePOS();if(latest.id!==s.id)throw Error("Sesi berubah. Coba kembali.");return engine;}
+export const newId=()=>Crypto.randomUUID();
+import {POS} from '@tavora/poc-core/pos';
+export async function openPOS(){const p=new POS(await openEngine());await p.init();return p;}
+import {AdvancedPOS} from '@tavora/poc-core/advanced';
+export async function openAdvanced(){const p=await openPOS();const a=new AdvancedPOS(await openEngine());await a.init();return a;}

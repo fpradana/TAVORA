@@ -1,0 +1,6 @@
+# EA190 results
+Node 22.16.0 Linux: final full regression 171 critical + 4 media + 942 extended = 1117/1117 PASS (summary.json and TAP logs). Final run began after JS changes, before final form spacing CSS only. Critical suite rerun previously after dialog focus fix (summary-focus-fix.json). Initial full regression also passed. No new Node tests or new API/schema changes.
+
+Chromium via injected assets and HTTP bridge to actual temporary synthetic beta backend: final 9 PASS checkpoints (browser-final.log), no page errors. Covers navigation search and shortcut, four read-only drawers, keyboard focus wrap and return, Escape and explicit dismissal, invalid-field navigation and real account creation, repeat row deletion, mobile width and reduced motion. Initial browser failure: Tab could leave drawer focus; added explicit visible-control wrapping and reran. Additional repeat-row cleanup was tested and passed. Last CSS-only spacing revision was followed by final browser rerun. Evidence of initial failure and intermediate passing runs retained.
+
+No direct document navigation, production performance, native toolchain, physical Windows/phone/printer or independent UAT acceptance. Targeted visual improvement; not design freeze.

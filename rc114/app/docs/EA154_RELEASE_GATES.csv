@@ -1,0 +1,12 @@
+Gate,Status,Scope
+Bank evidence upload,TESTED_PARTIAL,One immutable UTF-8 TXT or CSV up to 8192 bytes per period observation
+Evidence read isolation and integrity,TESTED,Authorized scoped plain text with SHA-256 and length verification
+Independent reconciliation review,TESTED,Sign or reject; completed balanced period and evidence required to sign
+Treasury approval center,TESTED_PARTIAL,Bank transfer and last 200 observation review queues added
+Bank period lock and reversal,NOT_IMPLEMENTED,Sign-off does not close accounting periods or lock bank dates
+General supporting documents,NOT_IMPLEMENTED,No PDF image Office encryption scanning or lifecycle manager
+Cold backup and restore,TESTED,Evidence and decisions preserved; old sessions revoked
+Windows and phone LAN,NOT_RUN,Physical acceptance
+Android APK and iOS,BLOCKED,Inherited toolchain gate not rechecked
+Physical printer,NOT_RUN,No physical output test
+Independent UAT and production,NO_GO,Synthetic pilot only

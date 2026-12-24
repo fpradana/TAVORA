@@ -1,0 +1,3 @@
+import {fileURLToPath} from 'node:url';
+import {prepareSaaS,createSaaSServer} from './server.mjs';
+let lab,server;try{lab=prepareSaaS(fileURLToPath(new URL('../../demo-data/saas-lab/',import.meta.url)));server=createSaaSServer(lab);await new Promise((r,j)=>{server.once('error',j);server.listen(4309,'127.0.0.1',r)});console.log('TAVORA SaaS Lab http://127.0.0.1:4309 (synthetic control plane only)');console.log('Local operator credential: demo-data/saas-lab/OPERATOR_LOCAL.json');for(const s of ['SIGINT','SIGTERM'])process.once(s,()=>server.close(()=>{lab.db.close();process.exit(0)}));}catch(e){console.error('Startup failed:',e.code??e.message);server?.close();lab?.db.close();process.exitCode=1;}

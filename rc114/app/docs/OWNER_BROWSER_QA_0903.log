@@ -1,0 +1,80 @@
+PASS Unauthenticated login form
+PASS Login required fields inline
+PASS Dashboard renders actual report fixture
+PASS Default stock list and search
+PASS No search match
+PASS Stock deep-link simulated reinitialization
+PASS Required markers and inline invalid ingredient
+PASS Negative minimum rejected
+PASS Valid ingredient sends correct command and destination
+PASS Buyer PO dropdowns and submit payload
+PASS PO detail and review on route
+PASS Self-approval unavailable
+PASS Finance expense form decimal rejected
+PASS Approval center includes independent review
+PASS Expense approval detail posts decision
+PASS Finance restricted admin route
+PASS Error and retry state
+PASS Read page /finance
+PASS Read page /sales
+PASS Read page /invoices
+PASS Read page /journal
+PASS Read page /recipes
+PASS Read page /transfers
+PASS Read page /counts
+PASS Read page /kitchen
+PASS Read page /catalog
+PASS Unknown nested route
+PASS Responsive dashboard 390
+PASS Responsive dashboard 768
+PASS Responsive dashboard 1440
+PASS PO repeatable rows and duplicate ingredient inline
+PASS Incompatible purchase unit field validation
+PASS Multi-line PO payload
+PASS Removing repeated row leaves single valid row
+PASS PO review action route
+PASS Transfer create payload
+PASS Transfer receive route uses exact version
+PASS Stock opname includes revision snapshot
+PASS Stock opname review route
+PASS Invoice excludes existing receipt
+PASS Supplier payment enforces outstanding inline
+PASS Supplier payment request retains expected paid
+PASS Recipe edit preloads components and expected version
+PASS Menu edit preserves groupIds and expected catalog version
+PASS Journal period filter only displays matching loaded rows
+PASS CSV formula injection protection
+PASS Unknown action route unavailable
+PASS Unauthorized count creation rejected
+PASS Actual Chromium CSV download of filtered rows
+PASS Multi-line form responsive mobile
+PASS Membership navigation hidden in old profile
+PASS Membership list loads data by default
+PASS Membership consent mandatory
+PASS Enrollment payload has no PII fields
+PASS Member history and nonredeemable points
+PASS Deactivation exact version
+PASS Finance cannot browse members
+PASS Membership mobile layout
+PASS Voucher menu hidden outside promotion profile
+PASS Voucher list default fetch
+PASS Voucher required validation
+PASS Voucher form cross-field rules and exact payload
+PASS Voucher disable dedicated route
+PASS Finance denied voucher access
+PASS Voucher form mobile layout
+PASS Payment menu hidden without profile
+PASS Finance sees payment intent and expired lock
+PASS Review read only and role denied
+PASS Unified login has tenant and outlet inputs, no unauthenticated outlet enumeration
+PASS Unified login requires correct UUID format
+PASS Unified login exact scope and no password in session storage
+PASS Unified dashboard uses authenticated outlets and scoped API
+PASS Unified deep link fetches data without redirect
+PASS Mismatched stored outlet clears session before fetching operational data
+PASS Unified login mobile no horizontal overflow
+PASS Unified setup links available for fresh catalog
+PASS Unified category creation validates duplicate and publishes versioned catalog
+PASS Unified table setup validates capacity and selected area
+PASS No uncaught browser errors
+SUMMARY 79 0

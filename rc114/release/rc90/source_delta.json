@@ -1,0 +1,9 @@
+{
+  "changed": [
+    "apps/integration-lab/finance.mjs",
+    "apps/owner-lab/app.js",
+    "apps/unified-lab/production.mjs"
+  ],
+  "added": [],
+  "removed": []
+}

@@ -1,0 +1,166 @@
+TAP version 13
+# (node:912) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: lease HTTP requires registered dedicated CASH lane, not owner or shared device
+ok 1 - lease HTTP requires registered dedicated CASH lane, not owner or shared device
+  ---
+  duration_ms: 661.069883
+  type: 'test'
+  ...
+# Subtest: native-shaped SQLite adapter installs strict signed lane and immutable catalog
+ok 2 - native-shaped SQLite adapter installs strict signed lane and immutable catalog
+  ---
+  duration_ms: 35.311908
+  type: 'test'
+  ...
+# Subtest: registered strict lane receives signed lease with correct device fingerprint and audit
+ok 3 - registered strict lane receives signed lease with correct device fingerprint and audit
+  ---
+  duration_ms: 4.395407
+  type: 'test'
+  ...
+# Subtest: workspace status returns detached catalog and grant snapshots
+ok 4 - workspace status returns detached catalog and grant snapshots
+  ---
+  duration_ms: 0.736551
+  type: 'test'
+  ...
+# Subtest: missing or replaced signing key blocks new payment before any ledger mutation
+ok 5 - missing or replaced signing key blocks new payment before any ledger mutation
+  ---
+  duration_ms: 2.963859
+  type: 'test'
+  ...
+# Subtest: cashier draft validates selections and persists with no network or stock reservation
+ok 6 - cashier draft validates selections and persists with no network or stock reservation
+  ---
+  duration_ms: 2.993033
+  type: 'test'
+  ...
+# Subtest: restart restores draft, stale edit cannot overwrite, scope change fails closed
+ok 7 - restart restores draft, stale edit cannot overwrite, scope change fails closed
+  ---
+  duration_ms: 4.697702
+  type: 'test'
+  ...
+# Subtest: stock rejection and injected draft-write failure roll back order and preserve cart
+ok 8 - stock rejection and injected draft-write failure roll back order and preserve cart
+  ---
+  duration_ms: 5.199859
+  type: 'test'
+  ...
+# Subtest: atomic handoff, duplicate submission and restart do not duplicate order or clear newer cart
+ok 9 - atomic handoff, duplicate submission and restart do not duplicate order or clear newer cart
+  ---
+  duration_ms: 7.790566
+  type: 'test'
+  ...
+# Subtest: hold multiple named carts offline without reserving stock or consuming quota
+ok 10 - hold multiple named carts offline without reserving stock or consuming quota
+  ---
+  duration_ms: 5.456531
+  type: 'test'
+  ...
+# Subtest: held drafts survive restart and block shift closing even with empty active cart
+ok 11 - held drafts survive restart and block shift closing even with empty active cart
+  ---
+  duration_ms: 4.918745
+  type: 'test'
+  ...
+# Subtest: recall rejects stale revision and nonempty active cart; fresh revision prevents stale submission
+ok 12 - recall rejects stale revision and nonempty active cart; fresh revision prevents stale submission
+  ---
+  duration_ms: 5.537248
+  type: 'test'
+  ...
+# Subtest: hold and recall roll back both sides when SQLite write fails
+ok 13 - hold and recall roll back both sides when SQLite write fails
+  ---
+  duration_ms: 3.558895
+  type: 'test'
+  ...
+# Subtest: concurrent recall and discard serialize; repeated stale IDs do not modify newer cart
+ok 14 - concurrent recall and discard serialize; repeated stale IDs do not modify newer cart
+  ---
+  duration_ms: 1.689718
+  type: 'test'
+  ...
+# Subtest: held list bounded to 20, rejection preserves active cart; explicit discard does not touch ledger
+ok 15 - held list bounded to 20, rejection preserves active cart; explicit discard does not touch ledger
+  ---
+  duration_ms: 37.74805
+  type: 'test'
+  ...
+# Subtest: offline sale, cancellation restores quota and stock, local payment persists without HTTP
+ok 16 - offline sale, cancellation restores quota and stock, local payment persists without HTTP
+  ---
+  duration_ms: 8.214684
+  type: 'test'
+  ...
+# Subtest: reopen SQLite without network using same authenticated scope and key, close freezes sales
+ok 17 - reopen SQLite without network using same authenticated scope and key, close freezes sales
+  ---
+  duration_ms: 6.133863
+  type: 'test'
+  ...
+# Subtest: response loss after actual commit, exact replay, seal and financial handover
+ok 18 - response loss after actual commit, exact replay, seal and financial handover
+  ---
+  duration_ms: 31.121193
+  type: 'test'
+  ...
+# Subtest: sealed lane refuses fresh PIN lease without undoing accepted sales
+ok 19 - sealed lane refuses fresh PIN lease without undoing accepted sales
+  ---
+  duration_ms: 1.372129
+  type: 'test'
+  ...
+# Subtest: expired session denies local read and write; secure key mismatch fails closed
+ok 20 - expired session denies local read and write; secure key mismatch fails closed
+  ---
+  duration_ms: 2.961596
+  type: 'test'
+  ...
+# Subtest: lost SQLite with retained key never opens fresh lane
+ok 21 - lost SQLite with retained key never opens fresh lane
+  ---
+  duration_ms: 8.634744
+  type: 'test'
+  ...
+# Subtest: portable signing envelope exactly matches Node Ed25519 implementation
+ok 22 - portable signing envelope exactly matches Node Ed25519 implementation
+  ---
+  duration_ms: 0.609579
+  type: 'test'
+  ...
+# Subtest: dedicated demo setup provisions independent terminal with stock allocation and no private key
+ok 23 - dedicated demo setup provisions independent terminal with stock allocation and no private key
+  ---
+  duration_ms: 132.721048
+  type: 'test'
+  ...
+# Subtest: scope change in SQLite transaction rolls back rather than committing
+ok 24 - scope change in SQLite transaction rolls back rather than committing
+  ---
+  duration_ms: 4.393574
+  type: 'test'
+  ...
+# (node:912) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (node:912) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/tavora6/tavora_dev_0921/apps/mobile/src/offline-access-core.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/tavora6/tavora_dev_0921/apps/mobile/package.json.
+# Subtest: offline PIN restart opens existing lane, records local sale, never sends bearer, then online replay settles exactly once
+ok 25 - offline PIN restart opens existing lane, records local sale, never sends bearer, then online replay settles exactly once
+  ---
+  duration_ms: 339.318033
+  type: 'test'
+  ...
+1..25
+# tests 25
+# suites 0
+# pass 25
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1450.903394

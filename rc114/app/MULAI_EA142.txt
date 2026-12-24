@@ -1,0 +1,9 @@
+TAVORA EA142 — Bank cutover & supplier payment (synthetic pilot)
+1. Extract into a new directory. Node.js 22.x >=22.13 required. Run VERIFY_TAVORA.cmd before starting.
+2. START_TAVORA.cmd or START_TAVORA.cmd --clean "C:\TavoraData\restaurant-bank-cutover".
+3. For existing test data: stop all processes, make a verified cold backup and use --existing-data. Do not downgrade EA142 data with OPENING_BANK/BANK_SUPPLIER journals to EA136; restore the pre-upgrade snapshot instead.
+4. Owner creates local bank masters with masked last four digits; copy the account IDs from Kas & bank. Create a different manager/checker.
+5. For pristine outlet only, open Stok bahan > opening and fill trial balance, stock, supplier AP and bank CSV. Reconcile before submit and independent approval. Refer to docs/ea142-templates/.
+6. In Kas & bank, choose Bayar supplier for external payments; record unique evidence reference, then different owner/manager approves. No real money transfer. Reject stale requests and submit again.
+7. For statement observation use reference,direction,amount CSV (CREDIT for bank deposits, DEBIT for withdrawals/payments). Reference must match exact external reference ignoring case. Check unmatched/conflict rows manually. No automatic adjustment, no proof of complete period reconciliation.
+8. Read docs/EA142_BANK_CUTOVER.md, docs/EA142_RELEASE_GATES.csv and docs/qa_ea142/RESULTS.md. Synthetic data only; physical device/production gates not passed.

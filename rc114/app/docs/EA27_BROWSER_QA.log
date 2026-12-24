@@ -1,0 +1,6 @@
+PASS dashboard metric toggle, selected day and actual counts
+PASS dashboard mobile width
+PASS movement filter, direction and focus restoration
+PASS balance comparison actual report values
+PASS finance mobile width
+SUMMARY 5 PASS 0 FAIL

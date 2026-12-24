@@ -1,0 +1,13 @@
+TAVORA BETA 0.1 WEB — EARLY ACCESS 14
+1. Stop previous server (Ctrl+C), extract ZIP to new folder.
+2. In PowerShell inside tavora_dev_0924 run .\RUN_BETA_PREMIUM_DEMO.cmd
+3. Open http://127.0.0.1:4310/beta; choose demo role.
+   Owner http://127.0.0.1:4310/owner
+   Ops http://127.0.0.1:4310/ops
+   Customer http://127.0.0.1:4310/customer
+4. Owner/Ops: use Ringkas sidebar on desktop; Menu on mobile.
+   Owner > Pembayaran pelanggan > Detail to open drawer.
+5. See docs/EA14_INTERACTION_SYSTEM.md for changes and limits.
+Same premium-demo data format as EA13. Fresh folder seeds 10 items / 68 sales.
+To retain prior demo database follow previous backup/update instructions.
+Only local synthetic testing; quick login grants demo roles. No LAN/public exposure.

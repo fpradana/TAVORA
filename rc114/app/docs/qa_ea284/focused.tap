@@ -1,0 +1,160 @@
+TAP version 13
+# (node:3803) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: health check blocks active server without removing existing lock
+ok 1 - health check blocks active server without removing existing lock
+  ---
+  duration_ms: 12266.088301
+  type: 'test'
+  ...
+# Subtest: rich restaurant selected checks pass one snapshot and preserve source hash
+ok 2 - rich restaurant selected checks pass one snapshot and preserve source hash
+  ---
+  duration_ms: 44.147732
+  type: 'test'
+  ...
+# Subtest: balanced but incorrect stock journal fails independent stock replay
+ok 3 - balanced but incorrect stock journal fails independent stock replay
+  ---
+  duration_ms: 98.452099
+  type: 'test'
+  ...
+# Subtest: malformed receipt quantity is blocked even if its journal remains balanced
+ok 4 - malformed receipt quantity is blocked even if its journal remains balanced
+  ---
+  duration_ms: 46.56715
+  type: 'test'
+  ...
+# Subtest: extra unbacked balanced stock journal fails despite structural integrity
+ok 5 - extra unbacked balanced stock journal fails despite structural integrity
+  ---
+  duration_ms: 46.142242
+  type: 'test'
+  ...
+# Subtest: over-reservation is detected without changing the stored allocation
+ok 6 - over-reservation is detected without changing the stored allocation
+  ---
+  duration_ms: 55.258763
+  type: 'test'
+  ...
+# Subtest: invalid profile reports all checks NOT_RUN rather than a false pass
+ok 7 - invalid profile reports all checks NOT_RUN rather than a false pass
+  ---
+  duration_ms: 0.402656
+  type: 'test'
+  ...
+# (node:3804) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: grant reserves quantities without stock movement; exact replay, conflict, invalid ingredient, over-allocation rollback
+ok 8 - grant reserves quantities without stock movement; exact replay, conflict, invalid ingredient, over-allocation rollback
+  ---
+  duration_ms: 1347.677165
+  type: 'test'
+  ...
+# Subtest: concurrent allocations compete only for unreserved stock; exactly one succeeds
+ok 9 - concurrent allocations compete only for unreserved stock; exactly one succeeds
+  ---
+  duration_ms: 249.360837
+  type: 'test'
+  ...
+# Subtest: ordinary waste and direct negative stock movement cannot consume reserved stock
+ok 10 - ordinary waste and direct negative stock movement cannot consume reserved stock
+  ---
+  duration_ms: 13.190701
+  type: 'test'
+  ...
+# Subtest: local allocation includes open orders and modifiers, cancellation releases reservation, quota persists after restart
+ok 11 - local allocation includes open orders and modifiers, cancellation releases reservation, quota persists after restart
+  ---
+  duration_ms: 44.403578
+  type: 'test'
+  ...
+# Subtest: sync consumes allocation and stock atomically; replay not double charged; release remainder at verified seal
+ok 12 - sync consumes allocation and stock atomically; replay not double charged; release remainder at verified seal
+  ---
+  duration_ms: 53.389357
+  type: 'test'
+  ...
+# Subtest: bypassed local enforcement cannot exceed grant; no partial inventory or revenue
+ok 13 - bypassed local enforcement cannot exceed grant; no partial inventory or revenue
+  ---
+  duration_ms: 105.707776
+  type: 'test'
+  ...
+# Subtest: independent stock replay verifies real allocation usage and sealed remainder
+ok 14 - independent stock replay verifies real allocation usage and sealed remainder
+  ---
+  duration_ms: 6.975292
+  type: 'test'
+  ...
+# (node:3805) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: strict grant frozen at issuance, exact replay, immutable snapshot; no downgrade
+ok 15 - strict grant frozen at issuance, exact replay, immutable snapshot; no downgrade
+  ---
+  duration_ms: 1313.003613
+  type: 'test'
+  ...
+# Subtest: historical recipe unchanged after recipe update; atomic revenue and COGS, exact replay
+ok 16 - historical recipe unchanged after recipe update; atomic revenue and COGS, exact replay
+  ---
+  duration_ms: 71.216182
+  type: 'test'
+  ...
+# Subtest: modifier and multi-item recipe quantities aggregated at frozen version
+ok 17 - modifier and multi-item recipe quantities aggregated at frozen version
+  ---
+  duration_ms: 25.189132
+  type: 'test'
+  ...
+# Subtest: insufficient stock on later event rolls back complete batch and keeps signed paid evidence
+ok 18 - insufficient stock on later event rolls back complete batch and keeps signed paid evidence
+  ---
+  duration_ms: 196.679274
+  type: 'test'
+  ...
+# Subtest: journal failure rolls back consumption, cost snapshot and sale; retry succeeds once
+ok 19 - journal failure rolls back consumption, cost snapshot and sale; retry succeeds once
+  ---
+  duration_ms: 31.44965
+  type: 'test'
+  ...
+# Subtest: stale recipes reject new grant; exact missing selection rejects paid event without inventory or revenue changes
+ok 20 - stale recipes reject new grant; exact missing selection rejects paid event without inventory or revenue changes
+  ---
+  duration_ms: 146.731879
+  type: 'test'
+  ...
+# Subtest: legacy revenue-only grant reports cost unknown, not fabricated zero; strict mode cannot be toggled
+ok 21 - legacy revenue-only grant reports cost unknown, not fabricated zero; strict mode cannot be toggled
+  ---
+  duration_ms: 113.040333
+  type: 'test'
+  ...
+# Subtest: concurrent dedicated terminals cannot consume the same insufficient stock
+ok 22 - concurrent dedicated terminals cannot consume the same insufficient stock
+  ---
+  duration_ms: 89.954261
+  type: 'test'
+  ...
+# Subtest: authenticated strict lane carries frozen selections; local Node engine rejects missing recipe before payment
+ok 23 - authenticated strict lane carries frozen selections; local Node engine rejects missing recipe before payment
+  ---
+  duration_ms: 81.530583
+  type: 'test'
+  ...
+# Subtest: stock diagnostic verifies frozen recipe sales and detects missing cost snapshot while allowing legacy sales
+ok 24 - stock diagnostic verifies frozen recipe sales and detects missing cost snapshot while allowing legacy sales
+  ---
+  duration_ms: 4.576134
+  type: 'test'
+  ...
+1..24
+# tests 24
+# suites 0
+# pass 24
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 12720.995896

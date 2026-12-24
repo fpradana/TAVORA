@@ -1,0 +1,370 @@
+TAP version 13
+# Subtest: RC24 CSV formula-like cells receive literal text prefix
+ok 1 - RC24 CSV formula-like cells receive literal text prefix
+  ---
+  duration_ms: 0.909181
+  type: 'test'
+  ...
+# Subtest: RC24 CSV preserves quotes commas Unicode and ordinary text
+ok 2 - RC24 CSV preserves quotes commas Unicode and ordinary text
+  ---
+  duration_ms: 0.148244
+  type: 'test'
+  ...
+# Subtest: RC24 duplicate supplier identifier rejected and private master excluded
+ok 3 - RC24 duplicate supplier identifier rejected and private master excluded
+  ---
+  duration_ms: 1.322934
+  type: 'test'
+  ...
+# Subtest: RC24 component split and sequential refunds conserve every rupiah
+ok 4 - RC24 component split and sequential refunds conserve every rupiah
+  ---
+  duration_ms: 102.533738
+  type: 'test'
+  ...
+# Subtest: RC24 monetary allocation rejects mismatches and refund beyond balance
+ok 5 - RC24 monetary allocation rejects mismatches and refund beyond balance
+  ---
+  duration_ms: 0.687105
+  type: 'test'
+  ...
+# (node:15806) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Business date boundaries in WIB WITA WIT; month/year and leap day
+ok 6 - Business date boundaries in WIB WITA WIT; month/year and leap day
+  ---
+  duration_ms: 1.971331
+  type: 'test'
+  ...
+# Subtest: Policy is owner-only, explicit, immutable, idempotent; invalid requests do not activate
+ok 7 - Policy is owner-only, explicit, immutable, idempotent; invalid requests do not activate
+  ---
+  duration_ms: 860.322969
+  type: 'test'
+  ...
+# Subtest: Legacy ledger remains unchanged; nonempty outlet cannot activate
+ok 8 - Legacy ledger remains unchanged; nonempty outlet cannot activate
+  ---
+  duration_ms: 988.60028
+  type: 'test'
+  ...
+# Subtest: Unactivated nonzero cutoff fails closed; empty outlet can explicitly activate
+ok 9 - Unactivated nonzero cutoff fails closed; empty outlet can explicitly activate
+  ---
+  duration_ms: 703.730629
+  type: 'test'
+  ...
+# Subtest: QA-X-022 03:59 and 04:00 sales use separate business dates and posting months; UTC and amounts preserved
+ok 10 - QA-X-022 03:59 and 04:00 sales use separate business dates and posting months; UTC and amounts preserved
+  ---
+  duration_ms: 1172.200847
+  type: 'test'
+  ...
+# Subtest: Period close follows business month; closed period rejects backdated posting atomically
+ok 11 - Period close follows business month; closed period rejects backdated posting atomically
+  ---
+  duration_ms: 1101.940279
+  type: 'test'
+  ...
+# Subtest: Policy mismatch with outlet config blocks financial posting and reports
+ok 12 - Policy mismatch with outlet config blocks financial posting and reports
+  ---
+  duration_ms: 688.494568
+  type: 'test'
+  ...
+# Subtest: Activated unified profile persists through restart and verified snapshot/restore; refund posted in new period
+ok 13 - Activated unified profile persists through restart and verified snapshot/restore; refund posted in new period
+  ---
+  duration_ms: 984.424634
+  type: 'test'
+  ...
+# (node:15838) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: RC42 report fails closed on invalid policy; malformed JSON values are 409 not 500
+ok 14 - RC42 report fails closed on invalid policy; malformed JSON values are 409 not 500
+  ---
+  duration_ms: 837.683371
+  type: 'test'
+  ...
+# Subtest: RC42 balanced but wrong journal period cannot be reported
+ok 15 - RC42 balanced but wrong journal period cannot be reported
+  ---
+  duration_ms: 648.202167
+  type: 'test'
+  ...
+# Subtest: RC42 legacy historical preview identifies reclassification of closed month without changing snapshot bytes
+ok 16 - RC42 legacy historical preview identifies reclassification of closed month without changing snapshot bytes
+  ---
+  duration_ms: 614.743599
+  type: 'test'
+  ...
+# (node:15849) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: RC48 all date-sensitive finance reads reject a balanced journal with incorrect period
+ok 17 - RC48 all date-sensitive finance reads reject a balanced journal with incorrect period
+  ---
+  duration_ms: 779.65142
+  type: 'test'
+  ...
+# Subtest: RC48 cutover review quantifies period account deltas and flags closed periods without changing snapshot bytes
+ok 18 - RC48 cutover review quantifies period account deltas and flags closed periods without changing snapshot bytes
+  ---
+  duration_ms: 681.863625
+  type: 'test'
+  ...
+# (node:15860) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: RC54 creates, edits, checks in and completes a reservation without POS or finance mutation
+ok 19 - RC54 creates, edits, checks in and completes a reservation without POS or finance mutation
+  ---
+  duration_ms: 762.413857
+  type: 'test'
+  ...
+# Subtest: RC54 overlapping and concurrent bookings reject atomically; adjacent intervals and cancellation release availability
+ok 20 - RC54 overlapping and concurrent bookings reject atomically; adjacent intervals and cancellation release availability
+  ---
+  duration_ms: 741.371558
+  type: 'test'
+  ...
+# Subtest: RC54 validates capacity, inactive table, required fields, optional contact and unassigned reservation
+ok 21 - RC54 validates capacity, inactive table, required fields, optional contact and unassigned reservation
+  ---
+  duration_ms: 638.403162
+  type: 'test'
+  ...
+# Subtest: RC54 rejects direct unauthorized reads and commands; no private data or mutations leak
+ok 22 - RC54 rejects direct unauthorized reads and commands; no private data or mutations leak
+  ---
+  duration_ms: 1140.340712
+  type: 'test'
+  ...
+# Subtest: RC54 idempotency, actor conflict, pause authority, immutable events and replay after restart
+ok 23 - RC54 idempotency, actor conflict, pause authority, immutable events and replay after restart
+  ---
+  duration_ms: 661.881034
+  type: 'test'
+  ...
+# Subtest: RC54 existing profile additive schema and verified snapshot restore preserve reservations
+ok 24 - RC54 existing profile additive schema and verified snapshot restore preserve reservations
+  ---
+  duration_ms: 647.458901
+  type: 'test'
+  ...
+# Subtest: RC54 adjacent bookings cannot check in simultaneously when the earlier guest is still arrived
+ok 25 - RC54 adjacent bookings cannot check in simultaneously when the earlier guest is still arrived
+  ---
+  duration_ms: 741.066289
+  type: 'test'
+  ...
+# (node:15909) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: RC60 atomic production posts stock and cost, variance and waste; independent replay reconciles
+ok 26 - RC60 atomic production posts stock and cost, variance and waste; independent replay reconciles
+  ---
+  duration_ms: 855.787541
+  type: 'test'
+  ...
+# Subtest: RC60 rejects duplicate batch, changed replay, stale recipe and immutable history
+ok 27 - RC60 rejects duplicate batch, changed replay, stale recipe and immutable history
+  ---
+  duration_ms: 578.380621
+  type: 'test'
+  ...
+# Subtest: RC60 insufficient second input rolls back first input and its journal; invalid fields fail closed
+ok 28 - RC60 insufficient second input rolls back first input and its journal; invalid fields fail closed
+  ---
+  duration_ms: 605.953735
+  type: 'test'
+  ...
+# Subtest: RC60 unauthorized roles and foreign tenant cannot read or mutate production; INV cannot edit recipe
+ok 29 - RC60 unauthorized roles and foreign tenant cannot read or mutate production; INV cannot edit recipe
+  ---
+  duration_ms: 1168.930704
+  type: 'test'
+  ...
+# Subtest: RC60 concurrent posting of same batch accepts once; restart and backup preserve ledger and replay
+ok 30 - RC60 concurrent posting of same batch accepts once; restart and backup preserve ledger and replay
+  ---
+  duration_ms: 608.028156
+  type: 'test'
+  ...
+# Subtest: RC60 closed accounting period blocks production atomically
+ok 31 - RC60 closed accounting period blocks production atomically
+  ---
+  duration_ms: 600.895171
+  type: 'test'
+  ...
+# Subtest: RC60 produced output can be depleted with weighted carrying cost and independent diagnostics detects tampered batch
+ok 32 - RC60 produced output can be depleted with weighted carrying cost and independent diagnostics detects tampered batch
+  ---
+  duration_ms: 522.348065
+  type: 'test'
+  ...
+# (node:15934) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: RC66 unmapped SKU review, mapping retry, manager review approval; no POS or ledger mutation
+ok 33 - RC66 unmapped SKU review, mapping retry, manager review approval; no POS or ledger mutation
+  ---
+  duration_ms: 675.398926
+  type: 'test'
+  ...
+# Subtest: RC66 signed callback rejects bad signature, expired timestamp, disabled channel and cross-scope signature
+ok 34 - RC66 signed callback rejects bad signature, expired timestamp, disabled channel and cross-scope signature
+  ---
+  duration_ms: 564.171405
+  type: 'test'
+  ...
+# Subtest: RC66 exact event replay, concurrent external duplicate, conflict and restart preserve a single review
+ok 35 - RC66 exact event replay, concurrent external duplicate, conflict and restart preserve a single review
+  ---
+  duration_ms: 590.489508
+  type: 'test'
+  ...
+# Subtest: RC66 authorization, foreign scope, mapping and stale review version reject without side effects
+ok 36 - RC66 authorization, foreign scope, mapping and stale review version reject without side effects
+  ---
+  duration_ms: 625.659332
+  type: 'test'
+  ...
+# Subtest: RC66 amount mismatch and invalid line payload fail closed; rejection and immutable audit survive backup restore
+ok 37 - RC66 amount mismatch and invalid line payload fail closed; rejection and immutable audit survive backup restore
+  ---
+  duration_ms: 622.476578
+  type: 'test'
+  ...
+# Subtest: RC66 missing simulator key disables callback and channel activation, secret not exposed by read
+ok 38 - RC66 missing simulator key disables callback and channel activation, secret not exposed by read
+  ---
+  duration_ms: 625.667454
+  type: 'test'
+  ...
+# Subtest: RC72 cashier admission dispatches kitchen once, local settlement and finance reconciliation; no provider paid claim
+ok 39 - RC72 cashier admission dispatches kitchen once, local settlement and finance reconciliation; no provider paid claim
+  ---
+  duration_ms: 687.122231
+  type: 'test'
+  ...
+# Subtest: RC72 concurrent admission, duplicate command, wrong scope and recovery status
+ok 40 - RC72 concurrent admission, duplicate command, wrong scope and recovery status
+  ---
+  duration_ms: 656.499427
+  type: 'test'
+  ...
+# Subtest: RC72 quote mismatch, stale mapping and authority reject; manager can reopen approved order
+ok 41 - RC72 quote mismatch, stale mapping and authority reject; manager can reopen approved order
+  ---
+  duration_ms: 624.834172
+  type: 'test'
+  ...
+# Subtest: RC72 staging blocks pending and reserved tables, no partial order or kitchen writes
+ok 42 - RC72 staging blocks pending and reserved tables, no partial order or kitchen writes
+  ---
+  duration_ms: 751.010467
+  type: 'test'
+  ...
+# Subtest: RC72 queued cancellation prevents stock/financial changes and re-admission
+ok 43 - RC72 queued cancellation prevents stock/financial changes and re-admission
+  ---
+  duration_ms: 825.21298
+  type: 'test'
+  ...
+# Subtest: RC72 local approved refund is visible as reconciliation review, with immutable original settlement
+ok 44 - RC72 local approved refund is visible as reconciliation review, with immutable original settlement
+  ---
+  duration_ms: 747.264627
+  type: 'test'
+  ...
+# Subtest: RC72 linked order rejects addition and table move, ordinary payment remains available
+ok 45 - RC72 linked order rejects addition and table move, ordinary payment remains available
+  ---
+  duration_ms: 666.918499
+  type: 'test'
+  ...
+# (node:16095) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: RC78 hold visible without private guest data, pending request blocks arrival, cancellation releases table
+ok 46 - RC78 hold visible without private guest data, pending request blocks arrival, cancellation releases table
+  ---
+  duration_ms: 867.505675
+  type: 'test'
+  ...
+# Subtest: RC78 arrived seating requires explicit reservation and matching party, concurrent replay creates one bill, closure waits for settlement
+ok 47 - RC78 arrived seating requires explicit reservation and matching party, concurrent replay creates one bill, closure waits for settlement
+  ---
+  duration_ms: 603.154382
+  type: 'test'
+  ...
+# Subtest: RC78 reserved destination prevents moving an existing open bill; future booking outside hold remains available
+ok 48 - RC78 reserved destination prevents moving an existing open bill; future booking outside hold remains available
+  ---
+  duration_ms: 574.794311
+  type: 'test'
+  ...
+# Subtest: RC78 production output used in actual menu recipe, estimated weighted cost matches kitchen consumption and replay
+ok 49 - RC78 production output used in actual menu recipe, estimated weighted cost matches kitchen consumption and replay
+  ---
+  duration_ms: 661.456367
+  type: 'test'
+  ...
+# (node:16106) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: RC84 approved expense allocation and abnormal waste reconcile stock, cash, clearing and expense
+ok 50 - RC84 approved expense allocation and abnormal waste reconcile stock, cash, clearing and expense
+  ---
+  duration_ms: 770.329346
+  type: 'test'
+  ...
+# Subtest: RC84 normal waste absorbed, abnormal waste explicitly expensed; old material batch unchanged
+ok 51 - RC84 normal waste absorbed, abnormal waste explicitly expensed; old material batch unchanged
+  ---
+  duration_ms: 555.73232
+  type: 'test'
+  ...
+# Subtest: RC84 owner/manager authorization, invalid costs, pending/unknown expense and over-allocation roll back
+ok 52 - RC84 owner/manager authorization, invalid costs, pending/unknown expense and over-allocation roll back
+  ---
+  duration_ms: 743.732654
+  type: 'test'
+  ...
+# Subtest: RC84 independent replay detects tampered costed batch and verifies backup restore
+ok 53 - RC84 independent replay detects tampered costed batch and verifies backup restore
+  ---
+  duration_ms: 762.774146
+  type: 'test'
+  ...
+# Subtest: RC84 cross-period expense is ineligible even when both months are open
+ok 54 - RC84 cross-period expense is ineligible even when both months are open
+  ---
+  duration_ms: 710.381432
+  type: 'test'
+  ...
+# (node:16134) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: RC90 expense options show remaining capacity; exhausted and pending excluded, no journal changes
+ok 55 - RC90 expense options show remaining capacity; exhausted and pending excluded, no journal changes
+  ---
+  duration_ms: 826.118869
+  type: 'test'
+  ...
+# Subtest: RC90 expense options are owner/manager only, read-only, and tenant scoped
+ok 56 - RC90 expense options are owner/manager only, read-only, and tenant scoped
+  ---
+  duration_ms: 671.360547
+  type: 'test'
+  ...
+# Subtest: RC90 expense options respect business period boundaries and posting rechecks stale options
+ok 57 - RC90 expense options respect business period boundaries and posting rechecks stale options
+  ---
+  duration_ms: 703.218155
+  type: 'test'
+  ...
+1..57
+# tests 57
+# suites 0
+# pass 57
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 38929.813269

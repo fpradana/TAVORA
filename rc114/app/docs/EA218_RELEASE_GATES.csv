@@ -1,0 +1,17 @@
+Gate,Status,Scope
+Main launcher manual login,TESTED,Node fixtures; Linux; Windows physical not tested
+Existing-data metadata scope,TESTED,Mismatch rejected before opening database; bytes unchanged
+LAN entry retry,TESTED,Loopback HTTP fixture; rendered Chromium; phone LAN not tested
+Independent UAT,NOT_RUN,44 cases; 186 formal baseline cases remain NOT_RUN
+UAT structural review,TESTED,"No human sign-off, no authenticity verification"
+Requirement audit,PARTIAL,EA200 register retained; targeted improvements only
+Design freeze,NOT_RUN,Targeted table refinement only; no independent visual acceptance
+Android APK,BLOCKED,"EA218: lockfile SDK ADB JDK17 registry; stage passes"
+Windows/phone/printer/iOS,NOT_RUN,Physical devices and OS required
+Production,NO_GO,Synthetic private pilot only
+Loaded table performance,PARTIAL,2000-row isolated DOM benchmark; no network or paint latency
+Read-only recovery,TEST_SCOPE,Shared list and journal; other custom views unchanged
+Native recovery,TEST_SCOPE,Node focused and synthetic HTTP only; real device not run
+Native visual acceptance,NOT_RUN,Syntax transpile only
+Native device delta UAT,NOT_RUN,9 additional scenarios; existing 52 device scenarios retained
+Android source binding,TEST_SCOPE,Unit test marker mismatch; no APK install

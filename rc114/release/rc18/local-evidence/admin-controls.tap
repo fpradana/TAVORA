@@ -1,0 +1,78 @@
+TAP version 13
+# (node:13373) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: admin lists scoped and sanitized, audit readable only by entitled back office; deep links
+ok 1 - admin lists scoped and sanitized, audit readable only by entitled back office; deep links
+  ---
+  duration_ms: 913.096754
+  type: 'test'
+  ...
+# Subtest: user creation validates fields, idempotent replay, duplicate username and no raw password in command
+ok 2 - user creation validates fields, idempotent replay, duplicate username and no raw password in command
+  ---
+  duration_ms: 151.847234
+  type: 'test'
+  ...
+# Subtest: device secret one-time, exact replay without secret, duplicate active name and no plaintext storage
+ok 3 - device secret one-time, exact replay without secret, duplicate active name and no plaintext storage
+  ---
+  duration_ms: 65.327016
+  type: 'test'
+  ...
+# Subtest: manager cannot grant manager role or edit peer or self; owner changes role and revokes previous session
+ok 4 - manager cannot grant manager role or edit peer or self; owner changes role and revokes previous session
+  ---
+  duration_ms: 141.503297
+  type: 'test'
+  ...
+# Subtest: device revoke is version checked, concurrent single winner and previous device session invalidated
+ok 5 - device revoke is version checked, concurrent single winner and previous device session invalidated
+  ---
+  duration_ms: 9.205714
+  type: 'test'
+  ...
+# Subtest: active cashier shift prevents role change and device revocation atomically
+ok 6 - active cashier shift prevents role change and device revocation atomically
+  ---
+  duration_ms: 20.044012
+  type: 'test'
+  ...
+# Subtest: audit failure rolls back enrollment and command; audit rows and command history retained
+ok 7 - audit failure rolls back enrollment and command; audit rows and command history retained
+  ---
+  duration_ms: 8.788564
+  type: 'test'
+  ...
+# Subtest: cross outlet owner scope and revoked device secret cannot authenticate
+ok 8 - cross outlet owner scope and revoked device secret cannot authenticate
+  ---
+  duration_ms: 121.701986
+  type: 'test'
+  ...
+# Subtest: claimed print job blocks device revoke and role change until resolved
+ok 9 - claimed print job blocks device revoke and role change until resolved
+  ---
+  duration_ms: 32.825673
+  type: 'test'
+  ...
+# Subtest: supervisor void is separately authorized, atomic and replayable; cashier denied
+ok 10 - supervisor void is separately authorized, atomic and replayable; cashier denied
+  ---
+  duration_ms: 133.819704
+  type: 'test'
+  ...
+# Subtest: closed shift with unremitted cash prevents revocation until exact handover; served order cannot be voided
+ok 11 - closed shift with unremitted cash prevents revocation until exact handover; served order cannot be voided
+  ---
+  duration_ms: 47.573376
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1909.931477

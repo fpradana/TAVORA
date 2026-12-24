@@ -1,0 +1,36 @@
+{
+  "version": "0.0.9",
+  "executed": 184,
+  "passed": 184,
+  "failed": 0,
+  "suites": {
+    "regression": 141,
+    "catalog": 43
+  },
+  "stress": {
+    "additional_offline_sales": 10000,
+    "local_sales": 10002,
+    "cloud_sales": 10002,
+    "local_cash_idr": 1409381820,
+    "cloud_cash_idr": 1409381820,
+    "pending": 0,
+    "additional_retries": 0
+  },
+  "static": {
+    "core_strict_ts": "PASS",
+    "ts_tsx_syntax_relative_imports": 35
+  },
+  "blocked": [
+    "npm registry EAI_AGAIN"
+  ],
+  "not_run": [
+    "PostgreSQL/RLS runtime",
+    "NestJS runtime",
+    "Android/iOS",
+    "physical LAN/printer",
+    "native signing/offline PIN",
+    "186 product acceptance tests",
+    "DEV 0.09 web/native UI runtime",
+    "XLSX import"
+  ]
+}

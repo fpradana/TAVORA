@@ -1,0 +1,10 @@
+{
+  "modified": [
+    "apps/integration-lab/business-date.mjs",
+    "apps/integration-lab/finance.mjs",
+    "apps/owner-lab/app.js"
+  ],
+  "added": [],
+  "removed": [],
+  "source_manifest_sha256": "dd5691f8fc65cd5ff5ef6696e6d5a42bb7873f9e7a395ad5875cfa06e72ed67c"
+}

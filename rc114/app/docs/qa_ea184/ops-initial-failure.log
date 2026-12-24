@@ -1,0 +1,9 @@
+PASS cashier request filtering, source composition, polling and reset
+PASS floor area, query, polling focus, reset, full-width layout
+PASS cashier mobile width
+PASS station filter survives live polling and resets
+Traceback (most recent call last):
+  File "/mnt/data/ea184work/tavora_dev_0924/tests/ea184-ops-browser-qa.py", line 37, in <module>
+    load('/ops/kitchen',kit);p.locator('.ea184-oldest').wait_for();assert p.locator('.ea184-lane-metrics').count()==2;assert all(x.endswith(' item') for x in p.locator('.ea184-lane-metrics small').all_text_contents());assert p.locator('.ea184-oldest strong').inner_text()=='—' or p.locator('.ea184-oldest strong').inner_text().endswith(' mnt');assert p.locator('main>.heading h1').evaluate('e=>getComputedStyle(e).color')=='rgb(244, 247, 243)';p.screenshot(path=str(OUT/'kitchen_load.png'),full_page=True);print('PASS kitchen load indicators and heading contrast',flush=True)
+                                                                                                                                                                                                                                                                                                                                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

@@ -1,0 +1,8 @@
+PASS actual HTTP route and asset bytes/CSP headers
+PASS invoice overview and loaded rows: 2
+PASS invoice status filtering and reset
+PASS invoice detail and source reference
+PASS 390px mobile layout
+PASS purchase worklist renders
+PASS buyer scope and no unauthorized action links
+PASS invoice creation candidate state

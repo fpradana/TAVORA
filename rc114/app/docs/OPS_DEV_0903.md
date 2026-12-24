@@ -1,0 +1,22 @@
+# DEV 0.90.3 — Operational Hardening (PARTIAL)
+
+Continue DEV 0.90.2 on the same unified synthetic SQLite runtime, without schema changes or external packages. Target native React Native and production Next.js remain separate and unverified.
+
+## Run
+1. Node 22.x, `RUN_UNIFIED_LAB.cmd`, then `RUN_OPS_DEMO_SETUP.cmd` in a separate terminal. Use synthetic data only. If testing an existing 0.90.2 lab, stop all previous clients and server first; back up the database and retain pending commands. Never copy credentials into source control.
+2. Open `http://127.0.0.1:4310/ops` in separate tabs for WAIT, CASH, KIT; `/owner` for owner. Credential file is local only.
+3. Waiter submits a request; cashier and kitchen lists poll every 5s in visible, idle views. Data only swaps after successful fetch and if content changes, retaining station filter where possible. Poll pauses while a control inside the view has focus, when busy, or hidden. Use manual refresh if needed. Forms and checkout never auto-refresh over user input. Failures mark stale data, not an empty list; server version checks remain authoritative.
+4. Owner can create a synthetic member and voucher using `/owner/members` and `/owner/vouchers`. Cashier enters optional codes, selects **Periksa member & voucher**, checks total, then pays. Invalid or edited codes invalidate the approval and block payment until rechecked; clear both optional fields to proceed without promotion. Backend revalidates member, voucher quota, window, order version and amount at settlement. Single voucher, no stacking or points redemption. No automatic reservation at quote.
+5. `/ops/receipts` shows up to 100 recent cash receipts for the authenticated settling actor AND device within its tenant/outlet. Includes total, tender, change and voucher; no member identity. Read-only, not a legal invoice, printing or reprint workflow. No shift totals.
+
+## Command recovery
+Pending command JSON now lives in origin-scoped localStorage, with actor/device-specific keys. Session bearer remains in sessionStorage. Under Web Locks the client migrates a prior same-tab pending record, refuses conflicting records, persists one payload before network, serializes attempt/acknowledge, checks the exact record before changing it and never replaces unresolved payload. Only after an acknowledged success or explicit definitive rejection can the record be cleared. A lost response stays UNKNOWN and can replay the original payload. Sign in with the same tenant/outlet/user/device after closing a tab. Do not clear storage or use an old version of the client concurrently. No cross-origin/device/browser recovery; localStorage can be erased or altered, is not encrypted, and may include member codes. This is not a server-side outbox, native persistence, or production security. Browser without Web Locks fails closed. Real cross-tab mutual exclusion and storage across browser restarts still require direct browser QA. The test harness mocks both APIs; it copies the durable store into a new page to model browser closure, then authenticates again and replays real HTTP. No actual native offline guarantee.
+
+## Evidence
+- 734/734 Node tests (732 baseline + 2 new cases), 8/8 targeted operations suite. Second-terminal receipt denial verified in the targeted rerun.
+- 79/79 owner fixture DOM, 10/10 operational DOM + actual HTTP bridge. New member and voucher validation, quote invalidation, receipt history; baseline workflow strengthened with polling instead of manual refresh and simulated fresh-tab recovery. Screenshots rendered from actual source. Direct Chromium navigation remains blocked in this environment; storage, navigation and locks simulated; HTTP/SQLite real. No direct E2E claim.
+- Discount demo: subtotal 70,000; voucher 10,000; net 60,000; service 3,000; tax 6,300; total 69,300; tender 100,000; change 30,700; 6 points. Invalid member-required voucher and stale expected total rejected. Exact replay and ledger difference zero verified.
+- All 186 product acceptance scenarios remain NOT_RUN. Product release NO-GO.
+
+## Remaining operational gates
+User/device management UI, shift close and cross-shift cash drawer reconciliation, manager-authorized void/reprint, refunds, persistent server command recovery, native and direct POS ledger integration, multi-tenant digital PSP, production migration, real browser/network/hardware/Android/iOS/PostgreSQL. No assumption that lab receipt is physical receipt. No real money. No schema change in this release. All earlier gaps retained.

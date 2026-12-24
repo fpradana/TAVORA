@@ -1,0 +1,3 @@
+import {readFileSync} from 'node:fs';
+const files={'/beta':['beta.html','text/html'],'/beta/':['beta.html','text/html'],'/beta-assets/style.css':['beta.css','text/css']};
+export function betaWeb(req,res){const file=files[req.url];if(req.method!=='GET'||!file)return false;res.writeHead(200,{'Content-Type':file[1]+'; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','Content-Security-Policy':"default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'"});res.end(readFileSync(new URL(file[0],import.meta.url)));return true;}

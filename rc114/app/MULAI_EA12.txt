@@ -1,0 +1,11 @@
+TAVORA EA12 — LOCAL COMMERCIAL DEMO (DATA SINTETIS)
+1. Hentikan server versi lama (Ctrl+C).
+2. Ekstrak ke folder baru, buka PowerShell dalam tavora_dev_0924.
+3. Jalankan .\RUN_BETA_COMMERCIAL_DEMO.cmd
+4. Buka http://127.0.0.1:4310/beta dan pilih workspace.
+   Owner: http://127.0.0.1:4310/owner
+   Ops: http://127.0.0.1:4310/ops
+   Customer: http://127.0.0.1:4310/customer
+Jangan timpa database tester. Ikuti panduan backup/update sebelumnya.
+Mode demo lokal saja, tidak untuk akses LAN/internet atau uang sungguhan.
+Lihat docs/EA12_PREMIUM_DESIGN_SYSTEM.md.

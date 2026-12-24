@@ -1,0 +1,13 @@
+Gate,Status,Scope
+Cashier floor workspace,TARGETED,Area/status/name filters and reset; focus during polling
+Checkout,TARGETED,Visual hierarchy with unchanged financial action
+Waiter,TARGETED,Visual changes and preserved order behavior
+KDS,TARGETED,Lane visible quantities and oldest ticket since entry
+Full visual redesign,PARTIAL,Core workspace targeted only
+Modal and drawer redesign,NOT_IMPLEMENTED,Deferred
+Actual page transition,NOT_RUN,HTTP bridge only
+Performance comparison,PARTIAL,200-row sorting sample only; no controlled comparison
+Windows phone LAN printer,NOT_RUN,Physical acceptance required
+Native Android/iOS,BLOCKED_INHERITED,Toolchain not rechecked
+Independent UAT,NOT_RUN,Synthetic pilot only
+Production,NO_GO,Separate acceptance

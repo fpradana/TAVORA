@@ -1,0 +1,22 @@
+{
+  "node": "v22.16.0",
+  "platform": "linux",
+  "scope": "PARTIAL_SELECTION",
+  "suites": {
+    "critical": {
+      "status": "PASS",
+      "files": 67,
+      "tests": 277,
+      "pass": 277,
+      "fail": 0,
+      "skip": 0,
+      "todo": 0,
+      "cancelled": 0,
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "log": "critical.tap"
+    }
+  },
+  "status": "SELECTED_SUITES_PASS"
+}

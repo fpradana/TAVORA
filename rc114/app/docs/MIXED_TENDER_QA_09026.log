@@ -1,0 +1,150 @@
+TAP version 13
+# (node:1137) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: profile gated, auth and unserved order rejected
+ok 1 - profile gated, auth and unserved order rejected
+  ---
+  duration_ms: 744.394118
+  type: 'test'
+  ...
+# Subtest: server recomputes amount and refuses arbitrary fields
+ok 2 - server recomputes amount and refuses arbitrary fields
+  ---
+  duration_ms: 5.778186
+  type: 'test'
+  ...
+# Subtest: concurrent intent creation and exact replay
+ok 3 - concurrent intent creation and exact replay
+  ---
+  duration_ms: 9.21966
+  type: 'test'
+  ...
+# Subtest: pending intent cannot be reconciled, paid in cash or amended
+ok 4 - pending intent cannot be reconciled, paid in cash or amended
+  ---
+  duration_ms: 7.079889
+  type: 'test'
+  ...
+# Subtest: webhook forgery, tenant/outlet mismatch and wrong currency rejected
+ok 5 - webhook forgery, tenant/outlet mismatch and wrong currency rejected
+  ---
+  duration_ms: 8.415232
+  type: 'test'
+  ...
+# Subtest: signed wrong amount retained for review, never captured
+ok 6 - signed wrong amount retained for review, never captured
+  ---
+  duration_ms: 5.463982
+  type: 'test'
+  ...
+# Subtest: local expiry does not unlock or reject late provider capture
+ok 7 - local expiry does not unlock or reject late provider capture
+  ---
+  duration_ms: 5.548507
+  type: 'test'
+  ...
+# Subtest: duplicate events and conflicting terminal event do not alter capture
+ok 8 - duplicate events and conflicting terminal event do not alter capture
+  ---
+  duration_ms: 5.723977
+  type: 'test'
+  ...
+# Subtest: authority paused blocks reconciliation but retains verified capture
+ok 9 - authority paused blocks reconciliation but retains verified capture
+  ---
+  duration_ms: 8.952736
+  type: 'test'
+  ...
+# Subtest: journal failure rolls back settlement but not verified capture
+ok 10 - journal failure rolls back settlement but not verified capture
+  ---
+  duration_ms: 14.722445
+  type: 'test'
+  ...
+# Subtest: concurrent reconciliation exactly once; separate clearing and no cash remittance
+ok 11 - concurrent reconciliation exactly once; separate clearing and no cash remittance
+  ---
+  duration_ms: 10.061955
+  type: 'test'
+  ...
+# Subtest: restart preserves terminal event and intent, wrong profile refused
+ok 12 - restart preserves terminal event and intent, wrong profile refused
+  ---
+  duration_ms: 14.318584
+  type: 'test'
+  ...
+# Subtest: signed cancellation permits cash fallback; later conflicting event flagged
+ok 13 - signed cancellation permits cash fallback; later conflicting event flagged
+  ---
+  duration_ms: 25.897079
+  type: 'test'
+  ...
+# Subtest: review queue available only to authorized finance and outlet scope
+ok 14 - review queue available only to authorized finance and outlet scope
+  ---
+  duration_ms: 3.320515
+  type: 'test'
+  ...
+# Subtest: digital receipt explicitly synthetic, not cash receipt
+ok 15 - digital receipt explicitly synthetic, not cash receipt
+  ---
+  duration_ms: 2.740729
+  type: 'test'
+  ...
+# Subtest: owner shell bootstraps payment profile without exposing signing secret
+ok 16 - owner shell bootstraps payment profile without exposing signing secret
+  ---
+  duration_ms: 5.159112
+  type: 'test'
+  ...
+# Subtest: mixed: strict positive integer digital allocation below total
+ok 17 - mixed: strict positive integer digital allocation below total
+  ---
+  duration_ms: 27.610481
+  type: 'test'
+  ...
+# Subtest: mixed: unconfirmed and wrong capture cannot post a partial sale
+ok 18 - mixed: unconfirmed and wrong capture cannot post a partial sale
+  ---
+  duration_ms: 7.748307
+  type: 'test'
+  ...
+# Subtest: mixed: missing cash, insufficient cash, invalid input and unauthorized role rejected
+ok 19 - mixed: missing cash, insufficient cash, invalid input and unauthorized role rejected
+  ---
+  duration_ms: 12.45445
+  type: 'test'
+  ...
+# Subtest: mixed: forced journal failure is atomic; retry exactly once
+ok 20 - mixed: forced journal failure is atomic; retry exactly once
+  ---
+  duration_ms: 8.888301
+  type: 'test'
+  ...
+# Subtest: mixed: independent cash and clearing, only cash remits, journal balances
+ok 21 - mixed: independent cash and clearing, only cash remits, journal balances
+  ---
+  duration_ms: 7.246316
+  type: 'test'
+  ...
+# Subtest: mixed: receipt labels synthetic clearing and rejects mismatched allocation
+ok 22 - mixed: receipt labels synthetic clearing and rejects mismatched allocation
+  ---
+  duration_ms: 0.400803
+  type: 'test'
+  ...
+# Subtest: mixed: persisted settlement and original replay survive restart
+ok 23 - mixed: persisted settlement and original replay survive restart
+  ---
+  duration_ms: 8.44789
+  type: 'test'
+  ...
+1..23
+# tests 23
+# suites 0
+# pass 23
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1139.785811

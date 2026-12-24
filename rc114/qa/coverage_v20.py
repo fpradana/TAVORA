@@ -1,0 +1,34 @@
+"""Evidence pointers are related automated evidence only, never acceptance sign-off."""
+import csv,json,re
+from pathlib import Path
+# Prior browser groups: same validated FIX1, historical records only.
+UI={'P01':['smoke/SOURCE-INTEGRITY','smoke/COPY-INTEGRITY','smoke/SQLITE-RUNTIME'],'P02':['smoke/HOST-START','smoke/BROWSER-DIRECT'],'P03':['smoke/UI-04-owner-catalog-filter'],'P04':['workflow/W01-customer-cart'],'P05':['negative/N02-customer-capacity'],'P06':['shift/S01-shift-open','workflow/W03-cashier-accept'],'P07':['workflow/W04-kitchen-prepare','workflow/W05-kitchen-ready','workflow/W06-waiter-serve'],'P08':['workflow/W07-underpayment','workflow/W08-cashier-settle'],'P09':['shift/S02-shift-close'],'P18':['recovery/R07-outlet-stale-write'],'P19':['recovery/R07-outlet-stale-write'],'P34':['management/M03-journal-drawer'],'P35':['recovery/R03-waiter-poll-filter','recovery/R04-kitchen-poll-filter','recovery/R05-receipt-poll-filter'],'P37':['visual/V01-landing','visual/V02-customer','visual/V03-owner-catalog','visual/V04-cashier','visual/V05-kitchen'],'P38':['visual/V06-reduced-motion'],'P42':['smoke/UI-03-owner-login-validation'],'P63':['management/M04-invoice-filter'],'P64':['management/M05-invoice-detail'],'P66':['management/M06-buyer-purchase-scope']}
+# Source test files explicitly reviewed. A file reference is not a claim of exact acceptance coverage.
+REG={
+ 'P03':['beta-image-studio'],'P09':['ea306-stabilization'],'P10':['ea306-stabilization'],'P11':['ea35-customer-lan'],'P12':['ea37-lan-recovery'],'P13':['ea35-customer-lan','ea37-lan-recovery'],'P15':['ea106-receipt-preferences'],'P18':['ea76-outlet-backup'],'P19':['ea76-outlet-backup'],'P20':['ea76-outlet-backup','ea306-stabilization'],'P21':['ea76-outlet-backup','ea37-lan-recovery'],'P22':['ea76-outlet-backup'],'P23':['ea206-pilot-safety','ea200-pilot'],'P24':['ea200-pilot','ea94-clean-import'],'P25':['ea94-clean-import'],'P26':['ea94-clean-import'],'P27':['ea124-financial-opening'],'P28':['ea118-charge-config'],'P29':['ea106-receipt-preferences'],'P30':['ea136-bank','finance-completion'],'P31':['ea154-bank-review'],'P32':['ea154-bank-review'],'P39':['ea35-customer-lan','beta-demo-login'],'P40':['ea76-outlet-backup'],'P42':['beta-demo-login','ea206-pilot-safety'],'P43':['ea206-pilot-safety'],'P44':['ea206-pilot-safety'],'P45':['ea266-deployment'],'P46':['ea266-deployment'],'P47':['ea266-deployment'],'P48':['ea266-deployment'],'P49':['ea272-recovery-security'],'P50':['ea272-recovery-security'],'P51':['ea35-customer-lan','ea272-recovery-security'],'P52':['ea278-finance-diagnostics'],'P53':['ea278-finance-diagnostics'],'P54':['ea278-finance-diagnostics'],'P55':['ea284-health-diagnostics'],'P56':['ea284-health-diagnostics'],'P57':['ea284-health-diagnostics'],'P58':['ea284-health-diagnostics'],'P59':['ea290-health-report'],'P60':['ea290-health-report'],'P62':['inventory-completion'],'P63':['ea296-invoice-worklist'],'P64':['ea296-invoice-worklist'],'P65':['ea296-invoice-worklist']}
+NEW={'P04':['B13-01-cart-isolation'],'P08':['A15-01'],'P10':['A14-01'],'P11':['A13-01'],'P13':['A13-01'],'P15':['B15-01-receipt-paper-preview'],'P20':['A14-01'],'P21':['A14-01'],'P22':['A14-01'],'P29':['B15-01-receipt-paper-preview'],'P30':['A17-01'],'P36':['A13-02'],'P39':['A18-02','A13-01'],'P40':['A14-01'],'P50':['A14-01'],'P51':['A13-01'],'P55':['A14-02'],'P58':['A14-02'],'P60':['B18-01-health-invalid-replacement'],'P61':['B18-02-health-buyer-denial'],'P64':['A17-01'],'P65':['B17-01-invoice-candidates'],'P66':['B16-01-purchase-role-actions']}
+# A valid reference is not independent UAT. Physical/device cases stay explicitly open.
+MANUAL={'P11':'Physical private Wi-Fi / second device not tested','P12':'Physical LAN restart acceptance not tested','P14':'Actual WAN-disconnected host test not performed','P15':'Physical thermal printer not tested; preview only','P16':'Android device build and acceptance not performed','P17':'Real existing-data upgrade not performed','P31':'Independent human sign-off not performed','P41':'Independent usability / P0 review required'}
+def write_csv(path,rows,fields):
+ with path.open('w',encoding='utf-8-sig',newline='') as f:
+  w=csv.DictWriter(f,fieldnames=fields);w.writeheader();w.writerows(rows)
+def report(source,out,baseline,current):
+ prev_ui={g+'/'+c for g,v in baseline['browser'].items() for c in v['checks']}; reg=baseline['regression']; rows=[]
+ with (source/'docs/EA312_PILOT_UAT.csv').open(encoding='utf-8-sig',newline='') as f:
+  for r in csv.DictReader(f):
+   id=r['id']; historical=[x for x in UI.get(id,[]) if x in prev_ui]+['tests/'+x+'.test.mjs' for x in REG.get(id,[]) if 'tests/'+x+'.test.mjs' in reg]; planned=NEW.get(id,[]); statuses=[current.get(x,'NOT_RUN') for x in planned];passed=[x for x,s in zip(planned,statuses) if s=='PASS'];
+   status='RELATED_PRIOR_PASS' if historical else 'NO_PRIOR_EVIDENCE';status=('RELATED_PRIOR_AND_CURRENT_PASS' if historical else 'RELATED_CURRENT_PASS') if passed else status
+   rows.append({'id':id,'role':r['role'],'scenario':r['scenario'],'expected':r['expected'],'prior_related_refs':'; '.join(historical),'new_refs':'; '.join(planned),'new_status':'; '.join(statuses),'related_evidence_status':status,'remaining_gate':MANUAL.get(id,'Exact independent acceptance action and expected result remain open'),'independent_uat':'NOT_RUN'})
+ write_csv(out/'pilot_acceptance_66.csv',rows,list(rows[0]));formal=[]
+ # Exact TAP title matches, never keyword/fuzzy inference. Strip source audit separators only.
+ titles={}
+ for path,info in reg.items():
+  for title in info['titles']:titles.setdefault(title.strip(),[]).append(path)
+ with (source/'docs/ACCEPTANCE_TRACEABILITY.csv').open(encoding='utf-8-sig',newline='') as f:
+  for r in csv.DictReader(f):
+   refs=[]
+   for title in r['related_passed_desktop_test_names'].split(' | '):
+    title=title.strip()
+    for p in titles.get(title,[]):refs.append(p+' :: '+title)
+   formal.append({'case_id':r['case_id'],'requirement_ids':r['requirement_ids'],'priority':r['priority'],'kind':r['kind'],'action':r['action'],'expected':r['expected'],'exact_prior_tap_matches':'; '.join(dict.fromkeys(refs)),'related_evidence_status':'RELATED_PRIOR_PASS' if refs else 'NO_EXACT_TITLE_MATCH','remaining_gate':r['remaining_gate'],'formal_acceptance':'NOT_RUN'})
+ write_csv(out/'formal_acceptance_186.csv',formal,list(formal[0]));return {'pilot_rows':len(rows),'pilot_prior_mapped':sum(bool(r['prior_related_refs']) for r in rows),'pilot_any_planned_mapping':sum(bool(r['prior_related_refs'] or r['new_refs']) for r in rows),'pilot_with_related_pass':sum(r['related_evidence_status']!='NO_PRIOR_EVIDENCE' for r in rows),'formal_rows':len(formal),'formal_exact_prior_match':sum(bool(r['exact_prior_tap_matches']) for r in formal),'independent_uat_pass':0,'formal_acceptance_pass':0}

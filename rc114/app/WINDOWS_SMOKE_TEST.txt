@@ -1,0 +1,41 @@
+TAVORA EA36 — HOST WINDOWS SMOKE TEST (BELUM DIJALANKAN)
+Tanggal / tester / Windows / Node / browser: __________________
+Gunakan data sintetis dan komputer lokal. Catat PASS, FAIL atau BLOCKED.
+
+[ ] 01. Ekstrak ke folder baru; .\CHECK_BETA_ENV.cmd memberi READY.
+[ ] 02. .\RUN_BETA_RESTAURANT_DEMO.cmd menampilkan URL /beta; buka di browser.
+[ ] 03. Quick Demo Login: Owner, Manager, Kasir, Waiter, Dapur.
+[ ] 04. Customer: 14 menu; foto/cutout/placeholder, search, filter, sort.
+[ ] 05. Back Office: histori 136 pembayaran awal, dashboard periode 30 hari.
+[ ] 06. Customer: pilih meja tersedia, tambah menu/topping, edit keranjang.
+[ ] 07. Coba jumlah tamu melebihi kapasitas; koreksi dan kirim sekali.
+[ ] 08. Kasir: satu permintaan baru; terima; dapur mulai dan tandai siap.
+[ ] 09. Waiter: tandai disajikan; kasir bayar tunai; cek satu struk.
+[ ] 10. Customer: status otomatis berubah diterima dan lunas.
+[ ] 11. Cetak ulang 58/80 mm ke PDF atau printer; tidak membuat pembayaran baru.
+[ ] 12. Opsional (Pillow): upload/ganti foto; pesan lagi tanpa republish resep.
+[ ] 13. Selesaikan seluruh tagihan demo, tutup shift, manager approve handover.
+[ ] 14. Hentikan server (Ctrl+C); jalankan lagi; data tetap utuh.
+[ ] 15. Opsional: backup + verify + restore ke folder baru, jangan overwrite.
+
+Catat masalah di docs/BETA_FEEDBACK_TEMPLATE.csv. Jangan kirim token,
+password, database atau log mentah. Jika ada transaksi ganda/hilang, saldo
+salah, atau akses tidak sah, hentikan pengujian dan laporkan sebagai P0.
+Distribusi ke tester lain hanya setelah smoke inti berhasil.
+Printer fisik, AI Rembg, APK dan offline native merupakan gate terpisah.
+
+EA35 optional LAN (trusted private synthetic network):
+[ ] 16. RUN_CUSTOMER_LAN_DEMO.cmd PRIVATE_IPV4; phone joins with code.
+[ ] 17. Wrong code rejected; order once, refresh, confirm in cashier and kitchen.
+[ ] 18. Phone cannot access /owner /ops /beta or any staff API via customer port.
+[ ] 19. Staff listener unreachable via private IP; stop server and remove firewall exception.
+[ ] 20. After restart, previous customer session rejected; staff reconciles old order.
+
+EA36 launcher checks:
+[ ] 21. Extract to a path with spaces; CHECK_TAVORA.cmd READY, no data created.
+[ ] 22. Double-click START_TAVORA.cmd; browser opens after READY (manual URL fallback).
+[ ] 23. Open a second launcher while running; blocked, no data reset.
+[ ] 24. Ctrl+C then restart; same history and credentials, no stale RUNNING.lock.
+[ ] 25. CHECK_TAVORA.cmd --existing-data with a missing folder: BLOCKED, no creation.
+[ ] 26. CHECK_TAVORA.cmd --lan with an unassigned private IP: BLOCKED.
+[ ] 27. Existing-data update after verified backup; no implicit data migration/reset.

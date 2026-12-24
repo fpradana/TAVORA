@@ -1,0 +1,24 @@
+# EA218 — Native recovery and Android handoff (synthetic QA)
+
+Base: EA212. Native app identity and dependency versions remain 0.90.27. No production build, schema, payment, printer driver or server API changes. This batch moves the native source forward; it does not close mobile acceptance.
+
+## Changes by workstream
+- EA213: inspect both Android profiles with registry probe. Node/npm and hashed stages pass; lockfile, SDK/ADB, configured JDK 17 and registry blocked. Device and APK NOT_RUN / NOT_BUILT.
+- EA214: targeted native shared UI spacing, heading hierarchy, pressed feedback and field alert accessibility. Syntax only, not visual acceptance on a device.
+- EA215: bound full JSON response (8 seconds in shared transport), abort on timeout, never retry mutations automatically. Authorization failures recognized even with unreadable error body. Offline queue feedback differentiates ACK, backoff, conflict, gap and auth failures. No change to signed event, quota or sync protocol.
+- EA216: recheck identity after reading durable pending journal, clear in-memory pending/data on authorization denial, clear obsolete notice on blur; durable journal is retained. Controller memo includes the submit callback. Explicit original-ID replay remains required.
+- EA217: require exact source stage marker before Android install/capture; a previous build with same package/version is not accepted for changed source. Existing printer simulator coverage retained. No physical printer or mobile printing integration delivered.
+- EA218: focused tests, loopback HTTP timeout/replay, pure-core typecheck and TypeScript/TSX syntax transpile, regression and source snapshot. Independent device acceptance open.
+
+## Windows handoff (use fresh directory, synthetic data only)
+Follow `ANDROID_ENVIRONMENT_RECOVERY_DEV_0921.md`, `NATIVE_BUILD_GATE_DEV_09017.md`, `NATIVE_SHARED_BUILD_DEV_09021.md`. The SDK and JDK requirements below are from the existing project runner, not a new compatibility certification. Keep earlier data/builds/locks; do not reset local POS data to repair a failed acceptance.
+
+1. Extract and run `VERIFY_TAVORA.cmd` before starting. Configure Node 22.x >=22.13, complete JDK 17 and Android Studio SDK (platform 37, build-tools with aapt and apksigner, platform-tools/ADB). Set JAVA_HOME and SDK path as needed. No TLS bypass or forced peer-dependency installation.
+2. `CHECK_ANDROID_READINESS.cmd --registry`. If registry unreachable, record the blocker; do not proceed to bootstrap on an untrusted host. If reachable, `RUN_ANDROID_ACCEPTANCE.cmd bootstrap` and `RUN_ANDROID_SHARED_ACCEPTANCE.cmd bootstrap` (or explicitly import the verified matching lock with its exact digest per the older guide). Preserve each lock and SHA-256. Rerun readiness.
+3. If both prerequisite reports pass, build separately with `RUN_ANDROID_ACCEPTANCE.cmd build` and `RUN_ANDROID_SHARED_ACCEPTANCE.cmd build`. These runners check dependencies, native typecheck, export, prebuild, Gradle, APK package/bundle/signature. A pass here is build evidence only. Preserve generated stage, APK, lock and build JSON. Never use old build JSON with current source; install/capture now check its source marker.
+4. On a dedicated synthetic host, start `RUN_UNIFIED_LAB.cmd`, then in another shell `RUN_OPS_DEMO_SETUP.cmd`, and for offline profile `RUN_OFFLINE_MOBILE_DEMO_SETUP.cmd`. Only use local synthetic credential files; do not share them. Do not run the web pilot server on the same port 4310 concurrently. Native lab uses ADB reverse, not the customer LAN listener.
+5. For one authorized emulator (or one USB target), `RUN_ANDROID_ACCEPTANCE.cmd install "<actual build evidence directory>" emulator` (or `usb`), and corresponding shared runner for shared build. Substitute the actual path printed by build, not the placeholder. Follow previous device guide; no Metro should be required for QA release APK. Use matching runner `capture` on the same evidence directory and target. Never uninstall/clear existing data simply to get a passing result.
+6. Complete existing 14 offline and 38 shared device scenarios, plus `EA218_NATIVE_DELTA_UAT.csv` (all NOT_RUN). Use a copy outside source. Include only sanitized evidence: no tokens, credentials, raw database, serial or customer data. Separate printer simulator from actual receipt printing and device acceptance. The 44 web UAT cases are still open. No production GO.
+
+## Validation scope
+`qa_ea218/` contains sanitized preflight, Node focused/full logs, isolated HTTP proof, pure core TypeScript check and syntax-only transpile of 62 mobile files. HTTP proof uses an idempotent synthetic server; it is not a real Android test. UI styles cannot be judged without a native render; full Expo dependency resolution/typecheck/build, Windows, emulator/device, SecureStore/SQLite runtime, printer and iOS remain unverified. Source stage hash binding is an integrity consistency check, not a trust/signing authority.

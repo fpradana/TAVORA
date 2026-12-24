@@ -1,0 +1,74 @@
+TAP version 13
+# (node:45970) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: verified v8 snapshot migrates to v9 preserving full historical rows and revoking sessions, source remains unchanged
+ok 1 - verified v8 snapshot migrates to v9 preserving full historical rows and revoking sessions, source remains unchanged
+  ---
+  duration_ms: 1022.931279
+  type: 'test'
+  ...
+# Subtest: checksum tampering and existing destination rejected before migration
+ok 2 - checksum tampering and existing destination rejected before migration
+  ---
+  duration_ms: 10.922047
+  type: 'test'
+  ...
+# Subtest: snapshot with unexpected v8 DDL rejected even when checksums are valid
+ok 3 - snapshot with unexpected v8 DDL rejected even when checksums are valid
+  ---
+  duration_ms: 23.609596
+  type: 'test'
+  ...
+# Subtest: v9 snapshot is valid for backup but not for v8 migration
+ok 4 - v9 snapshot is valid for backup but not for v8 migration
+  ---
+  duration_ms: 25.961998
+  type: 'test'
+  ...
+# (node:45971) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: grant reserves quantities without stock movement; exact replay, conflict, invalid ingredient, over-allocation rollback
+ok 5 - grant reserves quantities without stock movement; exact replay, conflict, invalid ingredient, over-allocation rollback
+  ---
+  duration_ms: 998.47275
+  type: 'test'
+  ...
+# Subtest: concurrent allocations compete only for unreserved stock; exactly one succeeds
+ok 6 - concurrent allocations compete only for unreserved stock; exactly one succeeds
+  ---
+  duration_ms: 102.622622
+  type: 'test'
+  ...
+# Subtest: ordinary waste and direct negative stock movement cannot consume reserved stock
+ok 7 - ordinary waste and direct negative stock movement cannot consume reserved stock
+  ---
+  duration_ms: 18.228886
+  type: 'test'
+  ...
+# Subtest: local allocation includes open orders and modifiers, cancellation releases reservation, quota persists after restart
+ok 8 - local allocation includes open orders and modifiers, cancellation releases reservation, quota persists after restart
+  ---
+  duration_ms: 20.401513
+  type: 'test'
+  ...
+# Subtest: sync consumes allocation and stock atomically; replay not double charged; release remainder at verified seal
+ok 9 - sync consumes allocation and stock atomically; replay not double charged; release remainder at verified seal
+  ---
+  duration_ms: 24.397077
+  type: 'test'
+  ...
+# Subtest: bypassed local enforcement cannot exceed grant; no partial inventory or revenue
+ok 10 - bypassed local enforcement cannot exceed grant; no partial inventory or revenue
+  ---
+  duration_ms: 66.630786
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1356.868278

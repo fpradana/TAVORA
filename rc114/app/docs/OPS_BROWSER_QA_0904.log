@@ -1,0 +1,15 @@
+PASS 3 device identities with actual backend
+PASS required and capacity inline errors
+PASS waiter multi-item modifier, actual submit and acknowledgement
+PASS cashier acceptance, deep link, unserved payment disabled
+PASS kitchen start, ready and waiter served on actual backend
+Checkout field visible
+Underpayment inline validation passed
+Lost response observed
+PASS lost response after actual commit, reload, exact replay, receipt, table release
+PASS actor/device-scoped receipt history on actual backend
+PASS member validation, quote invalidation, discounted payment and loyalty on actual backend
+PASS real HTTP shift opening, inline variance reason, independent review and history
+PASS wrong-role direct route denied
+PASS 390px no horizontal overflow and no uncaught errors
+PASS 11 injected DOM + HTTP bridge scenarios

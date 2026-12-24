@@ -1,0 +1,546 @@
+TAP version 13
+# (node:4598) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: admin lists scoped and sanitized, audit readable only by entitled back office; deep links
+ok 1 - admin lists scoped and sanitized, audit readable only by entitled back office; deep links
+  ---
+  duration_ms: 921.684748
+  type: 'test'
+  ...
+# Subtest: user creation validates fields, idempotent replay, duplicate username and no raw password in command
+ok 2 - user creation validates fields, idempotent replay, duplicate username and no raw password in command
+  ---
+  duration_ms: 104.430198
+  type: 'test'
+  ...
+# Subtest: device secret one-time, exact replay without secret, duplicate active name and no plaintext storage
+ok 3 - device secret one-time, exact replay without secret, duplicate active name and no plaintext storage
+  ---
+  duration_ms: 61.963888
+  type: 'test'
+  ...
+# Subtest: manager cannot grant manager role or edit peer or self; owner changes role and revokes previous session
+ok 4 - manager cannot grant manager role or edit peer or self; owner changes role and revokes previous session
+  ---
+  duration_ms: 123.691627
+  type: 'test'
+  ...
+# Subtest: device revoke is version checked, concurrent single winner and previous device session invalidated
+ok 5 - device revoke is version checked, concurrent single winner and previous device session invalidated
+  ---
+  duration_ms: 18.953986
+  type: 'test'
+  ...
+# Subtest: active cashier shift prevents role change and device revocation atomically
+ok 6 - active cashier shift prevents role change and device revocation atomically
+  ---
+  duration_ms: 13.801658
+  type: 'test'
+  ...
+# Subtest: audit failure rolls back enrollment and command; audit rows and command history retained
+ok 7 - audit failure rolls back enrollment and command; audit rows and command history retained
+  ---
+  duration_ms: 16.394042
+  type: 'test'
+  ...
+# Subtest: cross outlet owner scope and revoked device secret cannot authenticate
+ok 8 - cross outlet owner scope and revoked device secret cannot authenticate
+  ---
+  duration_ms: 109.603345
+  type: 'test'
+  ...
+# Subtest: claimed print job blocks device revoke and role change until resolved
+ok 9 - claimed print job blocks device revoke and role change until resolved
+  ---
+  duration_ms: 26.377831
+  type: 'test'
+  ...
+# Subtest: supervisor void is separately authorized, atomic and replayable; cashier denied
+ok 10 - supervisor void is separately authorized, atomic and replayable; cashier denied
+  ---
+  duration_ms: 113.968683
+  type: 'test'
+  ...
+# Subtest: closed shift with unremitted cash prevents revocation until exact handover; served order cannot be voided
+ok 11 - closed shift with unremitted cash prevents revocation until exact handover; served order cannot be voided
+  ---
+  duration_ms: 43.636932
+  type: 'test'
+  ...
+# Subtest: normal app configuration does not enable acceptance plugin
+ok 12 - normal app configuration does not enable acceptance plugin
+  ---
+  duration_ms: 1.930232
+  type: 'test'
+  ...
+# Subtest: acceptance build requires fixed local profile and distinct package
+ok 13 - acceptance build requires fixed local profile and distinct package
+  ---
+  duration_ms: 0.779549
+  type: 'test'
+  ...
+# Subtest: missing lock fails closed
+ok 14 - missing lock fails closed
+  ---
+  duration_ms: 2.45789
+  type: 'test'
+  ...
+# Subtest: workspace lock with integrity and registry references gets stable hash
+ok 15 - workspace lock with integrity and registry references gets stable hash
+  ---
+  duration_ms: 3.357592
+  type: 'test'
+  ...
+# Subtest: changed workspace manifest cannot reuse lock
+ok 16 - changed workspace manifest cannot reuse lock
+  ---
+  duration_ms: 1.967268
+  type: 'test'
+  ...
+# Subtest: external package registry and absent integrity denied
+ok 17 - external package registry and absent integrity denied
+  ---
+  duration_ms: 1.670738
+  type: 'test'
+  ...
+# Subtest: unapproved external workspace link denied
+ok 18 - unapproved external workspace link denied
+  ---
+  duration_ms: 1.607072
+  type: 'test'
+  ...
+# Subtest: only correct non-debuggable package with embedded bundle passes metadata gate
+ok 19 - only correct non-debuggable package with embedded bundle passes metadata gate
+  ---
+  duration_ms: 0.817327
+  type: 'test'
+  ...
+# Subtest: SDK inspection requires platform 37 and both artifact verification tools
+ok 20 - SDK inspection requires platform 37 and both artifact verification tools
+  ---
+  duration_ms: 2.026216
+  type: 'test'
+  ...
+# Subtest: explicit lock import verifies hash, matches workspace and refuses overwrite
+ok 21 - explicit lock import verifies hash, matches workspace and refuses overwrite
+  ---
+  duration_ms: 12.637025
+  type: 'test'
+  ...
+# Subtest: valid hash does not allow a lock from a different workspace manifest
+ok 22 - valid hash does not allow a lock from a different workspace manifest
+  ---
+  duration_ms: 2.962604
+  type: 'test'
+  ...
+# Subtest: installed APK path rejects split packages, shell metacharacters and traversal
+ok 23 - installed APK path rejects split packages, shell metacharacters and traversal
+  ---
+  duration_ms: 0.423741
+  type: 'test'
+  ...
+# Subtest: installed APK hash must exactly match verified artifact
+ok 24 - installed APK hash must exactly match verified artifact
+  ---
+  duration_ms: 0.329949
+  type: 'test'
+  ...
+# Subtest: shared acceptance package is isolated from offline package and uses shared profile
+ok 25 - shared acceptance package is isolated from offline package and uses shared profile
+  ---
+  duration_ms: 0.314245
+  type: 'test'
+  ...
+# Subtest: offline acceptance refuses shared environment and unknown profiles fail closed
+ok 26 - offline acceptance refuses shared environment and unknown profiles fail closed
+  ---
+  duration_ms: 0.278101
+  type: 'test'
+  ...
+# Subtest: shared APK gate rejects offline and dev binaries, debug, wrong version, missing bundle
+ok 27 - shared APK gate rejects offline and dev binaries, debug, wrong version, missing bundle
+  ---
+  duration_ms: 0.324841
+  type: 'test'
+  ...
+# (node:4600) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:4600) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (node:4600) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/tavora24/tavora_dev_09023/apps/mobile/src/unified-commerce.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/tavora24/tavora_dev_09023/apps/mobile/package.json.
+# Subtest: selection uses real catalog price; separate modifiers and merged quantities
+ok 28 - selection uses real catalog price; separate modifiers and merged quantities
+  ---
+  duration_ms: 892.895288
+  type: 'test'
+  ...
+# Subtest: required variant and modifier rules; invalid or duplicate options rejected
+ok 29 - required variant and modifier rules; invalid or duplicate options rejected
+  ---
+  duration_ms: 1.000063
+  type: 'test'
+  ...
+# Subtest: cart capacity and stale/unavailable catalog rejected
+ok 30 - cart capacity and stale/unavailable catalog rejected
+  ---
+  duration_ms: 0.501539
+  type: 'test'
+  ...
+# Subtest: voucher quote validates identities and arithmetic; member must match
+ok 31 - voucher quote validates identities and arithmetic; member must match
+  ---
+  duration_ms: 1.432047
+  type: 'test'
+  ...
+# Subtest: payment requires current quote: codes, order, version, epoch and refresh generation
+ok 32 - payment requires current quote: codes, order, version, epoch and refresh generation
+  ---
+  duration_ms: 0.686079
+  type: 'test'
+  ...
+# Subtest: actual HTTP modifier order and served kitchen ticket
+ok 33 - actual HTTP modifier order and served kitchen ticket
+  ---
+  duration_ms: 62.092873
+  type: 'test'
+  ...
+# Subtest: actual member and voucher read-only quote via native query helper
+ok 34 - actual member and voucher read-only quote via native query helper
+  ---
+  duration_ms: 13.999838
+  type: 'test'
+  ...
+# Subtest: actual discounted settlement response loss retains exact command, replay once with points
+ok 35 - actual discounted settlement response loss retains exact command, replay once with points
+  ---
+  duration_ms: 20.58866
+  type: 'test'
+  ...
+# (node:4631) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:4631) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/tavora24/tavora_dev_09023/apps/mobile/src/unified-receipt.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/tavora24/tavora_dev_09023/apps/mobile/package.json.
+# (node:4631) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# Subtest: receipt validates snapshot arithmetic and COPY output with historical modifier
+ok 36 - receipt validates snapshot arithmetic and COPY output with historical modifier
+  ---
+  duration_ms: 1108.934107
+  type: 'test'
+  ...
+# Subtest: wrong identity, malformed line, totals, voucher, cash and control characters rejected
+ok 37 - wrong identity, malformed line, totals, voucher, cash and control characters rejected
+  ---
+  duration_ms: 0.699609
+  type: 'test'
+  ...
+# Subtest: void reason and version validated
+ok 38 - void reason and version validated
+  ---
+  duration_ms: 1.080205
+  type: 'test'
+  ...
+# Subtest: actual discounted paid receipt detail matches immutable settlement; copy is read-only
+ok 39 - actual discounted paid receipt detail matches immutable settlement; copy is read-only
+  ---
+  duration_ms: 42.988079
+  type: 'test'
+  ...
+# Subtest: detail access is cash actor/device scoped, no mutation, missing ID and supervisor denied
+ok 40 - detail access is cash actor/device scoped, no mutation, missing ID and supervisor denied
+  ---
+  duration_ms: 66.835441
+  type: 'test'
+  ...
+# Subtest: cashier cannot make or send void, supervisor cannot settle, paid order cannot be voided
+ok 41 - cashier cannot make or send void, supervisor cannot settle, paid order cannot be voided
+  ---
+  duration_ms: 3.483412
+  type: 'test'
+  ...
+# Subtest: supervisor void commits once after response loss, forged response stays pending, exact replay clears
+ok 42 - supervisor void commits once after response loss, forged response stays pending, exact replay clears
+  ---
+  duration_ms: 25.198005
+  type: 'test'
+  ...
+# Subtest: stale void command stays pending until distinct manager fence; late command blocked
+ok 43 - stale void command stays pending until distinct manager fence; late command blocked
+  ---
+  duration_ms: 29.260163
+  type: 'test'
+  ...
+# (node:4642) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:4642) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (node:4642) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/tavora24/tavora_dev_09023/apps/mobile/src/unified-core.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/tavora24/tavora_dev_09023/apps/mobile/package.json.
+# Subtest: native handshake validates actual unified runtime and rejects wrong service and remote origin
+ok 44 - native handshake validates actual unified runtime and rejects wrong service and remote origin
+  ---
+  duration_ms: 875.658842
+  type: 'test'
+  ...
+# Subtest: command allowlist and exact scoped identity; never reserves foreign or wrong role
+ok 45 - command allowlist and exact scoped identity; never reserves foreign or wrong role
+  ---
+  duration_ms: 0.902596
+  type: 'test'
+  ...
+# Subtest: native shift opening through durable transport
+ok 46 - native shift opening through durable transport
+  ---
+  duration_ms: 15.147114
+  type: 'test'
+  ...
+# Subtest: waiter creates request, cashier accepts using shared authority not local engine
+ok 47 - waiter creates request, cashier accepts using shared authority not local engine
+  ---
+  duration_ms: 13.272016
+  type: 'test'
+  ...
+# Subtest: kitchen and waiter serve through durable command protocol
+ok 48 - kitchen and waiter serve through durable command protocol
+  ---
+  duration_ms: 19.349123
+  type: 'test'
+  ...
+# Subtest: journal reservation failure prevents all network writes
+ok 49 - journal reservation failure prevents all network writes
+  ---
+  duration_ms: 0.276859
+  type: 'test'
+  ...
+# Subtest: response lost after actual commit, persisted SQLite record survives reopen and blocks new command
+ok 50 - response lost after actual commit, persisted SQLite record survives reopen and blocks new command
+  ---
+  duration_ms: 17.209225
+  type: 'test'
+  ...
+# Subtest: close shift matches backend sales, journal clear only after successful response
+ok 51 - close shift matches backend sales, journal clear only after successful response
+  ---
+  duration_ms: 7.161177
+  type: 'test'
+  ...
+# Subtest: session change before transmission retains pending without request; scope isolation across devices
+ok 52 - session change before transmission retains pending without request; scope isolation across devices
+  ---
+  duration_ms: 1.377785
+  type: 'test'
+  ...
+# Subtest: authenticated business rejection retains pending for manual reconciliation, not silent replacement
+ok 53 - authenticated business rejection retains pending for manual reconciliation, not silent replacement
+  ---
+  duration_ms: 3.070376
+  type: 'test'
+  ...
+# Subtest: malformed 200 response cannot clear original pending command
+ok 54 - malformed 200 response cannot clear original pending command
+  ---
+  duration_ms: 0.646559
+  type: 'test'
+  ...
+# Subtest: unknown and review do not release native pending command; manager fence does
+ok 55 - unknown and review do not release native pending command; manager fence does
+  ---
+  duration_ms: 28.775049
+  type: 'test'
+  ...
+# Subtest: late valid waiter delivery with fenced ID cannot create an order; fence immutable
+ok 56 - late valid waiter delivery with fenced ID cannot create an order; fence immutable
+  ---
+  duration_ms: 7.827266
+  type: 'test'
+  ...
+# Subtest: already committed command cannot be fenced; committed status requires exact original replay
+ok 57 - already committed command cannot be fenced; committed status requires exact original replay
+  ---
+  duration_ms: 13.579722
+  type: 'test'
+  ...
+# Subtest: fences guard shared, kitchen and shift namespaces, including other actions sharing an ID
+ok 58 - fences guard shared, kitchen and shift namespaces, including other actions sharing an ID
+  ---
+  duration_ms: 30.76457
+  type: 'test'
+  ...
+# Subtest: wrong identity, wrong path, cross-tenant and forged status cannot release command
+ok 59 - wrong identity, wrong path, cross-tenant and forged status cannot release command
+  ---
+  duration_ms: 12.123648
+  type: 'test'
+  ...
+# Subtest: manager approval versus delayed valid waiter write serializes: only commit or fence wins
+ok 60 - manager approval versus delayed valid waiter write serializes: only commit or fence wins
+  ---
+  duration_ms: 10.496215
+  type: 'test'
+  ...
+# Subtest: actual cash settlement and manager fence race: at most one ledger posting, no late write
+ok 61 - actual cash settlement and manager fence race: at most one ledger posting, no late write
+  ---
+  duration_ms: 52.075561
+  type: 'test'
+  ...
+# (node:4653) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:4653) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (node:4653) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/tavora24/tavora_dev_09023/apps/mobile/src/waiter-draft.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/tavora24/tavora_dev_09023/apps/mobile/package.json.
+# Subtest: empty, saved table, guests, menu configuration, update and clear survive reopen
+ok 62 - empty, saved table, guests, menu configuration, update and clear survive reopen
+  ---
+  duration_ms: 15.869377
+  type: 'test'
+  ...
+# Subtest: scope separation for each identity dimension
+ok 63 - scope separation for each identity dimension
+  ---
+  duration_ms: 8.396457
+  type: 'test'
+  ...
+# Subtest: reject stale revision and stale insert; unchanged durable draft
+ok 64 - reject stale revision and stale insert; unchanged durable draft
+  ---
+  duration_ms: 7.740205
+  type: 'test'
+  ...
+# Subtest: invalid values fail closed, canonical option order and no duplicate lines
+ok 65 - invalid values fail closed, canonical option order and no duplicate lines
+  ---
+  duration_ms: 0.444703
+  type: 'test'
+  ...
+# Subtest: atomic draft handoff persists command and removes draft across restart
+ok 66 - atomic draft handoff persists command and removes draft across restart
+  ---
+  duration_ms: 9.36989
+  type: 'test'
+  ...
+# Subtest: stale revision and mismatched payload never consume draft or reserve command
+ok 67 - stale revision and mismatched payload never consume draft or reserve command
+  ---
+  duration_ms: 6.930083
+  type: 'test'
+  ...
+# Subtest: SQLite failure after INSERT rolls back command and preserves draft
+ok 68 - SQLite failure after INSERT rolls back command and preserves draft
+  ---
+  duration_ms: 7.820957
+  type: 'test'
+  ...
+# Subtest: legacy pending replay is allowed; new waiter send without saved draft rejected
+ok 69 - legacy pending replay is allowed; new waiter send without saved draft rejected
+  ---
+  duration_ms: 6.341898
+  type: 'test'
+  ...
+# Subtest: kitchen command never consumes waiter draft, blocks edits until acknowledged
+ok 70 - kitchen command never consumes waiter draft, blocks edits until acknowledged
+  ---
+  duration_ms: 7.728116
+  type: 'test'
+  ...
+# Subtest: completed handoff cannot be repeated with same stale draft revision
+ok 71 - completed handoff cannot be repeated with same stale draft revision
+  ---
+  duration_ms: 7.247317
+  type: 'test'
+  ...
+# Subtest: no network write on local rollback, then actual lost HTTP response and reopen replay creates exactly one request
+ok 72 - no network write on local rollback, then actual lost HTTP response and reopen replay creates exactly one request
+  ---
+  duration_ms: 806.425148
+  type: 'test'
+  ...
+# (node:4659) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:4659) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (node:4659) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/tavora24/tavora_dev_09023/apps/mobile/src/workspace-poll.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/tavora24/tavora_dev_09023/apps/mobile/package.json.
+# Subtest: poll starts immediately, updates snapshot and schedules exactly one subsequent read
+ok 73 - poll starts immediately, updates snapshot and schedules exactly one subsequent read
+  ---
+  duration_ms: 1.463845
+  type: 'test'
+  ...
+# Subtest: manual refresh replaces timer, in-flight requests cannot overlap
+ok 74 - manual refresh replaces timer, in-flight requests cannot overlap
+  ---
+  duration_ms: 0.383751
+  type: 'test'
+  ...
+# Subtest: late read discarded on blur and restart waits for old request to settle
+ok 75 - late read discarded on blur and restart waits for old request to settle
+  ---
+  duration_ms: 0.357922
+  type: 'test'
+  ...
+# Subtest: backgrounded in-flight error does not update hidden screen or schedule work
+ok 76 - backgrounded in-flight error does not update hidden screen or schedule work
+  ---
+  duration_ms: 0.529872
+  type: 'test'
+  ...
+# Subtest: network outage retains last snapshot but locks actions, backs off, and recovers
+ok 77 - network outage retains last snapshot but locks actions, backs off, and recovers
+  ---
+  duration_ms: 2.136484
+  type: 'test'
+  ...
+# Subtest: authorization failure clears cached snapshot and stops polling until explicit refresh
+ok 78 - authorization failure clears cached snapshot and stops polling until explicit refresh
+  ---
+  duration_ms: 0.374196
+  type: 'test'
+  ...
+# Subtest: journal read failure fails closed even before network read
+ok 79 - journal read failure fails closed even before network read
+  ---
+  duration_ms: 0.201665
+  type: 'test'
+  ...
+# Subtest: mutations reject stale revision, serialize double taps and refresh automatically
+ok 80 - mutations reject stale revision, serialize double taps and refresh automatically
+  ---
+  duration_ms: 0.428539
+  type: 'test'
+  ...
+# Subtest: ambiguous mutation remains pending; auto-refresh never resends mutation
+ok 81 - ambiguous mutation remains pending; auto-refresh never resends mutation
+  ---
+  duration_ms: 1.214448
+  type: 'test'
+  ...
+# Subtest: mutation finishing after background and refocus refreshes once, no old notice
+ok 82 - mutation finishing after background and refocus refreshes once, no old notice
+  ---
+  duration_ms: 0.628781
+  type: 'test'
+  ...
+# Subtest: manual-only payment workspace has no periodic timer and refreshes after mutation
+ok 83 - manual-only payment workspace has no periodic timer and refreshes after mutation
+  ---
+  duration_ms: 0.276108
+  type: 'test'
+  ...
+# Subtest: actual HTTP/SQLite shared workflow: polling sees waiter request, new kitchen ticket, ready and served, without duplicate writes
+ok 84 - actual HTTP/SQLite shared workflow: polling sees waiter request, new kitchen ticket, ready and served, without duplicate writes
+  ---
+  duration_ms: 886.935469
+  type: 'test'
+  ...
+1..84
+# tests 84
+# suites 0
+# pass 84
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2851.35614

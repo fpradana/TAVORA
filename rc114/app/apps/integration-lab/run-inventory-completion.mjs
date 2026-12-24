@@ -1,0 +1,4 @@
+import {fileURLToPath} from 'node:url';
+import {prepareLab,createLabServer} from './server.mjs';
+const dir=fileURLToPath(new URL('../../demo-data/inventory-completion-lab/',import.meta.url));
+let lab,server;try{lab=await prepareLab(dir,{kitchenDemo:true,inventoryDemo:true,inventoryCompletion:true});server=createLabServer(lab,{sharedMode:true});await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(4305,'127.0.0.1',resolve);});console.log('TAVORA inventory completion synthetic lab: http://127.0.0.1:4305');console.log('Credentials stored locally in demo-data/inventory-completion-lab/LOCAL_CREDENTIALS.json; never share.');for(const signal of ['SIGINT','SIGTERM'])process.once(signal,()=>server.close(()=>{lab.db.close();process.exit(0);}));}catch(e){console.error('Inventory lab startup failed:',e.code??e.name);server?.close();lab?.db.close();process.exitCode=1;}

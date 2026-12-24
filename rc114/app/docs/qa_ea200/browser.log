@@ -1,0 +1,7 @@
+PASS pagination preserves full filtered CSV; total 200
+PASS empty page clamp and reset
+PASS stock sort persists across filters and resets explicitly
+PASS catalog token search and persistent view mode
+PASS own approval hidden from review actions, filter and empty state
+PASS independent review route and mobile
+PASS treasury fetch failure stays visible

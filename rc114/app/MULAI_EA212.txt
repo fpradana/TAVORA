@@ -1,0 +1,7 @@
+TAVORA EA212 — Pilot safety / synthetic web pilot candidate
+1. Extract to NEW folder. Node 22.x >=22.13. VERIFY_TAVORA.cmd then CHECK_TAVORA.cmd.
+2. START_TAVORA.cmd uses manual login by default. Read credentials locally in OPS_DEMO_LOCAL.json; do not share. For explicit localhost demo only: START_TAVORA.cmd --quick-demo-login.
+3. Stop server; snapshot and verify before upgrade. Keep EA206 and pre-upgrade snapshot.
+4. See docs/EA206_PILOT_GUIDE.md. Copy docs/EA206_UAT_MATRIX.csv outside source and record independent results; all 44 initial cases NOT_RUN.
+5. Run node scripts/ea206-uat-review.mjs PATH_TO_COMPLETED_CSV for structural review, not acceptance. No APK or production approval.
+6. See docs/EA212_PERFORMANCE_AND_RECOVERY.md for changed pagination defaults and test limitations.

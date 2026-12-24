@@ -1,0 +1,39 @@
+"""Actual synthetic backend via HTTP bridge, injected browser assets; not direct-network QA."""
+from pathlib import Path
+import json, subprocess, tempfile, urllib.request, urllib.error, uuid, os
+from playwright.sync_api import sync_playwright
+ROOT=Path(__file__).resolve().parents[1]; OUT=ROOT/'docs/screenshots_ea19';OUT.mkdir(exist_ok=True)
+with tempfile.TemporaryDirectory(prefix='ea19-browser-') as d:
+ code="import {startBeta} from './scripts/beta-local.mjs';const rt=await startBeta(process.argv[1],{port:0,premiumDemo:true,liveDemo:true});console.log(rt.base);process.once('SIGTERM',async()=>{await rt.close();process.exit(0)});"
+ server=subprocess.Popen(['node','--input-type=module','-e',code,d],cwd=ROOT,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True)
+ try:
+  base=server.stdout.readline().strip();assert base.startswith('http://127.0.0.1:'),'QA server startup failed'
+  c=json.loads((Path(d)/'OPS_DEMO_LOCAL.json').read_text()); calls=[]
+  def bridge(path,method,headers,data):
+   headers={k:v for k,v in headers.items() if k.lower() in ('authorization','content-type')}
+   try:r=urllib.request.urlopen(urllib.request.Request(base+path,method=method,headers=headers,data=data.encode() if data is not None else None),timeout=12)
+   except urllib.error.HTTPError as e:r=e
+   status=r.status;body=r.read().decode();r.close();calls.append((path,status));return {'status':status,'body':body}
+  with sync_playwright() as pw:
+   browser=pw.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH','/usr/bin/chromium'),headless=True,args=['--no-sandbox','--disable-dev-shm-usage']);p=browser.new_page(viewport={'width':1440,'height':960});p.set_default_timeout(7000);errors=[];p.on('pageerror',lambda e:errors.append(str(e)));p.expose_function('__http',bridge)
+   p.route('http://tavora.test/customer-assets/images/**',lambda route: route.fulfill(status=200,body=urllib.request.urlopen(base+route.request.url.split('tavora.test',1)[1],timeout=5).read(),content_type='image/webp' if route.request.url.endswith('.webp') else 'image/svg+xml'))
+   def login(role):
+    a=c['actors'][role];r=bridge('/api/v1/identity/'+c['tenantId']+'/login','POST',{'Content-Type':'application/json'},json.dumps({'outletId':c['outletId'],**a}));assert r['status']==200;return {'tenantId':c['tenantId'],'outletId':c['outletId'],'token':json.loads(r['body'])['token'],**({'deviceId':a['deviceId']} if 'deviceId' in a else {})}
+   owner=login('owner');cash=login('CASH');kit=login('KIT');wait=login('WAIT');p.evaluate("window.__store={};window.__durable={}")
+   def load(path,session):
+    area='owner' if path.startswith('/owner') else 'ops';A=ROOT/f'apps/{area}-lab';css=(A/'style.css').read_text();css=((ROOT/'apps/owner-lab/style.css').read_text()+css) if area=='ops' else css
+    source=(A/'app.js').read_text().replace('location.pathname','window.__path').replace("location.assign('/"+area+"'+p)","window.__nav='/"+area+"'+p").replace('location.reload()','window.__nav=window.__path').replace('crypto.randomUUID()','window.__uuid()')
+    p.set_content('<base href="http://tavora.test/"><style>'+css+'</style><div id="app"></div>');p.evaluate('''([path,area,session])=>{window.__path=path;window.__nav=null;window.__uuid=()=>{const a=new Uint8Array(16);crypto.getRandomValues(a);a[6]=(a[6]&15)|64;a[8]=(a[8]&63)|128;const h=[...a].map(x=>x.toString(16).padStart(2,'0')).join('');return h.slice(0,8)+'-'+h.slice(8,12)+'-'+h.slice(12,16)+'-'+h.slice(16,20)+'-'+h.slice(20)};window.__store[area==='owner'?'tavora.owner.lab.v1':'tavora.ops.session.v1']=JSON.stringify(session);Object.defineProperty(window,'sessionStorage',{configurable:true,value:{getItem:k=>window.__store[k]??null,setItem:(k,v)=>window.__store[k]=v,removeItem:k=>delete window.__store[k]}});Object.defineProperty(window,'localStorage',{configurable:true,value:{getItem:k=>window.__durable[k]??null,setItem:(k,v)=>window.__durable[k]=v,removeItem:k=>delete window.__durable[k]}});Object.defineProperty(navigator,'locks',{configurable:true,value:{request:async(k,fn)=>fn()}});window.fetch=async(url,o={})=>{const r=await window.__http(url,o.method??'GET',o.headers??{},o.body??null);return {ok:r.status>=200&&r.status<300,status:r.status,json:async()=>JSON.parse(r.body)}};document.onclick=e=>{const a=e.target.closest('a[href^="/owner"],a[href^="/ops"]');if(a){e.preventDefault();window.__nav=a.getAttribute('href')}}}''',[path,area,session]);p.add_script_tag(content='(()=>{'+source+'})()')
+   def nav(session):p.wait_for_function('window.__nav!==null');load(p.evaluate('window.__nav'),session)
+   load('/owner',owner);p.locator('.ea19-day').first.wait_for();p.get_by_label('Periode pembayaran').select_option('14');p.wait_for_function("document.querySelectorAll('.ea19-day').length===14");p.locator('.ea19-day').first.click();assert p.locator('.ea19-day[aria-pressed=true]').count()==1;assert p.locator('.ea19-day').first.get_attribute('aria-pressed')=='true';assert p.locator('.ea19-day-focus strong').count()==3;p.screenshot(path=str(OUT/'dashboard.png'),full_page=True);print('PASS daily chart focus and period',flush=True)
+   load('/owner/purchases',owner);p.locator('.ea18-purchase-overview').wait_for();orders=json.loads(bridge('/api/v1/inventory/'+c['tenantId']+'/purchases','GET',{'Authorization':'Bearer '+owner['token']},None)['body'])['orders'];o=next(x for x in orders if x['status']=='RECEIVED');load('/owner/purchases/'+o['id'],owner);p.locator('.ea19-po-line').first.wait_for();assert p.locator('.ea19-po-line').count()==len(o['lines']);assert p.locator('.ea19-po-line progress').evaluate_all('(els)=>els.every(e=>e.value===e.max)');p.screenshot(path=str(OUT/'purchase_detail.png'),full_page=True);print('PASS received PO progress',flush=True)
+   pending=next(x for x in orders if x['status']=='PENDING');load('/owner/purchases/'+pending['id'],owner);p.locator('.ea19-po-line').first.wait_for();assert p.locator('.ea19-po-line progress').evaluate_all('(els)=>els.every(e=>e.value===0)');p.set_viewport_size({'width':390,'height':844});assert p.evaluate('document.documentElement.scrollWidth<=innerWidth+1');p.screenshot(path=str(OUT/'purchase_mobile.png'),full_page=True);print('PASS pending PO and mobile',flush=True)
+   p.set_viewport_size({'width':1024,'height':768});load('/ops/cashier',cash);p.locator('.ea16-bill-row').first.wait_for();links=p.locator('.ea16-bill-row a');paths=links.evaluate_all("els=>els.map(e=>e.getAttribute('href'))");checkout_path=None
+   for path in paths:
+    load(path,cash);p.locator('.ea11-bill').wait_for()
+    try:p.locator('#f-received').wait_for(timeout=1500);checkout_path=path;break
+    except Exception:pass
+   assert checkout_path,'No payable live order';p.locator('.ea19-keypad-panel summary').click();p.get_by_label('Kosongkan nominal').click();p.get_by_label('Digit 1',exact=True).click();p.get_by_label('Digit 0',exact=True).click();assert p.locator('#f-received').input_value()=='10';assert 'Kurang' in p.locator('.ea11-tender-status').inner_text();p.get_by_label('Hapus digit terakhir').click();assert p.locator('#f-received').input_value()=='1';p.get_by_role('button',name='Uang pas').click();assert 'mencukupi' in p.locator('.ea11-tender-status').inner_text();p.evaluate('window.scrollTo(0,0)');p.screenshot(path=str(OUT/'checkout_tablet.png'),full_page=True);p.set_viewport_size({'width':390,'height':844});assert p.evaluate('document.documentElement.scrollWidth<=innerWidth+1');p.evaluate('window.scrollTo(0,0)');p.screenshot(path=str(OUT/'checkout_mobile.png'),full_page=True);assert not any(x[0].endswith('/settle') and x[1]==200 for x in calls);print('PASS keypad, tender status and responsive layout without settlement',flush=True)
+   assert not errors,errors;browser.close();print('SUMMARY 4 PASS 0 FAIL',flush=True)
+ finally:
+  server.terminate();server.wait(timeout=10)

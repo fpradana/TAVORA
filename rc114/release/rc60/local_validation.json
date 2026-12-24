@@ -1,0 +1,48 @@
+{
+  "release": "RC60",
+  "node": "v22.16.0",
+  "platform": "Linux",
+  "logs": {
+    "full-regression.tap": {
+      "tests": 1234,
+      "pass": 1234,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "sha256": "05a30aad7ff480530fbd12299990825a7d371d25b9930bb5655e194c2294e440"
+    },
+    "production-clock-first.tap": {
+      "tests": 7,
+      "pass": 6,
+      "fail": 1,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "sha256": "4680642d820aa81fcc39c61432bfe82e81501330b95475de836175bb6d2a8295"
+    },
+    "production-first.tap": {
+      "tests": 5,
+      "pass": 5,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "sha256": "ae8377fe2b2c07ea5ffce429abaf3f1fb121f557b60bc313e13c6af7d65dea2d"
+    },
+    "production.tap": {
+      "tests": 7,
+      "pass": 7,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "sha256": "0a4e6b098e9d9b93c9a6d0ce49d210dc2ecb0cc76141ad80eb8054fc1249c06c"
+    }
+  },
+  "browser": "BLOCKED",
+  "source_manifest_sha256": "30c5919cbe64ae63ce4e642c60b0e654277e9a248c3c8e910c893f5078c9cd02",
+  "independent_uat": "NOT_RUN",
+  "formal_acceptance": "NOT_RUN",
+  "commercial_gate": "HOLD"
+}

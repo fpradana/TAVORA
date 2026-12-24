@@ -1,0 +1,42 @@
+TAP version 13
+# (node:23497) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: verified v8 snapshot migrates to v9 preserving full historical rows and revoking sessions, source remains unchanged
+ok 1 - verified v8 snapshot migrates to v9 preserving full historical rows and revoking sessions, source remains unchanged
+  ---
+  duration_ms: 1123.233041
+  type: 'test'
+  ...
+# Subtest: checksum tampering and existing destination rejected before migration
+ok 2 - checksum tampering and existing destination rejected before migration
+  ---
+  duration_ms: 21.372051
+  type: 'test'
+  ...
+# Subtest: snapshot with unexpected v8 DDL rejected even when checksums are valid
+ok 3 - snapshot with unexpected v8 DDL rejected even when checksums are valid
+  ---
+  duration_ms: 42.736695
+  type: 'test'
+  ...
+# Subtest: v9 snapshot is valid for backup but not for v8 migration
+ok 4 - v9 snapshot is valid for backup but not for v8 migration
+  ---
+  duration_ms: 36.378647
+  type: 'test'
+  ...
+# Subtest: verified v9 copy upgrades to v10, preserves historical data and remains independent
+ok 5 - verified v9 copy upgrades to v10, preserves historical data and remains independent
+  ---
+  duration_ms: 105.45189
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1577.473099

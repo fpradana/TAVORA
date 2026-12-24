@@ -1,0 +1,6 @@
+TAVORA EA296 — synthetic closed web pilot candidate
+1. Extract fresh ordinary folder; VERIFY_TAVORA.cmd must show MATCH.
+2. Use Node 22.x >=22.13. CHECK_TAVORA.cmd then START_TAVORA.cmd. Staff localhost only. Do not use real data or expose to Internet.
+3. Open Pembelian and Utang supplier. Loaded invoice summary is not AP ledger; approvals remain unchanged.
+4. Follow docs/EA296_PILOT_WORKFLOW.md and copy docs/EA296_UAT_MATRIX.csv outside source for independent tester.
+5. EA300 planned freeze, EA306–312 conditional stabilization. No production or native APK claim.

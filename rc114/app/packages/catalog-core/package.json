@@ -1,0 +1,20 @@
+{
+  "name": "@tavora/catalog-core",
+  "version": "0.0.9",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    },
+    "./service": {
+      "types": "./service.d.ts",
+      "default": "./service.js"
+    },
+    "./cache": {
+      "types": "./cache.d.ts",
+      "default": "./cache.js"
+    }
+  }
+}

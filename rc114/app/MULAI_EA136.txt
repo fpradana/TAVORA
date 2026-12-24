@@ -1,0 +1,10 @@
+TAVORA EA136 — Kas & rekening bank (synthetic pilot)
+1. Extract ZIP to a new directory. Node.js 22.x >=22.13 required. Run VERIFY_TAVORA.cmd.
+2. START_TAVORA.cmd for full synthetic demo, or START_TAVORA.cmd --clean "C:\TavoraData\restaurant-bank-test" for a clean synthetic outlet.
+3. Before updating existing test data, stop the old process, create a verified cold backup, then use --existing-data. Do not downgrade a database containing BANK journals to EA130.
+4. Log in as owner, open Back Office > Keuangan > Kas & bank. Create a bank account with a nickname and ONLY the final four digits. Starting balance is zero.
+5. For a clean outlet, fund treasury through the existing approved setup path (or use the documented opening cutover before transactions). Create a distinct manager account.
+6. Record a synthetic cash-to-bank or bank-to-cash transfer with a unique external reference. The feature DOES NOT execute real bank transfers.
+7. A different owner/manager verifies evidence externally and approves or rejects. If source balances changed, reject and submit a new request. A pending request does not reserve cash.
+8. Compare book balance to statement balance at the same time in Rekonsiliasi; discrepancy observations never post an adjustment. Review Laporan keuangan and Jurnal.
+9. Read docs/EA136_BANK_TREASURY.md, docs/EA136_RELEASE_GATES.csv and docs/qa_ea136/RESULTS.md. No live money, bank API, actual bank opening balance, full statement matching, attachments or production readiness.

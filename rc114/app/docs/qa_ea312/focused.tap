@@ -1,0 +1,76 @@
+TAP version 13
+# (node:3213) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: preflight rejects malformed or mismatched credentials before starting demo profile
+ok 1 - preflight rejects malformed or mismatched credentials before starting demo profile
+  ---
+  duration_ms: 1439.743096
+  type: 'test'
+  ...
+# Subtest: preflight rejects malformed or mismatched credentials before starting clean profile
+ok 2 - preflight rejects malformed or mismatched credentials before starting clean profile
+  ---
+  duration_ms: 193.617942
+  type: 'test'
+  ...
+# Subtest: synthetic shift to receipt to independent handover survives cold backup and restored login
+ok 3 - synthetic shift to receipt to independent handover survives cold backup and restored login
+  ---
+  duration_ms: 1305.997905
+  type: 'test'
+  ...
+# (node:3214) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: EA312 demo: reject matching-but-wrong metadata and operator mismatch without database writes
+ok 4 - EA312 demo: reject matching-but-wrong metadata and operator mismatch without database writes
+  ---
+  duration_ms: 1391.827387
+  type: 'test'
+  ...
+# Subtest: EA312 clean: reject matching-but-wrong metadata and operator mismatch without database writes
+ok 5 - EA312 clean: reject matching-but-wrong metadata and operator mismatch without database writes
+  ---
+  duration_ms: 220.326706
+  type: 'test'
+  ...
+# (node:3217) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: EA36 accepts explicit launch options only; LAN cannot be accidentally public
+ok 6 - EA36 accepts explicit launch options only; LAN cannot be accidentally public
+  ---
+  duration_ms: 2.089702
+  type: 'test'
+  ...
+# Subtest: EA36 reports private adapter IPs and blocks unassigned LAN address before provisioning
+ok 7 - EA36 reports private adapter IPs and blocks unassigned LAN address before provisioning
+  ---
+  duration_ms: 10.750171
+  type: 'test'
+  ...
+# Subtest: EA36 explicit existing directory never provisions missing data; checks remain read-only
+ok 8 - EA36 explicit existing directory never provisions missing data; checks remain read-only
+  ---
+  duration_ms: 188.821433
+  type: 'test'
+  ...
+# Subtest: EA36 blocks occupied staff port and preserves foreign data
+ok 9 - EA36 blocks occupied staff port and preserves foreign data
+  ---
+  duration_ms: 5.854313
+  type: 'test'
+  ...
+# Subtest: EA36 actual launcher rejects non-synthetic marker and retains database and lock state
+ok 10 - EA36 actual launcher rejects non-synthetic marker and retains database and lock state
+  ---
+  duration_ms: 1500.377174
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3111.826053

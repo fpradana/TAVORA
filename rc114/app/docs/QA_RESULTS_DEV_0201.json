@@ -1,0 +1,39 @@
+{
+  "version": "0.20.1",
+  "executed": 461,
+  "passed": 461,
+  "failed": 0,
+  "skipped": 0,
+  "suites": {
+    "regression": 433,
+    "shared_authority_http": 28
+  },
+  "stress_legacy_cash_only": {
+    "newSales": 10000,
+    "retries": 0,
+    "localSales": 10002,
+    "cloudSales": 10002,
+    "localCash": 1409381820,
+    "cloudCash": 1409381820,
+    "pending": 0
+  },
+  "static": {
+    "domain_strict": "PASS",
+    "ts_tsx_syntax_relative_imports": 45
+  },
+  "prd_acceptance": {
+    "total": 186,
+    "executed": 0,
+    "passed": 0
+  },
+  "blocked": [
+    "npm registry EAI_AGAIN",
+    "ADB/Android SDK unavailable",
+    "full framework install/build",
+    "native/Windows runtime",
+    "PostgreSQL RLS",
+    "physical LAN/TLS and cross-host authority handoff",
+    "shared financial settlement",
+    "186 PRD acceptance cases NOT_RUN"
+  ]
+}

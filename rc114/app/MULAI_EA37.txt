@@ -1,0 +1,33 @@
+TAVORA BETA 0.1 WEB — EA37 | PERSISTENT CUSTOMER SESSION & ORDER RECOVERY
+Data sintetis saja. Bukan production, pembayaran riil, atau internet.
+
+1. Hentikan versi lama dengan Ctrl+C dan backup direktori data lama.
+2. Ekstrak ZIP ke direktori baru. Ikuti MULAI_EA36.txt (Node 22.x >=22.13).
+3. Jalankan START_TAVORA.cmd; untuk LAN privat terkontrol gunakan:
+   .\START_TAVORA.cmd --lan 192.168.1.10
+   Ganti IP contoh dengan IP komputer. Untuk mempertahankan database lama,
+   gunakan --existing-data sebagaimana dijelaskan dalam panduan EA36.
+4. Buka URL pelanggan di HP, masukkan kode akses terminal. Pasangan baru
+   berlaku 8 jam sejak join, bukan 8 jam tambahan tiap restart.
+5. Pesan menu sintetis. Hentikan dan mulai lagi server pada IP/port yang sama,
+   menggunakan direktori database yang sama. Refresh tab pelanggan.
+   Status pesanan harus tetap dapat diperiksa tanpa kode akses baru.
+6. Jika tab ditutup tetapi cookie masih tersedia, buka kembali /customer,
+   pilih Lihat pesanan sebelumnya, lalu pilih referensi yang tepat.
+   Keranjang harus kosong untuk memulihkan pesanan. Jangan membuat
+   pesanan baru jika status transaksi sebelumnya belum diketahui.
+7. Dari perangkat/browser terpisah, pair dengan kode baru. Daftar pesanan
+   harus kosong; referensi dari sesi pelanggan lain tidak bisa diakses.
+8. Snapshot restore membatalkan sesi LAN pada database hasil restore.
+   Pesanan finansial/operasional tidak dihapus oleh pembatalan akses.
+
+Batasan: Sesi EA35/EA36 yang lama tidak dapat dimigrasikan (dulu in-memory).
+Cookie hilang/expired, database berubah/restore, atau IP berubah dapat
+memerlukan staf untuk rekonsiliasi. Kode join tetap berubah setiap restart.
+Draft yang belum berhasil submit hanya dapat dikirim ulang dengan ID lama
+jika tab/browser masih menyimpan payload. Tidak ada pemulihan lintas device,
+logout/revoke per sesi, atau penghapusan otomatis pada jam tertentu;
+sesi kedaluwarsa dibersihkan saat pairing baru. Gunakan perangkat pribadi
+atau hapus cookie setelah selesai pada perangkat bersama. HTTP tanpa TLS:
+hanya jaringan privat tepercaya. Jangan gunakan uang/data asli.
+Lihat docs/EA37_LAN_RECOVERY.md untuk desain dan batasan QA.

@@ -1,0 +1,27 @@
+TAVORA Beta 0.1 WEB — EA35 CUSTOMER LAN PILOT
+Data sintetis saja. Bukan production. Tidak ada pembayaran online.
+
+Mode lama: ikuti MULAI_EA34.txt, seluruh listener localhost.
+Mode LAN (opsional):
+1. Hentikan server EA34, backup data bila perlu. Ekstrak folder baru.
+2. Pada komputer Windows, jalankan ipconfig dan cari IPv4 adapter Wi-Fi
+   atau Ethernet pada jaringan privat yang dikendalikan. Jangan gunakan VPN,
+   jaringan tamu, Wi-Fi publik, port forwarding, atau IP publik.
+3. Dari PowerShell: .\CHECK_BETA_ENV.cmd
+4. Contoh (ganti IP dengan IPv4 komputer sendiri):
+   .\RUN_CUSTOMER_LAN_DEMO.cmd 192.168.1.10
+5. Buka staff hanya dari PC: http://127.0.0.1:4310/beta
+6. HP yang berada di Wi-Fi privat yang sama: buka URL customer pada terminal,
+   masukkan kode akses yang ditampilkan. Jangan kirim kode ke publik.
+7. Jika Windows Firewall memblokir, jangan matikan firewall. Izinkan TCP 4311
+   pada profil Private dan subnet lokal saja (hapus aturan setelah pengujian).
+8. Pesan menu dari HP, terima di kasir, proses dapur, bayar tunai sintetis.
+   Pastikan status berubah. Coba /owner, /ops, /beta dan /api/v1/health pada
+   port 4311: harus 404. Port staff tidak boleh dapat diakses dari HP.
+9. Ctrl+C menghentikan kedua listener. Jangan membuka server ke internet.
+
+HTTP bukan HTTPS: kode, cookie dan pesanan dapat terlihat pada jaringan yang
+berbahaya. Kode baru setiap restart; sesi 8 jam dan tidak persisten. Setelah
+restart/expired, pesanan lama tetap ada di database tetapi status pelanggan
+perlu dibantu staf; jangan buat pesanan ulang tanpa konfirmasi staf.
+Perangkat HP fisik dan Windows Firewall belum diuji. Lihat docs/EA35_CUSTOMER_LAN.md.

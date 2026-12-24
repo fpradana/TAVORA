@@ -1,0 +1,18 @@
+# DEV 0.90.10 — Offline lane lifecycle (PARTIAL)
+
+Synthetic Node SQLite + HTTP lab. This is not an Expo SQLite/native implementation, a real cash acceptance system, or a migration. Use a fresh unified profile v6. Preserve prior databases and backups; v5 is refused.
+
+## Changes
+- `GET /api/v1/offline/:tenant/lane`: authenticated dedicated CASH identity receives its immutable grant, catalogue version, stream ID, count/amount limits and ACTIVE/SEALED/RETIRED state. No secret in the response.
+- `packages/sync-core/lane.js`: `installOfflineLane(engine, grant)` on a fresh basic Node LOCAL engine, after authenticated grant fetch. SQLite triggers reserve amount and count at order creation (including open orders), enforce catalogue tags, prohibit discount/zero/SHARED orders, and recheck caps atomically before outbox insertion. Order monetary data and outbox event identity/body/hash cannot be edited or deleted via normal SQL operations. Exact payment replay remains supported. The grant is immutable and survives restart. It is not signed for independent offline provisioning; use only a trusted authenticated transport. Do not combine with advanced POS/shift engine, which is not wired to this adapter.
+- `sealOfflineLane(engine, privateKey)` requires no open basic orders, no unacknowledged/conflicted outbox rows, and contiguous sequence. It persists a permanent local freeze in the same transaction as the manifest. It signs `TAVORA_OFFLINE_SEAL_V1` plus stream, final sequence, total and SHA-256 digest of all ordered `{seq,id,hash}` entries. Repeat signing returns the same manifest. Key handling remains Node lab only.
+- `POST /api/v1/offline/:tenant/seal` verifies Ed25519 with registered stream key, scope, manifest count/total/digest against server history, then persists immutable seal. New events are rejected after seal, existing exact duplicates remain replayable. Race with late ingestion serializes in DB. Seal is a device declaration; it cannot prove a compromised/rolled-back terminal has no hidden sales.
+- `POST /api/v1/offline/:tenant/retire` with `{deviceId,reason}` requires outlet-scoped owner/manager session, existing seal and no unremitted accepted sales. Records permanent retirement; it does not revoke sessions or repurpose the device for shared orders. Exact replay by same actor/reason succeeds. Separate administration revocation policy remains; emergency revocation may still strand unuploaded evidence. No automatic regrant, key rotation, expiry, catalogue rotation or replacement. Operator must preserve local DB and investigate any discrepancy rather than discarding events.
+
+## Reproducible test
+Run `RUN_OFFLINE_LIFECYCLE_QA.cmd` with Node 22.13+ (no npm dependencies). It runs the 11 previous offline ledger cases plus 6 new cases. Uses ephemeral test DBs and a real loopback HTTP server. The new case reserves exactly two sales worth Rp184,800 under an amount cap, independently tests count cap, verifies local restart, tests rejected seal, exact replay, late upload, retirement with unremitted cash, and seal/ingestion race. Inventory, offline shift, float, variance, fiscal period, native UI and secure storage are not handled. An abandoned open order blocks sealing and reserves quota: no cancel/resolution path in this restricted adapter.
+
+## Next gates
+Expo-compatible crypto/SQLite transport; secure key/PIN and signed expiring grant; rejected-sale evidence workflow; controlled migration/backup; recipe/inventory and shift reconciliation; real device build and physical tests. Never expose this lab externally. Product acceptance remains NOT_RUN (186).
+
+Current QA: 798/798 backend; 96/96 owner fixture DOM; operational HTTP bridge 4/12 passed before timeout (8 incomplete), not a complete regression.

@@ -1,0 +1,31 @@
+PASS clean setup empty indicators
+Traceback (most recent call last):
+  File "/mnt/data/ea94work/tavora_dev_0924/tests/ea94-onboarding-browser-qa.py", line 32, in <module>
+    load('/owner/catalog',owner);p.get_by_role('link',name='Impor menu CSV').click();nav(owner);p.get_by_role('heading',name='Impor menu CSV').wait_for();p.get_by_label('Isi CSV menu').fill('id,sku,name,categoryId,price,active\nnew,NEW01,Sop Ayam,missing,25000,true');p.get_by_role('button',name='Validasi & preview').click();p.get_by_text('Operasi ditolak: INVALID_REFERENCE',exact=False).wait_for();assert p.get_by_role('button',name='Publikasikan menu').is_disabled();p.get_by_label('Isi CSV menu').fill('id,sku,name,categoryId,price,active\nnew,NEW01,Sop Ayam,food,25000,false\nnew2,NEW02,Nasi Ayam,food,28000,true');p.get_by_role('button',name='Validasi & preview').click();p.get_by_text('2 menu baru',exact=True).wait_for();assert len(json.loads(bridge(cat,'GET',auth,None)['body'])['catalog']['items'])==0;p.screenshot(path=str(OUT/'menu_import.png'),full_page=True);p.get_by_role('button',name='Publikasikan menu').click();nav(owner);p.get_by_role('heading',name='Katalog menu',exact=True).wait_for();assert len(json.loads(bridge(cat,'GET',auth,None)['body'])['catalog']['items'])==2;print('PASS menu invalid row, read-only preview and publication',flush=True)
+                                                                                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/sync_api/_generated.py", line 18080, in wait_for
+    self._sync(self._impl_obj.wait_for(timeout=timeout, state=state))
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_sync_base.py", line 115, in _sync
+    return task.result()
+           ~~~~~~~~~~~^^
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_locator.py", line 710, in wait_for
+    await self._frame.wait_for_selector(
+        self._selector, strict=True, timeout=timeout, state=state
+    )
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_frame.py", line 369, in wait_for_selector
+    await self._channel.send(
+        "waitForSelector", self._timeout, locals_to_params(locals())
+    )
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_connection.py", line 69, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_connection.py", line 559, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.TimeoutError: Locator.wait_for: Timeout 7000ms exceeded.
+Call log:
+  - waiting for get_by_role("heading", name="Impor menu CSV") to be visible
+

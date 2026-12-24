@@ -1,0 +1,46 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {mkdtempSync,rmSync} from 'node:fs';import {tmpdir} from 'node:os';import {join} from 'node:path';import {make} from '../packages/poc-core/node.js';import {POS} from '../packages/poc-core/pos.js';import {emptyCatalog,quote} from '../packages/catalog-core/index.js';import {installCache} from '../packages/catalog-core/cache.js';
+const catalog={...emptyCatalog(),categories:[{id:'food',name:'Food',active:true,parentId:null}],items:[{id:'rice',name:'Rice',sku:'R',categoryId:'food',price:35000,active:true,groupIds:[]}],tax:{serviceBps:500,taxBps:1000}};
+const draft=(qty=1)=>({catalogVersion:1,catalog,orderType:'TAKEAWAY',serviceBps:500,taxBps:1000,lines:[{...quote(catalog,{itemId:'rice',qty}),catalogVersion:1,itemId:'rice',variantId:null,optionIds:[]}]});
+async function setup(t){const dir=mkdtempSync(join(tmpdir(),'tavora-pos-'));let e=await make(join(dir,'pos.db'),'terminal');let p=new POS(e);await p.init();await installCache(e.db,{version:1,catalog});t.after(()=>{e.db.close();rmSync(dir,{recursive:true,force:true});});return {get e(){return e},get p(){return p},async reopen(){e.db.close();e=await make(join(dir,'pos.db'),'terminal');p=new POS(e);await p.init();}};}
+async function order(p,hold=false){await p.openShift('shift',50000);const d=await p.saveDraft(draft(),0);return p.submitDraft('order',d.rev,hold);}
+const pay={orderId:'order',commandId:'pay',version:1,received:50000};
+const cases=[
+['shift starts empty',async({p})=>assert.equal(await p.shift(),null)],
+['opening cash and active shift',async({p})=>{await p.openShift('s',123);assert.equal((await p.shift()).expected,123);}],
+['zero opening accepted',async({p})=>{await p.openShift('s',0);assert.equal((await p.shift()).opening,0);}],
+['negative opening rejected',async({p})=>assert.rejects(p.openShift('s',-1),/INVALID_AMOUNT/)],
+['duplicate shift blocked',async({p})=>{await p.openShift('s',0);await assert.rejects(p.openShift('x',0),/SHIFT_ALREADY_OPEN/);}],
+['shift retry idempotent',async({p})=>{await p.openShift('s',0);await p.openShift('s',0);await assert.rejects(p.openShift('s',1),/SHIFT_ID_CONFLICT/);}],
+['draft requires shift',async({p})=>assert.rejects(p.saveDraft(draft(),0),/SHIFT_REQUIRED/)],
+['draft persists across reopen',async(x)=>{await x.p.openShift('s',0);await x.p.saveDraft(draft(3),0);await x.reopen();assert.equal((await x.p.draft()).data.lines[0].qty,3);}],
+['stale draft rejected',async({p})=>{await p.openShift('s',0);await p.saveDraft(draft(),0);await assert.rejects(p.saveDraft(draft(2),0),/DRAFT_CONFLICT/);}],
+['forged price rejected',async({p})=>{await p.openShift('s',0);const d=draft();d.lines[0].price=1;await assert.rejects(p.saveDraft(d,0),/PRICE_MISMATCH/);}],
+['forged catalog rejected',async({p})=>{await p.openShift('s',0);const d=draft();d.catalog=structuredClone(catalog);d.catalog.items[0].price=1;d.lines[0].price=1;await assert.rejects(p.saveDraft(d,0),/CATALOG_MISMATCH/);}],
+['tax mismatch rejected',async({p})=>{await p.openShift('s',0);await assert.rejects(p.saveDraft({...draft(),taxBps:0},0),/TAX_MISMATCH/);}],
+['old draft survives catalog update',async({p,e})=>{await p.openShift('s',0);const d=await p.saveDraft(draft(),0);await installCache(e.db,{version:2,catalog:{...catalog,items:[{...catalog.items[0],price:39000}]}});await p.saveDraft(draft(2),d.rev);assert.equal((await p.draft()).data.lines[0].price,35000);}],
+['order type validation',async({p})=>{await p.openShift('s',0);await assert.rejects(p.saveDraft({...draft(),orderType:'BAD'},0),/INVALID_DRAFT/);}],
+['submit draft atomically',async({p})=>{const o=await order(p);assert.equal(o.total,40425);assert.equal((await p.draft()).data.lines.length,0);assert.equal((await p.list())[0].state,'OPEN');}],
+['draft revision cannot be reused',async({p})=>{await order(p);await assert.rejects(p.saveDraft(draft(),0),/DRAFT_CONFLICT/);}],
+['hold recall',async({p})=>{await order(p,true);assert.equal((await p.state('order')).state,'HELD');await p.changeState('order','OPEN');assert.equal((await p.state('order')).state,'OPEN');}],
+['held payment rolls back',async({p,e})=>{await order(p,true);await assert.rejects(p.pay(pay),/ORDER_NOT_PAYABLE/);assert.equal((await e.stats()).paid,0);assert.equal((await e.pending()).length,0);}],
+['direct legacy payment blocked',async({p,e})=>{await order(p);await assert.rejects(e.pay(pay),/POS_POLICY_REQUIRED/);}],
+['cash payment atomic and change',async({p,e})=>{await order(p);const r=await p.pay(pay);assert.equal(r.change,9575);assert.equal((await p.shift()).expected,90425);assert.equal((await p.state('order')).state,'PAID');assert.equal((await e.pending()).length,1);}],
+['payment replay does not increase drawer',async({p})=>{await order(p);const a=await p.pay(pay),b=await p.pay(pay);assert.deepEqual(a,b);assert.equal((await p.shift()).expected,90425);}],
+['underpayment rejected',async({p,e})=>{await order(p);await assert.rejects(p.pay({...pay,received:1}),/INSUFFICIENT_CASH/);assert.equal((await e.stats()).paid,0);}],
+['concurrent payment only one succeeds',async({p})=>{await order(p);const r=await Promise.allSettled([p.pay(pay),p.pay({...pay,commandId:'pay2'})]);assert.equal(r.filter(x=>x.status==='fulfilled').length,1);}],
+['void requires reason',async({p})=>{await order(p);await assert.rejects(p.changeState('order','VOID',''),/REASON_REQUIRED/);}],
+['void retained and cannot pay',async({p,e})=>{await order(p);await p.changeState('order','VOID','Customer cancelled');assert.equal((await p.list())[0].state,'VOID');await assert.rejects(p.pay(pay),/ORDER_NOT_PAYABLE/);assert.equal((await e.stats()).paid,0);}],
+['paid cannot void',async({p})=>{await order(p);await p.pay(pay);await assert.rejects(p.changeState('order','VOID','Refund not allowed'),/INVALID_STATE/);}],
+['cash moves reconcile',async({p})=>{await p.openShift('s',100);await p.moveCash('i','IN',50,'Float');await p.moveCash('o','OUT',20,'Expense');assert.equal((await p.shift()).expected,130);}],
+['cash out above drawer rejected',async({p})=>{await p.openShift('s',0);await assert.rejects(p.moveCash('o','OUT',1,'Expense'),/INSUFFICIENT_DRAWER/);}],
+['cash movement replay no duplicate',async({p})=>{await p.openShift('s',0);await p.moveCash('i','IN',50,'Float');await p.moveCash('i','IN',50,'Float');assert.equal((await p.shift()).expected,50);await assert.rejects(p.moveCash('i','IN',51,'Float'),/KEY_HASH_MISMATCH/);}],
+['close blocks open order',async({p})=>{await order(p);await assert.rejects(p.closeShift('shift',50000),/OPEN_ORDERS/);}],
+['close blocks nonempty draft',async({p})=>{await p.openShift('s',0);await p.saveDraft(draft(),0);await assert.rejects(p.closeShift('s',0),/DRAFT_EXISTS/);}],
+['close records variance and retains audit',async({p,e})=>{await order(p);await p.pay(pay);const s=await p.closeShift('shift',90000);assert.equal(s.variance,-425);assert.equal(await p.shift(),null);assert.equal((await e.db.tx(t=>t.get('SELECT COUNT(*) n FROM pos_audit'))).n,4);}],
+['close replay no duplicate',async({p})=>{await p.openShift('s',0);await p.closeShift('s',0);await p.closeShift('s',0);await assert.rejects(p.closeShift('s',1),/SHIFT_ALREADY_CLOSED/);}],
+['shift state persists after restart',async(x)=>{await order(x.p);await x.p.pay(pay);await x.reopen();assert.equal((await x.p.shift()).expected,90425);assert.equal((await x.p.state('order')).state,'PAID');}],
+['new sale event compatible with legacy receiving engine',async({p,e})=>{await order(p);await p.pay(pay);const cloud=await make(':memory:','cloud','CLOUD',['terminal']);try{const [event]=await e.pending();assert.equal((await cloud.accept(event)).status,'ACKED');assert.equal((await cloud.stats()).cloudCash,40425);}finally{cloud.db.close();}}]
+];for(const [name,fn] of cases)test('POS '+name,async t=>fn(await setup(t)));
+test('POS audit failure rolls back payment ledger and state',async t=>{const {p,e}=await setup(t);await order(p);await e.db.init("CREATE TRIGGER reject_paid BEFORE INSERT ON pos_audit WHEN NEW.action='ORDER_PAID' BEGIN SELECT RAISE(ABORT,'INJECTED'); END;");await assert.rejects(p.pay(pay),/INJECTED/);assert.equal((await e.stats()).paid,0);assert.equal((await e.pending()).length,0);assert.equal((await p.shift()).expected,50000);assert.equal((await p.state('order')).state,'OPEN');await e.db.init('DROP TRIGGER reject_paid');await p.pay(pay);assert.equal((await p.shift()).expected,90425);});
+test('POS submission failure retains draft and no order',async t=>{const {p,e}=await setup(t);await p.openShift('s',0);const d=await p.saveDraft(draft(),0);await e.db.init("CREATE TRIGGER reject_order BEFORE INSERT ON pos_audit WHEN NEW.action='ORDER_OPEN' BEGIN SELECT RAISE(ABORT,'INJECTED'); END;");await assert.rejects(p.submitDraft('order',d.rev),/INJECTED/);assert.equal((await p.draft()).rev,d.rev);assert.equal((await p.draft()).data.lines.length,1);assert.equal((await e.stats()).orders,0);});
+test('POS legacy rows preserved and excluded from managed shifts',async t=>{const {p,e}=await setup(t);await e.create({orderId:'legacy'});await e.pay({orderId:'legacy',commandId:'oldpay',received:150000});await p.openShift('s',0);assert.equal((await p.shift()).expected,0);assert.equal((await e.stats()).paid,1);assert.equal((await p.list()).length,0);});

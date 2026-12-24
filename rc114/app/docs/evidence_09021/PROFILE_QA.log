@@ -1,0 +1,106 @@
+TAP version 13
+# Subtest: normal app configuration does not enable acceptance plugin
+ok 1 - normal app configuration does not enable acceptance plugin
+  ---
+  duration_ms: 1.540151
+  type: 'test'
+  ...
+# Subtest: acceptance build requires fixed local profile and distinct package
+ok 2 - acceptance build requires fixed local profile and distinct package
+  ---
+  duration_ms: 0.564084
+  type: 'test'
+  ...
+# Subtest: missing lock fails closed
+ok 3 - missing lock fails closed
+  ---
+  duration_ms: 3.02631
+  type: 'test'
+  ...
+# Subtest: workspace lock with integrity and registry references gets stable hash
+ok 4 - workspace lock with integrity and registry references gets stable hash
+  ---
+  duration_ms: 3.142716
+  type: 'test'
+  ...
+# Subtest: changed workspace manifest cannot reuse lock
+ok 5 - changed workspace manifest cannot reuse lock
+  ---
+  duration_ms: 1.369292
+  type: 'test'
+  ...
+# Subtest: external package registry and absent integrity denied
+ok 6 - external package registry and absent integrity denied
+  ---
+  duration_ms: 2.004513
+  type: 'test'
+  ...
+# Subtest: unapproved external workspace link denied
+ok 7 - unapproved external workspace link denied
+  ---
+  duration_ms: 1.243542
+  type: 'test'
+  ...
+# Subtest: only correct non-debuggable package with embedded bundle passes metadata gate
+ok 8 - only correct non-debuggable package with embedded bundle passes metadata gate
+  ---
+  duration_ms: 0.38981
+  type: 'test'
+  ...
+# Subtest: SDK inspection requires platform 37 and both artifact verification tools
+ok 9 - SDK inspection requires platform 37 and both artifact verification tools
+  ---
+  duration_ms: 1.945143
+  type: 'test'
+  ...
+# Subtest: explicit lock import verifies hash, matches workspace and refuses overwrite
+ok 10 - explicit lock import verifies hash, matches workspace and refuses overwrite
+  ---
+  duration_ms: 4.507141
+  type: 'test'
+  ...
+# Subtest: valid hash does not allow a lock from a different workspace manifest
+ok 11 - valid hash does not allow a lock from a different workspace manifest
+  ---
+  duration_ms: 2.396997
+  type: 'test'
+  ...
+# Subtest: installed APK path rejects split packages, shell metacharacters and traversal
+ok 12 - installed APK path rejects split packages, shell metacharacters and traversal
+  ---
+  duration_ms: 0.248927
+  type: 'test'
+  ...
+# Subtest: installed APK hash must exactly match verified artifact
+ok 13 - installed APK hash must exactly match verified artifact
+  ---
+  duration_ms: 0.194714
+  type: 'test'
+  ...
+# Subtest: shared acceptance package is isolated from offline package and uses shared profile
+ok 14 - shared acceptance package is isolated from offline package and uses shared profile
+  ---
+  duration_ms: 0.233183
+  type: 'test'
+  ...
+# Subtest: offline acceptance refuses shared environment and unknown profiles fail closed
+ok 15 - offline acceptance refuses shared environment and unknown profiles fail closed
+  ---
+  duration_ms: 0.16515
+  type: 'test'
+  ...
+# Subtest: shared APK gate rejects offline and dev binaries, debug, wrong version, missing bundle
+ok 16 - shared APK gate rejects offline and dev binaries, debug, wrong version, missing bundle
+  ---
+  duration_ms: 0.218761
+  type: 'test'
+  ...
+1..16
+# tests 16
+# suites 0
+# pass 16
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 98.014854

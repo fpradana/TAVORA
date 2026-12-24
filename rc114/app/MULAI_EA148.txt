@@ -1,0 +1,8 @@
+TAVORA EA148 — Treasury movements and statement periods (synthetic pilot)
+1. Extract to a new folder. Node 22.x >=22.13. Run VERIFY_TAVORA.cmd before startup.
+2. START_TAVORA.cmd (demo) or START_TAVORA.cmd --clean "C:\TavoraData\restaurant-ea148".
+3. Existing test data: stop server, verified cold backup, then --existing-data. Do not open a database containing BANK_INTERBANK/BANK_FEE/BANK_INTEREST with EA142. Restore the pre-upgrade snapshot for rollback.
+4. In Kas & bank register two accounts and a distinct owner/manager checker. Record external transfers via Transfer antarbank, or bank fees/interest via Biaya & bunga. Approval posts local accounting only.
+5. For dated matching open Rekonsiliasi periode. Enter inclusive UTC dates, opening/closing statement balances and CSV reference,direction,amount. Maximum 100 lines, 6000 characters. No quoted CSV. The current UTC day is only a provisional snapshot; dates refer to journal posting, not external value date. Begin after bank cutover day.
+6. Review missing, unmatched and conflict rows. No automatic journal or clearance. Retain evidence outside TAVORA. No bank integration or production use.
+7. Read docs/EA148_TREASURY_PERIOD.md, docs/EA148_RELEASE_GATES.csv and docs/qa_ea148/RESULTS.md. Use only synthetic data.

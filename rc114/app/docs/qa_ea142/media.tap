@@ -1,0 +1,38 @@
+TAP version 13
+# (node:14701) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: image studio auth, safe raster upload, original preservation, local cutout, publication and restart
+ok 1 - image studio auth, safe raster upload, original preservation, local cutout, publication and restart
+  ---
+  duration_ms: 6059.739837
+  type: 'test'
+  ...
+# Subtest: EA22: scoped library, engine diagnosis, framing validation and reuse of original
+ok 2 - EA22: scoped library, engine diagnosis, framing validation and reuse of original
+  ---
+  duration_ms: 6361.094242
+  type: 'test'
+  ...
+# Subtest: EA23: identical results reuse storage, different variants remain immutable, quota allows reuse
+ok 3 - EA23: identical results reuse storage, different variants remain immutable, quota allows reuse
+  ---
+  duration_ms: 11019.852187
+  type: 'test'
+  ...
+# (node:14702) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: EA33 actual photo upload after customer submission, recipe preservation and full cash workflow
+ok 4 - EA33 actual photo upload after customer submission, recipe preservation and full cash workflow
+  ---
+  duration_ms: 2014.688765
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 23552.411764

@@ -1,0 +1,732 @@
+TAP version 13
+# (node:1553) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: empty catalog valid, no hardcoded demo items and cash available
+ok 1 - empty catalog valid, no hardcoded demo items and cash available
+  ---
+  duration_ms: 804.329601
+  type: 'test'
+  ...
+# Subtest: full catalog valid
+ok 2 - full catalog valid
+  ---
+  duration_ms: 0.907192
+  type: 'test'
+  ...
+# Subtest: normalizes SKU and trims name
+ok 3 - normalizes SKU and trims name
+  ---
+  duration_ms: 0.297147
+  type: 'test'
+  ...
+# Subtest: duplicate ID rejected
+ok 4 - duplicate ID rejected
+  ---
+  duration_ms: 2.7194
+  type: 'test'
+  ...
+# Subtest: case insensitive duplicate SKU rejected
+ok 5 - case insensitive duplicate SKU rejected
+  ---
+  duration_ms: 0.6233
+  type: 'test'
+  ...
+# Subtest: category cycle rejected
+ok 6 - category cycle rejected
+  ---
+  duration_ms: 0.247371
+  type: 'test'
+  ...
+# Subtest: missing category rejected
+ok 7 - missing category rejected
+  ---
+  duration_ms: 0.914488
+  type: 'test'
+  ...
+# Subtest: active child cannot reference inactive category
+ok 8 - active child cannot reference inactive category
+  ---
+  duration_ms: 0.466282
+  type: 'test'
+  ...
+# Subtest: missing variant parent rejected
+ok 9 - missing variant parent rejected
+  ---
+  duration_ms: 0.559148
+  type: 'test'
+  ...
+# Subtest: missing modifier group rejected
+ok 10 - missing modifier group rejected
+  ---
+  duration_ms: 0.481342
+  type: 'test'
+  ...
+# Subtest: modifier range invalid
+ok 11 - modifier range invalid
+  ---
+  duration_ms: 0.393058
+  type: 'test'
+  ...
+# Subtest: modifier minimum must be satisfiable
+ok 12 - modifier minimum must be satisfiable
+  ---
+  duration_ms: 0.268506
+  type: 'test'
+  ...
+# Subtest: invalid table capacity and area rejected
+ok 13 - invalid table capacity and area rejected
+  ---
+  duration_ms: 0.3205
+  type: 'test'
+  ...
+# Subtest: invalid monetary values rejected
+ok 14 - invalid monetary values rejected
+  ---
+  duration_ms: 0.425513
+  type: 'test'
+  ...
+# Subtest: tax and service boundaries enforced
+ok 15 - tax and service boundaries enforced
+  ---
+  duration_ms: 0.243506
+  type: 'test'
+  ...
+# Subtest: cash payment method required
+ok 16 - cash payment method required
+  ---
+  duration_ms: 0.209404
+  type: 'test'
+  ...
+# Subtest: missing required text rejected
+ok 17 - missing required text rejected
+  ---
+  duration_ms: 0.088171
+  type: 'test'
+  ...
+# Subtest: variant and modifier quote
+ok 18 - variant and modifier quote
+  ---
+  duration_ms: 0.333979
+  type: 'test'
+  ...
+# Subtest: required modifier cannot be skipped
+ok 19 - required modifier cannot be skipped
+  ---
+  duration_ms: 0.121142
+  type: 'test'
+  ...
+# Subtest: duplicate modifier selection rejected
+ok 20 - duplicate modifier selection rejected
+  ---
+  duration_ms: 0.092871
+  type: 'test'
+  ...
+# Subtest: foreign variant and option rejected
+ok 21 - foreign variant and option rejected
+  ---
+  duration_ms: 0.103893
+  type: 'test'
+  ...
+# Subtest: inactive menu and zero quantity rejected
+ok 22 - inactive menu and zero quantity rejected
+  ---
+  duration_ms: 0.108792
+  type: 'test'
+  ...
+# Subtest: CSV quotes and CRLF
+ok 23 - CSV quotes and CRLF
+  ---
+  duration_ms: 0.769231
+  type: 'test'
+  ...
+# Subtest: malformed CSV header, quote and number rejected
+ok 24 - malformed CSV header, quote and number rejected
+  ---
+  duration_ms: 0.722539
+  type: 'test'
+  ...
+# Subtest: customer and supplier omitted from operational projection
+ok 25 - customer and supplier omitted from operational projection
+  ---
+  duration_ms: 0.222071
+  type: 'test'
+  ...
+# Subtest: owner sees empty initial catalog then publishes v1
+ok 26 - owner sees empty initial catalog then publishes v1
+  ---
+  duration_ms: 2.552894
+  type: 'test'
+  ...
+# Subtest: cashier can read own outlet but private master omitted
+ok 27 - cashier can read own outlet but private master omitted
+  ---
+  duration_ms: 5.828244
+  type: 'test'
+  ...
+# Subtest: cashier cannot write catalog
+ok 28 - cashier cannot write catalog
+  ---
+  duration_ms: 0.743172
+  type: 'test'
+  ...
+# Subtest: manager cannot access other outlet
+ok 29 - manager cannot access other outlet
+  ---
+  duration_ms: 0.763894
+  type: 'test'
+  ...
+# Subtest: other tenant cannot read or write catalog
+ok 30 - other tenant cannot read or write catalog
+  ---
+  duration_ms: 0.907127
+  type: 'test'
+  ...
+# Subtest: owner can publish independent second outlet price
+ok 31 - owner can publish independent second outlet price
+  ---
+  duration_ms: 2.179482
+  type: 'test'
+  ...
+# Subtest: manager may publish own outlet, old version preserved
+ok 32 - manager may publish own outlet, old version preserved
+  ---
+  duration_ms: 0.790164
+  type: 'test'
+  ...
+# Subtest: stale expected version rejected
+ok 33 - stale expected version rejected
+  ---
+  duration_ms: 0.592629
+  type: 'test'
+  ...
+# Subtest: concurrent publishes only one succeeds
+ok 34 - concurrent publishes only one succeeds
+  ---
+  duration_ms: 1.095122
+  type: 'test'
+  ...
+# Subtest: invalid publish atomic, no new version
+ok 35 - invalid publish atomic, no new version
+  ---
+  duration_ms: 0.833332
+  type: 'test'
+  ...
+# Subtest: CSV batch invalid reference rolls back all
+ok 36 - CSV batch invalid reference rolls back all
+  ---
+  duration_ms: 1.45089
+  type: 'test'
+  ...
+# Subtest: CSV upsert preserves modifiers and publishes atomically
+ok 37 - CSV upsert preserves modifiers and publishes atomically
+  ---
+  duration_ms: 1.122538
+  type: 'test'
+  ...
+# Subtest: catalog audit published for successful versions only
+ok 38 - catalog audit published for successful versions only
+  ---
+  duration_ms: 0.349082
+  type: 'test'
+  ...
+# Subtest: cache empty then persists after close and reopen; private records excluded
+ok 39 - cache empty then persists after close and reopen; private records excluded
+  ---
+  duration_ms: 6.55475
+  type: 'test'
+  ...
+# Subtest: cache downgrade and same-version substitution rejected
+ok 40 - cache downgrade and same-version substitution rejected
+  ---
+  duration_ms: 1.127333
+  type: 'test'
+  ...
+# Subtest: catalog snapshot historical quote accepted by signed receiver
+ok 41 - catalog snapshot historical quote accepted by signed receiver
+  ---
+  duration_ms: 12.993756
+  type: 'test'
+  ...
+# Subtest: forged catalog-tagged price rejected despite correct totals/signature
+ok 42 - forged catalog-tagged price rejected despite correct totals/signature
+  ---
+  duration_ms: 3.82864
+  type: 'test'
+  ...
+# Subtest: revocation blocks catalog access
+ok 43 - revocation blocks catalog access
+  ---
+  duration_ms: 1.033624
+  type: 'test'
+  ...
+# (node:1554) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: inventory read scoped to authorized non-device roles
+ok 44 - inventory read scoped to authorized non-device roles
+  ---
+  duration_ms: 1302.078955
+  type: 'test'
+  ...
+# Subtest: ingredient base units, minimum and duplicate guard
+ok 45 - ingredient base units, minimum and duplicate guard
+  ---
+  duration_ms: 37.414874
+  type: 'test'
+  ...
+# Subtest: role separation: buyer cannot receive or count; inventory cannot create PO
+ok 46 - role separation: buyer cannot receive or count; inventory cannot create PO
+  ---
+  duration_ms: 11.650623
+  type: 'test'
+  ...
+# Subtest: purchase rejects unknown supplier, incompatible unit, duplicate ingredient, fractional or overflowing amounts
+ok 47 - purchase rejects unknown supplier, incompatible unit, duplicate ingredient, fractional or overflowing amounts
+  ---
+  duration_ms: 21.991854
+  type: 'test'
+  ...
+# Subtest: PO freezes conversion and cost without changing stock
+ok 48 - PO freezes conversion and cost without changing stock
+  ---
+  duration_ms: 11.958821
+  type: 'test'
+  ...
+# Subtest: receive batch rollback on overreceipt
+ok 49 - receive batch rollback on overreceipt
+  ---
+  duration_ms: 7.506548
+  type: 'test'
+  ...
+# Subtest: partial receiving updates base stock and preserves cost
+ok 50 - partial receiving updates base stock and preserves cost
+  ---
+  duration_ms: 20.672585
+  type: 'test'
+  ...
+# Subtest: concurrent goods receiving accepts one same-version command
+ok 51 - concurrent goods receiving accepts one same-version command
+  ---
+  duration_ms: 11.853107
+  type: 'test'
+  ...
+# Subtest: recipe validation and estimate from latest purchase cost
+ok 52 - recipe validation and estimate from latest purchase cost
+  ---
+  duration_ms: 20.002689
+  type: 'test'
+  ...
+# Subtest: missing exact selection recipe rolls back order acceptance and tickets
+ok 53 - missing exact selection recipe rolls back order acceptance and tickets
+  ---
+  duration_ms: 24.675875
+  type: 'test'
+  ...
+# Subtest: ticket snapshot frozen at acceptance; stock unchanged until cooking
+ok 54 - ticket snapshot frozen at acceptance; stock unchanged until cooking
+  ---
+  duration_ms: 15.188449
+  type: 'test'
+  ...
+# Subtest: concurrent cooking and replay consume frozen recipe once
+ok 55 - concurrent cooking and replay consume frozen recipe once
+  ---
+  duration_ms: 14.91589
+  type: 'test'
+  ...
+# Subtest: insufficient stock rejects start without consuming other ingredients
+ok 56 - insufficient stock rejects start without consuming other ingredients
+  ---
+  duration_ms: 23.983287
+  type: 'test'
+  ...
+# Subtest: audit failure during preparation rolls back stock, marker and status
+ok 57 - audit failure during preparation rolls back stock, marker and status
+  ---
+  duration_ms: 11.647879
+  type: 'test'
+  ...
+# Subtest: void after preparation never adds consumed materials back
+ok 58 - void after preparation never adds consumed materials back
+  ---
+  duration_ms: 8.051303
+  type: 'test'
+  ...
+# Subtest: queued cancellation consumes no stock
+ok 59 - queued cancellation consumes no stock
+  ---
+  duration_ms: 14.452957
+  type: 'test'
+  ...
+# Subtest: stock count and waste enforce optimistic balance and valid direction
+ok 60 - stock count and waste enforce optimistic balance and valid direction
+  ---
+  duration_ms: 25.57226
+  type: 'test'
+  ...
+# Subtest: stock ledger and recipe snapshots immutable
+ok 61 - stock ledger and recipe snapshots immutable
+  ---
+  duration_ms: 0.902628
+  type: 'test'
+  ...
+# Subtest: restart retains stock and purchase state; ledger totals reconcile
+ok 62 - restart retains stock and purchase state; ledger totals reconcile
+  ---
+  duration_ms: 30.812176
+  type: 'test'
+  ...
+# Subtest: another outlet cannot read or mutate enabled inventory
+ok 63 - another outlet cannot read or mutate enabled inventory
+  ---
+  duration_ms: 74.403825
+  type: 'test'
+  ...
+# Subtest: same quantity after intervening movements is not the same stock revision
+ok 64 - same quantity after intervening movements is not the same stock revision
+  ---
+  duration_ms: 17.75225
+  type: 'test'
+  ...
+# Subtest: latest recipe listing and unknown acquisition cost
+ok 65 - latest recipe listing and unknown acquisition cost
+  ---
+  duration_ms: 8.852204
+  type: 'test'
+  ...
+# Subtest: additional order uses a new frozen recipe without touching original snapshot
+ok 66 - additional order uses a new frozen recipe without touching original snapshot
+  ---
+  duration_ms: 34.227159
+  type: 'test'
+  ...
+# Subtest: stock deduction rolls back earlier ingredient if later ingredient unavailable
+ok 67 - stock deduction rolls back earlier ingredient if later ingredient unavailable
+  ---
+  duration_ms: 20.857717
+  type: 'test'
+  ...
+# Subtest: catalog publish requires refreshed recipe on new order
+ok 68 - catalog publish requires refreshed recipe on new order
+  ---
+  duration_ms: 25.08487
+  type: 'test'
+  ...
+# Subtest: idempotency payload mismatch and actor mismatch do not mutate stock
+ok 69 - idempotency payload mismatch and actor mismatch do not mutate stock
+  ---
+  duration_ms: 11.370173
+  type: 'test'
+  ...
+# Subtest: EA33 image-only publications preserve pending orders and frozen recipe versions across multiple revisions
+ok 70 - EA33 image-only publications preserve pending orders and frozen recipe versions across multiple revisions
+  ---
+  duration_ms: 61.62337
+  type: 'test'
+  ...
+# Subtest: EA33 price change and later revert cannot restore old request or recipe compatibility
+ok 71 - EA33 price change and later revert cannot restore old request or recipe compatibility
+  ---
+  duration_ms: 36.138133
+  type: 'test'
+  ...
+# (node:1560) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: configure routes and create initial tickets and print intents atomically
+ok 72 - configure routes and create initial tickets and print intents atomically
+  ---
+  duration_ms: 1205.83168
+  type: 'test'
+  ...
+# Subtest: additional request creates only delta ticket for same station and recomputes totals
+ok 73 - additional request creates only delta ticket for same station and recomputes totals
+  ---
+  duration_ms: 16.143614
+  type: 'test'
+  ...
+# Subtest: addition replay returns original result without duplicate tickets
+ok 74 - addition replay returns original result without duplicate tickets
+  ---
+  duration_ms: 8.69979
+  type: 'test'
+  ...
+# Subtest: waiter sees additional request linked to original order and cannot cancel
+ok 75 - waiter sees additional request linked to original order and cannot cancel
+  ---
+  duration_ms: 9.066155
+  type: 'test'
+  ...
+# Subtest: wrong table, stale version, waiter mutation, and initial request reuse rejected
+ok 76 - wrong table, stale version, waiter mutation, and initial request reuse rejected
+  ---
+  duration_ms: 11.346786
+  type: 'test'
+  ...
+# Subtest: concurrent additions at same order version commit exactly once
+ok 77 - concurrent additions at same order version commit exactly once
+  ---
+  duration_ms: 14.683514
+  type: 'test'
+  ...
+# Subtest: cancelled additional request rejected
+ok 78 - cancelled additional request rejected
+  ---
+  duration_ms: 8.500902
+  type: 'test'
+  ...
+# Subtest: print insert failure rolls back addition order, tickets, and request
+ok 79 - print insert failure rolls back addition order, tickets, and request
+  ---
+  duration_ms: 24.930549
+  type: 'test'
+  ...
+# Subtest: print list requires kitchen device and denies waiter and cashier
+ok 80 - print list requires kitchen device and denies waiter and cashier
+  ---
+  duration_ms: 4.039591
+  type: 'test'
+  ...
+# Subtest: two workers claim same job only once
+ok 81 - two workers claim same job only once
+  ---
+  duration_ms: 13.987504
+  type: 'test'
+  ...
+# Subtest: ambiguous job cannot be automatically claimed or reset
+ok 82 - ambiguous job cannot be automatically claimed or reset
+  ---
+  duration_ms: 4.227853
+  type: 'test'
+  ...
+# Subtest: supervisor copy is explicitly marked and idempotent, does not create kitchen ticket
+ok 83 - supervisor copy is explicitly marked and idempotent, does not create kitchen ticket
+  ---
+  duration_ms: 14.650107
+  type: 'test'
+  ...
+# Subtest: acknowledgment is a reported outcome only and command payload is bound
+ok 84 - acknowledgment is a reported outcome only and command payload is bound
+  ---
+  duration_ms: 10.405729
+  type: 'test'
+  ...
+# Subtest: pause blocks new print command; claim survives server restart without resend
+ok 85 - pause blocks new print command; claim survives server restart without resend
+  ---
+  duration_ms: 45.667049
+  type: 'test'
+  ...
+# Subtest: void cancels pending jobs, marks claimed uncertain, creates one cancellation per ticket
+ok 86 - void cancels pending jobs, marks claimed uncertain, creates one cancellation per ticket
+  ---
+  duration_ms: 19.195596
+  type: 'test'
+  ...
+# Subtest: print job snapshot and command log cannot be edited or deleted
+ok 87 - print job snapshot and command log cannot be edited or deleted
+  ---
+  duration_ms: 0.784047
+  type: 'test'
+  ...
+# Subtest: initial dispatch fails atomically when print intent cannot be saved
+ok 88 - initial dispatch fails atomically when print intent cannot be saved
+  ---
+  duration_ms: 18.343944
+  type: 'test'
+  ...
+# Subtest: performance report restricted to manager and counts served tickets without counting copies
+ok 89 - performance report restricted to manager and counts served tickets without counting copies
+  ---
+  duration_ms: 15.865471
+  type: 'test'
+  ...
+# Subtest: stale catalog blocks addition before any financial or kitchen mutation
+ok 90 - stale catalog blocks addition before any financial or kitchen mutation
+  ---
+  duration_ms: 12.000056
+  type: 'test'
+  ...
+# Subtest: print endpoint scoped to outlet; foreign KDS cannot claim existing job
+ok 91 - print endpoint scoped to outlet; foreign KDS cannot claim existing job
+  ---
+  duration_ms: 208.281442
+  type: 'test'
+  ...
+# (node:1586) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: authority initially unconfigured
+ok 92 - authority initially unconfigured
+  ---
+  duration_ms: 835.017566
+  type: 'test'
+  ...
+# Subtest: accept fails closed without authority
+ok 93 - accept fails closed without authority
+  ---
+  duration_ms: 13.196746
+  type: 'test'
+  ...
+# Subtest: unauthenticated and cashier authority configuration rejected
+ok 94 - unauthenticated and cashier authority configuration rejected
+  ---
+  duration_ms: 15.840247
+  type: 'test'
+  ...
+# Subtest: owner activates epoch once
+ok 95 - owner activates epoch once
+  ---
+  duration_ms: 8.215525
+  type: 'test'
+  ...
+# Subtest: waiter cannot accept or list shared orders
+ok 96 - waiter cannot accept or list shared orders
+  ---
+  duration_ms: 7.486101
+  type: 'test'
+  ...
+# Subtest: accept recalculates quote and creates one order
+ok 97 - accept recalculates quote and creates one order
+  ---
+  duration_ms: 17.466754
+  type: 'test'
+  ...
+# Subtest: waiter sees accepted order and cannot cancel or replay as pending
+ok 98 - waiter sees accepted order and cannot cancel or replay as pending
+  ---
+  duration_ms: 11.959899
+  type: 'test'
+  ...
+# Subtest: lost response recovery and command mutation rejection
+ok 99 - lost response recovery and command mutation rejection
+  ---
+  duration_ms: 11.408905
+  type: 'test'
+  ...
+# Subtest: different command cannot accept same request
+ok 100 - different command cannot accept same request
+  ---
+  duration_ms: 3.345863
+  type: 'test'
+  ...
+# Subtest: different request cannot occupy active table
+ok 101 - different request cannot occupy active table
+  ---
+  duration_ms: 6.618012
+  type: 'test'
+  ...
+# Subtest: two cashiers race for same free table
+ok 102 - two cashiers race for same free table
+  ---
+  duration_ms: 25.294917
+  type: 'test'
+  ...
+# Subtest: cancel versus accept race leaves exactly one outcome
+ok 103 - cancel versus accept race leaves exactly one outcome
+  ---
+  duration_ms: 15.327166
+  type: 'test'
+  ...
+# Subtest: cancelled request cannot be accepted
+ok 104 - cancelled request cannot be accepted
+  ---
+  duration_ms: 15.429488
+  type: 'test'
+  ...
+# Subtest: pause fences new commands, replay still returns prior result
+ok 105 - pause fences new commands, replay still returns prior result
+  ---
+  duration_ms: 10.434948
+  type: 'test'
+  ...
+# Subtest: resume increments epoch and rejects stale writes
+ok 106 - resume increments epoch and rejects stale writes
+  ---
+  duration_ms: 5.553673
+  type: 'test'
+  ...
+# Subtest: cashier cannot void, supervisor stale version denied
+ok 107 - cashier cannot void, supervisor stale version denied
+  ---
+  duration_ms: 7.762531
+  type: 'test'
+  ...
+# Subtest: void retains history, releases table, command replay safe
+ok 108 - void retains history, releases table, command replay safe
+  ---
+  duration_ms: 13.741159
+  type: 'test'
+  ...
+# Subtest: stale catalog request not silently repriced
+ok 109 - stale catalog request not silently repriced
+  ---
+  duration_ms: 7.475787
+  type: 'test'
+  ...
+# Subtest: audit failure rolls back order and command
+ok 110 - audit failure rolls back order and command
+  ---
+  duration_ms: 15.425268
+  type: 'test'
+  ...
+# Subtest: cross tenant denied
+ok 111 - cross tenant denied
+  ---
+  duration_ms: 1.65405
+  type: 'test'
+  ...
+# Subtest: authority and shared order persist on restart
+ok 112 - authority and shared order persist on restart
+  ---
+  duration_ms: 21.269034
+  type: 'test'
+  ...
+# Subtest: stopped authority gives no offline fallback; resume keeps orders
+ok 113 - stopped authority gives no offline fallback; resume keeps orders
+  ---
+  duration_ms: 9.517519
+  type: 'test'
+  ...
+# Subtest: cross outlet cashier cannot read or accept another outlet request
+ok 114 - cross outlet cashier cannot read or accept another outlet request
+  ---
+  duration_ms: 118.317482
+  type: 'test'
+  ...
+# Subtest: authority change audit failure leaves epoch unchanged
+ok 115 - authority change audit failure leaves epoch unchanged
+  ---
+  duration_ms: 7.338876
+  type: 'test'
+  ...
+# Subtest: forged request quote is rejected and creates no order
+ok 116 - forged request quote is rejected and creates no order
+  ---
+  duration_ms: 11.373716
+  type: 'test'
+  ...
+# Subtest: shared command journal immutable and no payment ledger exists
+ok 117 - shared command journal immutable and no payment ledger exists
+  ---
+  duration_ms: 0.575621
+  type: 'test'
+  ...
+# Subtest: revoked cashier denied even replay
+ok 118 - revoked cashier denied even replay
+  ---
+  duration_ms: 3.666426
+  type: 'test'
+  ...
+# Subtest: legacy lab does not expose shared mutation endpoints
+ok 119 - legacy lab does not expose shared mutation endpoints
+  ---
+  duration_ms: 2.944277
+  type: 'test'
+  ...
+1..119
+# tests 119
+# suites 0
+# pass 119
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2528.676655

@@ -1,0 +1,26 @@
+TAVORA EA21 - Product Image Studio (local synthetic beta)
+
+1. Stop prior server with Ctrl+C; extract to a new folder.
+2. To enable image processing, install Python 3.11 or 3.12 (Windows py launcher), then run in PowerShell:
+   .\SETUP_IMAGE_STUDIO.cmd
+   For optional local AI background removal, run:
+   .\SETUP_IMAGE_AI.cmd
+   This installs rembg[cpu] in .image-studio and downloads the U2-Netp model, with upstream checksum verification.
+   Internet is needed during setup only. No paid API. Model weights need separate commercial license review before deployment.
+3. .\RUN_BETA_LIVE_DEMO.cmd
+4. Open http://127.0.0.1:4310/owner/catalog, login as Owner or Manager and select Edit on a product.
+5. Pick JPG/PNG/WebP (max 8 MiB, 16 MP, still images only). Pick a mode, click Proses & preview.
+   - Pertahankan foto asli: re-encode and center in WebP without removing background.
+   - Hapus latar polos: conservative border-connected colour removal, not AI. For nearly uniform background only.
+   - AI hapus background: optional Rembg U2-Netp CPU; first install the engine and model. If input has alpha, preserve it.
+6. Compare and choose the output, then Publikasikan menu. Customer Menu, cashier, waiter and catalog use the same selected asset.
+7. To restore the original normalized photo, edit a published cutout and select Foto asli (normalisasi), then publish.
+   The unmodified original bytes stay in SQLite and are not served directly. No raw-original download UI yet.
+8. .\RUN_IMAGE_STUDIO_QA.cmd after Pillow setup to test the image path locally.
+
+If the AI setup fails, ordinary TAVORA still works. The original-photo and flat-background paths only need Pillow.
+Never expose the local beta or Quick Demo Login to LAN/internet. Use synthetic images/data for this beta.
+Existing data directory and backups continue to work; use the existing documented update/backup procedure.
+New additive beta_product_images SQLite table stores raw input and re-encoded outputs. No financial schema or calculation changes.
+Limit: 100 image records or 128 MiB total stored bytes per outlet, one job at a time. Preview images have unlisted local URLs. No deletion/garbage collection or cross-device/native media sync yet. Upload is restricted to the beta's configured outlet and Owner/Manager.
+AI inference, Windows setup, real printer, native and full regression not verified in this environment.

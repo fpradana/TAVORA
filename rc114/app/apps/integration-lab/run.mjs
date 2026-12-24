@@ -1,0 +1,4 @@
+import {fileURLToPath} from 'node:url';
+import {prepareLab,createLabServer} from './server.mjs';
+const dir=fileURLToPath(new URL('../../demo-data/integration-lab/',import.meta.url));
+let lab,server;try{lab=await prepareLab(dir);server=createLabServer(lab);await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(4300,'127.0.0.1',resolve);});console.log('TAVORA synthetic SQLite integration lab: http://127.0.0.1:4300');console.log('Open demo-data/integration-lab/LOCAL_CREDENTIALS.json locally for Android login. Never share this file.');console.log('No cloud sync or PostgreSQL. Ctrl+C to stop.');for(const signal of ['SIGINT','SIGTERM'])process.once(signal,()=>server.close(()=>{lab.db.close();process.exit(0);}));}catch(e){console.error('Lab startup failed:',e.code??e.name);server?.close();lab?.db.close();process.exitCode=1;}

@@ -1,0 +1,25 @@
+{
+  "release": "RC96",
+  "state": "PASS",
+  "node": "v22.16.0",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "mode": "package",
+  "browser_requested": false,
+  "package_manifest_sha256": "48ea2f4e06ff27204f19a4c14186ef4b19e91f05b75bae875087c09d4030d380",
+  "source_manifest_sha256": "f8e9833f97cce16b25e18443fa12c4366dd109593a058bdf211949095f85721d",
+  "results": [
+    {
+      "group": "PACKAGE",
+      "status": "PASS",
+      "exit": 0,
+      "seconds": 0.4,
+      "log": "PACKAGE.log",
+      "sha256": "43750db966bd4222cf2f9b888157c01f118ed85899a8aa6d38ad50b5cc611d54"
+    }
+  ],
+  "individual_tests_pass": 0,
+  "formal_acceptance": "NOT_RUN",
+  "independent_uat": "NOT_RUN",
+  "commercial_gate": "HOLD",
+  "scope": "LOCAL_SYNTHETIC_ONLY; no migration, real delivery, or physical hardware certification"
+}

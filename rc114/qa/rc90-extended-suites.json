@@ -1,0 +1,15 @@
+{
+  "files": [
+    "rc24-boundaries.test.mjs",
+    "rc36-business-date.test.mjs",
+    "rc42-business-integrity.test.mjs",
+    "rc48-integrity.test.mjs",
+    "rc54-reservations.test.mjs",
+    "rc60-production.test.mjs",
+    "rc72-delivery.test.mjs",
+    "rc78-integration.test.mjs",
+    "rc84-costing.test.mjs",
+    "rc90-expense-options.test.mjs"
+  ],
+  "note": "RC72 supersedes RC66; RC30 diagnostic is historical, not a passing business-date assertion. The new RC36+ suite covers repaired behavior."
+}

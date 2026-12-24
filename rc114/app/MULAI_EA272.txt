@@ -1,0 +1,7 @@
+TAVORA EA272 — Recovery security / synthetic closed pilot
+1. Extract fresh ordinary folder. VERIFY_TAVORA.cmd must report MATCH.
+2. CHECK_TAVORA.cmd then START_TAVORA.cmd (Node 22.x >=22.13).
+3. With server stopped, BACKUP_TAVORA.cmd integrity DATA_DIRECTORY checks SQLite and metadata scope only.
+4. Never delete lock or WAL/SHM or .next by guessing. Never share database or credentials.
+5. Follow docs/EA272_RECOVERY_SECURITY.md and EA272_UAT_MATRIX.csv; preserve EA266 and pre-upgrade backup.
+6. Android not built; device UAT not run; production NO_GO.

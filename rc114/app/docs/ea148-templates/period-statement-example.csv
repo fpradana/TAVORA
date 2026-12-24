@@ -1,0 +1,4 @@
+reference,direction,amount
+TRF-QA,CREDIT,20000
+FEE-QA,DEBIT,1000
+INT-QA,CREDIT,500

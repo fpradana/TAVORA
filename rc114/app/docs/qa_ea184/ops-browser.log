@@ -1,0 +1,10 @@
+PASS cashier request filtering, source composition, polling and reset
+PASS floor area, query, polling focus, reset, full-width layout
+PASS cashier mobile width
+PASS station filter survives live polling and resets
+PASS kitchen load indicators and heading contrast
+PASS keyboard navigation opens only visible single result
+PASS horizontal table keyboard access and mobile width
+PASS ascending descending and reset sort state
+BENCHMARK {"browser": "Chromium", "scope": "synchronous handler + DOM rebuild; excludes network, paint and navigation", "rows": 200, "samplesMs": [30.4, 26.6, 28, 24.2, 26.6, 26.5, 27.1, 23.2, 29.5, 20.4, 21.1, 23.1], "medianMs": 26.55, "maxMs": 30.4}
+PASS CSS navigation opt-in parsed and reduced motion applied; actual document navigation not tested

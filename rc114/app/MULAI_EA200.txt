@@ -1,0 +1,6 @@
+TAVORA EA200 — Beta consolidation / synthetic web pilot candidate
+1. Extract to NEW folder. Node 22.x >=22.13. VERIFY_TAVORA.cmd then CHECK_TAVORA.cmd.
+2. START_TAVORA.cmd (rich demo); optional --manual-login. Existing-data uses manual login; --clean targets a clean profile only.
+3. Stop server; snapshot and verify before upgrades. Retain EA196 and pre-upgrade snapshot. Never share credentials/backups.
+4. Read docs/EA200_PILOT_GUIDE.md; copy docs/EA200_UAT_MATRIX.csv outside source and record independent results. All initial 41 scenarios NOT_RUN.
+5. docs/EA200_REQUIREMENT_REVIEW.csv and docs/EA200_RELEASE_GATES.csv record scope and blockers. Android APK and production remain NO-GO.

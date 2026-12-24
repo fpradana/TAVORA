@@ -1,0 +1,64 @@
+{
+  "browser21": [
+    "B21-dashboard",
+    "B21-health",
+    "B21-kitchen",
+    "B21-catalog",
+    "B21-stock",
+    "B21-recipes",
+    "B21-purchases",
+    "B21-transfers",
+    "B21-counts",
+    "B21-finance",
+    "B21-banks",
+    "B21-sales",
+    "B21-refunds",
+    "B21-offline-sales",
+    "B21-offline-shifts",
+    "HOST-STOP"
+  ],
+  "browser22": [
+    "B22-offline-exceptions",
+    "B22-shifts",
+    "B22-handovers",
+    "B22-expenses",
+    "B22-invoices",
+    "B22-approvals",
+    "B22-journal",
+    "B22-members",
+    "B22-vouchers",
+    "B22-outlet",
+    "B22-branding",
+    "B22-users",
+    "B22-devices",
+    "B22-audit",
+    "HOST-STOP"
+  ],
+  "browser24": [
+    "B24-CASH-cashier",
+    "B24-CASH-receipts",
+    "B24-CASH-shifts",
+    "B24-CASH-service",
+    "B24-WAIT-waiter",
+    "B24-WAIT-service",
+    "B24-KIT-kitchen",
+    "B24-owner-nav-search",
+    "HOST-STOP"
+  ],
+  "browser35": [
+    "B35-landing-repeat",
+    "B35-owner-landmarks",
+    "B35-customer-controls",
+    "HOST-STOP"
+  ],
+  "browser36-firefox": [
+    "B36-firefox-public",
+    "B36-firefox-owner",
+    "HOST-STOP"
+  ],
+  "browser36-webkit": [
+    "B36-webkit-public",
+    "B36-webkit-owner",
+    "HOST-STOP"
+  ]
+}

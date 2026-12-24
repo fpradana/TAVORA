@@ -1,0 +1,38 @@
+{
+  "release": "RC48",
+  "runtime": "Node v22.16.0",
+  "platform": "Linux",
+  "source_manifest_sha256": "94f695d454dbbcda3b16577237cb50addbc8ab50f4fa01bd6758c41cfbf85a10",
+  "regression": {
+    "focused.tap": {
+      "tests": 13,
+      "pass": 13,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "sha256": "4d88f3223830159d8dcfd28ac96c360802043fd32216caa7e1f8372f3d424378"
+    },
+    "full-regression.tap": {
+      "tests": 1234,
+      "pass": 1234,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "sha256": "24bed1d819187f48d92cb23d0a5a50dd70f4c1112af957605779802820d0f4dc"
+    }
+  },
+  "full_registered_files": 122,
+  "browser": {
+    "planned": 3,
+    "pass": 0,
+    "blocked": 3,
+    "host_shutdown": "PASS",
+    "report_sha256": "8e6772a55a1cfa6a3189f5f091fc9b6ffbea4646283c915248849b8dc0712dc7"
+  },
+  "commercial_gate": "HOLD",
+  "independent_uat": "NOT_RUN",
+  "formal_acceptance": "NOT_RUN",
+  "historical_migration": "READ_ONLY_ASSESSMENT_ONLY"
+}

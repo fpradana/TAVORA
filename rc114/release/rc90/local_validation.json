@@ -1,0 +1,58 @@
+{
+  "release": "RC90",
+  "node": "v22.16.0",
+  "platform": "Linux",
+  "logs": {
+    "extended-regression.tap": {
+      "tests": 57,
+      "pass": 57,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "duration_ms": 58641.102649,
+      "sha256": "113da6a9960e67d043d1a8a29fa894a6949c7c799b7813341dad7ca7d3cd5078"
+    },
+    "full-initial-python-path.tap": {
+      "tests": 1234,
+      "pass": 1230,
+      "fail": 4,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "duration_ms": 84499.710509,
+      "sha256": "a5e8e755ab0173f063e5ade5801004373f7503315ef44e3bcadd01bed73387d4"
+    },
+    "full-regression.tap": {
+      "tests": 1234,
+      "pass": 1234,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "duration_ms": 102610.576379,
+      "sha256": "377f11dbafeaf4779ef844ce101191767895905abb53df1b74d9f169a7fa43fe"
+    },
+    "targeted.tap": {
+      "tests": 19,
+      "pass": 19,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "duration_ms": 14885.805842,
+      "sha256": "1f0998e391b0839415b85290b58b421b45a8b4c031f4fdfdda7d98efd30997db"
+    }
+  },
+  "full_regression": "PASS",
+  "registered_suites": 122,
+  "extended_regression": "PASS",
+  "extended_suites": 10,
+  "source_files_verified": 2840,
+  "browser": "BLOCKED",
+  "browser_report_sha256": "e8000b46cb79b0bec0f494c6a6d2dff059c066377bbe21da4b026b605d448a97",
+  "windows": "NOT_RUN",
+  "formal_acceptance": "NOT_RUN",
+  "independent_uat": "NOT_RUN",
+  "commercial_gate": "HOLD"
+}

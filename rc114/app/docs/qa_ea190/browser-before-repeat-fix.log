@@ -1,0 +1,8 @@
+PASS navigation module search and shortcut from compact sidebar
+PASS journal modal focus, ledger balance and Escape restoration
+PASS stock drawer and close button focus restoration
+PASS expense drawer
+PASS settlement drawer
+PASS form error jump, resolved errors, breadcrumb and real save
+PASS mobile drawer and reduced motion
+PASS mobile shortcut opens menu

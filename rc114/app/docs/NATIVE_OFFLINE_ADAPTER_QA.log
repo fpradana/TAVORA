@@ -1,0 +1,76 @@
+TAP version 13
+# (node:52973) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: native-shaped SQLite adapter installs strict signed lane and immutable catalog
+ok 1 - native-shaped SQLite adapter installs strict signed lane and immutable catalog
+  ---
+  duration_ms: 962.900243
+  type: 'test'
+  ...
+# Subtest: offline sale, cancellation restores quota and stock, local payment persists without HTTP
+ok 2 - offline sale, cancellation restores quota and stock, local payment persists without HTTP
+  ---
+  duration_ms: 9.931392
+  type: 'test'
+  ...
+# Subtest: reopen SQLite without network using same authenticated scope and key, close freezes sales
+ok 3 - reopen SQLite without network using same authenticated scope and key, close freezes sales
+  ---
+  duration_ms: 6.517782
+  type: 'test'
+  ...
+# Subtest: response loss after actual commit, exact replay, seal and financial handover
+ok 4 - response loss after actual commit, exact replay, seal and financial handover
+  ---
+  duration_ms: 28.250568
+  type: 'test'
+  ...
+# Subtest: expired session denies local read and write; secure key mismatch fails closed
+ok 5 - expired session denies local read and write; secure key mismatch fails closed
+  ---
+  duration_ms: 3.92866
+  type: 'test'
+  ...
+# Subtest: lost SQLite with retained key never opens fresh lane
+ok 6 - lost SQLite with retained key never opens fresh lane
+  ---
+  duration_ms: 9.081956
+  type: 'test'
+  ...
+# Subtest: portable signing envelope exactly matches Node Ed25519 implementation
+ok 7 - portable signing envelope exactly matches Node Ed25519 implementation
+  ---
+  duration_ms: 0.717747
+  type: 'test'
+  ...
+# Subtest: dedicated demo setup provisions independent terminal with stock allocation and no private key
+ok 8 - dedicated demo setup provisions independent terminal with stock allocation and no private key
+  ---
+  duration_ms: 155.8086
+  type: 'test'
+  ...
+# Subtest: scope change in SQLite transaction rolls back rather than committing
+ok 9 - scope change in SQLite transaction rolls back rather than committing
+  ---
+  duration_ms: 4.358812
+  type: 'test'
+  ...
+# (node:52973) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (node:52973) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/tavora_dev_09016/apps/mobile/src/offline-access-core.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/tavora_dev_09016/apps/mobile/package.json.
+# Subtest: offline PIN restart opens existing lane, records local sale, never sends bearer, then online replay settles exactly once
+ok 10 - offline PIN restart opens existing lane, records local sale, never sends bearer, then online replay settles exactly once
+  ---
+  duration_ms: 373.933465
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1759.45555

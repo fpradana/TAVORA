@@ -1,0 +1,7 @@
+TAVORA EA266 — Deployment safety & pilot support / synthetic closed pilot
+1. Extract new ordinary folder; VERIFY_TAVORA.cmd must report MATCH.
+2. CHECK_TAVORA.cmd then START_TAVORA.cmd with Node 22.x (>=22.13).
+3. If data blocked, preserve lock, SQLite sidecars and metadata .next. No reset or repair by guessing.
+4. SUPPORT_TAVORA.cmd "C:\TavoraData\pilot-copy" for metadata-only support; inspect before sharing.
+5. See docs/EA266_PILOT_HANDOFF.md and EA266_UAT_MATRIX.csv. Use EA206 pilot guide for existing workflows, EA260 offline guide for sync recovery.
+6. Keep EA260 and verified pre-upgrade backup. Android not built. Production NO_GO.

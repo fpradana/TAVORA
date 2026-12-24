@@ -1,0 +1,4 @@
+(node:4489) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAVORA Owner Lab: http://127.0.0.1:4308/owner
+Synthetic credentials: demo-data/growth-lab/LOCAL_CREDENTIALS.json

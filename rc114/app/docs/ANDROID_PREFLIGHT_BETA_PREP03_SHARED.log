@@ -1,0 +1,51 @@
+{
+  "profile": "shared",
+  "runtimeVersion": "0.90.27",
+  "status": "BLOCKED",
+  "checks": [
+    {
+      "name": "Node",
+      "status": "PASS",
+      "detail": "v22.16.0"
+    },
+    {
+      "name": "npm",
+      "status": "PASS",
+      "detail": "10.9.2"
+    },
+    {
+      "name": "stage",
+      "status": "PASS",
+      "detail": {
+        "files": 102,
+        "version": "0.0.9027"
+      }
+    },
+    {
+      "name": "lock",
+      "status": "BLOCKED",
+      "detail": "LOCKFILE_MISSING"
+    },
+    {
+      "name": "SDK root",
+      "status": "BLOCKED",
+      "detail": "ANDROID_SDK_ROOT_NOT_FOUND"
+    },
+    {
+      "name": "SDK 37 & APK tools",
+      "status": "BLOCKED",
+      "detail": "ANDROID_SDK_ROOT_NOT_FOUND"
+    },
+    {
+      "name": "JDK 17",
+      "status": "BLOCKED",
+      "detail": "JDK_17_REQUIRED_FOR_QA"
+    },
+    {
+      "name": "SDK platform-tools / ADB",
+      "status": "BLOCKED",
+      "detail": "ANDROID_SDK_ROOT_NOT_FOUND"
+    }
+  ],
+  "acceptance": "NOT_RUN"
+}

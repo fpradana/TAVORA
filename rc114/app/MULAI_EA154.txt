@@ -1,0 +1,8 @@
+TAVORA EA154 — Reconciliation evidence and review (synthetic pilot)
+1. Extract to a new folder. Node 22.x >=22.13. Run VERIFY_TAVORA.cmd before startup.
+2. START_TAVORA.cmd (demo) or START_TAVORA.cmd --clean "C:\TavoraData\restaurant-ea154".
+3. Existing test data: stop server, verified cold backup, then --existing-data. Restore pre-upgrade snapshot for rollback; do not open modified data in EA148.
+4. Kas & bank > Rekonsiliasi periode: create the dated statement comparison. Use UTC posting dates, after cutover day. Open Buka review in history.
+5. Creator attaches one UTF-8 TXT or CSV evidence file up to 8 KiB. Use synthetic text only. Preview and save; attachment cannot be changed. See SHA-256 in the viewer.
+6. A distinct owner/manager opens Pusat approval > Review rekonsiliasi bank. Verify external evidence, sign or reject. Sign-off requires completed balanced period, unchanged book snapshot, and no overlapping signed period. It creates no journal and does not lock the period.
+7. See docs/EA154_RECONCILIATION_REVIEW.md, docs/EA154_RELEASE_GATES.csv and docs/qa_ea154/RESULTS.md. No real data or production use.

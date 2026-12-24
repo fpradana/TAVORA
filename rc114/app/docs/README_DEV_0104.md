@@ -1,0 +1,21 @@
+# TAVORA DEV 0.10.4 — Integration & Build Recovery
+**Synthetic local lab only. Not production-ready. Do not use real merchant data or real payment credentials.**
+
+## Quick start on Windows
+1. Extract this ZIP to a new folder, preferably a short path such as `C:\dev\tavora-0104`. Do not overwrite an existing application DB or run a downgrade.
+2. Install Node.js 22.x (>=22.13.0), npm; for native Android use Android Studio SDK, JDK compatible with the selected Expo SDK, Android platform tools. For PostgreSQL install Docker Desktop with Compose and start it. iOS native builds require macOS/Xcode or an authorized remote build service. No paid service is needed for local Android QA.
+3. Run `RUN_DIAGNOSTICS.cmd`. It writes `docs/ENV_DIAGNOSTICS.json`; share this sanitized report if blocked. Java/ADB detection does not certify versions or connected device. DNS failure in this environment is not proof of failure on your PC.
+4. Run `RUN_QA.cmd` (359 desktop tests; no npm dependencies). Run `SETUP.cmd` to install dependencies, check Expo versions, generate Prisma client, typecheck and build Next.js. It creates missing lab `.env` files without overwriting existing ones. First successful npm install should generate a lockfile; keep it with the project. Do not use `--force` or `--legacy-peer-deps` to hide resolution errors; follow Expo compatibility output and record any changed manifest.
+5. `RUN_DB.cmd`, then `RUN_RLS_QA.cmd` (fixture rolls back; direct runtime login check). Use only the dedicated synthetic PostgreSQL DB. `RUN_API.cmd` in another terminal, then `RUN_API_SMOKE.cmd`. Default local API `127.0.0.1:4300`. `RUN_BACKOFFICE.cmd` serves `http://127.0.0.1:4302`.
+6. Provision a synthetic tenant: temporarily set a random 32+ character `TAVORA_SETUP_TOKEN` in `apps/api/.env`, restart API and run `PROVISION.cmd`. Keep token/password local; remove setup token and restart API immediately after provision. Log into `/admin` with owner and company/outlet IDs. Register a cashier account and cashier device; retain one-time device credential locally. Publish synthetic menu in `/catalog/items` (create categories before menu, explicit publish). Detailed previous workflow in `docs/README_DEV_0103.md`.
+7. Start Android emulator, run `RUN_ANDROID.cmd` (API URL default `http://10.0.2.2:4300`). On a single authorized USB device use `RUN_ANDROID_USB.cmd` for adb reverse and `http://127.0.0.1:4300`. Android debug cleartext policy may still block HTTP; use HTTPS if so. Never broadly enable release cleartext or expose API publicly. The device must be authorized; no persistent credential storage is implemented. `RUN_MOBILE.cmd` starts Metro for installed development client; it is not an APK build.
+8. `RUN_FRAMEWORK_QA.cmd` checks TS, Next build and exports Android/iOS JS bundles; bundle export is not native build. `RUN_RECOVERY_QA.cmd` runs stages 3–5 (except API smoke/start) and framework export sequentially and stops on nonzero exit. Manual smoke plan: `docs/NATIVE_GATE_DEV_0104.md`.
+
+## Latest evidence
+- 359/359 executed desktop tests (343 previous + 16 new); legacy 10,000-sale stress test included. `docs/QA.log` is actual test output. Domain strict and 42 TS/TSX syntax/import checks passed.
+- Signed initial lifecycle bootstrap lab: open shift and submit initial order; trusted receiver catalog reconstructs order, then advanced replay. No authoritative cloud ACK or native integration. Explicitly blocks cash movement, hold/recall/void, close and legacy checkout via lab source wrapper. Full lifecycle remains open.
+- 186 PRD acceptance cases mapped, 102 have related desktop evidence, all remain NOT_RUN. Related evidence is not coverage of every acceptance action.
+- Registry DNS EAI_AGAIN, Docker/ADB/Android SDK absent, dependencies and lockfile not installed here. Actual framework build, PostgreSQL RLS, native tests not passed. API smoke attempted with no running service, blocked.
+- API runtime no longer needs Prisma migration credentials for readiness; non-superuser/RLS schema guards added, SQL runtime verification pending. Prisma migration tooling remains; do not use schema push or migrate dev on partial model.
+
+See `docs/INTEGRATION_DEV_0104.md`, `docs/ENV_DIAGNOSTICS.json`, `KNOWN_ISSUES.md`, `MASTER_TODO.md`. Previous detailed source documentation retained under `docs/`.

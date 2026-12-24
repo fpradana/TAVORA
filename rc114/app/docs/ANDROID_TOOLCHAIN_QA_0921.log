@@ -1,0 +1,366 @@
+TAP version 13
+# Subtest: normal app configuration does not enable acceptance plugin
+ok 1 - normal app configuration does not enable acceptance plugin
+  ---
+  duration_ms: 1.583919
+  type: 'test'
+  ...
+# Subtest: acceptance build requires fixed local profile and distinct package
+ok 2 - acceptance build requires fixed local profile and distinct package
+  ---
+  duration_ms: 0.604279
+  type: 'test'
+  ...
+# Subtest: missing lock fails closed
+ok 3 - missing lock fails closed
+  ---
+  duration_ms: 2.691288
+  type: 'test'
+  ...
+# Subtest: workspace lock with integrity and registry references gets stable hash
+ok 4 - workspace lock with integrity and registry references gets stable hash
+  ---
+  duration_ms: 3.804185
+  type: 'test'
+  ...
+# Subtest: changed workspace manifest cannot reuse lock
+ok 5 - changed workspace manifest cannot reuse lock
+  ---
+  duration_ms: 1.704407
+  type: 'test'
+  ...
+# Subtest: external package registry and absent integrity denied
+ok 6 - external package registry and absent integrity denied
+  ---
+  duration_ms: 2.510883
+  type: 'test'
+  ...
+# Subtest: unapproved external workspace link denied
+ok 7 - unapproved external workspace link denied
+  ---
+  duration_ms: 2.23024
+  type: 'test'
+  ...
+# Subtest: only correct non-debuggable package with embedded bundle passes metadata gate
+ok 8 - only correct non-debuggable package with embedded bundle passes metadata gate
+  ---
+  duration_ms: 0.712678
+  type: 'test'
+  ...
+# Subtest: SDK inspection requires platform 37 and both artifact verification tools
+ok 9 - SDK inspection requires platform 37 and both artifact verification tools
+  ---
+  duration_ms: 4.108032
+  type: 'test'
+  ...
+# Subtest: explicit lock import verifies hash, matches workspace and refuses overwrite
+ok 10 - explicit lock import verifies hash, matches workspace and refuses overwrite
+  ---
+  duration_ms: 3.454189
+  type: 'test'
+  ...
+# Subtest: valid hash does not allow a lock from a different workspace manifest
+ok 11 - valid hash does not allow a lock from a different workspace manifest
+  ---
+  duration_ms: 3.021633
+  type: 'test'
+  ...
+# Subtest: installed APK path rejects split packages, shell metacharacters and traversal
+ok 12 - installed APK path rejects split packages, shell metacharacters and traversal
+  ---
+  duration_ms: 0.410584
+  type: 'test'
+  ...
+# Subtest: installed APK hash must exactly match verified artifact
+ok 13 - installed APK hash must exactly match verified artifact
+  ---
+  duration_ms: 0.325489
+  type: 'test'
+  ...
+# Subtest: shared acceptance package is isolated from offline package and uses shared profile
+ok 14 - shared acceptance package is isolated from offline package and uses shared profile
+  ---
+  duration_ms: 0.334602
+  type: 'test'
+  ...
+# Subtest: offline acceptance refuses shared environment and unknown profiles fail closed
+ok 15 - offline acceptance refuses shared environment and unknown profiles fail closed
+  ---
+  duration_ms: 0.464684
+  type: 'test'
+  ...
+# Subtest: shared APK gate rejects offline and dev binaries, debug, wrong version, missing bundle
+ok 16 - shared APK gate rejects offline and dev binaries, debug, wrong version, missing bundle
+  ---
+  duration_ms: 0.327772
+  type: 'test'
+  ...
+# Subtest: runtime Node policy rejects older, newer and pre-release Node
+ok 17 - runtime Node policy rejects older, newer and pre-release Node
+  ---
+  duration_ms: 1.975476
+  type: 'test'
+  ...
+# Subtest: JDK version from stdout or stderr is parsed without storing vendor output
+ok 18 - JDK version from stdout or stderr is parsed without storing vendor output
+  ---
+  duration_ms: 1.094506
+  type: 'test'
+  ...
+# Subtest: explicit SDK roots must agree, even if an alternate is available
+ok 19 - explicit SDK roots must agree, even if an alternate is available
+  ---
+  duration_ms: 2.70623
+  type: 'test'
+  ...
+# Subtest: invalid configured SDK does not silently fall back to a standard location
+ok 20 - invalid configured SDK does not silently fall back to a standard location
+  ---
+  duration_ms: 1.545042
+  type: 'test'
+  ...
+# Subtest: standard Windows SDK directory is found with spaces in paths
+ok 21 - standard Windows SDK directory is found with spaces in paths
+  ---
+  duration_ms: 2.639281
+  type: 'test'
+  ...
+# Subtest: Linux auto-discovery refuses multiple distinct SDK candidates
+ok 22 - Linux auto-discovery refuses multiple distinct SDK candidates
+  ---
+  duration_ms: 2.238271
+  type: 'test'
+  ...
+# Subtest: SDK platform-tools ADB is required instead of an unrelated executable on PATH
+ok 23 - SDK platform-tools ADB is required instead of an unrelated executable on PATH
+  ---
+  duration_ms: 2.89671
+  type: 'test'
+  ...
+# Subtest: JAVA_HOME explicit invalid path blocks; otherwise PATH fallback
+ok 24 - JAVA_HOME explicit invalid path blocks; otherwise PATH fallback
+  ---
+  duration_ms: 1.085396
+  type: 'test'
+  ...
+# Subtest: child process SDK variables match, no parent mutation
+ok 25 - child process SDK variables match, no parent mutation
+  ---
+  duration_ms: 0.350535
+  type: 'test'
+  ...
+# Subtest: sanitized diagnostic excludes raw local paths and command output
+ok 26 - sanitized diagnostic excludes raw local paths and command output
+  ---
+  duration_ms: 0.488268
+  type: 'test'
+  ...
+# (node:6197) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: bridge actual HTTP readiness explicitly lab only
+ok 27 - bridge actual HTTP readiness explicitly lab only
+  ---
+  duration_ms: 229.773864
+  type: 'test'
+  ...
+# Subtest: bridge unauthorized catalog and me
+ok 28 - bridge unauthorized catalog and me
+  ---
+  duration_ms: 7.965404
+  type: 'test'
+  ...
+# Subtest: bridge incorrect device key denied
+ok 29 - bridge incorrect device key denied
+  ---
+  duration_ms: 51.375025
+  type: 'test'
+  ...
+# Subtest: bridge actual device login and role
+ok 30 - bridge actual device login and role
+  ---
+  duration_ms: 44.046598
+  type: 'test'
+  ...
+# Subtest: bridge cashier catalog, no private suppliers or customers
+ok 31 - bridge cashier catalog, no private suppliers or customers
+  ---
+  duration_ms: 2.769814
+  type: 'test'
+  ...
+# Subtest: bridge cross tenant request denied
+ok 32 - bridge cross tenant request denied
+  ---
+  duration_ms: 3.842201
+  type: 'test'
+  ...
+# Subtest: bridge cashier catalog write denied
+ok 33 - bridge cashier catalog write denied
+  ---
+  duration_ms: 5.129203
+  type: 'test'
+  ...
+# Subtest: bridge owner publication and stale version rejection
+ok 34 - bridge owner publication and stale version rejection
+  ---
+  duration_ms: 46.560955
+  type: 'test'
+  ...
+# Subtest: bridge actual HTTP catalog to SQLite POS, network stopped, pay and recover
+ok 35 - bridge actual HTTP catalog to SQLite POS, network stopped, pay and recover
+  ---
+  duration_ms: 42.766795
+  type: 'test'
+  ...
+# Subtest: bridge logout revokes token
+ok 36 - bridge logout revokes token
+  ---
+  duration_ms: 5.347324
+  type: 'test'
+  ...
+# Subtest: bridge no provision and no sync routes
+ok 37 - bridge no provision and no sync routes
+  ---
+  duration_ms: 5.660215
+  type: 'test'
+  ...
+# Subtest: bridge foreign Origin and Host rejected
+ok 38 - bridge foreign Origin and Host rejected
+  ---
+  duration_ms: 6.230382
+  type: 'test'
+  ...
+# Subtest: bridge credentials not returned in health or catalog
+ok 39 - bridge credentials not returned in health or catalog
+  ---
+  duration_ms: 6.587337
+  type: 'test'
+  ...
+# Subtest: mobile stage includes only required workspace packages
+ok 40 - mobile stage includes only required workspace packages
+  ---
+  duration_ms: 38.210964
+  type: 'test'
+  ...
+# Subtest: stage retry preserves installed lock and generated platform directory
+ok 41 - stage retry preserves installed lock and generated platform directory
+  ---
+  duration_ms: 23.402296
+  type: 'test'
+  ...
+# Subtest: stage refuses modified source file
+ok 42 - stage refuses modified source file
+  ---
+  duration_ms: 16.636436
+  type: 'test'
+  ...
+# Subtest: stage refuses source revision changes without overwrite
+ok 43 - stage refuses source revision changes without overwrite
+  ---
+  duration_ms: 38.665873
+  type: 'test'
+  ...
+# Subtest: stage refuses unmanaged destination
+ok 44 - stage refuses unmanaged destination
+  ---
+  duration_ms: 3.160738
+  type: 'test'
+  ...
+# Subtest: stage excludes secrets, database, build artifacts and installed packages
+ok 45 - stage excludes secrets, database, build artifacts and installed packages
+  ---
+  duration_ms: 44.428167
+  type: 'test'
+  ...
+# Subtest: missing or mismatched internal dependency rejected
+ok 46 - missing or mismatched internal dependency rejected
+  ---
+  duration_ms: 16.364947
+  type: 'test'
+  ...
+# Subtest: stage refuses symlink in source
+ok 47 - stage refuses symlink in source
+  ---
+  duration_ms: 26.245778
+  type: 'test'
+  ...
+# Subtest: stage refuses destination inside canonical mobile source
+ok 48 - stage refuses destination inside canonical mobile source
+  ---
+  duration_ms: 0.508308
+  type: 'test'
+  ...
+# Subtest: ADB accepts exactly one emulator
+ok 49 - ADB accepts exactly one emulator
+  ---
+  duration_ms: 0.493576
+  type: 'test'
+  ...
+# Subtest: ADB accepts exactly one USB device
+ok 50 - ADB accepts exactly one USB device
+  ---
+  duration_ms: 0.215436
+  type: 'test'
+  ...
+# Subtest: ADB rejects no device
+ok 51 - ADB rejects no device
+  ---
+  duration_ms: 0.136772
+  type: 'test'
+  ...
+# Subtest: ADB rejects unauthorized
+ok 52 - ADB rejects unauthorized
+  ---
+  duration_ms: 0.121419
+  type: 'test'
+  ...
+# Subtest: ADB rejects offline
+ok 53 - ADB rejects offline
+  ---
+  duration_ms: 0.572783
+  type: 'test'
+  ...
+# Subtest: ADB rejects multiple
+ok 54 - ADB rejects multiple
+  ---
+  duration_ms: 0.132705
+  type: 'test'
+  ...
+# Subtest: ADB rejects wrong target
+ok 55 - ADB rejects wrong target
+  ---
+  duration_ms: 0.080729
+  type: 'test'
+  ...
+# Subtest: ADB rejects physical instead of emulator
+ok 56 - ADB rejects physical instead of emulator
+  ---
+  duration_ms: 0.074089
+  type: 'test'
+  ...
+# Subtest: ADB rejects wireless
+ok 57 - ADB rejects wireless
+  ---
+  duration_ms: 0.080238
+  type: 'test'
+  ...
+# Subtest: ADB rejects bad mode
+ok 58 - ADB rejects bad mode
+  ---
+  duration_ms: 0.062361
+  type: 'test'
+  ...
+# Subtest: preflight accepts only explicit SQLite lab health
+ok 59 - preflight accepts only explicit SQLite lab health
+  ---
+  duration_ms: 0.310837
+  type: 'test'
+  ...
+1..59
+# tests 59
+# suites 0
+# pass 59
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 696.635142

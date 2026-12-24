@@ -1,0 +1,132 @@
+TAP version 13
+# (node:34742) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: LAN order ownership and recovery recheck lease at exact expiry and clock rollback
+ok 1 - LAN order ownership and recovery recheck lease at exact expiry and clock rollback
+  ---
+  duration_ms: 318.42134
+  type: 'test'
+  ...
+# Subtest: cold diagnostic refuses running server and does not remove active lock
+ok 2 - cold diagnostic refuses running server and does not remove active lock
+  ---
+  duration_ms: 26.807614
+  type: 'test'
+  ...
+# Subtest: backup and restore reject redirected ancestors and nested destination without writing external files
+ok 3 - backup and restore reject redirected ancestors and nested destination without writing external files
+  ---
+  duration_ms: 62.263602
+  type: 'test'
+  ...
+# Subtest: hardlinked backup metadata rejected before reading or restoring
+ok 4 - hardlinked backup metadata rejected before reading or restoring
+  ---
+  duration_ms: 11.130107
+  type: 'test'
+  ...
+# Subtest: cold diagnostic blocks scope mismatch and preserves corrupt metadata without leaking details
+ok 5 - cold diagnostic blocks scope mismatch and preserves corrupt metadata without leaking details
+  ---
+  duration_ms: 3.686746
+  type: 'test'
+  ...
+# Subtest: verified restore remains usable and source remains verified after rejection scenarios
+ok 6 - verified restore remains usable and source remains verified after rejection scenarios
+  ---
+  duration_ms: 134.367633
+  type: 'test'
+  ...
+# (node:34743) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: EA37: actual database restart preserves session and committed order, rejects cross-session replay and mismatched payload
+ok 7 - EA37: actual database restart preserves session and committed order, rejects cross-session replay and mismatched payload
+  ---
+  duration_ms: 1573.568615
+  type: 'test'
+  ...
+# Subtest: EA37: reserved request survives database reopen; restore revokes LAN credentials and reservations
+ok 8 - EA37: reserved request survives database reopen; restore revokes LAN credentials and reservations
+  ---
+  duration_ms: 985.79871
+  type: 'test'
+  ...
+# (node:34749) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: outlet branding: RBAC, version conflict, replay, audit, public menu, rollback and restart
+ok 9 - outlet branding: RBAC, version conflict, replay, audit, public menu, rollback and restart
+  ---
+  duration_ms: 1801.209956
+  type: 'test'
+  ...
+# Subtest: cold backup: rejects active server, snapshots complete beta, restores new usable directory, revokes sessions
+ok 10 - cold backup: rejects active server, snapshots complete beta, restores new usable directory, revokes sessions
+  ---
+  duration_ms: 1074.386341
+  type: 'test'
+  ...
+# (node:34775) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: public bootstrap discloses only capabilities, not tenant identities or operator secrets
+ok 11 - public bootstrap discloses only capabilities, not tenant identities or operator secrets
+  ---
+  duration_ms: 45.2854
+  type: 'test'
+  ...
+# Subtest: deep links and assets served with restrictive CSP
+ok 12 - deep links and assets served with restrictive CSP
+  ---
+  duration_ms: 38.548178
+  type: 'test'
+  ...
+# Subtest: same-origin login works for independently provisioned merchants and scopes outlets
+ok 13 - same-origin login works for independently provisioned merchants and scopes outlets
+  ---
+  duration_ms: 592.113707
+  type: 'test'
+  ...
+# Subtest: foreign origin and browser operator access denied even with correct token
+ok 14 - foreign origin and browser operator access denied even with correct token
+  ---
+  duration_ms: 12.296999
+  type: 'test'
+  ...
+# Subtest: owner can provision another outlet and re-login with independent outlet scope
+ok 15 - owner can provision another outlet and re-login with independent outlet scope
+  ---
+  duration_ms: 176.030991
+  type: 'test'
+  ...
+# Subtest: same-origin mutation affects only active merchant ledger
+ok 16 - same-origin mutation affects only active merchant ledger
+  ---
+  duration_ms: 19.847589
+  type: 'test'
+  ...
+# Subtest: snapshot from live WAL DB verifies and restore creates independent copy with revoked sessions
+ok 17 - snapshot from live WAL DB verifies and restore creates independent copy with revoked sessions
+  ---
+  duration_ms: 138.752767
+  type: 'test'
+  ...
+# Subtest: existing destination never overwritten; tampered snapshot rejected
+ok 18 - existing destination never overwritten; tampered snapshot rejected
+  ---
+  duration_ms: 12.080653
+  type: 'test'
+  ...
+# Subtest: fresh merchant catalog can be configured without seed; stale version and invalid reference rejected
+ok 19 - fresh merchant catalog can be configured without seed; stale version and invalid reference rejected
+  ---
+  duration_ms: 28.911913
+  type: 'test'
+  ...
+1..19
+# tests 19
+# suites 0
+# pass 19
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3073.264537

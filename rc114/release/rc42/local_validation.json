@@ -1,0 +1,47 @@
+{
+  "runtime": "v22.16.0",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "source_manifest_sha256": "dd5691f8fc65cd5ff5ef6696e6d5a42bb7873f9e7a395ad5875cfa06e72ed67c",
+  "registered_application_files": 122,
+  "results": [
+    {
+      "log": "business-integrity.tap",
+      "sha256": "b0e06f99ca7be9c0630406a9e42d59bd92b7a7e5123d535bf8f7badc937d673f",
+      "tests": 3,
+      "pass": 3,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    {
+      "log": "focused.tap",
+      "sha256": "dc28fbb673cbce341c251feee331c56916ca9598652c6a457f359b766c86731f",
+      "tests": 71,
+      "pass": 71,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    {
+      "log": "full-regression.tap",
+      "sha256": "f641c3b5b11132679ecd9c724e291c111dfea40e7c51b244b0154ee8d54f203e",
+      "tests": 1234,
+      "pass": 1234,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    }
+  ],
+  "browser": {
+    "status": "BLOCKED",
+    "log": "browser-local.json",
+    "sha256": "c7949a97597543ba8cf7ef40ac2ece46f4e6af4db1a62f90d510578cdfd275ad"
+  },
+  "historical_migration": "READ_ONLY_PREVIEW_ONLY",
+  "independent_uat": "NOT_RUN",
+  "formal_acceptance": "NOT_RUN",
+  "commercial_gate": "HOLD"
+}

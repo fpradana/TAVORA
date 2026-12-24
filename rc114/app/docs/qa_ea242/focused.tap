@@ -1,0 +1,51 @@
+TAP version 13
+# (node:21725) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:21725) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/ea242work/tavora_dev_0924/apps/mobile/src/native-operations.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/ea242work/tavora_dev_0924/apps/mobile/package.json.
+# Subtest: tablet split uses measured width and respects large font scale
+ok 1 - tablet split uses measured width and respects large font scale
+  ---
+  duration_ms: 4.539973
+  type: 'test'
+  ...
+# Subtest: paging clamps on shrinking source and invalid pages, never mutates rows
+ok 2 - paging clamps on shrinking source and invalid pages, never mutates rows
+  ---
+  duration_ms: 0.481988
+  type: 'test'
+  ...
+# Subtest: queue rendering limited to 50, reporting still uses complete source
+ok 3 - queue rendering limited to 50, reporting still uses complete source
+  ---
+  duration_ms: 117.916418
+  type: 'test'
+  ...
+# Subtest: local order filters maintain full counts and preserve original selected object
+ok 4 - local order filters maintain full counts and preserve original selected object
+  ---
+  duration_ms: 0.720442
+  type: 'test'
+  ...
+# Subtest: cash preview distinguishes shortage, exact and change; rejects invalid values
+ok 5 - cash preview distinguishes shortage, exact and change; rejects invalid values
+  ---
+  duration_ms: 0.478018
+  type: 'test'
+  ...
+# Subtest: preview and exact cash do not replace existing settlement validation
+ok 6 - preview and exact cash do not replace existing settlement validation
+  ---
+  duration_ms: 0.57232
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 276.336178

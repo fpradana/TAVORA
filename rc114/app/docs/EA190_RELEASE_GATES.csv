@@ -1,0 +1,12 @@
+Gate,Status,Scope
+Back Office navigation,TARGETED,Group search and shortcut from collapsed or mobile menu
+Detail drawers,TARGETED,Four native read-only drawers
+Shared form validation,TARGETED,Required-field summary jump and repeated-row cleanup
+Full modal redesign,PARTIAL,Read-only drawer surfaces only
+Commercial typography,PARTIAL,Back Office headers and detail layout
+Actual page transition,NOT_RUN,HTTP bridge only
+Performance comparison,NOT_RUN,No new benchmark
+Windows phone LAN printer,NOT_RUN,Physical acceptance required
+Native Android/iOS,BLOCKED_INHERITED,Toolchain not rechecked
+Independent UAT,NOT_RUN,Synthetic pilot only
+Production,NO_GO,Separate acceptance

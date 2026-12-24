@@ -1,0 +1,1 @@
+import type {DB} from '@tavora/poc-core/core';import type {CatalogVersion} from './index.js';export const cacheSchema:string;export function readCache(db:DB):Promise<CatalogVersion|null>;export function installCache(db:DB,input:unknown):Promise<CatalogVersion>;

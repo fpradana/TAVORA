@@ -1,0 +1,9 @@
+TAVORA EA18 — Dedicated Workspace Design
+1. Stop old server (Ctrl+C). Extract to a new folder.
+2. In PowerShell run .\RUN_BETA_LIVE_DEMO.cmd
+3. http://127.0.0.1:4310/owner/catalog — gallery and table
+   http://127.0.0.1:4310/owner/purchases — procurement
+   http://127.0.0.1:4310/owner/journal — accounting journal
+   http://127.0.0.1:4310/ops — cashier (1024px landscape test)
+4. Choose role in local demo login. Use only synthetic data and keep server loopback only.
+Existing data: follow baseline backup/update instructions; do not overwrite your old database.

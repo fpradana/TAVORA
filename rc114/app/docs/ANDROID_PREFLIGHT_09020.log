@@ -1,0 +1,28 @@
+[
+  {
+    "name": "stage",
+    "status": "BLOCKED",
+    "detail": "STAGE_SOURCE_CHANGED: preserve existing directory and prepare a new one"
+  },
+  {
+    "name": "lock",
+    "status": "BLOCKED",
+    "detail": "LOCKFILE_MISSING: run bootstrap explicitly"
+  },
+  {
+    "name": "SDK 37 & APK tools",
+    "status": "BLOCKED",
+    "detail": "ANDROID_PLATFORM_37_MISSING"
+  },
+  {
+    "name": "Java",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "ADB",
+    "status": "BLOCKED",
+    "detail": "COMMAND_FAILED:adb:ENOENT"
+  }
+]
+inspect exit: 1

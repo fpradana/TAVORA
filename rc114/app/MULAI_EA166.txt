@@ -1,0 +1,9 @@
+TAVORA EA166 — Cashier and waiter usability (synthetic pilot)
+1. Extract to a new folder; Node 22.x >=22.13. Run VERIFY_TAVORA.cmd.
+2. START_TAVORA.cmd (demo), or START_TAVORA.cmd --clean "C:\TavoraData\restaurant-ea166".
+3. Existing test data: stop server, verified cold backup, use --existing-data. Restore pre-upgrade snapshot for rollback; retain EA160.
+4. Cashier > Lihat tagihan: payable amount visible, member/voucher optional, payment disabled for unchecked changes. Supervisor controls remain in bill summary.
+5. Waiter or cashier > Buat pesanan: area filter retains selected table; repeat clicks increment simple item quantity to 99; configurable products stay separate.
+6. Kitchen/service: count of tickets aged 15 minutes or more, independent of filters.
+7. Initial route entrance respects reduced motion; no changes to polling or command recovery.
+8. See docs/EA166_WORKSPACE.md, docs/EA166_RELEASE_GATES.csv and docs/qa_ea166/RESULTS.md. Synthetic pilot only, not production.

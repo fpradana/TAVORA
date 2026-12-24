@@ -1,0 +1,6 @@
+TAVORA EA30 — Cross-workspace usability
+Hentikan server lama (Ctrl+C). Ekstrak ke folder baru. Dari PowerShell jalankan:
+.\RUN_BETA_RESTAURANT_DEMO.cmd
+Buka http://127.0.0.1:4310/beta untuk akses seluruh workspace.
+Quick Demo Login khusus data sintetis lokal. 14 menu dan 136 histori penjualan pada profil restoran.
+Lihat docs/EA30_USABILITY.md, QA_EA30_*.log, screenshots_ea30.

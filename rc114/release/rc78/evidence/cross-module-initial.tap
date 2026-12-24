@@ -1,0 +1,204 @@
+TAP version 13
+# (node:3946) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: RC54 creates, edits, checks in and completes a reservation without POS or finance mutation
+ok 1 - RC54 creates, edits, checks in and completes a reservation without POS or finance mutation
+  ---
+  duration_ms: 892.392245
+  type: 'test'
+  ...
+# Subtest: RC54 overlapping and concurrent bookings reject atomically; adjacent intervals and cancellation release availability
+ok 2 - RC54 overlapping and concurrent bookings reject atomically; adjacent intervals and cancellation release availability
+  ---
+  duration_ms: 776.779927
+  type: 'test'
+  ...
+# Subtest: RC54 validates capacity, inactive table, required fields, optional contact and unassigned reservation
+ok 3 - RC54 validates capacity, inactive table, required fields, optional contact and unassigned reservation
+  ---
+  duration_ms: 622.115363
+  type: 'test'
+  ...
+# Subtest: RC54 rejects direct unauthorized reads and commands; no private data or mutations leak
+ok 4 - RC54 rejects direct unauthorized reads and commands; no private data or mutations leak
+  ---
+  duration_ms: 1205.026793
+  type: 'test'
+  ...
+# Subtest: RC54 idempotency, actor conflict, pause authority, immutable events and replay after restart
+ok 5 - RC54 idempotency, actor conflict, pause authority, immutable events and replay after restart
+  ---
+  duration_ms: 701.41557
+  type: 'test'
+  ...
+# Subtest: RC54 existing profile additive schema and verified snapshot restore preserve reservations
+ok 6 - RC54 existing profile additive schema and verified snapshot restore preserve reservations
+  ---
+  duration_ms: 666.277328
+  type: 'test'
+  ...
+# Subtest: RC54 adjacent bookings cannot check in simultaneously when the earlier guest is still arrived
+ok 7 - RC54 adjacent bookings cannot check in simultaneously when the earlier guest is still arrived
+  ---
+  duration_ms: 636.97418
+  type: 'test'
+  ...
+# (node:3957) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: RC60 atomic production posts stock and cost, variance and waste; independent replay reconciles
+ok 8 - RC60 atomic production posts stock and cost, variance and waste; independent replay reconciles
+  ---
+  duration_ms: 809.159242
+  type: 'test'
+  ...
+# Subtest: RC60 rejects duplicate batch, changed replay, stale recipe and immutable history
+ok 9 - RC60 rejects duplicate batch, changed replay, stale recipe and immutable history
+  ---
+  duration_ms: 628.474742
+  type: 'test'
+  ...
+# Subtest: RC60 insufficient second input rolls back first input and its journal; invalid fields fail closed
+ok 10 - RC60 insufficient second input rolls back first input and its journal; invalid fields fail closed
+  ---
+  duration_ms: 590.38295
+  type: 'test'
+  ...
+# Subtest: RC60 unauthorized roles and foreign tenant cannot read or mutate production; INV cannot edit recipe
+ok 11 - RC60 unauthorized roles and foreign tenant cannot read or mutate production; INV cannot edit recipe
+  ---
+  duration_ms: 1338.071866
+  type: 'test'
+  ...
+# Subtest: RC60 concurrent posting of same batch accepts once; restart and backup preserve ledger and replay
+ok 12 - RC60 concurrent posting of same batch accepts once; restart and backup preserve ledger and replay
+  ---
+  duration_ms: 608.853672
+  type: 'test'
+  ...
+# Subtest: RC60 closed accounting period blocks production atomically
+ok 13 - RC60 closed accounting period blocks production atomically
+  ---
+  duration_ms: 631.892068
+  type: 'test'
+  ...
+# Subtest: RC60 produced output can be depleted with weighted carrying cost and independent diagnostics detects tampered batch
+ok 14 - RC60 produced output can be depleted with weighted carrying cost and independent diagnostics detects tampered batch
+  ---
+  duration_ms: 546.043858
+  type: 'test'
+  ...
+# (node:3973) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: RC66 unmapped SKU review, mapping retry, manager review approval; no POS or ledger mutation
+ok 15 - RC66 unmapped SKU review, mapping retry, manager review approval; no POS or ledger mutation
+  ---
+  duration_ms: 690.556386
+  type: 'test'
+  ...
+# Subtest: RC66 signed callback rejects bad signature, expired timestamp, disabled channel and cross-scope signature
+ok 16 - RC66 signed callback rejects bad signature, expired timestamp, disabled channel and cross-scope signature
+  ---
+  duration_ms: 621.054605
+  type: 'test'
+  ...
+# Subtest: RC66 exact event replay, concurrent external duplicate, conflict and restart preserve a single review
+ok 17 - RC66 exact event replay, concurrent external duplicate, conflict and restart preserve a single review
+  ---
+  duration_ms: 582.207927
+  type: 'test'
+  ...
+# Subtest: RC66 authorization, foreign scope, mapping and stale review version reject without side effects
+ok 18 - RC66 authorization, foreign scope, mapping and stale review version reject without side effects
+  ---
+  duration_ms: 609.634001
+  type: 'test'
+  ...
+# Subtest: RC66 amount mismatch and invalid line payload fail closed; rejection and immutable audit survive backup restore
+ok 19 - RC66 amount mismatch and invalid line payload fail closed; rejection and immutable audit survive backup restore
+  ---
+  duration_ms: 649.870743
+  type: 'test'
+  ...
+# Subtest: RC66 missing simulator key disables callback and channel activation, secret not exposed by read
+ok 20 - RC66 missing simulator key disables callback and channel activation, secret not exposed by read
+  ---
+  duration_ms: 709.574123
+  type: 'test'
+  ...
+# Subtest: RC72 cashier admission dispatches kitchen once, local settlement and finance reconciliation; no provider paid claim
+ok 21 - RC72 cashier admission dispatches kitchen once, local settlement and finance reconciliation; no provider paid claim
+  ---
+  duration_ms: 864.002812
+  type: 'test'
+  ...
+# Subtest: RC72 concurrent admission, duplicate command, wrong scope and recovery status
+ok 22 - RC72 concurrent admission, duplicate command, wrong scope and recovery status
+  ---
+  duration_ms: 763.791017
+  type: 'test'
+  ...
+# Subtest: RC72 quote mismatch, stale mapping and authority reject; manager can reopen approved order
+ok 23 - RC72 quote mismatch, stale mapping and authority reject; manager can reopen approved order
+  ---
+  duration_ms: 717.321701
+  type: 'test'
+  ...
+# Subtest: RC72 staging blocks pending and reserved tables, no partial order or kitchen writes
+ok 24 - RC72 staging blocks pending and reserved tables, no partial order or kitchen writes
+  ---
+  duration_ms: 631.545511
+  type: 'test'
+  ...
+# Subtest: RC72 queued cancellation prevents stock/financial changes and re-admission
+ok 25 - RC72 queued cancellation prevents stock/financial changes and re-admission
+  ---
+  duration_ms: 700.792891
+  type: 'test'
+  ...
+# Subtest: RC72 local approved refund is visible as reconciliation review, with immutable original settlement
+ok 26 - RC72 local approved refund is visible as reconciliation review, with immutable original settlement
+  ---
+  duration_ms: 759.055842
+  type: 'test'
+  ...
+# Subtest: RC72 linked order rejects addition and table move, ordinary payment remains available
+ok 27 - RC72 linked order rejects addition and table move, ordinary payment remains available
+  ---
+  duration_ms: 793.165835
+  type: 'test'
+  ...
+# (node:3984) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: RC78 hold visible without private guest data, pending request blocks arrival, cancellation releases table
+ok 28 - RC78 hold visible without private guest data, pending request blocks arrival, cancellation releases table
+  ---
+  duration_ms: 682.281631
+  type: 'test'
+  ...
+# Subtest: RC78 arrived seating requires explicit reservation and matching party, concurrent replay creates one bill, closure waits for settlement
+ok 29 - RC78 arrived seating requires explicit reservation and matching party, concurrent replay creates one bill, closure waits for settlement
+  ---
+  duration_ms: 597.352163
+  type: 'test'
+  ...
+# Subtest: RC78 reserved destination prevents moving an existing open bill; future booking outside hold remains available
+ok 30 - RC78 reserved destination prevents moving an existing open bill; future booking outside hold remains available
+  ---
+  duration_ms: 569.538248
+  type: 'test'
+  ...
+# Subtest: RC78 production output used in actual menu recipe, estimated weighted cost matches kitchen consumption and replay
+ok 31 - RC78 production output used in actual menu recipe, estimated weighted cost matches kitchen consumption and replay
+  ---
+  duration_ms: 565.006583
+  type: 'test'
+  ...
+1..31
+# tests 31
+# suites 0
+# pass 31
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 22826.877724

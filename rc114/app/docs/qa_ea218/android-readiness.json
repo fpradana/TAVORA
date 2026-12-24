@@ -1,0 +1,179 @@
+{
+  "status": "BLOCKED",
+  "profiles": {
+    "offline": {
+      "profile": "offline",
+      "runtimeVersion": "0.90.27",
+      "status": "BLOCKED",
+      "checks": [
+        {
+          "name": "Node",
+          "status": "PASS",
+          "detail": "v22.16.0"
+        },
+        {
+          "name": "npm",
+          "status": "PASS",
+          "detail": "10.9.2"
+        },
+        {
+          "name": "stage",
+          "status": "PASS",
+          "detail": {
+            "files": 105,
+            "version": "0.0.9027"
+          }
+        },
+        {
+          "name": "lock",
+          "status": "BLOCKED",
+          "detail": "LOCKFILE_MISSING"
+        },
+        {
+          "name": "SDK root",
+          "status": "BLOCKED",
+          "detail": "ANDROID_SDK_ROOT_NOT_FOUND"
+        },
+        {
+          "name": "SDK 37 & APK tools",
+          "status": "BLOCKED",
+          "detail": "ANDROID_SDK_ROOT_NOT_FOUND"
+        },
+        {
+          "name": "JDK 17",
+          "status": "BLOCKED",
+          "detail": "JDK_17_REQUIRED_FOR_QA"
+        },
+        {
+          "name": "SDK platform-tools / ADB",
+          "status": "BLOCKED",
+          "detail": "ANDROID_SDK_ROOT_NOT_FOUND"
+        }
+      ],
+      "acceptance": "NOT_RUN"
+    },
+    "shared": {
+      "profile": "shared",
+      "runtimeVersion": "0.90.27",
+      "status": "BLOCKED",
+      "checks": [
+        {
+          "name": "Node",
+          "status": "PASS",
+          "detail": "v22.16.0"
+        },
+        {
+          "name": "npm",
+          "status": "PASS",
+          "detail": "10.9.2"
+        },
+        {
+          "name": "stage",
+          "status": "PASS",
+          "detail": {
+            "files": 105,
+            "version": "0.0.9027"
+          }
+        },
+        {
+          "name": "lock",
+          "status": "BLOCKED",
+          "detail": "LOCKFILE_MISSING"
+        },
+        {
+          "name": "SDK root",
+          "status": "BLOCKED",
+          "detail": "ANDROID_SDK_ROOT_NOT_FOUND"
+        },
+        {
+          "name": "SDK 37 & APK tools",
+          "status": "BLOCKED",
+          "detail": "ANDROID_SDK_ROOT_NOT_FOUND"
+        },
+        {
+          "name": "JDK 17",
+          "status": "BLOCKED",
+          "detail": "JDK_17_REQUIRED_FOR_QA"
+        },
+        {
+          "name": "SDK platform-tools / ADB",
+          "status": "BLOCKED",
+          "detail": "ANDROID_SDK_ROOT_NOT_FOUND"
+        }
+      ],
+      "acceptance": "NOT_RUN"
+    }
+  },
+  "registry": "BLOCKED",
+  "blockers": [
+    {
+      "profile": "offline",
+      "gate": "lock",
+      "code": "LOCKFILE_MISSING",
+      "hint": "Run the matching acceptance CMD bootstrap on a trusted online Windows host; keep the resulting lock hash."
+    },
+    {
+      "profile": "offline",
+      "gate": "SDK root",
+      "code": "ANDROID_SDK_ROOT_NOT_FOUND",
+      "hint": "Install/configure Android SDK on the build host; do not guess a path."
+    },
+    {
+      "profile": "offline",
+      "gate": "SDK 37 & APK tools",
+      "code": "ANDROID_SDK_ROOT_NOT_FOUND",
+      "hint": "Install/configure Android SDK on the build host; do not guess a path."
+    },
+    {
+      "profile": "offline",
+      "gate": "JDK 17",
+      "code": "JDK_17_REQUIRED_FOR_QA",
+      "hint": "Configure JDK 17 and JAVA_HOME."
+    },
+    {
+      "profile": "offline",
+      "gate": "SDK platform-tools / ADB",
+      "code": "ANDROID_SDK_ROOT_NOT_FOUND",
+      "hint": "Install/configure Android SDK on the build host; do not guess a path."
+    },
+    {
+      "profile": "shared",
+      "gate": "lock",
+      "code": "LOCKFILE_MISSING",
+      "hint": "Run the matching acceptance CMD bootstrap on a trusted online Windows host; keep the resulting lock hash."
+    },
+    {
+      "profile": "shared",
+      "gate": "SDK root",
+      "code": "ANDROID_SDK_ROOT_NOT_FOUND",
+      "hint": "Install/configure Android SDK on the build host; do not guess a path."
+    },
+    {
+      "profile": "shared",
+      "gate": "SDK 37 & APK tools",
+      "code": "ANDROID_SDK_ROOT_NOT_FOUND",
+      "hint": "Install/configure Android SDK on the build host; do not guess a path."
+    },
+    {
+      "profile": "shared",
+      "gate": "JDK 17",
+      "code": "JDK_17_REQUIRED_FOR_QA",
+      "hint": "Configure JDK 17 and JAVA_HOME."
+    },
+    {
+      "profile": "shared",
+      "gate": "SDK platform-tools / ADB",
+      "code": "ANDROID_SDK_ROOT_NOT_FOUND",
+      "hint": "Install/configure Android SDK on the build host; do not guess a path."
+    },
+    {
+      "profile": "both",
+      "gate": "registry",
+      "code": "REGISTRY_CHECK_FAILED",
+      "hint": "Verify registry availability and network policy; do not bypass TLS."
+    }
+  ],
+  "apk": "NOT_BUILT",
+  "device": "NOT_RUN",
+  "production": "NO_GO"
+}

@@ -1,0 +1,34 @@
+TAVORA Beta 0.1 WEB — EA34 RELEASE CANDIDATE
+KHUSUS SIMULASI LOKAL DENGAN DATA SINTETIS. Bukan production/APK.
+
+1. Hentikan server sebelumnya (Ctrl+C), ekstrak ke folder baru.
+2. Gunakan PowerShell di folder tavora_dev_0924.
+   .\CHECK_BETA_ENV.cmd
+   .\RUN_BETA_RESTAURANT_DEMO.cmd
+3. Tunggu URL tampil di terminal. Buka http://127.0.0.1:4310/beta.
+   Customer /customer | Ops /ops | Back Office /owner
+4. Pilih role demo dari login; jangan sebarkan kredensial. Demo awal
+   berisi 14 menu, 136 pembayaran historis dan pesanan aktif.
+5. Ikuti WINDOWS_SMOKE_TEST.txt sebelum memberikan paket ke tester.
+
+Node >=22.13 + node:sqlite diperlukan. Tidak perlu npm install untuk web.
+Baseline QA: Node 22.16 Linux; Node versi lain perlu diuji di host.
+Python/Pillow opsional untuk aplikasi, diperlukan untuk Image Studio/media QA.
+   .\SETUP_IMAGE_STUDIO.cmd
+AI Rembg opsional; inferensi pada foto kompleks belum diverifikasi.
+
+QA terpadu: .\RUN_BETA_RELEASE_QA.cmd
+Pilihan: --critical, --media, --extended. Hasil privat di qa-results/.
+Jangan menjalankan tes pada data asli. Runner memakai fixture sintetis.
+
+Update tanpa reset: lihat docs/BETA_EARLY_ACCESS_01.md, gunakan folder data
+beta-restaurant-demo yang sebenarnya, bukan beta-local dari contoh lama.
+Backup dulu dan verify. Jika melanjutkan database lama dengan login demo,
+set $env:TAVORA_BETA_QUICK_LOGIN='1' hanya pada komputer lokal yang dikendalikan,
+lalu node .\scripts\beta-local.mjs --existing-data "PATH_DATA_LAMA"
+Hapus variabel environment tersebut setelah selesai.
+Jangan jalankan dua server atau downgrade tanpa restore backup.
+
+Jika port 4310 terpakai atau ada RUNNING.lock, jangan hapus file sembarangan.
+Periksa proses lama. Preflight read-only tidak membuktikan integritas database.
+Windows, printer fisik, Android dan inferensi AI masih gate terpisah.

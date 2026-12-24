@@ -1,0 +1,4 @@
+PASS main launcher default manual login; graceful stop
+PASS explicit local quick demo login; graceful stop
+PASS explicit existing-data manual login after quick demo; graceful stop
+PASS incompatible quick login rejected

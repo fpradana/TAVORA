@@ -1,0 +1,1 @@
+import React from 'react';import {Capability} from '../../../src/guard';import {KitchenBoard} from '../../../src/kitchen';export default function Screen(){return <Capability name="waiter"><KitchenBoard service/></Capability>}

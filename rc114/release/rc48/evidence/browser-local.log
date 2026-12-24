@@ -1,0 +1,5 @@
+GROUP-START: BLOCKED | Blocked at navigate beta
+HOST-STOP: PASS | Graceful isolated shutdown
+RC48-B01-policy-locked: BLOCKED | Scenario not reached
+RC48-B02-journal-business-date: BLOCKED | Scenario not reached
+RC48-B03-journal-drawer: BLOCKED | Scenario not reached

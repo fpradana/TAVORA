@@ -1,0 +1,6 @@
+PASS navigation module search and shortcut from compact sidebar
+Traceback (most recent call last):
+  File "/mnt/data/ea190work/tavora_dev_0924/tests/ea190-management-browser-qa.py", line 37, in <module>
+    b=p.locator('.ea18-journal-detail').first;d=drawer(b,'Tutup rincian jurnal','journal_drawer');assert d.get_by_text('Debit dan kredit seimbang',exact=True).count()==1;p.keyboard.press('Tab');assert d.evaluate('e=>e.contains(document.activeElement)');close(d,b);print('PASS journal modal focus, ledger balance and Escape restoration',flush=True)
+                                                                                                                                                                                                         ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

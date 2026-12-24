@@ -1,0 +1,5 @@
+GROUP-START: BLOCKED | Blocked at navigate beta
+HOST-STOP: PASS | Graceful isolated shutdown
+PROD-UI-01-recipe: BLOCKED | Scenario not reached
+PROD-UI-02-post: BLOCKED | Scenario not reached
+PROD-UI-03-buyer-denied: BLOCKED | Scenario not reached

@@ -1,0 +1,4 @@
+PASS rich dashboard renders 7-day chart
+PASS 30-day chart and metric switching
+PASS chart read retry without navigation
+PASS rich dashboard mobile width

@@ -1,0 +1,49 @@
+{
+  "name": "tavora",
+  "version": "0.0.9027",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/mobile",
+    "apps/api",
+    "apps/backoffice",
+    "packages/domain",
+    "packages/ui",
+    "packages/poc-core",
+    "packages/auth-core",
+    "packages/sync-core",
+    "packages/catalog-core"
+  ],
+  "engines": {
+    "node": ">=22.13.0 <23"
+  },
+  "scripts": {
+    "test": "node --experimental-strip-types --test tests/poc.test.mjs tests/foundation.test.mjs tests/auth.test.mjs tests/offline-auth.test.mjs tests/sync.test.mjs tests/catalog.test.mjs tests/pos.test.mjs tests/advanced.test.mjs tests/financial-hardening.test.mjs tests/projection.test.mjs tests/integration-gates.test.mjs tests/native-bridge.test.mjs tests/native-stage.test.mjs tests/tables.test.mjs tests/waiter.test.mjs tests/shared-authority.test.mjs tests/kitchen.test.mjs tests/kitchen-completion.test.mjs tests/inventory.test.mjs tests/inventory-completion.test.mjs tests/finance.test.mjs tests/finance-completion.test.mjs tests/owner-web.test.mjs tests/growth.test.mjs tests/promotion.test.mjs tests/hardware.test.mjs tests/payment.test.mjs tests/saas.test.mjs tests/unified.test.mjs tests/unified-workspace.test.mjs tests/ops-workspace.test.mjs tests/shift-controls.test.mjs tests/admin-controls.test.mjs tests/handover.test.mjs tests/native-unified.test.mjs tests/offline-ledger.test.mjs tests/offline-inventory.test.mjs tests/offline-allocation.test.mjs tests/migration.test.mjs tests/offline-shift.test.mjs tests/native-offline-adapter.test.mjs tests/native-offline-access.test.mjs tests/android-acceptance.test.mjs tests/android-toolchain.test.mjs tests/offline-lease.test.mjs tests/native-commerce.test.mjs tests/native-receipt-void.test.mjs tests/workspace-poll.test.mjs tests/waiter-draft.test.mjs tests/cash-refund.test.mjs tests/table-move.test.mjs tests/split-bill.test.mjs tests/merge-bill.test.mjs tests/partial-void.test.mjs tests/drawer-transfer.test.mjs tests/drawer-refund.test.mjs tests/drawer-expense.test.mjs tests/transfer-approval.test.mjs tests/beta-local.test.mjs tests/beta-data.test.mjs tests/customer-beta.test.mjs tests/customer-media.test.mjs",
+    "typecheck:core": "tsc -p tsconfig.core.json",
+    "typecheck": "npm run typecheck:core && npm run typecheck --workspaces --if-present",
+    "dev:api": "npm run dev -w @tavora/api",
+    "dev:web": "npm run dev -w @tavora/backoffice",
+    "dev:mobile": "npm run start -w @tavora/mobile",
+    "dev:hub": "node apps/local-hub/run.mjs",
+    "db:generate": "npm run db:generate -w @tavora/api",
+    "db:migrate": "npm run db:migrate -w @tavora/api",
+    "diagnose": "node scripts/diagnose.mjs",
+    "dev:lab": "node apps/integration-lab/run.mjs",
+    "dev:shared": "node apps/integration-lab/run-shared.mjs",
+    "dev:kitchen": "node apps/integration-lab/run-kitchen.mjs",
+    "dev:inventory": "node apps/integration-lab/run-inventory.mjs",
+    "dev:inventory:completion": "node apps/integration-lab/run-inventory-completion.mjs",
+    "dev:finance": "node apps/integration-lab/run-finance.mjs",
+    "dev:finance:completion": "node apps/integration-lab/run-finance-completion.mjs",
+    "dev:owner": "node apps/owner-lab/run.mjs",
+    "dev:growth": "node apps/owner-lab/run.mjs --growth",
+    "dev:promotion": "node apps/owner-lab/run.mjs --promotion",
+    "dev:payment": "node apps/owner-lab/run.mjs --payment",
+    "dev:saas": "node apps/saas-lab/run.mjs",
+    "dev:unified": "node apps/unified-lab/run.mjs",
+    "dev:beta": "node scripts/beta-local.mjs"
+  },
+  "devDependencies": {
+    "typescript": "~5.9.3"
+  }
+}

@@ -1,0 +1,16 @@
+// EA38: aggregate independent Android acceptance gates without installing/building.
+import {spawnSync} from 'node:child_process';
+import {fileURLToPath,pathToFileURL} from 'node:url';
+import {join} from 'node:path';
+const root=fileURLToPath(new URL('../',import.meta.url));
+const profiles=['offline','shared'];
+const required=['Node','npm','stage','lock','SDK root','SDK 37 & APK tools','JDK 17','SDK platform-tools / ADB'];
+const hints={LOCKFILE_MISSING:'Run the matching acceptance CMD bootstrap on a trusted online Windows host; keep the resulting lock hash.',ANDROID_SDK_ROOT_NOT_FOUND:'Install/configure Android SDK on the build host; do not guess a path.',ANDROID_PLATFORM_37_MISSING:'Install the platform required by the existing QA build configuration.',ANDROID_PLATFORM_TOOLS_MISSING:'Install SDK platform-tools (ADB).',JDK_17_REQUIRED_FOR_QA:'Configure JDK 17 and JAVA_HOME.',JAVAC_17_REQUIRED_FOR_QA:'Use a complete JDK, not a JRE.',ANDROID_BUILD_TOOLS_MISSING:'Install SDK build-tools.',REGISTRY_CHECK_FAILED:'Verify registry availability and network policy; do not bypass TLS.',STAGE_SOURCE_CHANGED:'Use a new extracted directory; preserve existing stages.'};
+export function summarize(reports,registry){
+ const valid=profiles.every(p=>{const r=reports[p];return r?.profile===p&&r.acceptance==='NOT_RUN'&&r.status==='PREFLIGHT_PASS_NOT_BUILD'&&Array.isArray(r.checks)&&required.every(n=>r.checks.filter(c=>c.name===n).length===1&&r.checks.find(c=>c.name===n).status==='PASS');});
+ const blockers=profiles.flatMap(p=>(reports[p]?.checks??[]).filter(c=>c.status!=='PASS').map(c=>({profile:p,gate:c.name,code:typeof c.detail==='string'&&/^[A-Z][A-Z0-9_]+$/.test(c.detail)?c.detail:'CHECK_BLOCKED'})));
+ if(registry==='BLOCKED')blockers.push({profile:'both',gate:'registry',code:'REGISTRY_CHECK_FAILED'});
+ return {status:valid&&registry!=='BLOCKED'?'PREFLIGHT_PASS_NOT_BUILD':'BLOCKED',profiles:reports,registry,blockers:blockers.map(b=>({...b,hint:hints[b.code]??'See the Android acceptance guide and inspect the local host.'})),apk:'NOT_BUILT',device:'NOT_RUN',production:'NO_GO'};
+}
+function check(p){const run=spawnSync(process.execPath,[join(root,'scripts/android-acceptance.mjs'),'inspect'],{cwd:root,env:{...process.env,TAVORA_QA_PROFILE:p},encoding:'utf8',timeout:60000,maxBuffer:1024*1024});try{const report=JSON.parse(run.stdout);if(!Array.isArray(report.checks)||report.profile!==p||![0,1].includes(run.status))throw Error();return report;}catch{return {profile:p,status:'BLOCKED',acceptance:'NOT_RUN',checks:[{name:'inspect',status:'BLOCKED',detail:'INSPECT_FAILED'}]};}}
+if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){const args=process.argv.slice(2);if(args.length>1||args.length===1&&args[0]!=='--registry'){console.error('Usage: ea38-android-readiness.mjs [--registry]');process.exitCode=2;}else{let registry='NOT_RUN';if(args.length){const r=spawnSync(process.execPath,[join(root,'scripts/android-acceptance.mjs'),'registry'],{cwd:root,env:{...process.env,TAVORA_QA_PROFILE:'offline'},encoding:'utf8',timeout:25000});registry=r.status===0?'REACHABLE_NOT_RESOLVED':'BLOCKED';}const result=summarize(Object.fromEntries(profiles.map(p=>[p,check(p)])),registry);console.log(JSON.stringify(result,null,2));process.exitCode=result.status==='BLOCKED'?1:0;}}

@@ -1,0 +1,10 @@
+id,profile,procedure,expected,status,evidence
+N01,shared,Use isolated lab to hold JSON body after headers for more than 8 seconds,Timeout and no automatic mutation resend; original command retained,NOT_RUN,
+N02,shared,Reconnect and explicitly replay the original pending command,Same command ID and one server-side effect; pending clears only after valid response,NOT_RUN,
+N03,shared,Revoke access during a pending read,In-memory data and pending reference cleared; durable command retained,NOT_RUN,
+N04,shared,Background during action then return,No stale success notice; foreground loads latest state,NOT_RUN,
+N05,offline,Induce loss of sync acknowledgement and restore connectivity,Readable retry feedback; pending unchanged until acknowledged,NOT_RUN,
+N06,offline,Induce sequence conflict using a disposable synthetic lane,Supervisor guidance; no automatic deletion or seal,NOT_RUN,
+N07,both,Try install with build evidence from different source marker,Blocked before ADB install,NOT_RUN,
+N08,both,Review font scaling and TalkBack and touch feedback,Labels and errors readable on physical devices,NOT_RUN,
+N09,both,Print test receipt using supported printer worker and actual hardware,Receipt verified without duplicate sale; no native driver claim,NOT_RUN,

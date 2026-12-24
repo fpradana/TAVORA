@@ -1,0 +1,50 @@
+{
+  "node": "v22.16.0",
+  "platform": "linux",
+  "scope": "ALL_NODE_TEST_FILES",
+  "suites": {
+    "critical": {
+      "status": "PASS",
+      "files": 20,
+      "tests": 77,
+      "pass": 77,
+      "fail": 0,
+      "skip": 0,
+      "todo": 0,
+      "cancelled": 0,
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "log": "critical.tap"
+    },
+    "media": {
+      "status": "PASS",
+      "files": 2,
+      "tests": 4,
+      "pass": 4,
+      "fail": 0,
+      "skip": 0,
+      "todo": 0,
+      "cancelled": 0,
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "log": "media.tap"
+    },
+    "extended": {
+      "status": "PASS",
+      "files": 50,
+      "tests": 938,
+      "pass": 938,
+      "fail": 0,
+      "skip": 0,
+      "todo": 0,
+      "cancelled": 0,
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "log": "extended.tap"
+    }
+  },
+  "status": "ALL_NODE_SUITES_PASS"
+}

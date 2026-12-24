@@ -1,0 +1,9 @@
+PASS form summary and first invalid focus
+PASS account creation and last-four validation
+PASS transfer form validation and maker cannot review
+PASS independent approval and cash-to-bank posting
+PASS statement discrepancy saved without journal adjustment
+PASS finance report segregates cash and bank
+PASS dashboard asset coverage and dynamic chart scale
+PASS dashboard mobile width
+PASS mobile viewport without page overflow

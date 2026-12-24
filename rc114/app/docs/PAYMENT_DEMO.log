@@ -1,0 +1,13 @@
+{
+  "provider": "SIMULATOR_ONLY",
+  "status": "SETTLED",
+  "amount": 80850,
+  "method": "SIMULATED_DIGITAL",
+  "clearing": 80850,
+  "drawer": 0,
+  "revenue": 70000,
+  "trialBalanceDifference": 0,
+  "balanceSheetDifference": 0,
+  "openSharedOrders": 0,
+  "receipt": "TAVORA - LAB ONLY\nSIMULATED DIGITAL - NOT REAL PAYMENT\nOrder: 12203f74-2ef4-4a93-bc3c-8fd4feef8c49\nSubtotal IDR 70000\nDiscount IDR 0\nService IDR 3500\nTax IDR 7350\nTOTAL IDR 80850\nSIMULATED CLEARING IDR 80850\n\n\n"
+}

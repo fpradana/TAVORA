@@ -1,0 +1,9 @@
+{
+  "modified": [
+    "apps/integration-lab/finance.mjs",
+    "apps/owner-lab/app.js"
+  ],
+  "added": [],
+  "removed": [],
+  "new_source_manifest_sha256": "94f695d454dbbcda3b16577237cb50addbc8ab50f4fa01bd6758c41cfbf85a10"
+}

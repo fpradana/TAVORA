@@ -1,0 +1,19 @@
+TAVORA EA94 — CLEAN SYNTHETIC ONBOARDING
+Not a production or real-money POS. Node.js 22.x (>=22.13).
+1. Extract ZIP to a NEW folder; run VERIFY_TAVORA.cmd.
+2. Existing rich demo: START_TAVORA.cmd. For an empty synthetic restaurant:
+   .\CHECK_TAVORA.cmd --clean "C:\TavoraData\restaurant-test"
+   .\START_TAVORA.cmd --clean "C:\TavoraData\restaurant-test"
+   Open Back Office. Read tenant ID, outlet ID and owner login from
+   OPS_DEMO_LOCAL.json in your chosen data directory. Never share it.
+3. Create categories, suppliers and areas/tables, then use Impor menu CSV
+   and Impor bahan CSV. Preview and review before saving. Menu publication
+   requires review/re-save of old recipes. Ingredients start at zero stock.
+4. Enroll staff and devices manually. No offline grant is generated in clean mode. Customer Menu is read-only
+   in clean mode; order via staff. Self-order service setup is not included.
+5. Profil outlet > Link menu per meja > Buat QR > Unduh QR SVG.
+6. For existing data: stop old server, create a verified cold backup, then
+   .\START_TAVORA.cmd --existing-data "PATH_DATA"
+   Restart/restore uses the same profile; don't delete locks or data blindly.
+7. Read docs/EA94_CLEAN_ONBOARDING.md and docs/EA94_TESTER_MATRIX.csv.
+   Physical Windows, phone LAN, Android/iOS, printer and production NOT verified.

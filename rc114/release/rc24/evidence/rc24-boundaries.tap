@@ -1,0 +1,40 @@
+TAP version 13
+# Subtest: RC24 CSV formula-like cells receive literal text prefix
+ok 1 - RC24 CSV formula-like cells receive literal text prefix
+  ---
+  duration_ms: 1.705572
+  type: 'test'
+  ...
+# Subtest: RC24 CSV preserves quotes commas Unicode and ordinary text
+ok 2 - RC24 CSV preserves quotes commas Unicode and ordinary text
+  ---
+  duration_ms: 0.227233
+  type: 'test'
+  ...
+# Subtest: RC24 duplicate supplier identifier rejected and private master excluded
+ok 3 - RC24 duplicate supplier identifier rejected and private master excluded
+  ---
+  duration_ms: 3.610804
+  type: 'test'
+  ...
+# Subtest: RC24 component split and sequential refunds conserve every rupiah
+ok 4 - RC24 component split and sequential refunds conserve every rupiah
+  ---
+  duration_ms: 131.856224
+  type: 'test'
+  ...
+# Subtest: RC24 monetary allocation rejects mismatches and refund beyond balance
+ok 5 - RC24 monetary allocation rejects mismatches and refund beyond balance
+  ---
+  duration_ms: 0.359332
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 245.332777

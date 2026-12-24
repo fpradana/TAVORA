@@ -1,0 +1,26 @@
+# DEV 0.40 — Inventory & Procurement (PARTIAL)
+Synthetic, loopback-only SQLite lab. Uses the same shared waiter/kitchen transaction, not production PostgreSQL or local cash POS. No migration of existing datasets; new `demo-data/inventory-lab` profile, port 4304. Never share local credentials or use actual restaurant data. All prior product gates remain open.
+
+## Run
+`RUN_INVENTORY_LAB.cmd` then in another terminal `RUN_INVENTORY_DEMO.cmd` (Node 22.13+; no external packages for lab). On Linux use `node apps/integration-lab/run-inventory.mjs` and `node scripts/inventory-demo.mjs`. Fresh profile uses synthetic supplier, owner, cashier, waiter, chef. Demo configures authority and station routing, creates three ingredients, PO and receipt, recipes and order, starts both tickets, reads stock. Fixed idempotency keys; replay returns same result on unchanged lab data. No credentials logged. No real payments or printer jobs sent. `RUN_QA.cmd` runs entire suite; `node --test tests/inventory.test.mjs` targets inventory.
+
+## API contract
+Prefix `/api/v1/inventory/:tenantId/`; Bearer session from `/api/v1/identity/:tenantId/login`, outlet derived from session, no client scope override. Enabled only in explicit inventory profile with shared mode. GET `stock`, `recipes`, `purchases`, `movements` for web sessions OWN/MGR/INV/BUY/FIN. Listings capped at 500 stock or 200 others, `truncated` flag, no pagination. POST commands have `commandId` (1–64 safe ASCII identifier), identical payload and actor replay persisted result; conflicting payload rejected. Owner/manager may do all writes; BUY only purchase; INV receive and adjust; FIN read-only. No device sessions allowed for inventory admin. KDS consumption via authenticated transition, not inventory write endpoint.
+
+| POST path | Payload in addition to commandId |
+|---|---|
+| ingredient | `{id,name,base,minimum}` base g/ml/each; immutable master initially |
+| recipe | `{selection:{itemId,variantId,optionIds},expectedVersion,components:[{ingredientId,qty}]}` |
+| purchase | `{supplierId,lines:[{ingredientId,unit,qty,unitCost}]}` |
+| receive | `{orderId,version,lines:[{ingredientId,qty}]}` qty in PO purchase unit |
+| adjust | `{ingredientId,expectedQty,expectedRevision,countedQty,kind,reason}` COUNT or WASTE; WASTE strictly decreases |
+
+Quantities integer in g/ml/each; purchase units g/kg, ml/l, each/dozen only. `unitCost` IDR integer per purchase unit, amount bounds 1e12; conversion and calculation use BigInt. PO freezes supplier name, conversion and price, creates no stock before receipt. Partial receipt advances version, over-receipt and stale version rejected, stock and purchase update atomic. No PO approval/cancel/amend/return, invoice, payment, fractional purchase pack, supplier accounting or tax on procurement yet. Supplier master reused from catalog, ingredient master create-only. Count optimistic qty AND movement revision rejects ABA. COUNT equal to current balance journals command and audit but no zero movement; WASTE is extra physical stock loss only (do not book already consumed food a second time). Ledger is append-only; app-level/database trigger protections are not tamper-proof against privileged DB access. No batch/expiry/lot, valuation, transfer or count session.
+
+## Recipe and kitchen integration
+Exact item/variant/modifier combination; every selectable combination needs a recipe, no implicit fallback or incremental modifier recipe. `quote` validates selection against current published catalog. Recipe versions immutable. Re-publish recipe against any newer catalog before accepting a new order. At kitchen ticket creation freeze aggregated ingredient quantity, recipe version per line and latest-known purchase cost estimate. This is atomically tied to acceptance/additional order, ticket and print intent. If recipe missing/stale, reject acceptance; already-created tickets keep snapshot. No reservation at QUEUED, no availability guarantee until cooking. On QUEUED -> PREPARING, persist one consumption marker and negative movements in same transaction as status, history, audit and command. If one ingredient insufficient roll back all. No negative stock. Cancel before cooking consumes nothing; cancel after cooking does not restock. Waste accounting for consumed dishes/recovery, recipe yields, preproduction and physical shrinkage workflow remain open. Does not integrate direct cash/local sales yet. Shared payment still disabled. No native inventory UI or API transport to production.
+
+Cost estimate uses last receipt price for each ingredient (exact rational cost per base unit, half-up rounded on ingredient totals). Missing receipt price => null, not zero. Snapshot cost frozen at ticket dispatch; not FIFO/weighted average, inventory valuation, actual COGS, recognized margin, or tax accounting. No report of food cost percent based on incomplete recipe or unpaid orders.
+
+## QA
+26 new HTTP/SQLite tests, 508 regression. Demo executed twice, identical output. All 186 exact PRD acceptance cases NOT_RUN. Source syntax/domain typecheck only, no full framework/native/PostgreSQL/hardware tests. Registry still EAI_AGAIN. See QA.log and INVENTORY_QA.log. Stock reconciliation only within one SQLite lab profile; no production sync or cross-host concurrency guarantee.

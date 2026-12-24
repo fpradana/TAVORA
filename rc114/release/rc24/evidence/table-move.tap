@@ -1,0 +1,42 @@
+TAP version 13
+# (node:14591) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: create order and reject unauthorized, malformed, same table and stale version
+ok 1 - create order and reject unauthorized, malformed, same table and stale version
+  ---
+  duration_ms: 1034.891944
+  type: 'test'
+  ...
+# Subtest: reject unresolved kitchen and occupied target
+ok 2 - reject unresolved kitchen and occupied target
+  ---
+  duration_ms: 11.451165
+  type: 'test'
+  ...
+# Subtest: served order cannot move until print jobs and waiter requests resolved
+ok 3 - served order cannot move until print jobs and waiter requests resolved
+  ---
+  duration_ms: 35.455008
+  type: 'test'
+  ...
+# Subtest: atomic move replay, immutable original ticket, unchanged stock and finance, stale version conflict
+ok 4 - atomic move replay, immutable original ticket, unchanged stock and finance, stale version conflict
+  ---
+  duration_ms: 30.769503
+  type: 'test'
+  ...
+# Subtest: settlement uses new table and old version rejected; former table reusable
+ok 5 - settlement uses new table and old version rejected; former table reusable
+  ---
+  duration_ms: 21.892333
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1420.652838

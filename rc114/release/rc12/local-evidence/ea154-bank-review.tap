@@ -1,0 +1,36 @@
+TAP version 13
+# (node:11505) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: period evidence is immutable, scoped, hashed and requires distinct authorized sign-off, with no journal writes
+ok 1 - period evidence is immutable, scoped, hashed and requires distinct authorized sign-off, with no journal writes
+  ---
+  duration_ms: 1560.45482
+  type: 'test'
+  ...
+# Subtest: today, unbalanced observations and duplicate concurrent reviews cannot be signed; rejected evidence is retained
+ok 2 - today, unbalanced observations and duplicate concurrent reviews cannot be signed; rejected evidence is retained
+  ---
+  duration_ms: 1075.103187
+  type: 'test'
+  ...
+# Subtest: revalidate exact historical snapshot before signoff and reject evidence tampering
+ok 3 - revalidate exact historical snapshot before signoff and reject evidence tampering
+  ---
+  duration_ms: 784.335852
+  type: 'test'
+  ...
+# Subtest: signed evidence survives cold backup and restore with session revocation and access controls
+ok 4 - signed evidence survives cold backup and restore with session revocation and access controls
+  ---
+  duration_ms: 848.283705
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4672.77477

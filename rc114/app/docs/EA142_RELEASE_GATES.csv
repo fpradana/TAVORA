@@ -1,0 +1,12 @@
+Gate,Status,Scope
+Opening BANK,TESTED,Pristine cutover with per-account journal and maker-checker
+Bank supplier payment,TESTED,Atomic AP and BANK posting with stale balance and invoice protection
+Statement CSV matching,TESTED,Exact reference and amount and direction only; observation snapshot
+Historical cash bank and AP,REGRESSION,Existing routes and immutable journals
+Full period reconciliation,NOT_IMPLEMENTED,No as-of statement or missing book-entry coverage
+Supporting document upload,NOT_IMPLEMENTED,External text reference only
+Bank-to-bank transfer and fees,NOT_IMPLEMENTED,No bank API or actual movement
+Windows and phone LAN,NOT_RUN,Physical acceptance
+Android APK and iOS,BLOCKED,Inherited toolchain gate not rechecked
+Physical printer,NOT_RUN,No physical output test
+Independent UAT and production,NO_GO,Synthetic pilot only

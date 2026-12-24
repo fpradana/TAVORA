@@ -1,0 +1,58 @@
+TAP version 13
+# (node:6852) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: EA200 preflight blocks incompatible and unknown profiles without mutation
+ok 1 - EA200 preflight blocks incompatible and unknown profiles without mutation
+  ---
+  duration_ms: 27.63523
+  type: 'test'
+  ...
+# Subtest: EA200 manual login flag is explicit, and clean profile never offers quick demo login
+ok 2 - EA200 manual login flag is explicit, and clean profile never offers quick demo login
+  ---
+  duration_ms: 442.907864
+  type: 'test'
+  ...
+# (node:6853) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: EA206 quick login requires explicit local demo selection, never existing-data or LAN
+ok 3 - EA206 quick login requires explicit local demo selection, never existing-data or LAN
+  ---
+  duration_ms: 2.190171
+  type: 'test'
+  ...
+# Subtest: EA206 existing-data refuses quick login and mismatched metadata before database mutation
+ok 4 - EA206 existing-data refuses quick login and mismatched metadata before database mutation
+  ---
+  duration_ms: 1337.10274
+  type: 'test'
+  ...
+# Subtest: EA206 branded LAN entry escapes outlet name, retains table and offers safe accessible retry without exposing code
+ok 5 - EA206 branded LAN entry escapes outlet name, retains table and offers safe accessible retry without exposing code
+  ---
+  duration_ms: 815.668612
+  type: 'test'
+  ...
+# (node:6859) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: private IPv4 policy rejects wildcard, public, loopback and link-local addresses
+ok 6 - private IPv4 policy rejects wildcard, public, loopback and link-local addresses
+  ---
+  duration_ms: 1.381327
+  type: 'test'
+  ...
+# Subtest: customer-only listener: pairing, exact routes, scope, order and session expiry
+ok 7 - customer-only listener: pairing, exact routes, scope, order and session expiry
+  ---
+  duration_ms: 1505.483226
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2326.85505

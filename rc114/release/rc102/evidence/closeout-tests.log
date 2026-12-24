@@ -1,0 +1,28 @@
+test_bad_log_hash (__main__.Closeout.test_bad_log_hash) ... ok
+test_browser_counts_wrong (__main__.Closeout.test_browser_counts_wrong) ... ok
+test_browser_fixture_complete (__main__.Closeout.test_browser_fixture_complete) ... ok
+test_browser_hash_changed (__main__.Closeout.test_browser_hash_changed) ... ok
+test_browser_shutdown_missing (__main__.Closeout.test_browser_shutdown_missing) ... ok
+test_duplicate_group (__main__.Closeout.test_duplicate_group) ... ok
+test_existing_uat_not_overwritten (__main__.Closeout.test_existing_uat_not_overwritten) ... ok
+test_fake_browser_flag (__main__.Closeout.test_fake_browser_flag) ... ok
+test_historical (__main__.Closeout.test_historical) ... ok
+test_historical_not_current (__main__.Closeout.test_historical_not_current) ... ok
+test_missing_group (__main__.Closeout.test_missing_group) ... ok
+test_missing_log (__main__.Closeout.test_missing_log) ... ok
+test_nonpass (__main__.Closeout.test_nonpass) ... ok
+test_path_traversal (__main__.Closeout.test_path_traversal) ... ok
+test_rehashed_bad_tap (__main__.Closeout.test_rehashed_bad_tap) ... ok
+test_uat_changed_expected (__main__.Closeout.test_uat_changed_expected) ... ok
+test_uat_empty (__main__.Closeout.test_uat_empty) ... ok
+test_uat_missing (__main__.Closeout.test_uat_missing) ... ok
+test_uat_one_evidence (__main__.Closeout.test_uat_one_evidence) ... ok
+test_uat_pass_no_evidence (__main__.Closeout.test_uat_pass_no_evidence) ... ok
+test_uat_wrong_binding (__main__.Closeout.test_uat_wrong_binding) ... ok
+test_wrong_source (__main__.Closeout.test_wrong_source) ... ok
+test_wrong_total (__main__.Closeout.test_wrong_total) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 0.247s
+
+OK

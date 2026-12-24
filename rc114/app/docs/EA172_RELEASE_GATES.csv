@@ -1,0 +1,13 @@
+Gate,Status,Scope
+Shared surface tokens,TESTED_PARTIAL,Back Office and Operations browser screenshots; not a full design system migration
+Table sorting and keyboard overflow,TESTED,Actual journal data and mobile horizontal scroll
+Core ordering and checkout,TESTED_PARTIAL,Actual synthetic submissions and single settlement via bridge
+KDS and polling,TESTED_PARTIAL,Station filter and inbox search persistence
+Cross-document motion,BLOCKED_DIRECT_NAVIGATION,CSS parsed but real navigation blocked by browser policy
+Reduced motion,TESTED_PARTIAL,Computed heading animation disabled in Chromium
+Responsive QA,TESTED_PARTIAL,390px 1024px 1440px targeted workspaces
+Performance,TESTED_PARTIAL,Synchronous table sorting only; no baseline or network/paint benchmark
+Physical Windows phone LAN printer,NOT_RUN,Host acceptance
+Native Android/iOS,BLOCKED_INHERITED,Toolchain not rechecked
+Independent UAT,NOT_RUN,Synthetic pilot only
+Production,NO_GO,Separate acceptance

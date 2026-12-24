@@ -1,0 +1,8 @@
+TAVORA EA278 — Cold financial diagnostics / synthetic closed pilot
+1. Extract fresh ordinary folder. VERIFY_TAVORA.cmd must report MATCH.
+2. CHECK_TAVORA.cmd then START_TAVORA.cmd (Node 22.x >=22.13).
+3. Stop server. BACKUP_TAVORA.cmd integrity DATA_DIRECTORY checks SQLite and metadata scope.
+4. BACKUP_TAVORA.cmd finance-check DATA_DIRECTORY checks individual journals and existing report reconciliation. No automatic correction.
+5. Preserve EA272 and pre-upgrade verified backup. Never share database or credentials.
+6. Read docs/EA278_FINANCE_DIAGNOSTICS.md and EA278_UAT_MATRIX.csv.
+7. Android not built; independent UAT not run; production NO_GO.

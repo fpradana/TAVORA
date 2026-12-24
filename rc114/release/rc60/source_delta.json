@@ -1,0 +1,14 @@
+{
+  "modified": [
+    "apps/integration-lab/finance.mjs",
+    "apps/integration-lab/inventory-diagnostics.mjs",
+    "apps/integration-lab/inventory.mjs",
+    "apps/owner-lab/app.js",
+    "apps/unified-lab/server.mjs",
+    "tests/migration.test.mjs"
+  ],
+  "added": [
+    "apps/unified-lab/production.mjs"
+  ],
+  "removed": []
+}

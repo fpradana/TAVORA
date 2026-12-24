@@ -1,0 +1,7 @@
+PASS catalog combined filters, price sorting, reset and mobile
+PASS table reset restores filters and sort
+PASS KDS ticket search, empty results, reset and mobile
+PASS waiter service search and reset
+PASS cashier capacity feedback and focus mode preservation
+PASS waiter inline capacity feedback
+SUMMARY 6 PASS 0 FAIL

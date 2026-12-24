@@ -1,0 +1,162 @@
+TAP version 13
+# (node:13524) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: completion profile starts balanced
+ok 1 - completion profile starts balanced
+  ---
+  duration_ms: 1149.061609
+  type: 'test'
+  ...
+# Subtest: prepare purchase and recipe; pending shared order has no revenue
+ok 2 - prepare purchase and recipe; pending shared order has no revenue
+  ---
+  duration_ms: 56.710201
+  type: 'test'
+  ...
+# Subtest: unserved order settlement blocked
+ok 3 - unserved order settlement blocked
+  ---
+  duration_ms: 5.898111
+  type: 'test'
+  ...
+# Subtest: cash settlement denies other roles and outlet
+ok 4 - cash settlement denies other roles and outlet
+  ---
+  duration_ms: 7.892902
+  type: 'test'
+  ...
+# Subtest: serve posts cost, no revenue yet
+ok 5 - serve posts cost, no revenue yet
+  ---
+  duration_ms: 18.516387
+  type: 'test'
+  ...
+# Subtest: underpayment, invalid tender and stale version rejected
+ok 6 - underpayment, invalid tender and stale version rejected
+  ---
+  duration_ms: 17.305659
+  type: 'test'
+  ...
+# Subtest: stale epoch rejected
+ok 7 - stale epoch rejected
+  ---
+  duration_ms: 2.998135
+  type: 'test'
+  ...
+# Subtest: tampered stored totals rejected before posting
+ok 8 - tampered stored totals rejected before posting
+  ---
+  duration_ms: 8.160667
+  type: 'test'
+  ...
+# Subtest: tampered line price plus matching totals rejected against historical catalog
+ok 9 - tampered line price plus matching totals rejected against historical catalog
+  ---
+  duration_ms: 12.137379
+  type: 'test'
+  ...
+# Subtest: audit failure rolls back settlement journal and table release
+ok 10 - audit failure rolls back settlement journal and table release
+  ---
+  duration_ms: 13.312412
+  type: 'test'
+  ...
+# Subtest: cash settlement posts revenue liabilities and change exactly
+ok 11 - cash settlement posts revenue liabilities and change exactly
+  ---
+  duration_ms: 5.367171
+  type: 'test'
+  ...
+# Subtest: lost response exact replay, altered payload conflict
+ok 12 - lost response exact replay, altered payload conflict
+  ---
+  duration_ms: 34.264334
+  type: 'test'
+  ...
+# Subtest: paid table released; paid order cannot be voided or amended
+ok 13 - paid table released; paid order cannot be voided or amended
+  ---
+  duration_ms: 15.087091
+  type: 'test'
+  ...
+# Subtest: remittance rejects mismatched counted cash and nonmanager
+ok 14 - remittance rejects mismatched counted cash and nonmanager
+  ---
+  duration_ms: 9.125272
+  type: 'test'
+  ...
+# Subtest: concurrent remittance posts once and never recognizes revenue twice
+ok 15 - concurrent remittance posts once and never recognizes revenue twice
+  ---
+  duration_ms: 12.699918
+  type: 'test'
+  ...
+# Subtest: new order on same table; concurrent settlement once
+ok 16 - new order on same table; concurrent settlement once
+  ---
+  duration_ms: 27.358902
+  type: 'test'
+  ...
+# Subtest: direct supplier payment bypass disabled
+ok 17 - direct supplier payment bypass disabled
+  ---
+  duration_ms: 4.621224
+  type: 'test'
+  ...
+# Subtest: request does not post and self approval rejected
+ok 18 - request does not post and self approval rejected
+  ---
+  duration_ms: 16.433703
+  type: 'test'
+  ...
+# Subtest: approval concurrent and replay safe
+ok 19 - approval concurrent and replay safe
+  ---
+  duration_ms: 11.52234
+  type: 'test'
+  ...
+# Subtest: stale invoice payment request blocked; can reject
+ok 20 - stale invoice payment request blocked; can reject
+  ---
+  duration_ms: 9.751468
+  type: 'test'
+  ...
+# Subtest: payment approval journal failure rolls back status and cash
+ok 21 - payment approval journal failure rolls back status and cash
+  ---
+  duration_ms: 15.104376
+  type: 'test'
+  ...
+# Subtest: drawer remittance journal failure rolls back
+ok 22 - drawer remittance journal failure rolls back
+  ---
+  duration_ms: 6.924031
+  type: 'test'
+  ...
+# Subtest: immutable settlement and remittance
+ok 23 - immutable settlement and remittance
+  ---
+  duration_ms: 0.673646
+  type: 'test'
+  ...
+# Subtest: balance sheet and cash remain reconciled after restart
+ok 24 - balance sheet and cash remain reconciled after restart
+  ---
+  duration_ms: 14.859957
+  type: 'test'
+  ...
+# Subtest: old profile cannot open completion database
+ok 25 - old profile cannot open completion database
+  ---
+  duration_ms: 3.243456
+  type: 'test'
+  ...
+1..25
+# tests 25
+# suites 0
+# pass 25
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1756.117469

@@ -1,0 +1,4 @@
+
+> tavora@0.0.9027 typecheck:core
+> tsc -p tsconfig.core.json
+

@@ -1,0 +1,7 @@
+TAVORA EA184 — Core workspace layout (synthetic pilot)
+1. Extract to a new folder. Node 22.x >=22.13. Run VERIFY_TAVORA.cmd.
+2. START_TAVORA.cmd (demo) or START_TAVORA.cmd --clean "C:\TavoraData\restaurant-ea184".
+3. Existing test data: stop server, verified cold backup, use --existing-data. Retain EA178 and restore pre-upgrade snapshot for rollback.
+4. Kasir: full-width floor plan, filter by area/status/name, reset and pending request marker.
+5. Checkout: clearer payable amount and bill total; waiter: ordering visual refinement. KDS: visible lane item counts, oldest ticket and clearer polling indicator.
+6. See docs/EA184_CORE_LAYOUT.md and docs/qa_ea184/RESULTS.md. Synthetic pilot only, not production.

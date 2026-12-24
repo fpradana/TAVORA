@@ -1,0 +1,40 @@
+TAP version 13
+# (node:24677) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: customer menu, scoped request, replay and full cash workflow on beta database
+ok 1 - customer menu, scoped request, replay and full cash workflow on beta database
+  ---
+  duration_ms: 1681.591035
+  type: 'test'
+  ...
+# (node:24678) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: EA160 menu profile is explicit; clean local stays browse-only and no demo products or private identity leak
+ok 2 - EA160 menu profile is explicit; clean local stays browse-only and no demo products or private identity leak
+  ---
+  duration_ms: 1485.626148
+  type: 'test'
+  ...
+# Subtest: EA160 clean LAN profile remains CLEAN after explicit provisioning and cannot access staff route
+ok 3 - EA160 clean LAN profile remains CLEAN after explicit provisioning and cannot access staff route
+  ---
+  duration_ms: 241.320446
+  type: 'test'
+  ...
+# (node:24684) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: EA33 actual photo upload after customer submission, recipe preservation and full cash workflow
+ok 4 - EA33 actual photo upload after customer submission, recipe preservation and full cash workflow
+  ---
+  duration_ms: 2657.505123
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2866.400618

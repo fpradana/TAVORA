@@ -1,0 +1,183 @@
+{
+  "version": "0.90.5",
+  "executed": 754,
+  "passed": 754,
+  "failed": 0,
+  "skipped": 0,
+  "suites": {
+    "regression": 743,
+    "admin_controls_new": 11
+  },
+  "browser": {
+    "owner_fixture": {
+      "passed": 90,
+      "failed": 0,
+      "scope": "82 regression + 8 admin fixture DOM"
+    },
+    "ops_http_bridge": {
+      "passed": 7,
+      "expected": 12,
+      "incomplete": 5,
+      "status": "INTERRUPTED",
+      "scope": "actual HTTP bridge with simulated browser storage/navigation; no final summary"
+    },
+    "targeted_ops_fixture": {
+      "passed": 3,
+      "failed": 0,
+      "scope": "fixture DOM only"
+    }
+  },
+  "static": {
+    "domain_strict": "PASS",
+    "TS_TSX_syntax_relative_imports": 48,
+    "ops_js_syntax": "PASS"
+  },
+  "readiness_review": {
+    "scope": "Desk review retained from DEV 0.90; new lab evidence, no acceptance status change",
+    "requirements": {
+      "PARTIAL": 63,
+      "MISSING": 4
+    },
+    "priority_breakdown": {
+      "P0": {
+        "PARTIAL": 42
+      },
+      "P1": {
+        "MISSING": 1,
+        "PARTIAL": 13
+      },
+      "P2": {
+        "PARTIAL": 8,
+        "MISSING": 3
+      }
+    },
+    "acceptance": {
+      "total": 186,
+      "not_run": 186,
+      "passed": 0
+    }
+  },
+  "unified_demo_evidence": {
+    "source": "tests/unified.test.mjs, actual HTTP integration assertions",
+    "payment": 80850,
+    "change": 19150,
+    "revenue": 70000,
+    "cost": 4000,
+    "inventory": 56000,
+    "balance_sheet_difference": 0,
+    "payment_mode": "CASH_ONLY"
+  },
+  "stress_legacy_cash_only": {
+    "newSales": 10000,
+    "retries": 0,
+    "localSales": 10002,
+    "cloudSales": 10002,
+    "localCash": 1409381820,
+    "cloudCash": 1409381820,
+    "pending": 0
+  },
+  "product_acceptance": {
+    "total": 186,
+    "passed": 0,
+    "not_run": 186
+  },
+  "blocked": [
+    "npm registry EAI_AGAIN",
+    "ADB/Android SDK unavailable",
+    "full framework install/build",
+    "native/Windows runtime",
+    "PostgreSQL RLS",
+    "physical LAN/TLS and cross-host authority handoff",
+    "186 PRD acceptance cases NOT_RUN",
+    "native KDS/waiter UI",
+    "physical printer delivery, transport, worker recovery",
+    "partial item cancellation, re-fire",
+    "station ACL, pagination, configurable SLA",
+    "legacy kitchen schema migration",
+    "inventory production API/native/backoffice",
+    "production inventory/accounting integration, direct POS consumption, lot expiry, recipe yield/batches, partial/failed transfer resolution, real stock opname workflow and UI",
+    "invoiced supplier credit notes, accounting close and reports",
+    "finance UI and production GL",
+    "production shared settlement, legacy POS ingestion, partial/mixed/refund/reversal, actual shift reconciliation",
+    "formal P&L, statutory balance sheet, period filters and consolidation",
+    "supplier credit notes and journal correction",
+    "production CRM/privacy lifecycle, native membership checkout, loyalty redemption and refund reversal, discounts/vouchers/promotions, digital menu/self-ordering, cross-outlet membership",
+    "physical printer ACK, USB/Bluetooth, receipt queue, cash drawer, scanner, customer display, printer discovery, station ACL, QRIS provider verification",
+    "Real PSP/QRIS, verified provider cancellation/query, payout/fee, digital refund/reversal, automatic receipt queue, scanner/display, real hardware. Simulated clearing not bank money.",
+    "Operational merchant provisioning, real feature entitlement enforcement, operator identities/MFA/RBAC/UI, real subscription billing, production tenant isolation and resource recovery.",
+    "unified dynamic UI, native/direct POS ingestion, multi-tenant digital payment, full entitlement enforcement and migrations"
+  ],
+  "unified_workspace_demo": {
+    "setupReplay": "IDENTICAL",
+    "login": "PASS",
+    "outlets": 1,
+    "deepLink": 200,
+    "bootstrap": "UNIFIED",
+    "revenue": 0,
+    "balanceDifference": 0,
+    "scope": "Actual HTTP; no browser connection; no real data"
+  },
+  "release": "NO_GO",
+  "demo": {
+    "setup": "PASS",
+    "repeat": "PASS"
+  },
+  "operational_workflow": {
+    "total": 109725,
+    "tender": 150000,
+    "change": 40275,
+    "sales_revenue": 95000,
+    "balance_difference": 0,
+    "replay_same_payload": "PASS",
+    "browser_response_loss": "PASS",
+    "owner_acceptance": "NOT_RUN"
+  },
+  "environment": "docs/ENV_DIAGNOSTICS_0905.log",
+  "operational_hardening": {
+    "polling_cashier_kitchen": "PASS_BRIDGED_DOM",
+    "fresh_tab_recovery": "PASS_SIMULATED_STORAGE_ACTUAL_HTTP",
+    "receipt_scope": "PASS_HTTP",
+    "discount_total": 69300,
+    "tender": 100000,
+    "change": 30700,
+    "points": 6,
+    "balance_difference": 0,
+    "actual_cross_tab_locks": "NOT_RUN",
+    "real_browser_storage": "NOT_RUN"
+  },
+  "prior_version_demo_evidence_note": "Older demo blocks retained from previous versions; separate demos not rerun in DEV 0.90.5. Full backend regression rerun. Previous 11/11 bridge status is not current.",
+  "shift_controls": {
+    "scope": "Actual HTTP and SQLite assertions, plus DOM fixture/HTTP bridge",
+    "enabled": "opt-in per outlet",
+    "opening_float_declared": 50000,
+    "cash_sale": 80850,
+    "expected": 130850,
+    "short_count": 130000,
+    "short_variance": -850,
+    "recount": 131000,
+    "recount_variance": 150,
+    "recount_approval": "CLOSED",
+    "variance_journal": "NOT_IMPLEMENTED",
+    "drawer_before_remittance": 80850,
+    "drawer_after_remittance": 0,
+    "treasury_after_remittance": 80850,
+    "revenue": 70000,
+    "balance_sheet_difference": 0,
+    "schema_profile": 2,
+    "v1_migration": "NOT_IMPLEMENTED",
+    "dedicated_remittance_ui_QA": "NOT_RUN"
+  },
+  "administration": {
+    "user_and_device": "HTTP_PASS",
+    "void": "HTTP_PASS",
+    "secret_replay": "OMITTED",
+    "unremitted_guard": "PASS",
+    "print_claim_guard": "PASS",
+    "treasury_after_remittance": 80850,
+    "drawer_after_remittance": 0,
+    "balance_difference": 0,
+    "physical_reprint": "NOT_IMPLEMENTED",
+    "cash_in_out": "NOT_IMPLEMENTED",
+    "admin_schema_upgrade": "NOT_RUN"
+  }
+}

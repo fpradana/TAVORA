@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/mnt/data/ea166work/tavora_dev_0924/tests/ea166-checkout-browser-qa.py", line 28, in <module>
+    load('/owner',owner);p.locator('.ea19-day').first.wait_for();p.get_by_label('Periode pembayaran').select_option('14');p.wait_for_function("document.querySelectorAll('.ea19-day').length===14");p.locator('.ea19-day').first.click();assert p.locator('.ea19-day[aria-pressed=true]').count()==1;assert p.locator('.ea19-day').first.get_attribute('aria-pressed')=='true';assert p.locator('.ea19-day-focus strong').count()==3;p.screenshot(path=str(OUT/'dashboard.png'),full_page=True);print('PASS daily chart focus and period',flush=True)
+                                                                                                                                                                                                                                                                                                                                                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

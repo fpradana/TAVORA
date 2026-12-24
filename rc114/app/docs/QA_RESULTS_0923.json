@@ -1,0 +1,25 @@
+{
+  "milestone": "0.92.3",
+  "runtimePackage": "0.0.9027",
+  "status": "PARTIAL",
+  "focused": {
+    "tests": 200,
+    "pass": 200,
+    "fail": 0
+  },
+  "newIntegrationScenarios": 5,
+  "coreTypecheck": "PASS",
+  "fullRegression": {
+    "status": "TIMEOUT",
+    "exitCode": 124,
+    "topLevelPassObserved": 849,
+    "topLevelFailObserved": 0
+  },
+  "browserInteraction": "NOT_RUN",
+  "nativeBuild": "NOT_RUN_PRIOR_BLOCKERS",
+  "formalAcceptance": {
+    "total": 186,
+    "executed": 0
+  },
+  "production": "NO-GO"
+}

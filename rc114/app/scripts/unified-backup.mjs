@@ -1,0 +1,2 @@
+import {snapshot,verify,restore} from '../apps/unified-lab/backup.mjs';
+const [action,source,dest,...extra]=process.argv.slice(2);try{if(extra.length||!source||!['snapshot','verify','restore'].includes(action)||(action==='verify'?!!dest:!dest))throw Error('Usage: snapshot SOURCE NEW_DEST | verify SNAPSHOT | restore SNAPSHOT NEW_DEST');const result=action==='snapshot'?await snapshot(source,dest):action==='verify'?verify(source):restore(source,dest);console.log(JSON.stringify(result));}catch(e){console.error('Backup operation failed:',e.message);process.exitCode=1;}

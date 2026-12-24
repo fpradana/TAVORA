@@ -1,0 +1,4 @@
+PASS invalid file rejected
+PASS file upload, plain text viewer and maker restriction
+PASS independent signoff through approval center
+PASS mobile and ledger unchanged

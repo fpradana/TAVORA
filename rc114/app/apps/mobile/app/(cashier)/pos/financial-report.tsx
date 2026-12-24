@@ -1,0 +1,8 @@
+import React,{useCallback,useState} from 'react';
+import {Text,View} from 'react-native';
+import {useFocusEffect,useRouter} from 'expo-router';
+import {Page,Button,styles} from '../../../src/ui';
+import {openEngine,openPOS} from '../../../src/store';
+import {rupiah,message} from '@tavora/domain';
+import {listFinancialShifts} from '@tavora/poc-core/finance-report';
+export default function FinancialReportList(){const router=useRouter();const [rows,setRows]=useState<Awaited<ReturnType<typeof listFinancialShifts>>|null>(null);const [error,setError]=useState('');const [loading,setLoading]=useState(true);const load=useCallback(async()=>{setLoading(true);setError('');setRows(null);try{await openPOS();setRows(await listFinancialShifts(await openEngine()));}catch(e){setError(message(e));}finally{setLoading(false);}},[]);useFocusEffect(useCallback(()=>{void load();},[load]));return <Page><Text style={styles.heading}>Laporan kas lokal</Text><Text style={styles.muted}>Maksimal 100 shift terakhir di perangkat dan akun ini. Bukan laporan pendapatan atau pajak.</Text>{loading?<Text>Memuat shift…</Text>:error?<><Text accessibilityLiveRegion="polite" style={styles.error}>{error}</Text><Button secondary label="Coba lagi" onPress={()=>void load()}/></>:!rows?.length?<Text>Belum ada shift.</Text>:rows.map(s=><View key={s.id} style={styles.panel}><Text style={styles.label}>{new Date(s.opened).toLocaleString('id-ID')}</Text><Text>{s.closed===null?'Shift aktif':'Shift ditutup'}</Text><Button secondary label="Lihat rekonsiliasi" onPress={()=>router.push('/pos/financial-report/'+s.id)}/></View>)}</Page>}

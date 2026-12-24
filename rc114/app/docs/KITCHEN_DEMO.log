@@ -1,0 +1,42 @@
+{
+  "authority": {
+    "epoch": 1,
+    "state": "ACTIVE"
+  },
+  "tickets": [
+    {
+      "id": "73f1dadd-b7ad-4a65-8936-acb945f5f7ef",
+      "station": "BAR",
+      "status": "QUEUED",
+      "tableName": "Meja 01",
+      "lines": [
+        {
+          "lineNo": 2,
+          "itemId": "tea",
+          "name": "Es Teh",
+          "qty": 1,
+          "variantId": null,
+          "optionIds": []
+        }
+      ]
+    },
+    {
+      "id": "e528665b-a834-435a-b388-f699ed582daa",
+      "station": "HOT",
+      "status": "QUEUED",
+      "tableName": "Meja 01",
+      "lines": [
+        {
+          "lineNo": 1,
+          "itemId": "rice",
+          "name": "Nasi Goreng · Telur",
+          "qty": 2,
+          "variantId": null,
+          "optionIds": [
+            "egg"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+# EA22 — Product Image Workbench
+
+Baseline EA21. Local synthetic web beta only. Existing SQLite table and catalog schema unchanged. No financial changes.
+
+- Cutout framing: 50–90% max object dimension, horizontal and vertical controls -30..30 (proportional to remaining canvas space), optional fixed soft shadow. Server validates all four fields and renders immutable WebP variants. Original photo and raw bytes are not modified. Settings apply on processing, not continuously; original mode ignores framing. Existing transparent input can use flat or AI mode without new segmentation. At extreme positions the soft shadow may be clipped by the canvas.
+- Authenticated Owner/Manager can list up to 100 local outlet assets, reuse a normalized original or cutout in catalog, or process an existing original by key. Reprocessing creates a new asset row and counts against the existing quota (100 images/128 MiB); no deletion or deduplication yet. Historical keys stay valid. Asset previews remain local-beta-only and are not production-safe authorization boundaries.
+- Read-only engine diagnosis checks Pillow availability and whether model file, checksum and importable package locations are present. FILES_PRESENT_UNVERIFIED is not evidence of inference. Explicit setup required; no network downloads in upload path. rembg unavailable in current environment (see dependency check log); no complex-photo AI inference claimed.
+- UI: separate two-column workbench on desktop; one column on small screens. Processing controls, result comparison, asset library and engine diagnostics. Preview reflects the actual WebP returned by server; publication still uses existing catalog save. No manual brush or batch upload.
+
+QA: EA22_CRITICAL_QA.log (75/75 including 2 image API tests); EA22_BROWSER_QA.log (4/4 using real HTTP backend via bridge and simulated browser navigation/storage). Includes bounds, authorization, original reuse, actual alpha bounding box, restart and publication. No full regression, Windows setup or native sync tests. Test photo is synthetic food artwork composited onto flat background; not a real-world complex background inference.

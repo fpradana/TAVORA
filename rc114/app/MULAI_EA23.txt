@@ -1,0 +1,9 @@
+TAVORA BETA 0.1 WEB — EA23 Adaptive Product Media & Asset Efficiency
+
+1. Stop server lama (Ctrl+C). Ekstrak ZIP ke folder baru.
+2. Bila belum tersedia pada folder baru, jalankan .\SETUP_IMAGE_STUDIO.cmd dari PowerShell untuk virtual environment Pillow. AI opsional: .\SETUP_IMAGE_AI.cmd (inferensi belum terverifikasi).
+3. Jalankan .\RUN_BETA_LIVE_DEMO.cmd. Buka http://127.0.0.1:4310/beta atau /customer, /ops, /owner.
+4. Pilih Owner melalui Quick Demo Login, buka Katalog, edit menu, unggah foto lalu proses. Coba ulang foto dan pengaturan identik: jumlah aset tidak bertambah. Publikasikan foto asli atau cutout; cek menu pelanggan dan katalog kasir/waiter.
+5. Lihat indikator kapasitas pada Image Studio. Batas outlet tetap 100 aset dan 128 MiB. Aset lama tidak dihapus; varian berbeda tetap memakai ruang.
+
+Data demo lokal sintetis saja. Untuk membawa data EA22, ikuti panduan backup/update sebelumnya saat server berhenti. Jangan timpa database tester. Windows, AI kompleks, native sync dan full regression belum diuji ulang.

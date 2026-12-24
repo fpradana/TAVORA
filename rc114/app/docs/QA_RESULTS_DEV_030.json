@@ -1,0 +1,53 @@
+{
+  "version": "0.30",
+  "executed": 488,
+  "passed": 488,
+  "failed": 0,
+  "skipped": 0,
+  "suites": {
+    "regression": 461,
+    "kitchen_http_sqlite": 27
+  },
+  "stress_legacy_cash_only": {
+    "newSales": 10000,
+    "retries": 0,
+    "localSales": 10002,
+    "cloudSales": 10002,
+    "localCash": 1409381820,
+    "cloudCash": 1409381820,
+    "pending": 0
+  },
+  "static": {
+    "domain_strict": "PASS",
+    "ts_tsx_syntax_relative_imports": 48
+  },
+  "prd_acceptance": {
+    "total": 186,
+    "executed": 0,
+    "passed": 0
+  },
+  "blocked": [
+    "npm registry EAI_AGAIN",
+    "ADB/Android SDK unavailable",
+    "full framework install/build",
+    "native/Windows runtime",
+    "PostgreSQL RLS",
+    "physical LAN/TLS and cross-host authority handoff",
+    "shared financial settlement",
+    "186 PRD acceptance cases NOT_RUN",
+    "native KDS/waiter UI",
+    "printer dispatch/ack and physical printing",
+    "additional orders/served reversal",
+    "station ACL and pagination"
+  ],
+  "kitchen_demo": {
+    "http_startup": "PASS",
+    "initial_execution": "PASS",
+    "repeat_identical_output": "PASS",
+    "tickets": 2,
+    "stations": [
+      "BAR",
+      "HOT"
+    ]
+  }
+}

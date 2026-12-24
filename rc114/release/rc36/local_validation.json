@@ -1,0 +1,40 @@
+{
+  "node": "v22.16.0",
+  "platform": "Linux",
+  "source_manifest_sha256": "c5e2e8311cb6b60d2996b0e03340fa0e784206520b8e329a1017794b2d91cae6",
+  "logs": [
+    {
+      "file": "business-date.tap",
+      "sha256": "651522a2e1b9c330f826ef02676cf87dbd5f36d6b5d2f097d7f724ad9035718c",
+      "tests": 8,
+      "pass": 8,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    {
+      "file": "legacy-regression.tap",
+      "sha256": "7c3ae7f123e6ad633c436837052bca018a1060f9b521d0263b4f2094d4a5ae85",
+      "tests": 91,
+      "pass": 91,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    {
+      "file": "distribution.tap",
+      "sha256": "b0f5198a7ea07ebbed95131d84b936ba015e2656467c2fd245b23b04348e5c17",
+      "tests": 2,
+      "pass": 2,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    }
+  ],
+  "formal_acceptance": "NOT_RUN",
+  "independent_uat": "NOT_RUN",
+  "commercial_gate": "HOLD"
+}

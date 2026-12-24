@@ -1,0 +1,5 @@
+Running critical (61 files)...
+critical: PASS (240/240)
+Result: SELECTED_SUITES_PASS
+Private QA evidence: /mnt/data/ea266work/tavora_dev_0924/qa-results/release-2026-12-13T08-08-15-003Z-33402
+Browser, Windows host, printer, Android and AI inference are separate gates.

@@ -1,0 +1,6 @@
+TAVORA EARLY ACCESS 15 — Workspace Identity
+1. Stop the previous local server (Ctrl+C). Extract to a new folder.
+2. Open PowerShell in tavora_dev_0924. Run .\RUN_BETA_PREMIUM_DEMO.cmd
+3. Open http://127.0.0.1:4310/beta and select a demo role.
+4. Owner: /owner, /owner/stock. Cashier: /ops/cashier. Kitchen: /ops/kitchen. Customer: /customer.
+5. Use synthetic data only. Keep existing tester database backups. See docs/EA15_WORKSPACE_IDENTITY.md.

@@ -1,0 +1,9 @@
+id,profile,procedure,expected,status,evidence
+N61,offline,Force app stop before local payment transaction completes,Reopen with no partial payment ledger or outbox,NOT_RUN,
+N62,offline,Force app stop after payment commit before result shown,Reopen with exactly one payment and original pending event,NOT_RUN,
+N63,offline,Interrupt connection after server commit then explicitly replay,Same event ID and one server financial effect,NOT_RUN,
+N64,offline,Use controlled lab delayed ACK with competing sync completion,No duplicate ACK count and refresh feedback,NOT_RUN,
+N65,offline,Inject local body corruption only in disposable test copy,No signing or push and supervisor integrity error,NOT_RUN,
+N66,offline,Test gap or conflict then delayed stale response,Conflict remains and no forced ACK or deletion,NOT_RUN,
+N67,offline,Restart during retry backoff,Retry waits until deadline and original event persists,NOT_RUN,
+N68,both,Complete Android build and test physical print and native layout,Separate build and device evidence with exact source hash,NOT_RUN,

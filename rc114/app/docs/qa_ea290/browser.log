@@ -1,0 +1,7 @@
+PASS actual HTTP route and asset bytes/CSP headers
+PASS injected route, owner navigation, empty state
+PASS real cold report, no upload or mutation
+PASS mobile no horizontal overflow
+PASS blocked state, invalid replacement clears previous result and reset
+PASS buyer denied direct route
+PASS manager access

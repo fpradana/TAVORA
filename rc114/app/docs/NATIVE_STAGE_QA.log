@@ -1,0 +1,130 @@
+TAP version 13
+# Subtest: mobile stage includes only required workspace packages
+ok 1 - mobile stage includes only required workspace packages
+  ---
+  duration_ms: 18.987113
+  type: 'test'
+  ...
+# Subtest: stage retry preserves installed lock and generated platform directory
+ok 2 - stage retry preserves installed lock and generated platform directory
+  ---
+  duration_ms: 11.120344
+  type: 'test'
+  ...
+# Subtest: stage refuses modified source file
+ok 3 - stage refuses modified source file
+  ---
+  duration_ms: 9.612196
+  type: 'test'
+  ...
+# Subtest: stage refuses source revision changes without overwrite
+ok 4 - stage refuses source revision changes without overwrite
+  ---
+  duration_ms: 16.180966
+  type: 'test'
+  ...
+# Subtest: stage refuses unmanaged destination
+ok 5 - stage refuses unmanaged destination
+  ---
+  duration_ms: 1.561727
+  type: 'test'
+  ...
+# Subtest: stage excludes secrets, database, build artifacts and installed packages
+ok 6 - stage excludes secrets, database, build artifacts and installed packages
+  ---
+  duration_ms: 14.291738
+  type: 'test'
+  ...
+# Subtest: missing or mismatched internal dependency rejected
+ok 7 - missing or mismatched internal dependency rejected
+  ---
+  duration_ms: 11.989793
+  type: 'test'
+  ...
+# Subtest: stage refuses symlink in source
+ok 8 - stage refuses symlink in source
+  ---
+  duration_ms: 11.323683
+  type: 'test'
+  ...
+# Subtest: stage refuses destination inside canonical mobile source
+ok 9 - stage refuses destination inside canonical mobile source
+  ---
+  duration_ms: 0.213894
+  type: 'test'
+  ...
+# Subtest: ADB accepts exactly one emulator
+ok 10 - ADB accepts exactly one emulator
+  ---
+  duration_ms: 0.361712
+  type: 'test'
+  ...
+# Subtest: ADB accepts exactly one USB device
+ok 11 - ADB accepts exactly one USB device
+  ---
+  duration_ms: 0.118354
+  type: 'test'
+  ...
+# Subtest: ADB rejects no device
+ok 12 - ADB rejects no device
+  ---
+  duration_ms: 0.500165
+  type: 'test'
+  ...
+# Subtest: ADB rejects unauthorized
+ok 13 - ADB rejects unauthorized
+  ---
+  duration_ms: 0.076673
+  type: 'test'
+  ...
+# Subtest: ADB rejects offline
+ok 14 - ADB rejects offline
+  ---
+  duration_ms: 0.174327
+  type: 'test'
+  ...
+# Subtest: ADB rejects multiple
+ok 15 - ADB rejects multiple
+  ---
+  duration_ms: 0.064465
+  type: 'test'
+  ...
+# Subtest: ADB rejects wrong target
+ok 16 - ADB rejects wrong target
+  ---
+  duration_ms: 0.046508
+  type: 'test'
+  ...
+# Subtest: ADB rejects physical instead of emulator
+ok 17 - ADB rejects physical instead of emulator
+  ---
+  duration_ms: 0.043444
+  type: 'test'
+  ...
+# Subtest: ADB rejects wireless
+ok 18 - ADB rejects wireless
+  ---
+  duration_ms: 0.042492
+  type: 'test'
+  ...
+# Subtest: ADB rejects bad mode
+ok 19 - ADB rejects bad mode
+  ---
+  duration_ms: 0.037546
+  type: 'test'
+  ...
+# Subtest: preflight accepts only explicit SQLite lab health
+ok 20 - preflight accepts only explicit SQLite lab health
+  ---
+  duration_ms: 0.229248
+  type: 'test'
+  ...
+1..20
+# tests 20
+# suites 0
+# pass 20
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 158.679804

@@ -1,0 +1,36 @@
+{
+  "group": "rc48-browser",
+  "independent_uat": "NOT_RUN",
+  "results": [
+    {
+      "id": "GROUP-START",
+      "status": "BLOCKED",
+      "detail": "Blocked at navigate beta",
+      "evidence": ""
+    },
+    {
+      "id": "HOST-STOP",
+      "status": "PASS",
+      "detail": "Graceful isolated shutdown",
+      "evidence": ""
+    },
+    {
+      "id": "RC48-B01-policy-locked",
+      "status": "BLOCKED",
+      "detail": "Scenario not reached",
+      "evidence": ""
+    },
+    {
+      "id": "RC48-B02-journal-business-date",
+      "status": "BLOCKED",
+      "detail": "Scenario not reached",
+      "evidence": ""
+    },
+    {
+      "id": "RC48-B03-journal-drawer",
+      "status": "BLOCKED",
+      "detail": "Scenario not reached",
+      "evidence": ""
+    }
+  ]
+}

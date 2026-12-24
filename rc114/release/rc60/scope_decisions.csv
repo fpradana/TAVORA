@@ -1,0 +1,12 @@
+case_id,requirement_ids,priority,proposed_scope,status,reason
+QA-TAB-004-01,TAB-004,P1,KEEP_REQUIRED,OPEN,Local reservation implemented; direct API evidence rc54 reservations.tap; strict no override configured; browser and acceptance pending
+QA-TAB-004-02,TAB-004,P1,KEEP_REQUIRED,OPEN,Local reservation implemented; direct API evidence rc54 reservations.tap; strict no override configured; browser and acceptance pending
+QA-INV-003-02,INV-003,P1,KEEP_REQUIRED,OPEN,Related evidence exists; formal acceptance still required
+QA-PROD-001-01,PROD-001,P2,KEEP_REQUIRED,OPEN,"Local atomic production implemented; production.tap evidence; accounting scope, browser and formal acceptance pending"
+QA-PROD-001-02,PROD-001,P2,KEEP_REQUIRED,OPEN,"Local atomic production implemented; production.tap evidence; accounting scope, browser and formal acceptance pending"
+QA-WEB-002-01,WEB-002,P2,UNAPPROVED_DEFER_FROM_SYNTHETIC_PILOT,OPEN,Outside proposed synthetic pilot scope; explicit approval required before waiver
+QA-WEB-002-02,WEB-002,P2,UNAPPROVED_DEFER_FROM_SYNTHETIC_PILOT,OPEN,Outside proposed synthetic pilot scope; explicit approval required before waiver
+QA-X-022,SHIFT-001;SHIFT-002;SHIFT-003;SHIFT-004,P0,KEEP_REQUIRED,OPEN,Empty outlet opt-in implemented; populated outlet cutover remains blocked; read-only review available
+QA-X-036,KDS-001;KDS-002;KDS-003,P1,KEEP_REQUIRED,OPEN,Related evidence exists; formal acceptance still required
+QA-X-047,PROD-001,P2,KEEP_REQUIRED,OPEN,"Local atomic production implemented; production.tap evidence; accounting scope, browser and formal acceptance pending"
+QA-X-051,WEB-001;WEB-002,P2,UNAPPROVED_DEFER_FROM_SYNTHETIC_PILOT,OPEN,Outside proposed synthetic pilot scope; explicit approval required before waiver

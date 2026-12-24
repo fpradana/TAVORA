@@ -1,0 +1,62 @@
+TAP version 13
+# (node:16413) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: bank deposit and withdrawal post exactly once, segregate accounts and preserve cash and balance sheet
+ok 1 - bank deposit and withdrawal post exactly once, segregate accounts and preserve cash and balance sheet
+  ---
+  duration_ms: 889.565537
+  type: 'test'
+  ...
+# Subtest: RBAC, validation, stale source balances, reject and competing approvals
+ok 2 - RBAC, validation, stale source balances, reject and competing approvals
+  ---
+  duration_ms: 451.403423
+  type: 'test'
+  ...
+# Subtest: rollback on journal failure; discrepancy observation does not alter cash, bank or journal
+ok 3 - rollback on journal failure; discrepancy observation does not alter cash, bank or journal
+  ---
+  duration_ms: 427.380359
+  type: 'test'
+  ...
+# Subtest: bank book survives cold backup and restore, revoked old sessions and scope isolation
+ok 4 - bank book survives cold backup and restore, revoked old sessions and scope isolation
+  ---
+  duration_ms: 393.012441
+  type: 'test'
+  ...
+# (node:16414) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: bank cutover reconciles two bank balances and capital, rolls back whole batch and cannot replay twice
+ok 5 - bank cutover reconciles two bank balances and capital, rolls back whole batch and cannot replay twice
+  ---
+  duration_ms: 642.618657
+  type: 'test'
+  ...
+# Subtest: invalid bank details fail before posting, including duplicates, unknown IDs and mismatch
+ok 6 - invalid bank details fail before posting, including duplicates, unknown IDs and mismatch
+  ---
+  duration_ms: 310.015047
+  type: 'test'
+  ...
+# Subtest: bank supplier payment leaves cash unchanged, detects concurrent invoice conflicts and overpayment, and rolls back failure
+ok 7 - bank supplier payment leaves cash unchanged, detects concurrent invoice conflicts and overpayment, and rolls back failure
+  ---
+  duration_ms: 299.976595
+  type: 'test'
+  ...
+# Subtest: statement CSV stores exact scoped match, conflict and unmatched rows without changing journals or balances
+ok 8 - statement CSV stores exact scoped match, conflict and unmatched rows without changing journals or balances
+  ---
+  duration_ms: 303.136844
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2277.384472

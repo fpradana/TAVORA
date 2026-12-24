@@ -1,0 +1,4 @@
+PASS cashier request filtering, source composition, polling and reset
+PASS cashier mobile width
+PASS station filter survives live polling and resets
+PASS keyboard navigation opens only visible single result

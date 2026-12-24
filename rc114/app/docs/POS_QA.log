@@ -1,0 +1,240 @@
+TAP version 13
+# (node:8695) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: POS shift starts empty
+ok 1 - POS shift starts empty
+  ---
+  duration_ms: 13.34796
+  type: 'test'
+  ...
+# Subtest: POS opening cash and active shift
+ok 2 - POS opening cash and active shift
+  ---
+  duration_ms: 13.142227
+  type: 'test'
+  ...
+# Subtest: POS zero opening accepted
+ok 3 - POS zero opening accepted
+  ---
+  duration_ms: 12.739034
+  type: 'test'
+  ...
+# Subtest: POS negative opening rejected
+ok 4 - POS negative opening rejected
+  ---
+  duration_ms: 12.468417
+  type: 'test'
+  ...
+# Subtest: POS duplicate shift blocked
+ok 5 - POS duplicate shift blocked
+  ---
+  duration_ms: 13.623625
+  type: 'test'
+  ...
+# Subtest: POS shift retry idempotent
+ok 6 - POS shift retry idempotent
+  ---
+  duration_ms: 12.667019
+  type: 'test'
+  ...
+# Subtest: POS draft requires shift
+ok 7 - POS draft requires shift
+  ---
+  duration_ms: 11.934552
+  type: 'test'
+  ...
+# Subtest: POS draft persists across reopen
+ok 8 - POS draft persists across reopen
+  ---
+  duration_ms: 13.643254
+  type: 'test'
+  ...
+# Subtest: POS stale draft rejected
+ok 9 - POS stale draft rejected
+  ---
+  duration_ms: 13.207333
+  type: 'test'
+  ...
+# Subtest: POS forged price rejected
+ok 10 - POS forged price rejected
+  ---
+  duration_ms: 12.57288
+  type: 'test'
+  ...
+# Subtest: POS forged catalog rejected
+ok 11 - POS forged catalog rejected
+  ---
+  duration_ms: 13.441397
+  type: 'test'
+  ...
+# Subtest: POS tax mismatch rejected
+ok 12 - POS tax mismatch rejected
+  ---
+  duration_ms: 11.53956
+  type: 'test'
+  ...
+# Subtest: POS old draft survives catalog update
+ok 13 - POS old draft survives catalog update
+  ---
+  duration_ms: 10.220631
+  type: 'test'
+  ...
+# Subtest: POS order type validation
+ok 14 - POS order type validation
+  ---
+  duration_ms: 8.811759
+  type: 'test'
+  ...
+# Subtest: POS submit draft atomically
+ok 15 - POS submit draft atomically
+  ---
+  duration_ms: 10.699695
+  type: 'test'
+  ...
+# Subtest: POS draft revision cannot be reused
+ok 16 - POS draft revision cannot be reused
+  ---
+  duration_ms: 11.634981
+  type: 'test'
+  ...
+# Subtest: POS hold recall
+ok 17 - POS hold recall
+  ---
+  duration_ms: 10.876636
+  type: 'test'
+  ...
+# Subtest: POS held payment rolls back
+ok 18 - POS held payment rolls back
+  ---
+  duration_ms: 11.568914
+  type: 'test'
+  ...
+# Subtest: POS direct legacy payment blocked
+ok 19 - POS direct legacy payment blocked
+  ---
+  duration_ms: 10.353237
+  type: 'test'
+  ...
+# Subtest: POS cash payment atomic and change
+ok 20 - POS cash payment atomic and change
+  ---
+  duration_ms: 11.291666
+  type: 'test'
+  ...
+# Subtest: POS payment replay does not increase drawer
+ok 21 - POS payment replay does not increase drawer
+  ---
+  duration_ms: 13.172342
+  type: 'test'
+  ...
+# Subtest: POS underpayment rejected
+ok 22 - POS underpayment rejected
+  ---
+  duration_ms: 13.557277
+  type: 'test'
+  ...
+# Subtest: POS concurrent payment only one succeeds
+ok 23 - POS concurrent payment only one succeeds
+  ---
+  duration_ms: 10.612227
+  type: 'test'
+  ...
+# Subtest: POS void requires reason
+ok 24 - POS void requires reason
+  ---
+  duration_ms: 9.571406
+  type: 'test'
+  ...
+# Subtest: POS void retained and cannot pay
+ok 25 - POS void retained and cannot pay
+  ---
+  duration_ms: 10.65561
+  type: 'test'
+  ...
+# Subtest: POS paid cannot void
+ok 26 - POS paid cannot void
+  ---
+  duration_ms: 10.362139
+  type: 'test'
+  ...
+# Subtest: POS cash moves reconcile
+ok 27 - POS cash moves reconcile
+  ---
+  duration_ms: 10.339145
+  type: 'test'
+  ...
+# Subtest: POS cash out above drawer rejected
+ok 28 - POS cash out above drawer rejected
+  ---
+  duration_ms: 8.791559
+  type: 'test'
+  ...
+# Subtest: POS cash movement replay no duplicate
+ok 29 - POS cash movement replay no duplicate
+  ---
+  duration_ms: 11.33538
+  type: 'test'
+  ...
+# Subtest: POS close blocks open order
+ok 30 - POS close blocks open order
+  ---
+  duration_ms: 10.495595
+  type: 'test'
+  ...
+# Subtest: POS close blocks nonempty draft
+ok 31 - POS close blocks nonempty draft
+  ---
+  duration_ms: 11.5391
+  type: 'test'
+  ...
+# Subtest: POS close records variance and retains audit
+ok 32 - POS close records variance and retains audit
+  ---
+  duration_ms: 12.696171
+  type: 'test'
+  ...
+# Subtest: POS close replay no duplicate
+ok 33 - POS close replay no duplicate
+  ---
+  duration_ms: 9.819
+  type: 'test'
+  ...
+# Subtest: POS shift state persists after restart
+ok 34 - POS shift state persists after restart
+  ---
+  duration_ms: 13.368299
+  type: 'test'
+  ...
+# Subtest: POS new sale event compatible with legacy receiving engine
+ok 35 - POS new sale event compatible with legacy receiving engine
+  ---
+  duration_ms: 12.392505
+  type: 'test'
+  ...
+# Subtest: POS audit failure rolls back payment ledger and state
+ok 36 - POS audit failure rolls back payment ledger and state
+  ---
+  duration_ms: 16.051776
+  type: 'test'
+  ...
+# Subtest: POS submission failure retains draft and no order
+ok 37 - POS submission failure retains draft and no order
+  ---
+  duration_ms: 14.44219
+  type: 'test'
+  ...
+# Subtest: POS legacy rows preserved and excluded from managed shifts
+ok 38 - POS legacy rows preserved and excluded from managed shifts
+  ---
+  duration_ms: 14.156539
+  type: 'test'
+  ...
+1..38
+# tests 38
+# suites 0
+# pass 38
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 521.907024

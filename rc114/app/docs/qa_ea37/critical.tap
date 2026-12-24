@@ -1,0 +1,579 @@
+TAP version 13
+# (node:3576) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: cashier catalog request uses own actor, scoped replay and existing acceptance, without granting waiter access
+ok 1 - cashier catalog request uses own actor, scoped replay and existing acceptance, without granting waiter access
+  ---
+  duration_ms: 3042.297346
+  type: 'test'
+  ...
+# (node:3577) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: commercial demo uses real scoped commands, period totals and rankings, balanced ledger and no reseed
+ok 2 - commercial demo uses real scoped commands, period totals and rankings, balanced ledger and no reseed
+  ---
+  duration_ms: 10888.915406
+  type: 'test'
+  ...
+# (node:3578) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: existing-data mode never provisions missing or empty directory
+ok 3 - existing-data mode never provisions missing or empty directory
+  ---
+  duration_ms: 7.35243
+  type: 'test'
+  ...
+# Subtest: backup and restore preserve identity and open shift, revoke restored sessions and allow restart
+ok 4 - backup and restore preserve identity and open shift, revoke restored sessions and allow restart
+  ---
+  duration_ms: 2900.21802
+  type: 'test'
+  ...
+# Subtest: tampered backup rejected, existing destination never overwritten, nested destination refused
+ok 5 - tampered backup rejected, existing destination never overwritten, nested destination refused
+  ---
+  duration_ms: 2622.614846
+  type: 'test'
+  ...
+# (node:3579) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: quick login is explicit opt-in, role scoped and secrets never returned
+ok 6 - quick login is explicit opt-in, role scoped and secrets never returned
+  ---
+  duration_ms: 3924.248097
+  type: 'test'
+  ...
+# (node:3622) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# EA16 live service: 6 tables, 4 active orders, 1 pending, 1 available, actual settlement, no reseed
+# Subtest: live demo creates real active service states, supports completing an order, and never reseeds on restart
+ok 7 - live demo creates real active service states, supports completing an order, and never reseeds on restart
+  ---
+  duration_ms: 20389.138682
+  type: 'test'
+  ...
+# (node:3633) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: single launcher provisions both lanes, complete shared cash flow, preserves ledger on restart and protects credentials
+ok 8 - single launcher provisions both lanes, complete shared cash flow, preserves ledger on restart and protects credentials
+  ---
+  duration_ms: 4185.283367
+  type: 'test'
+  ...
+# Subtest: incomplete setup and nonempty foreign directory fail closed without deleting data
+ok 9 - incomplete setup and nonempty foreign directory fail closed without deleting data
+  ---
+  duration_ms: 20.76536
+  type: 'test'
+  ...
+# Subtest: occupied port fails before provisioning; same directory can retry without manual reset
+ok 10 - occupied port fails before provisioning; same directory can retry without manual reset
+  ---
+  duration_ms: 1708.011205
+  type: 'test'
+  ...
+# Subtest: EA34: preflight is read-only, detects port conflict and incomplete or locked data
+ok 11 - EA34: preflight is read-only, detects port conflict and incomplete or locked data
+  ---
+  duration_ms: 2099.645162
+  type: 'test'
+  ...
+# (node:3644) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# EA13 verified: 68 sales, Rp6.094.935 gross, 10 distinct items, zero balance difference
+# Subtest: premium demo 14 days, new items and local images, balanced ledger, image publishing RBAC and no reseed
+ok 12 - premium demo 14 days, new items and local images, balanced ledger, image publishing RBAC and no reseed
+  ---
+  duration_ms: 19361.130351
+  type: 'test'
+  ...
+# (node:3667) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# EA28 verified {"days":28,"sales":136,"gross":12282270,"items":14,"balanceDifference":0}
+# Subtest: EA28 isolated restaurant profile: 28 days, 136 receipts, 14 sold items, balanced ledger and restart without reseeding
+ok 13 - EA28 isolated restaurant profile: 28 days, 136 receipts, 14 sold items, balanced ledger and restart without reseeding
+  ---
+  duration_ms: 33903.538996
+  type: 'test'
+  ...
+# (node:3678) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: isolated rich demo produces 34 settled orders across 7 WIB dates, balances and persists without reseeding
+ok 14 - isolated rich demo produces 34 settled orders across 7 WIB dates, balances and persists without reseeding
+  ---
+  duration_ms: 12439.462811
+  type: 'test'
+  ...
+# Subtest: media compatibility accepts consecutive actual photo changes and keeps equality fast path
+ok 15 - media compatibility accepts consecutive actual photo changes and keeps equality fast path
+  ---
+  duration_ms: 14.979268
+  type: 'test'
+  ...
+# Subtest: media compatibility rejects substantive edits, no-op, gaps and revert after substantive change
+ok 16 - media compatibility rejects substantive edits, no-op, gaps and revert after substantive change
+  ---
+  duration_ms: 0.646578
+  type: 'test'
+  ...
+# Subtest: media compatibility rejects bad or oversized ranges without reading database
+ok 17 - media compatibility rejects bad or oversized ranges without reading database
+  ---
+  duration_ms: 0.249288
+  type: 'test'
+  ...
+# (node:3730) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: customer menu, scoped request, replay and full cash workflow on beta database
+ok 18 - customer menu, scoped request, replay and full cash workflow on beta database
+  ---
+  duration_ms: 3881.375746
+  type: 'test'
+  ...
+# (node:3741) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: seeded image metadata, same-origin assets, missing image and legacy fallback survive restart without catalog mutation
+ok 19 - seeded image metadata, same-origin assets, missing image and legacy fallback survive restart without catalog mutation
+  ---
+  duration_ms: 2732.079245
+  type: 'test'
+  ...
+# Subtest: expanded beta items can be ordered, prepared, served and paid using the existing cash workflow
+ok 20 - expanded beta items can be ordered, prepared, served and paid using the existing cash workflow
+  ---
+  duration_ms: 2600.736503
+  type: 'test'
+  ...
+# (node:3752) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: strict shift, role and evidence validation; pending has no financial effect
+ok 21 - strict shift, role and evidence validation; pending has no financial effect
+  ---
+  duration_ms: 2549.261541
+  type: 'test'
+  ...
+# Subtest: journal rollback and independent approval exactly once
+ok 22 - journal rollback and independent approval exactly once
+  ---
+  duration_ms: 36.054794
+  type: 'test'
+  ...
+# Subtest: cannot spend opening float; competing approvals and rejection
+ok 23 - cannot spend opening float; competing approvals and rejection
+  ---
+  duration_ms: 54.620892
+  type: 'test'
+  ...
+# Subtest: handover reconciles after drawer expense and restart; treasury expenses unchanged
+ok 24 - handover reconciles after drawer expense and restart; treasury expenses unchanged
+  ---
+  duration_ms: 86.382005
+  type: 'test'
+  ...
+# (node:3763) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: strict active shift and original shift binding
+ok 25 - strict active shift and original shift binding
+  ---
+  duration_ms: 2115.698282
+  type: 'test'
+  ...
+# Subtest: pending blocks close; independent approval, replay and rollback
+ok 26 - pending blocks close; independent approval, replay and rollback
+  ---
+  duration_ms: 99.455476
+  type: 'test'
+  ...
+# Subtest: refund cannot spend opening float; rejection unlocks closing
+ok 27 - refund cannot spend opening float; rejection unlocks closing
+  ---
+  duration_ms: 62.198123
+  type: 'test'
+  ...
+# Subtest: net handover then remaining treasury refund reconcile across sources
+ok 28 - net handover then remaining treasury refund reconcile across sources
+  ---
+  duration_ms: 205.031273
+  type: 'test'
+  ...
+# (node:3774) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: private IPv4 policy rejects wildcard, public, loopback and link-local addresses
+ok 29 - private IPv4 policy rejects wildcard, public, loopback and link-local addresses
+  ---
+  duration_ms: 2.434574
+  type: 'test'
+  ...
+# Subtest: customer-only listener: pairing, exact routes, scope, order and session expiry
+ok 30 - customer-only listener: pairing, exact routes, scope, order and session expiry
+  ---
+  duration_ms: 2715.06416
+  type: 'test'
+  ...
+# (node:3785) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: EA36 accepts explicit launch options only; LAN cannot be accidentally public
+ok 31 - EA36 accepts explicit launch options only; LAN cannot be accidentally public
+  ---
+  duration_ms: 4.161112
+  type: 'test'
+  ...
+# Subtest: EA36 reports private adapter IPs and blocks unassigned LAN address before provisioning
+ok 32 - EA36 reports private adapter IPs and blocks unassigned LAN address before provisioning
+  ---
+  duration_ms: 18.792762
+  type: 'test'
+  ...
+# Subtest: EA36 explicit existing directory never provisions missing data; checks remain read-only
+ok 33 - EA36 explicit existing directory never provisions missing data; checks remain read-only
+  ---
+  duration_ms: 375.840622
+  type: 'test'
+  ...
+# Subtest: EA36 blocks occupied staff port and preserves foreign data
+ok 34 - EA36 blocks occupied staff port and preserves foreign data
+  ---
+  duration_ms: 10.642095
+  type: 'test'
+  ...
+# Subtest: EA36 actual launcher rejects non-synthetic marker and retains database and lock state
+ok 35 - EA36 actual launcher rejects non-synthetic marker and retains database and lock state
+  ---
+  duration_ms: 4264.55995
+  type: 'test'
+  ...
+# (node:3796) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: EA37: actual database restart preserves session and committed order, rejects cross-session replay and mismatched payload
+ok 36 - EA37: actual database restart preserves session and committed order, rejects cross-session replay and mismatched payload
+  ---
+  duration_ms: 3476.883721
+  type: 'test'
+  ...
+# Subtest: EA37: reserved request survives database reopen; restore revokes LAN credentials and reservations
+ok 37 - EA37: reserved request survives database reopen; restore revokes LAN credentials and reservations
+  ---
+  duration_ms: 3136.708872
+  type: 'test'
+  ...
+# (node:3818) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: strict mode opt-in, role and preconditions
+ok 38 - strict mode opt-in, role and preconditions
+  ---
+  duration_ms: 2333.662399
+  type: 'test'
+  ...
+# Subtest: closed shortage, reject legacy remit and overpayments; request is not posting
+ok 39 - closed shortage, reject legacy remit and overpayments; request is not posting
+  ---
+  duration_ms: 455.767507
+  type: 'test'
+  ...
+# Subtest: partial handover concurrency, replay and drawer reconciliation
+ok 40 - partial handover concurrency, replay and drawer reconciliation
+  ---
+  duration_ms: 40.690378
+  type: 'test'
+  ...
+# Subtest: rejection does not post; final shortage correction atomic rollback and replay
+ok 41 - rejection does not post; final shortage correction atomic rollback and replay
+  ---
+  duration_ms: 221.641547
+  type: 'test'
+  ...
+# Subtest: overage credited only at final; cap partial at drawer amount
+ok 42 - overage credited only at final; cap partial at drawer amount
+  ---
+  duration_ms: 447.948058
+  type: 'test'
+  ...
+# Subtest: float shortage blocked; zero cash shift needs zero finalization
+ok 43 - float shortage blocked; zero cash shift needs zero finalization
+  ---
+  duration_ms: 238.896689
+  type: 'test'
+  ...
+# Subtest: all sales cash missing: zero remittance with full variance posting
+ok 44 - all sales cash missing: zero remittance with full variance posting
+  ---
+  duration_ms: 123.364963
+  type: 'test'
+  ...
+# Subtest: scope, immutable history, restart
+ok 45 - scope, immutable history, restart
+  ---
+  duration_ms: 109.974533
+  type: 'test'
+  ...
+# Subtest: v2 database rejected before mutation
+ok 46 - v2 database rejected before mutation
+  ---
+  duration_ms: 42.461587
+  type: 'test'
+  ...
+# Subtest: refund after final handover affects treasury only and keeps variance and shift intact
+ok 47 - refund after final handover affects treasury only and keeps variance and shift intact
+  ---
+  duration_ms: 42.014377
+  type: 'test'
+  ...
+# (node:3833) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: ops deep links and assets are served, CSP present, no credential path
+ok 48 - ops deep links and assets are served, CSP present, no credential path
+  ---
+  duration_ms: 2421.811661
+  type: 'test'
+  ...
+# Subtest: real device login capability and scope
+ok 49 - real device login capability and scope
+  ---
+  duration_ms: 58.72217
+  type: 'test'
+  ...
+# Subtest: waiter sends multi-line modifier order, stable replay and cashier accepts
+ok 50 - waiter sends multi-line modifier order, stable replay and cashier accepts
+  ---
+  duration_ms: 94.446236
+  type: 'test'
+  ...
+# Subtest: unserved checkout blocked, kitchen and service role enforcement
+ok 51 - unserved checkout blocked, kitchen and service role enforcement
+  ---
+  duration_ms: 46.314891
+  type: 'test'
+  ...
+# Subtest: cooking and serving are versioned, replay consumes stock only once
+ok 52 - cooking and serving are versioned, replay consumes stock only once
+  ---
+  duration_ms: 37.875202
+  type: 'test'
+  ...
+# Subtest: cash checkout and lost-response replay have single journal and release table
+ok 53 - cash checkout and lost-response replay have single journal and release table
+  ---
+  duration_ms: 42.741367
+  type: 'test'
+  ...
+# Subtest: receipt history scoped to settling actor and device; excludes member identity
+ok 54 - receipt history scoped to settling actor and device; excludes member identity
+  ---
+  duration_ms: 89.486583
+  type: 'test'
+  ...
+# Subtest: unified member voucher quote, stale quote rejection, atomic settlement and receipt
+ok 55 - unified member voucher quote, stale quote rejection, atomic settlement and receipt
+  ---
+  duration_ms: 84.845459
+  type: 'test'
+  ...
+# (node:3844) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: explicit activation only by manager; scoped read, immutable toggle and deep links
+ok 56 - explicit activation only by manager; scoped read, immutable toggle and deep links
+  ---
+  duration_ms: 1767.551152
+  type: 'test'
+  ...
+# Subtest: payment requires open shift; invalid float and roles rejected; open replay and competing opens
+ok 57 - payment requires open shift; invalid float and roles rejected; open replay and competing opens
+  ---
+  duration_ms: 140.873803
+  type: 'test'
+  ...
+# Subtest: settlement and shift link rollback atomically on link failure; exact replay updates once
+ok 58 - settlement and shift link rollback atomically on link failure; exact replay updates once
+  ---
+  duration_ms: 46.318221
+  type: 'test'
+  ...
+# Subtest: shortage requires reason, locks payment, independent review can reject and recount
+ok 59 - shortage requires reason, locks payment, independent review can reject and recount
+  ---
+  duration_ms: 84.640234
+  type: 'test'
+  ...
+# Subtest: review approval is versioned, concurrent approval single-winner, no accounting adjustment
+ok 60 - review approval is versioned, concurrent approval single-winner, no accounting adjustment
+  ---
+  duration_ms: 33.191946
+  type: 'test'
+  ...
+# Subtest: remittance after closed shift transfers only recorded sales, no double revenue; next shift zero count
+ok 61 - remittance after closed shift transfers only recorded sales, no double revenue; next shift zero count
+  ---
+  duration_ms: 41.795932
+  type: 'test'
+  ...
+# Subtest: second device cannot read or close first terminal shift; same device other actor cannot pay
+ok 62 - second device cannot read or close first terminal shift; same device other actor cannot pay
+  ---
+  duration_ms: 313.164335
+  type: 'test'
+  ...
+# Subtest: close vs settlement race never permits stale cash count; restart preserves active shift
+ok 63 - close vs settlement race never permits stale cash count; restart preserves active shift
+  ---
+  duration_ms: 74.592631
+  type: 'test'
+  ...
+# Subtest: legacy v1 unified profile is refused before mutation
+ok 64 - legacy v1 unified profile is refused before mutation
+  ---
+  duration_ms: 39.912056
+  type: 'test'
+  ...
+# (node:3868) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: policy owner-only and permanent; direct path blocked; exact request replay and treasury reservation
+ok 65 - policy owner-only and permanent; direct path blocked; exact request replay and treasury reservation
+  ---
+  duration_ms: 2614.574916
+  type: 'test'
+  ...
+# Subtest: treasury reservation blocks expenses; approval rolls back on command write failure; concurrent reviews post once
+ok 66 - treasury reservation blocks expenses; approval rolls back on command write failure; concurrent reviews post once
+  ---
+  duration_ms: 71.847766
+  type: 'test'
+  ...
+# Subtest: drawer reservations block competing requests and expense approval; rejection releases; stale approval rejected
+ok 67 - drawer reservations block competing requests and expense approval; rejection releases; stale approval rejected
+  ---
+  duration_ms: 113.997778
+  type: 'test'
+  ...
+# Subtest: approval history survives restart and shift handover reconciles without new revenue
+ok 68 - approval history survives restart and shift handover reconciles without new revenue
+  ---
+  duration_ms: 155.357862
+  type: 'test'
+  ...
+# Subtest: pending drawer cash-out protects reserved funds against refund and survives rejection
+ok 69 - pending drawer cash-out protects reserved funds against refund and survives rejection
+  ---
+  duration_ms: 210.662787
+  type: 'test'
+  ...
+# (node:3881) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: public bootstrap discloses only capabilities, not tenant identities or operator secrets
+ok 70 - public bootstrap discloses only capabilities, not tenant identities or operator secrets
+  ---
+  duration_ms: 105.302599
+  type: 'test'
+  ...
+# Subtest: deep links and assets served with restrictive CSP
+ok 71 - deep links and assets served with restrictive CSP
+  ---
+  duration_ms: 88.434607
+  type: 'test'
+  ...
+# Subtest: same-origin login works for independently provisioned merchants and scopes outlets
+ok 72 - same-origin login works for independently provisioned merchants and scopes outlets
+  ---
+  duration_ms: 775.874433
+  type: 'test'
+  ...
+# Subtest: foreign origin and browser operator access denied even with correct token
+ok 73 - foreign origin and browser operator access denied even with correct token
+  ---
+  duration_ms: 17.688669
+  type: 'test'
+  ...
+# Subtest: owner can provision another outlet and re-login with independent outlet scope
+ok 74 - owner can provision another outlet and re-login with independent outlet scope
+  ---
+  duration_ms: 133.405619
+  type: 'test'
+  ...
+# Subtest: same-origin mutation affects only active merchant ledger
+ok 75 - same-origin mutation affects only active merchant ledger
+  ---
+  duration_ms: 35.283894
+  type: 'test'
+  ...
+# Subtest: snapshot from live WAL DB verifies and restore creates independent copy with revoked sessions
+ok 76 - snapshot from live WAL DB verifies and restore creates independent copy with revoked sessions
+  ---
+  duration_ms: 256.192204
+  type: 'test'
+  ...
+# Subtest: existing destination never overwritten; tampered snapshot rejected
+ok 77 - existing destination never overwritten; tampered snapshot rejected
+  ---
+  duration_ms: 40.239376
+  type: 'test'
+  ...
+# Subtest: fresh merchant catalog can be configured without seed; stale version and invalid reference rejected
+ok 78 - fresh merchant catalog can be configured without seed; stale version and invalid reference rejected
+  ---
+  duration_ms: 53.278244
+  type: 'test'
+  ...
+# (node:3892) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: same operator provision creates operational profiles atomically and replay is identical
+ok 79 - same operator provision creates operational profiles atomically and replay is identical
+  ---
+  duration_ms: 1060.67493
+  type: 'test'
+  ...
+# Subtest: operational profile failure rolls back tenant, subscription and command
+ok 80 - operational profile failure rolls back tenant, subscription and command
+  ---
+  duration_ms: 133.825678
+  type: 'test'
+  ...
+# Subtest: new outlet profile creation participates in quota and rollback
+ok 81 - new outlet profile creation participates in quota and rollback
+  ---
+  duration_ms: 186.740439
+  type: 'test'
+  ...
+# Subtest: configure restaurant via existing APIs, without direct seed or fixture writes to DB
+ok 82 - configure restaurant via existing APIs, without direct seed or fixture writes to DB
+  ---
+  duration_ms: 1447.410354
+  type: 'test'
+  ...
+# Subtest: starter admission denied and cross-tenant operational access denied
+ok 83 - starter admission denied and cross-tenant operational access denied
+  ---
+  duration_ms: 277.451201
+  type: 'test'
+  ...
+# Subtest: suspension preserves in-flight orders and replay; rejects new waiter request and provisioning
+ok 84 - suspension preserves in-flight orders and replay; rejects new waiter request and provisioning
+  ---
+  duration_ms: 79.928035
+  type: 'test'
+  ...
+# Subtest: resume then expiry prevents new admission at exact boundary; owner can still read reports
+ok 85 - resume then expiry prevents new admission at exact boundary; owner can still read reports
+  ---
+  duration_ms: 160.99199
+  type: 'test'
+  ...
+# Subtest: restart preserves shared sales and SaaS state; digital and single-tenant UI endpoints absent
+ok 86 - restart preserves shared sales and SaaS state; digital and single-tenant UI endpoints absent
+  ---
+  duration_ms: 47.238955
+  type: 'test'
+  ...
+# Subtest: legacy control-plane database rejected without adding operational schema
+ok 87 - legacy control-plane database rejected without adding operational schema
+  ---
+  duration_ms: 65.583357
+  type: 'test'
+  ...
+1..87
+# tests 87
+# suites 0
+# pass 87
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 45806.829469

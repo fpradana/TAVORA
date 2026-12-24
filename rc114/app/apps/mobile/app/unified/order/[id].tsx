@@ -1,0 +1,1 @@
+import React from 'react';import {useLocalSearchParams} from 'expo-router';import {UnifiedGate,Checkout} from '../../../src/unified-ui';export default function Screen(){const {id}=useLocalSearchParams<{id:string}>();return <UnifiedGate roles={['CASH']}><Checkout id={typeof id==='string'?id:''}/></UnifiedGate>}

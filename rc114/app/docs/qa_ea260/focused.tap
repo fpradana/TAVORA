@@ -1,0 +1,76 @@
+TAP version 13
+# (node:29435) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29435) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (node:29435) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/ea260work/tavora_dev_0924/apps/mobile/src/sync-feedback.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/ea260work/tavora_dev_0924/apps/mobile/package.json.
+# Subtest: two SQLite connections: delayed duplicate ACK counts only newly persisted ACK
+ok 1 - two SQLite connections: delayed duplicate ACK counts only newly persisted ACK
+  ---
+  duration_ms: 27.508337
+  type: 'test'
+  ...
+# Subtest: stale successful ACK does not overwrite a conflict or count it as acknowledged
+ok 2 - stale successful ACK does not overwrite a conflict or count it as acknowledged
+  ---
+  duration_ms: 16.015256
+  type: 'test'
+  ...
+# Subtest: late failed response does not recreate retry row after ACK; restart stays idle
+ok 3 - late failed response does not recreate retry row after ACK; restart stays idle
+  ---
+  duration_ms: 17.494646
+  type: 'test'
+  ...
+# Subtest: local body changed before ACK prevents all writes in the batch
+ok 4 - local body changed before ACK prevents all writes in the batch
+  ---
+  duration_ms: 18.723609
+  type: 'test'
+  ...
+# Subtest: local hash corruption is never signed or pushed; evidence preserved across reconnect
+ok 5 - local hash corruption is never signed or pushed; evidence preserved across reconnect
+  ---
+  duration_ms: 14.889226
+  type: 'test'
+  ...
+# Subtest: later retry deadline prevents premature send without dropping earlier event
+ok 6 - later retry deadline prevents premature send without dropping earlier event
+  ---
+  duration_ms: 17.163148
+  type: 'test'
+  ...
+# Subtest: concurrent pull of same page is idempotent; invalid limits never hit network
+ok 7 - concurrent pull of same page is idempotent; invalid limits never hit network
+  ---
+  duration_ms: 18.669047
+  type: 'test'
+  ...
+# Subtest: refresh-required feedback does not claim newly accepted event
+ok 8 - refresh-required feedback does not claim newly accepted event
+  ---
+  duration_ms: 0.479241
+  type: 'test'
+  ...
+# Subtest: failure during second ACK rolls back first ACK, restart exact replay completes both
+ok 9 - failure during second ACK rolls back first ACK, restart exact replay completes both
+  ---
+  duration_ms: 20.140503
+  type: 'test'
+  ...
+# Subtest: late conflicting ACK cannot demote completed event
+ok 10 - late conflicting ACK cannot demote completed event
+  ---
+  duration_ms: 14.718795
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 337.891953

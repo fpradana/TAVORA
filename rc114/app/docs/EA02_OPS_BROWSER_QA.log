@@ -1,0 +1,18 @@
+PASS 3 device identities with actual backend
+PASS strict beta shift opening and invalid opening amount
+PASS required and capacity inline errors
+PASS waiter multi-item modifier, actual submit and acknowledgement
+PASS cashier acceptance, deep link, unserved payment disabled
+PASS kitchen start, ready and waiter served on actual backend
+Checkout field visible
+Underpayment inline validation passed
+Lost response observed
+PASS lost response after actual commit, reload, exact replay, receipt, table release
+PASS actor/device-scoped receipt history on actual backend
+PASS strict shift close, independent handover and balanced report via HTTP
+PASS receipt detail uses actual backend and scoped deep link
+PASS receipt item snapshot and print-only 58/80 mm layouts
+PASS repeated print requests do not mutate settlement; dialog invocation stub
+PASS wrong-role direct route denied
+PASS 390px no horizontal overflow and no uncaught errors
+PASS 14 injected DOM + HTTP bridge scenarios

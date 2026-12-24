@@ -1,0 +1,4 @@
+Paid receipt loaded
+PASS receipt item snapshot and print-only 58/80 mm layouts
+PASS repeated print requests do not mutate settlement; dialog invocation stub
+PASS 2 injected DOM + HTTP bridge scenarios

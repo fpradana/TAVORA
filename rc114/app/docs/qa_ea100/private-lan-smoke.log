@@ -1,0 +1,3 @@
+(node:31412) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS integrated private-interface listener; staff port not bound to private IP; access code required; local preview read-only; synthetic clean menu empty

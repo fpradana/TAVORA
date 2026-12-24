@@ -1,0 +1,12 @@
+TAVORA EARLY ACCESS 17 — CUSTOMER & INVENTORY REFINEMENT
+1. Stop server lama (Ctrl+C). Ekstrak ZIP ke folder baru.
+2. Dari PowerShell di folder tavora_dev_0924: .\RUN_BETA_LIVE_DEMO.cmd
+3. Buka http://127.0.0.1:4310/beta, /customer, /ops, atau /owner.
+4. Pilih Quick Demo Login untuk data sintetis lokal. Live demo berisi
+   10 menu, 68 penjualan historis dan pesanan aktif saat instalasi awal.
+5. Back Office > Stok bahan > Detail: lihat saldo bebas, alokasi, minimum,
+   dan histori yang tersedia (maksimal 200 pergerakan terbaru seluruh outlet).
+6. Kasir > Tagihan terbuka: cari berdasarkan nama meja. Total tetap total
+   semua tagihan aktif, bukan hasil filter.
+7. Data lama tidak diubah otomatis. Lihat MULAI_EA16.txt dan MULAI_BETA.txt
+   untuk backup/update. Loopback saja, bukan APK atau produksi.

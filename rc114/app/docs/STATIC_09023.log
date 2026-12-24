@@ -1,0 +1,6 @@
+77 TS/TSX source files parsed; relative imports resolved (generated Prisma client excluded).
+
+> tavora@0.0.9023 typecheck:core
+> tsc -p tsconfig.core.json
+
+exit=0

@@ -1,0 +1,5 @@
+TAVORA EA29 — Editable Customer Cart
+Jalankan .\RUN_BETA_RESTAURANT_DEMO.cmd dari PowerShell.
+Buka http://127.0.0.1:4310/customer. Tambah hidangan, buka keranjang, pilih Edit pilihan, ubah topping/kuantitas, lalu Simpan. Tutup dialog untuk membatalkan perubahan.
+Foto biasa: judul detail tidak lagi menimpa gambar. Database, API dan settlement tidak berubah.
+QA: docs/QA_EA29_CUSTOMER.log (6 skenario Chromium via HTTP bridge), docs/QA_EA29_API.log (3 tes). Full regression, Windows, native dan AI belum diuji pada EA29.

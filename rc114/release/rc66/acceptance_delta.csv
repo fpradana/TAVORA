@@ -1,0 +1,4 @@
+case_id,evidence,scope,formal_status,remaining
+QA-WEB-002-01,delivery.tap: signed admission and mapping review with isolated external record,local simulator API SQLite,NOT_RUN,real provider and POS admission
+QA-WEB-002-02,delivery.tap: direct access denied and scope protected,local simulator API SQLite,NOT_RUN,Windows browser and independent acceptance
+QA-X-051,delivery.tap: unmapped SKU replay one record and unchanged POS ledger,local simulator API SQLite,NOT_RUN,real provider external fixture

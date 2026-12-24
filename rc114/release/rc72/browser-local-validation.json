@@ -1,0 +1,36 @@
+{
+  "group": "rc72-browser",
+  "independent_uat": "NOT_RUN",
+  "results": [
+    {
+      "id": "GROUP-START",
+      "status": "BLOCKED",
+      "detail": "Blocked at navigate beta",
+      "evidence": ""
+    },
+    {
+      "id": "HOST-STOP",
+      "status": "PASS",
+      "detail": "Graceful isolated shutdown",
+      "evidence": ""
+    },
+    {
+      "id": "DEL72-01-approved-queue",
+      "status": "BLOCKED",
+      "detail": "Scenario not reached",
+      "evidence": ""
+    },
+    {
+      "id": "DEL72-02-cashier-admission",
+      "status": "BLOCKED",
+      "detail": "Scenario not reached",
+      "evidence": ""
+    },
+    {
+      "id": "DEL72-03-owner-reconciliation",
+      "status": "BLOCKED",
+      "detail": "Scenario not reached",
+      "evidence": ""
+    }
+  ]
+}

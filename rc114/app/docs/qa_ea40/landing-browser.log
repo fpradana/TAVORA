@@ -1,0 +1,5 @@
+PASS landing 1440px: no horizontal overflow, three roles, 44px links, safety notice, asset decoded
+PASS landing 768px: no horizontal overflow, three roles, 44px links, safety notice, asset decoded
+PASS landing 390px: no horizontal overflow, three roles, 44px links, safety notice, asset decoded
+PASS landing 320px: no horizontal overflow, three roles, 44px links, safety notice, asset decoded
+PASS keyboard focus

@@ -1,0 +1,9 @@
+Running critical (61 files)...
+critical: PASS (239/239)
+Running media (2 files)...
+media: PASS (4/4)
+Running extended (51 files)...
+extended: PASS (943/943)
+Result: ALL_NODE_SUITES_PASS
+Private QA evidence: /mnt/data/ea266work/tavora_dev_0924/qa-results/release-2026-12-13T08-06-48-764Z-31663
+Browser, Windows host, printer, Android and AI inference are separate gates.

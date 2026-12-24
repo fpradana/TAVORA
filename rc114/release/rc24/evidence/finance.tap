@@ -1,0 +1,168 @@
+TAP version 13
+# (node:14656) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: finance profile and zero balanced opening
+ok 1 - finance profile and zero balanced opening
+  ---
+  duration_ms: 1074.172671
+  type: 'test'
+  ...
+# Subtest: finance reports and funding reject cashier, buyer and unauthenticated session
+ok 2 - finance reports and funding reject cashier, buyer and unauthenticated session
+  ---
+  duration_ms: 11.178318
+  type: 'test'
+  ...
+# Subtest: funding integer bounds and idempotent replay
+ok 3 - funding integer bounds and idempotent replay
+  ---
+  duration_ms: 37.674795
+  type: 'test'
+  ...
+# Subtest: expense proposal does not post; self approval rejected
+ok 4 - expense proposal does not post; self approval rejected
+  ---
+  duration_ms: 11.718915
+  type: 'test'
+  ...
+# Subtest: concurrent expense approval posts once
+ok 5 - concurrent expense approval posts once
+  ---
+  duration_ms: 8.51594
+  type: 'test'
+  ...
+# Subtest: insufficient funds leaves expense pending; independent rejection
+ok 6 - insufficient funds leaves expense pending; independent rejection
+  ---
+  duration_ms: 11.13533
+  type: 'test'
+  ...
+# Subtest: expense audit failure rolls back cash and journal
+ok 7 - expense audit failure rolls back cash and journal
+  ---
+  duration_ms: 18.418505
+  type: 'test'
+  ...
+# Subtest: approved PO not posted; receipt creates inventory and GRNI
+ok 8 - approved PO not posted; receipt creates inventory and GRNI
+  ---
+  duration_ms: 23.201934
+  type: 'test'
+  ...
+# Subtest: receipt replay does not double accrual
+ok 9 - receipt replay does not double accrual
+  ---
+  duration_ms: 3.938929
+  type: 'test'
+  ...
+# Subtest: return before invoice reverses GRNI and inventory
+ok 10 - return before invoice reverses GRNI and inventory
+  ---
+  duration_ms: 6.344826
+  type: 'test'
+  ...
+# Subtest: invoice match to receipt net of returns; invalid receipt or amount rejected
+ok 11 - invoice match to receipt net of returns; invalid receipt or amount rejected
+  ---
+  duration_ms: 11.585248
+  type: 'test'
+  ...
+# Subtest: duplicate invoice rejected; same command replays
+ok 12 - duplicate invoice rejected; same command replays
+  ---
+  duration_ms: 7.466618
+  type: 'test'
+  ...
+# Subtest: invoiced supplier return blocked without credit workflow
+ok 13 - invoiced supplier return blocked without credit workflow
+  ---
+  duration_ms: 4.009326
+  type: 'test'
+  ...
+# Subtest: partial supplier payment, duplicate replay, stale and overpay
+ok 14 - partial supplier payment, duplicate replay, stale and overpay
+  ---
+  duration_ms: 22.214253
+  type: 'test'
+  ...
+# Subtest: concurrent final invoice settlement once
+ok 15 - concurrent final invoice settlement once
+  ---
+  duration_ms: 10.29959
+  type: 'test'
+  ...
+# Subtest: transfer clearing conserves value across outlets
+ok 16 - transfer clearing conserves value across outlets
+  ---
+  duration_ms: 13.599985
+  type: 'test'
+  ...
+# Subtest: kitchen consumption posts moving average cost once
+ok 17 - kitchen consumption posts moving average cost once
+  ---
+  duration_ms: 29.560471
+  type: 'test'
+  ...
+# Subtest: stock gain with unknown cost rejected atomically
+ok 18 - stock gain with unknown cost rejected atomically
+  ---
+  duration_ms: 11.879747
+  type: 'test'
+  ...
+# Subtest: stock loss posts expense and journal is immutable
+ok 19 - stock loss posts expense and journal is immutable
+  ---
+  duration_ms: 6.347791
+  type: 'test'
+  ...
+# Subtest: inventory journal insert failure rolls back stock receipt
+ok 20 - inventory journal insert failure rolls back stock receipt
+  ---
+  duration_ms: 6.309433
+  type: 'test'
+  ...
+# Subtest: period close rejects current month and duplicate close
+ok 21 - period close rejects current month and duplicate close
+  ---
+  duration_ms: 7.073144
+  type: 'test'
+  ...
+# Subtest: cross-outlet invoice not visible, wrong tenant token denied
+ok 22 - cross-outlet invoice not visible, wrong tenant token denied
+  ---
+  duration_ms: 97.891677
+  type: 'test'
+  ...
+# Subtest: restart preserves journals, invoice and trial balance
+ok 23 - restart preserves journals, invoice and trial balance
+  ---
+  duration_ms: 20.721822
+  type: 'test'
+  ...
+# Subtest: cash flow reconciles funding, operating expenses and supplier payments
+ok 24 - cash flow reconciles funding, operating expenses and supplier payments
+  ---
+  duration_ms: 2.18836
+  type: 'test'
+  ...
+# Subtest: supplier return cost variance after new receipt at higher cost
+ok 25 - supplier return cost variance after new receipt at higher cost
+  ---
+  duration_ms: 15.650057
+  type: 'test'
+  ...
+# Subtest: finance and nonfinance outlet transfer cannot mix ledgers
+ok 26 - finance and nonfinance outlet transfer cannot mix ledgers
+  ---
+  duration_ms: 67.906453
+  type: 'test'
+  ...
+1..26
+# tests 26
+# suites 0
+# pass 26
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1750.662232

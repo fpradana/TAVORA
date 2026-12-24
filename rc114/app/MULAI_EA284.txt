@@ -1,0 +1,7 @@
+TAVORA EA284 — Operational health / synthetic closed pilot
+1. Extract fresh ordinary folder. VERIFY_TAVORA.cmd must report MATCH.
+2. CHECK_TAVORA.cmd then START_TAVORA.cmd (Node 22.x >=22.13).
+3. Stop server normally. Preserve verified pre-upgrade backup.
+4. BACKUP_TAVORA.cmd health-check DATA_DIRECTORY checks SQLite, finance and stock in a single read-only snapshot. No automatic correction.
+5. Read docs/EA284_HEALTH_DIAGNOSTICS.md and EA284_UAT_MATRIX.csv. Do not share raw data.
+6. No new browser or native hardware acceptance; production NO_GO.

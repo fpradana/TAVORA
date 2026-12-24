@@ -1,0 +1,43 @@
+{
+  "pilot": {
+    "rows": 66,
+    "required_local_web": 60,
+    "excluded": 6,
+    "related_historical_or_new_pass": 61,
+    "independent_pass": 0
+  },
+  "formal": {
+    "rows": 186,
+    "exact_related_titles": 102,
+    "by_kind": {
+      "functional": 67,
+      "authorization": 67,
+      "security": 5,
+      "boundary": 8,
+      "negative": 6,
+      "regression": 1,
+      "financial": 7,
+      "concurrency": 10,
+      "resilience": 8,
+      "external": 2,
+      "hardware": 4,
+      "privacy": 1
+    },
+    "accepted": 0
+  },
+  "decision": "HOLD_INDEPENDENT_ACCEPTANCE",
+  "scope": "local synthetic web only",
+  "coverage": {
+    "pilot_rows": 66,
+    "pilot_prior_mapped": 59,
+    "pilot_any_planned_mapping": 61,
+    "pilot_with_related_pass": 61,
+    "formal_rows": 186,
+    "formal_exact_prior_match": 102,
+    "independent_uat_pass": 0,
+    "formal_acceptance_pass": 0,
+    "v40_pilot_additional_reference_rows": 20,
+    "v40_pilot_rows_with_related_new_pass": 20,
+    "v40_gap_rows": 12
+  }
+}

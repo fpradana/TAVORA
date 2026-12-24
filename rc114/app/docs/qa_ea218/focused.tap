@@ -1,0 +1,345 @@
+TAP version 13
+# Subtest: normal app configuration does not enable acceptance plugin
+ok 1 - normal app configuration does not enable acceptance plugin
+  ---
+  duration_ms: 1.583697
+  type: 'test'
+  ...
+# Subtest: acceptance build requires fixed local profile and distinct package
+ok 2 - acceptance build requires fixed local profile and distinct package
+  ---
+  duration_ms: 0.615741
+  type: 'test'
+  ...
+# Subtest: missing lock fails closed
+ok 3 - missing lock fails closed
+  ---
+  duration_ms: 2.792979
+  type: 'test'
+  ...
+# Subtest: workspace lock with integrity and registry references gets stable hash
+ok 4 - workspace lock with integrity and registry references gets stable hash
+  ---
+  duration_ms: 3.063479
+  type: 'test'
+  ...
+# Subtest: changed workspace manifest cannot reuse lock
+ok 5 - changed workspace manifest cannot reuse lock
+  ---
+  duration_ms: 2.111514
+  type: 'test'
+  ...
+# Subtest: external package registry and absent integrity denied
+ok 6 - external package registry and absent integrity denied
+  ---
+  duration_ms: 2.298146
+  type: 'test'
+  ...
+# Subtest: unapproved external workspace link denied
+ok 7 - unapproved external workspace link denied
+  ---
+  duration_ms: 1.547963
+  type: 'test'
+  ...
+# Subtest: only correct non-debuggable package with embedded bundle passes metadata gate
+ok 8 - only correct non-debuggable package with embedded bundle passes metadata gate
+  ---
+  duration_ms: 0.496381
+  type: 'test'
+  ...
+# Subtest: SDK inspection requires platform 37 and both artifact verification tools
+ok 9 - SDK inspection requires platform 37 and both artifact verification tools
+  ---
+  duration_ms: 2.299882
+  type: 'test'
+  ...
+# Subtest: explicit lock import verifies hash, matches workspace and refuses overwrite
+ok 10 - explicit lock import verifies hash, matches workspace and refuses overwrite
+  ---
+  duration_ms: 2.520859
+  type: 'test'
+  ...
+# Subtest: valid hash does not allow a lock from a different workspace manifest
+ok 11 - valid hash does not allow a lock from a different workspace manifest
+  ---
+  duration_ms: 2.812962
+  type: 'test'
+  ...
+# Subtest: installed APK path rejects split packages, shell metacharacters and traversal
+ok 12 - installed APK path rejects split packages, shell metacharacters and traversal
+  ---
+  duration_ms: 0.450927
+  type: 'test'
+  ...
+# Subtest: installed APK hash must exactly match verified artifact
+ok 13 - installed APK hash must exactly match verified artifact
+  ---
+  duration_ms: 0.298995
+  type: 'test'
+  ...
+# Subtest: shared acceptance package is isolated from offline package and uses shared profile
+ok 14 - shared acceptance package is isolated from offline package and uses shared profile
+  ---
+  duration_ms: 0.277836
+  type: 'test'
+  ...
+# Subtest: offline acceptance refuses shared environment and unknown profiles fail closed
+ok 15 - offline acceptance refuses shared environment and unknown profiles fail closed
+  ---
+  duration_ms: 0.243499
+  type: 'test'
+  ...
+# Subtest: shared APK gate rejects offline and dev binaries, debug, wrong version, missing bundle
+ok 16 - shared APK gate rejects offline and dev binaries, debug, wrong version, missing bundle
+  ---
+  duration_ms: 0.273893
+  type: 'test'
+  ...
+# (node:13018) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13018) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/ea218work/tavora_dev_0924/apps/mobile/src/workspace-poll.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/ea218work/tavora_dev_0924/apps/mobile/package.json.
+# Subtest: deadline covers delayed JSON body even if fetch adapter ignores abort; no retry
+ok 17 - deadline covers delayed JSON body even if fetch adapter ignores abort; no retry
+  ---
+  duration_ms: 34.515899
+  type: 'test'
+  ...
+# Subtest: cancelled request never starts when already aborted and in-flight cancellation is bounded
+ok 18 - cancelled request never starts when already aborted and in-flight cancellation is bounded
+  ---
+  duration_ms: 1.07494
+  type: 'test'
+  ...
+# Subtest: valid response is consumed once and authorization denial does not depend on body
+ok 19 - valid response is consumed once and authorization denial does not depend on body
+  ---
+  duration_ms: 5.782353
+  type: 'test'
+  ...
+# Subtest: ambiguous timeout retains durable command and explicit replay uses exactly original ID
+ok 20 - ambiguous timeout retains durable command and explicit replay uses exactly original ID
+  ---
+  duration_ms: 27.886326
+  type: 'test'
+  ...
+# Subtest: authorization denial clears cached pending reference and data without deleting journal
+ok 21 - authorization denial clears cached pending reference and data without deleting journal
+  ---
+  duration_ms: 1.239916
+  type: 'test'
+  ...
+# Subtest: offline sync messages never present retry, conflict or authorization denial as success
+ok 22 - offline sync messages never present retry, conflict or authorization denial as success
+  ---
+  duration_ms: 0.782356
+  type: 'test'
+  ...
+# Subtest: Android evidence must match exact source marker even with same app version
+ok 23 - Android evidence must match exact source marker even with same app version
+  ---
+  duration_ms: 3.054067
+  type: 'test'
+  ...
+# (node:13024) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13024) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (node:13024) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/ea218work/tavora_dev_0924/apps/mobile/src/unified-core.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/ea218work/tavora_dev_0924/apps/mobile/package.json.
+# Subtest: native handshake validates actual unified runtime and rejects wrong service and remote origin
+ok 24 - native handshake validates actual unified runtime and rejects wrong service and remote origin
+  ---
+  duration_ms: 994.484895
+  type: 'test'
+  ...
+# Subtest: command allowlist and exact scoped identity; never reserves foreign or wrong role
+ok 25 - command allowlist and exact scoped identity; never reserves foreign or wrong role
+  ---
+  duration_ms: 0.879417
+  type: 'test'
+  ...
+# Subtest: native shift opening through durable transport
+ok 26 - native shift opening through durable transport
+  ---
+  duration_ms: 15.504749
+  type: 'test'
+  ...
+# Subtest: waiter creates request, cashier accepts using shared authority not local engine
+ok 27 - waiter creates request, cashier accepts using shared authority not local engine
+  ---
+  duration_ms: 17.212884
+  type: 'test'
+  ...
+# Subtest: kitchen and waiter serve through durable command protocol
+ok 28 - kitchen and waiter serve through durable command protocol
+  ---
+  duration_ms: 21.409932
+  type: 'test'
+  ...
+# Subtest: journal reservation failure prevents all network writes
+ok 29 - journal reservation failure prevents all network writes
+  ---
+  duration_ms: 0.464798
+  type: 'test'
+  ...
+# Subtest: response lost after actual commit, persisted SQLite record survives reopen and blocks new command
+ok 30 - response lost after actual commit, persisted SQLite record survives reopen and blocks new command
+  ---
+  duration_ms: 24.787029
+  type: 'test'
+  ...
+# Subtest: close shift matches backend sales, journal clear only after successful response
+ok 31 - close shift matches backend sales, journal clear only after successful response
+  ---
+  duration_ms: 13.886488
+  type: 'test'
+  ...
+# Subtest: session change before transmission retains pending without request; scope isolation across devices
+ok 32 - session change before transmission retains pending without request; scope isolation across devices
+  ---
+  duration_ms: 2.521773
+  type: 'test'
+  ...
+# Subtest: authenticated business rejection retains pending for manual reconciliation, not silent replacement
+ok 33 - authenticated business rejection retains pending for manual reconciliation, not silent replacement
+  ---
+  duration_ms: 3.697844
+  type: 'test'
+  ...
+# Subtest: malformed 200 response cannot clear original pending command
+ok 34 - malformed 200 response cannot clear original pending command
+  ---
+  duration_ms: 0.741655
+  type: 'test'
+  ...
+# Subtest: unknown and review do not release native pending command; manager fence does
+ok 35 - unknown and review do not release native pending command; manager fence does
+  ---
+  duration_ms: 21.337247
+  type: 'test'
+  ...
+# Subtest: late valid waiter delivery with fenced ID cannot create an order; fence immutable
+ok 36 - late valid waiter delivery with fenced ID cannot create an order; fence immutable
+  ---
+  duration_ms: 10.247259
+  type: 'test'
+  ...
+# Subtest: already committed command cannot be fenced; committed status requires exact original replay
+ok 37 - already committed command cannot be fenced; committed status requires exact original replay
+  ---
+  duration_ms: 16.710064
+  type: 'test'
+  ...
+# Subtest: fences guard shared, kitchen and shift namespaces, including other actions sharing an ID
+ok 38 - fences guard shared, kitchen and shift namespaces, including other actions sharing an ID
+  ---
+  duration_ms: 39.327699
+  type: 'test'
+  ...
+# Subtest: wrong identity, wrong path, cross-tenant and forged status cannot release command
+ok 39 - wrong identity, wrong path, cross-tenant and forged status cannot release command
+  ---
+  duration_ms: 19.123504
+  type: 'test'
+  ...
+# Subtest: manager approval versus delayed valid waiter write serializes: only commit or fence wins
+ok 40 - manager approval versus delayed valid waiter write serializes: only commit or fence wins
+  ---
+  duration_ms: 18.363857
+  type: 'test'
+  ...
+# Subtest: actual cash settlement and manager fence race: at most one ledger posting, no late write
+ok 41 - actual cash settlement and manager fence race: at most one ledger posting, no late write
+  ---
+  duration_ms: 76.157508
+  type: 'test'
+  ...
+# (node:13050) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13050) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (node:13050) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/ea218work/tavora_dev_0924/apps/mobile/src/workspace-poll.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/ea218work/tavora_dev_0924/apps/mobile/package.json.
+# Subtest: poll starts immediately, updates snapshot and schedules exactly one subsequent read
+ok 42 - poll starts immediately, updates snapshot and schedules exactly one subsequent read
+  ---
+  duration_ms: 2.026488
+  type: 'test'
+  ...
+# Subtest: manual refresh replaces timer, in-flight requests cannot overlap
+ok 43 - manual refresh replaces timer, in-flight requests cannot overlap
+  ---
+  duration_ms: 0.61343
+  type: 'test'
+  ...
+# Subtest: late read discarded on blur and restart waits for old request to settle
+ok 44 - late read discarded on blur and restart waits for old request to settle
+  ---
+  duration_ms: 0.447572
+  type: 'test'
+  ...
+# Subtest: backgrounded in-flight error does not update hidden screen or schedule work
+ok 45 - backgrounded in-flight error does not update hidden screen or schedule work
+  ---
+  duration_ms: 0.409629
+  type: 'test'
+  ...
+# Subtest: network outage retains last snapshot but locks actions, backs off, and recovers
+ok 46 - network outage retains last snapshot but locks actions, backs off, and recovers
+  ---
+  duration_ms: 0.874752
+  type: 'test'
+  ...
+# Subtest: authorization failure clears cached snapshot and stops polling until explicit refresh
+ok 47 - authorization failure clears cached snapshot and stops polling until explicit refresh
+  ---
+  duration_ms: 0.532837
+  type: 'test'
+  ...
+# Subtest: journal read failure fails closed even before network read
+ok 48 - journal read failure fails closed even before network read
+  ---
+  duration_ms: 0.271393
+  type: 'test'
+  ...
+# Subtest: mutations reject stale revision, serialize double taps and refresh automatically
+ok 49 - mutations reject stale revision, serialize double taps and refresh automatically
+  ---
+  duration_ms: 0.619549
+  type: 'test'
+  ...
+# Subtest: ambiguous mutation remains pending; auto-refresh never resends mutation
+ok 50 - ambiguous mutation remains pending; auto-refresh never resends mutation
+  ---
+  duration_ms: 1.937284
+  type: 'test'
+  ...
+# Subtest: mutation finishing after background and refocus refreshes once, no old notice
+ok 51 - mutation finishing after background and refocus refreshes once, no old notice
+  ---
+  duration_ms: 0.970049
+  type: 'test'
+  ...
+# Subtest: manual-only payment workspace has no periodic timer and refreshes after mutation
+ok 52 - manual-only payment workspace has no periodic timer and refreshes after mutation
+  ---
+  duration_ms: 0.508301
+  type: 'test'
+  ...
+# Subtest: actual HTTP/SQLite shared workflow: polling sees waiter request, new kitchen ticket, ready and served, without duplicate writes
+ok 53 - actual HTTP/SQLite shared workflow: polling sees waiter request, new kitchen ticket, ready and served, without duplicate writes
+  ---
+  duration_ms: 1245.330724
+  type: 'test'
+  ...
+1..53
+# tests 53
+# suites 0
+# pass 53
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1693.312139

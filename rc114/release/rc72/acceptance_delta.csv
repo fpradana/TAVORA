@@ -1,0 +1,4 @@
+case_id,evidence,scope,formal_status,remaining
+QA-WEB-002-01,delivery-all.tap: approved cashier admission and kitchen dispatch,local simulator API SQLite,NOT_RUN,real provider lifecycle and browser UAT
+QA-WEB-002-02,delivery-all.tap: cashier device authorization and replay,local simulator API SQLite,NOT_RUN,Windows browser and independent acceptance
+QA-X-051,delivery-all.tap: mapping retry and callback replay and local reconciliation,local simulator API SQLite,NOT_RUN,provider payout and real external fixture

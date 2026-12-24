@@ -1,0 +1,36 @@
+{
+  "version": "0.90.27",
+  "status": "PARTIAL",
+  "full_regression": {
+    "status": "PASS",
+    "tests": 936,
+    "passed": 936,
+    "failed": 0
+  },
+  "focused": {
+    "tests": 117,
+    "passed": 117,
+    "failed": 0
+  },
+  "owner_dom_fixture": {
+    "passed": 109,
+    "failed": 0,
+    "new": 6,
+    "live_http_browser": "NOT_RUN"
+  },
+  "core_typecheck": "PASS",
+  "framework_typecheck": "NOT_RUN",
+  "android": {
+    "stage_files": 102,
+    "build": "BLOCKED",
+    "missing": [
+      "lockfile",
+      "SDK 37",
+      "ADB"
+    ]
+  },
+  "formal_acceptance": {
+    "NOT_RUN": 186
+  },
+  "release": "NO_GO"
+}

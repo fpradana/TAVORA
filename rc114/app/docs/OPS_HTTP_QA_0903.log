@@ -1,0 +1,60 @@
+TAP version 13
+# (node:21454) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: ops deep links and assets are served, CSP present, no credential path
+ok 1 - ops deep links and assets are served, CSP present, no credential path
+  ---
+  duration_ms: 708.158901
+  type: 'test'
+  ...
+# Subtest: real device login capability and scope
+ok 2 - real device login capability and scope
+  ---
+  duration_ms: 8.084889
+  type: 'test'
+  ...
+# Subtest: waiter sends multi-line modifier order, stable replay and cashier accepts
+ok 3 - waiter sends multi-line modifier order, stable replay and cashier accepts
+  ---
+  duration_ms: 18.139677
+  type: 'test'
+  ...
+# Subtest: unserved checkout blocked, kitchen and service role enforcement
+ok 4 - unserved checkout blocked, kitchen and service role enforcement
+  ---
+  duration_ms: 6.457368
+  type: 'test'
+  ...
+# Subtest: cooking and serving are versioned, replay consumes stock only once
+ok 5 - cooking and serving are versioned, replay consumes stock only once
+  ---
+  duration_ms: 12.870107
+  type: 'test'
+  ...
+# Subtest: cash checkout and lost-response replay have single journal and release table
+ok 6 - cash checkout and lost-response replay have single journal and release table
+  ---
+  duration_ms: 13.130711
+  type: 'test'
+  ...
+# Subtest: receipt history scoped to settling actor and device; excludes member identity
+ok 7 - receipt history scoped to settling actor and device; excludes member identity
+  ---
+  duration_ms: 49.687367
+  type: 'test'
+  ...
+# Subtest: unified member voucher quote, stale quote rejection, atomic settlement and receipt
+ok 8 - unified member voucher quote, stale quote rejection, atomic settlement and receipt
+  ---
+  duration_ms: 35.050596
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 989.521046

@@ -1,0 +1,10 @@
+Gate,Status,Scope
+Interbank transfer,TESTED,Local atomic double-entry with two account balances and independent approval
+Bank administration fee and interest,TESTED,Separate interest from sales and fees as operating expense
+Period statement comparison,TESTED_PARTIAL,UTC posting dates and exact references; no clearing or external value dates
+Historical bank and AP,REGRESSION,Inherited routes and immutable journals
+Supporting evidence file upload,NOT_IMPLEMENTED,Text reference only
+Windows and phone LAN,NOT_RUN,Physical acceptance
+Android APK and iOS,BLOCKED,Inherited toolchain gate not rechecked
+Physical printer,NOT_RUN,No physical output test
+Independent UAT and production,NO_GO,Synthetic pilot only

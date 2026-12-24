@@ -1,0 +1,11 @@
+TAVORA EA130 — Supplier opening payable cutover (synthetic pilot)
+1. Extract ZIP to a new directory. Node.js 22.x >=22.13 required.
+2. Run VERIFY_TAVORA.cmd; START_TAVORA.cmd for full synthetic demo.
+3. For cutover use START_TAVORA.cmd --clean "C:\TavoraData\restaurant-cutover-test".
+4. Register active suppliers and ingredients; create a distinct manager account.
+5. Back Office > Stok bahan > Persiapan stok > Migrasi kas dan persediaan awal.
+6. Paste trial balance, stock and supplier CSVs from docs/ea130-templates/ after adapting IDs. Enter external source reference. Preview, submit, then have another owner/manager verify and approve.
+7. Check Laporan keuangan, Jurnal and Utang supplier. Opening invoices are labeled Saldo awal. Use normal payment approval to pay documented outstanding invoices.
+8. Only treasury cash, owned inventory, supplier unpaid balances and capital are supported before all activity. No bank or complete historical migration. Do not reuse a posted cutover.
+9. Retain verified cold backup and EA124 source. Never experiment with live data. See docs/EA130_SUPPLIER_CUTOVER.md and docs/EA130_RELEASE_GATES.csv.
+Physical devices, Android APK, independent UAT and production remain open.

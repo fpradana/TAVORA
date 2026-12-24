@@ -1,0 +1,5 @@
+PASS invalid balance rejected and valid preview read-only
+PASS immutable submission and maker blocked from approval
+PASS checker posts stock and cash
+PASS financial report reconciles
+PASS opening invoice is distinctly labeled in payable workspace

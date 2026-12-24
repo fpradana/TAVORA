@@ -1,0 +1,9 @@
+id,profile,procedure,expected,status,evidence
+N53,both,Stage source then add unexpected harmless test route and inspect,Inspect rejects extra route without removing it,NOT_RUN,
+N54,both,Use copied build evidence with altered lock or source marker,Install and capture reject mismatched artifacts before device action,NOT_RUN,
+N55,offline,Unlock near lease expiry on dedicated synthetic terminal,Expired local access is denied; existing journal remains,NOT_RUN,
+N56,offline,Reopen after simulated clock rollback in controlled QA,Offline access is denied until authorized recovery; no financial mutation,NOT_RUN,
+N57,offline,Force process stop during pending sync then reopen,Original pending IDs and event sequence are retained; no duplicate settlement,NOT_RUN,
+N58,shared,Install matching APK and verify role routing and checkout,Successful build is distinct from device acceptance; one settlement,NOT_RUN,
+N59,both,Test printer transport only after explicit integration exists,Physical output and ambiguous retry behavior verified; preview alone insufficient,NOT_RUN,
+N60,both,Rotate device and exercise large-font accessibility,Native controls remain usable and no unauthorized action appears,NOT_RUN,

@@ -1,0 +1,87 @@
+{
+  "runtime": "Linux Node v22.16.0",
+  "scope": "eight existing regression files rechecked; not new tests",
+  "tests": 52,
+  "results": [
+    {
+      "file": "customer-beta.tap",
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "sha256": "766902628993d1ab1b5f6660aa2f75dbb9b71bdeec3f2a05ab7992c5ab2ddab6"
+    },
+    {
+      "file": "ea106-receipt-preferences.tap",
+      "tests": 3,
+      "pass": 3,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "sha256": "b3ec835b38fa8a2329f794c3f8e7e466d040345c65c8625f983ad4a502fa53e1"
+    },
+    {
+      "file": "ea290-health-report.tap",
+      "tests": 4,
+      "pass": 4,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "sha256": "bd53d29c0148325e75e30cb712cf3a5cbf2177c81dc407c30d17d12af76d981e"
+    },
+    {
+      "file": "ea296-invoice-worklist.tap",
+      "tests": 6,
+      "pass": 6,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "sha256": "f988ddec6ff66dbf5a5e79b68257014a96d6f726307b9b147be44e14d2c6a39a"
+    },
+    {
+      "file": "ea33-catalog-photo-order.tap",
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "sha256": "4426fa6a679ff58f525e184619bc1e0647fc60f96694dd53caf99ea0b68c0a8d"
+    },
+    {
+      "file": "owner-web.tap",
+      "tests": 20,
+      "pass": 20,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "sha256": "27c74e40b857d4798df4b427b871ae9eb24350e93aa477a6f442babd023cb908"
+    },
+    {
+      "file": "transfer-approval.tap",
+      "tests": 5,
+      "pass": 5,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "sha256": "29e2484799194cd92b802060195ce226bd1a5a25cced5ae8592551117880b028"
+    },
+    {
+      "file": "workspace-poll.tap",
+      "tests": 12,
+      "pass": 12,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "sha256": "0127565229a175c8cce53ce5c139662eb2f52b6dfd5aa6a5c9f2b72ccfb70abd"
+    }
+  ]
+}

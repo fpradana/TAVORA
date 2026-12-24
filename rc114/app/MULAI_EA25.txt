@@ -1,0 +1,11 @@
+TAVORA BETA 0.1 WEB — EA25 Signature Design
+
+1. Hentikan server sebelumnya dengan Ctrl+C. Ekstrak ZIP ke folder baru.
+2. Buka PowerShell pada folder tavora_dev_0924, jalankan .\RUN_BETA_LIVE_DEMO.cmd.
+3. Buka http://127.0.0.1:4310/beta dan pilih workspace. Quick Demo Login untuk simulasi lokal.
+4. Customer Menu: uji kategori horizontal, foto asli, cutout, placeholder, detail produk dan keranjang.
+5. Ops: pilih kasir/waiter, buat pesanan. Pada tablet sidebar ringkas jika belum ada preferensi tersimpan. Klik toggle untuk memperlebar. Pilih meja, ringkas pemilih meja, isi tamu dan item. Gulir rincian pesanan secara independen; total dan tombol kirim terpisah dari area scroll pada layar lebar.
+6. KDS dan Back Office: periksa keterbacaan tiket dan galeri katalog.
+7. Image Studio opsional: .\SETUP_IMAGE_STUDIO.cmd. .\SETUP_IMAGE_AI.cmd untuk AI opsional (inferensi Rembg belum terverifikasi).
+
+Simulasi lokal sintetis, bukan transaksi produksi. Untuk memakai data lama, ikuti panduan backup/update saat server berhenti. Jangan menimpa database. Windows, APK, dan printer fisik belum diuji pada EA25.

@@ -1,0 +1,10 @@
+{
+  "modified": [
+    "apps/integration-lab/inventory.mjs",
+    "apps/integration-lab/shared.mjs",
+    "apps/ops-lab/app.js",
+    "apps/unified-lab/reservations.mjs"
+  ],
+  "added": [],
+  "removed": []
+}

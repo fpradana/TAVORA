@@ -1,0 +1,37 @@
+{
+  "mode": "SYNTHETIC_CONTROL_PLANE_ONLY",
+  "merchantA": {
+    "plan": "RESTAURANT",
+    "state": "PAID_SIMULATED",
+    "version": 2,
+    "usage": {
+      "outlets": 1,
+      "users": 1,
+      "devices": 0
+    },
+    "limits": {
+      "outlets": 3,
+      "users": 20,
+      "devices": 12
+    }
+  },
+  "merchantB": {
+    "plan": "RESTAURANT",
+    "state": "TRIAL",
+    "version": 1,
+    "usage": {
+      "outlets": 1,
+      "users": 1,
+      "devices": 0
+    },
+    "limits": {
+      "outlets": 3,
+      "users": 20,
+      "devices": 12
+    }
+  },
+  "renewalVersion": 2,
+  "crossTenantStatus": 401,
+  "demoMerchantCount": 2,
+  "demoBillingCount": 1
+}

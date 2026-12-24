@@ -1,0 +1,4 @@
+import {fileURLToPath} from 'node:url';
+import {prepareLab,createLabServer} from './server.mjs';
+const dir=fileURLToPath(new URL('../../demo-data/shared-authority-lab/',import.meta.url));
+let lab,server;try{lab=await prepareLab(dir);server=createLabServer(lab,{sharedMode:true});await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(4303,'127.0.0.1',resolve);});console.log('TAVORA shared authority synthetic lab: http://127.0.0.1:4303');console.log('Credentials stored locally: demo-data/shared-authority-lab/LOCAL_CREDENTIALS.json. Never share.');console.log('No payments, native integration, LAN exposure or cloud handoff.');for(const signal of ['SIGINT','SIGTERM'])process.once(signal,()=>server.close(()=>{lab.db.close();process.exit(0);}));}catch(e){console.error('Shared lab startup failed:',e.code??e.name);server?.close();lab?.db.close();process.exitCode=1;}

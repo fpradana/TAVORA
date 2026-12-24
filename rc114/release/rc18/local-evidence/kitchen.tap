@@ -1,0 +1,174 @@
+TAP version 13
+# (node:13445) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: queue starts empty and requires authenticated operational device
+ok 1 - queue starts empty and requires authenticated operational device
+  ---
+  duration_ms: 855.753368
+  type: 'test'
+  ...
+# Subtest: route mapping initially empty; KDS cannot configure
+ok 2 - route mapping initially empty; KDS cannot configure
+  ---
+  duration_ms: 4.825122
+  type: 'test'
+  ...
+# Subtest: unknown category, duplicate route, invalid station rejected
+ok 3 - unknown category, duplicate route, invalid station rejected
+  ---
+  duration_ms: 9.962536
+  type: 'test'
+  ...
+# Subtest: configure stations with optimistic version
+ok 4 - configure stations with optimistic version
+  ---
+  duration_ms: 13.76846
+  type: 'test'
+  ...
+# Subtest: pending request does not generate tickets
+ok 5 - pending request does not generate tickets
+  ---
+  duration_ms: 7.509563
+  type: 'test'
+  ...
+# Subtest: accept generates exactly two routed tickets with no price data
+ok 6 - accept generates exactly two routed tickets with no price data
+  ---
+  duration_ms: 9.307407
+  type: 'test'
+  ...
+# Subtest: accept replay never duplicates tickets
+ok 7 - accept replay never duplicates tickets
+  ---
+  duration_ms: 3.614846
+  type: 'test'
+  ...
+# Subtest: route change does not reroute existing tickets
+ok 8 - route change does not reroute existing tickets
+  ---
+  duration_ms: 3.942581
+  type: 'test'
+  ...
+# Subtest: skip queued to ready rejected
+ok 9 - skip queued to ready rejected
+  ---
+  duration_ms: 1.948982
+  type: 'test'
+  ...
+# Subtest: cashier or waiter cannot start cooking
+ok 10 - cashier or waiter cannot start cooking
+  ---
+  duration_ms: 2.909852
+  type: 'test'
+  ...
+# Subtest: two kitchen devices race on same ticket; one succeeds
+ok 11 - two kitchen devices race on same ticket; one succeeds
+  ---
+  duration_ms: 9.260627
+  type: 'test'
+  ...
+# Subtest: idempotency key bound to payload and actor
+ok 12 - idempotency key bound to payload and actor
+  ---
+  duration_ms: 7.128839
+  type: 'test'
+  ...
+# Subtest: kitchen cannot mark served; waiter can
+ok 13 - kitchen cannot mark served; waiter can
+  ---
+  duration_ms: 19.896329
+  type: 'test'
+  ...
+# Subtest: served ticket prevents order void and preserves other ticket
+ok 14 - served ticket prevents order void and preserves other ticket
+  ---
+  duration_ms: 5.964042
+  type: 'test'
+  ...
+# Subtest: history provides ordered immutable status transitions
+ok 15 - history provides ordered immutable status transitions
+  ---
+  duration_ms: 4.32646
+  type: 'test'
+  ...
+# Subtest: unknown ticket and malformed input rejected
+ok 16 - unknown ticket and malformed input rejected
+  ---
+  duration_ms: 11.026622
+  type: 'test'
+  ...
+# Subtest: new order uses changed routing and GENERAL fallback
+ok 17 - new order uses changed routing and GENERAL fallback
+  ---
+  duration_ms: 11.733338
+  type: 'test'
+  ...
+# Subtest: void cancels all unserved tickets and stores reason
+ok 18 - void cancels all unserved tickets and stores reason
+  ---
+  duration_ms: 13.110878
+  type: 'test'
+  ...
+# Subtest: audit failure rolls back transition and history
+ok 19 - audit failure rolls back transition and history
+  ---
+  duration_ms: 15.863182
+  type: 'test'
+  ...
+# Subtest: failure dispatching second station rolls back entire acceptance
+ok 20 - failure dispatching second station rolls back entire acceptance
+  ---
+  duration_ms: 20.922307
+  type: 'test'
+  ...
+# Subtest: pause and stale epoch reject new transition
+ok 21 - pause and stale epoch reject new transition
+  ---
+  duration_ms: 12.154034
+  type: 'test'
+  ...
+# Subtest: restart preserves tickets and history
+ok 22 - restart preserves tickets and history
+  ---
+  duration_ms: 29.57017
+  type: 'test'
+  ...
+# Subtest: cross tenant denied and snapshot not mutable
+ok 23 - cross tenant denied and snapshot not mutable
+  ---
+  duration_ms: 1.760707
+  type: 'test'
+  ...
+# Subtest: other outlet KDS cannot see or mutate original tickets
+ok 24 - other outlet KDS cannot see or mutate original tickets
+  ---
+  duration_ms: 134.240355
+  type: 'test'
+  ...
+# Subtest: concurrent serve and void cannot both commit
+ok 25 - concurrent serve and void cannot both commit
+  ---
+  duration_ms: 21.467881
+  type: 'test'
+  ...
+# Subtest: fresh kitchen profile enrolls KDS and preserves seed on reopen
+ok 26 - fresh kitchen profile enrolls KDS and preserves seed on reopen
+  ---
+  duration_ms: 529.503494
+  type: 'test'
+  ...
+# Subtest: legacy lab has no kitchen endpoints
+ok 27 - legacy lab has no kitchen endpoints
+  ---
+  duration_ms: 10.515796
+  type: 'test'
+  ...
+1..27
+# tests 27
+# suites 0
+# pass 27
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2047.283743

@@ -1,0 +1,74 @@
+TAP version 13
+# (node:48849) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: verified v8 snapshot migrates to v9 preserving full historical rows and revoking sessions, source remains unchanged
+ok 1 - verified v8 snapshot migrates to v9 preserving full historical rows and revoking sessions, source remains unchanged
+  ---
+  duration_ms: 1092.978283
+  type: 'test'
+  ...
+# Subtest: checksum tampering and existing destination rejected before migration
+ok 2 - checksum tampering and existing destination rejected before migration
+  ---
+  duration_ms: 23.462914
+  type: 'test'
+  ...
+# Subtest: snapshot with unexpected v8 DDL rejected even when checksums are valid
+ok 3 - snapshot with unexpected v8 DDL rejected even when checksums are valid
+  ---
+  duration_ms: 39.729261
+  type: 'test'
+  ...
+# Subtest: v9 snapshot is valid for backup but not for v8 migration
+ok 4 - v9 snapshot is valid for backup but not for v8 migration
+  ---
+  duration_ms: 22.025509
+  type: 'test'
+  ...
+# Subtest: verified v9 copy upgrades to v10, preserves historical data and remains independent
+ok 5 - verified v9 copy upgrades to v10, preserves historical data and remains independent
+  ---
+  duration_ms: 70.833318
+  type: 'test'
+  ...
+# (node:48850) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: single shift opt-in immutable; local open required, replay and open-order guard
+ok 6 - single shift opt-in immutable; local open required, replay and open-order guard
+  ---
+  duration_ms: 1096.687349
+  type: 'test'
+  ...
+# Subtest: signed close requires matching sealed manifest; prevents per-sale remit and premature retire
+ok 7 - signed close requires matching sealed manifest; prevents per-sale remit and premature retire
+  ---
+  duration_ms: 43.470881
+  type: 'test'
+  ...
+# Subtest: manager verifies exact counted cash; shortage journal, concurrent approval and replay
+ok 8 - manager verifies exact counted cash; shortage journal, concurrent approval and replay
+  ---
+  duration_ms: 26.094985
+  type: 'test'
+  ...
+# Subtest: empty shift with zero handover must be approved; overage and zero cash shortage reconcile
+ok 9 - empty shift with zero handover must be approved; overage and zero cash shortage reconcile
+  ---
+  duration_ms: 324.187456
+  type: 'test'
+  ...
+# Subtest: journal failure rolls back handover; admin blocked until retirement
+ok 10 - journal failure rolls back handover; admin blocked until retirement
+  ---
+  duration_ms: 104.373201
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1754.473098

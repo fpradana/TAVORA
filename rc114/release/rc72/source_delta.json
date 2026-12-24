@@ -1,0 +1,13 @@
+{
+  "modified": [
+    "apps/integration-lab/finance.mjs",
+    "apps/integration-lab/merge-bill.mjs",
+    "apps/integration-lab/shared.mjs",
+    "apps/ops-lab/app.js",
+    "apps/owner-lab/app.js",
+    "apps/unified-lab/delivery.mjs",
+    "apps/unified-lab/recovery.mjs"
+  ],
+  "added": [],
+  "removed": []
+}

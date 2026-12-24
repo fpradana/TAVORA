@@ -1,0 +1,306 @@
+{
+  "CORE-shift": {
+    "script": "scenarios_v12.py",
+    "args": [
+      "shift"
+    ],
+    "ids": [
+      "S01-shift-open",
+      "S02-shift-close",
+      "HOST-STOP"
+    ]
+  },
+  "CORE-workflow": {
+    "script": "scenarios_v12.py",
+    "args": [
+      "workflow"
+    ],
+    "ids": [
+      "W01-customer-cart",
+      "W02-customer-submit",
+      "W03-cashier-accept",
+      "W04-kitchen-prepare",
+      "W05-kitchen-ready",
+      "W06-waiter-serve",
+      "W07-underpayment",
+      "W08-cashier-settle",
+      "W09-customer-paid-reload",
+      "HOST-STOP"
+    ]
+  },
+  "CORE-negative": {
+    "script": "scenarios_v12.py",
+    "args": [
+      "negative"
+    ],
+    "ids": [
+      "N01-owner-empty",
+      "N02-customer-capacity",
+      "N03-waiter-empty",
+      "N04-waiter-capacity",
+      "N05-cash-denied",
+      "N06-waiter-denied",
+      "N07-kitchen-denied",
+      "HOST-STOP"
+    ]
+  },
+  "CORE-recovery": {
+    "script": "scenarios_v12.py",
+    "args": [
+      "recovery"
+    ],
+    "ids": [
+      "R01-owner-read-outage",
+      "R02-owner-retry",
+      "R03-waiter-poll-filter",
+      "R04-kitchen-poll-filter",
+      "R05-receipt-poll-filter",
+      "R06-waiter-lost-response",
+      "R07-outlet-stale-write",
+      "HOST-STOP"
+    ]
+  },
+  "CORE-management": {
+    "script": "scenarios_v12.py",
+    "args": [
+      "management"
+    ],
+    "ids": [
+      "M01-stock-search",
+      "M02-finance",
+      "M03-journal-drawer",
+      "M04-invoice-filter",
+      "M05-invoice-detail",
+      "M06-buyer-purchase-scope",
+      "HOST-STOP"
+    ]
+  },
+  "CORE-visual": {
+    "script": "scenarios_v12.py",
+    "args": [
+      "visual"
+    ],
+    "ids": [
+      "V01-landing",
+      "V02-customer",
+      "V03-owner-catalog",
+      "V04-cashier",
+      "V05-kitchen",
+      "V06-reduced-motion",
+      "HOST-STOP"
+    ]
+  },
+  "V40-browser21": {
+    "script": "browser_v40.py",
+    "args": [
+      "browser21"
+    ],
+    "ids": [
+      "B21-dashboard",
+      "B21-health",
+      "B21-kitchen",
+      "B21-catalog",
+      "B21-stock",
+      "B21-recipes",
+      "B21-purchases",
+      "B21-transfers",
+      "B21-counts",
+      "B21-finance",
+      "B21-banks",
+      "B21-sales",
+      "B21-refunds",
+      "B21-offline-sales",
+      "B21-offline-shifts",
+      "HOST-STOP"
+    ]
+  },
+  "V40-browser22": {
+    "script": "browser_v40.py",
+    "args": [
+      "browser22"
+    ],
+    "ids": [
+      "B22-offline-exceptions",
+      "B22-shifts",
+      "B22-handovers",
+      "B22-expenses",
+      "B22-invoices",
+      "B22-approvals",
+      "B22-journal",
+      "B22-members",
+      "B22-vouchers",
+      "B22-outlet",
+      "B22-branding",
+      "B22-users",
+      "B22-devices",
+      "B22-audit",
+      "HOST-STOP"
+    ]
+  },
+  "V40-browser24": {
+    "script": "browser_v40.py",
+    "args": [
+      "browser24"
+    ],
+    "ids": [
+      "B24-CASH-cashier",
+      "B24-CASH-receipts",
+      "B24-CASH-shifts",
+      "B24-CASH-service",
+      "B24-WAIT-waiter",
+      "B24-WAIT-service",
+      "B24-KIT-kitchen",
+      "B24-owner-nav-search",
+      "HOST-STOP"
+    ]
+  },
+  "V40-browser35": {
+    "script": "browser_v40.py",
+    "args": [
+      "browser35"
+    ],
+    "ids": [
+      "B35-landing-repeat",
+      "B35-owner-landmarks",
+      "B35-customer-controls",
+      "HOST-STOP"
+    ]
+  },
+  "V40-browser36-firefox": {
+    "script": "browser_v40.py",
+    "args": [
+      "browser36-firefox"
+    ],
+    "ids": [
+      "B36-firefox-public",
+      "B36-firefox-owner",
+      "HOST-STOP"
+    ]
+  },
+  "V40-browser36-webkit": {
+    "script": "browser_v40.py",
+    "args": [
+      "browser36-webkit"
+    ],
+    "ids": [
+      "B36-webkit-public",
+      "B36-webkit-owner",
+      "HOST-STOP"
+    ]
+  },
+  "V41-PROCUREMENT": {
+    "script": "browser_v41_procurement.py",
+    "args": [],
+    "ids": [
+      "B13-01-cart-isolation",
+      "B15-01-receipt-paper-preview",
+      "B17-01-invoice-candidates",
+      "B16-01-purchase-role-actions",
+      "B18-01-health-invalid-replacement",
+      "B18-02-health-buyer-denial",
+      "HOST-STOP"
+    ]
+  },
+  "RC12": {
+    "script": "rc12-browser.py",
+    "args": [],
+    "ids": [
+      "RC12-B01-journal-keyboard",
+      "RC12-B02-health-real-file",
+      "RC12-B03-health-oversize",
+      "HOST-STOP"
+    ]
+  },
+  "RC15": {
+    "script": "rc15-browser.py",
+    "args": [],
+    "ids": [
+      "RC15-B01-journal-export",
+      "RC15-B02-invoice-filter-totals",
+      "RC15-B03-invoice-partial-paid",
+      "RC15-B04-local-only-network",
+      "HOST-STOP"
+    ]
+  },
+  "RC42": {
+    "script": "rc42-browser.py",
+    "args": [],
+    "ids": [
+      "RC42-B01-policy-locked",
+      "RC42-B02-journal-business-date",
+      "RC42-B03-journal-drawer",
+      "HOST-STOP"
+    ]
+  },
+  "RC48": {
+    "script": "rc48-browser.py",
+    "args": [],
+    "ids": [
+      "RC48-B01-policy-locked",
+      "RC48-B02-journal-business-date",
+      "RC48-B03-journal-drawer",
+      "HOST-STOP"
+    ]
+  },
+  "RC54": {
+    "script": "rc54-browser.py",
+    "args": [],
+    "ids": [
+      "RES-UI-01-create",
+      "RES-UI-02-overlap",
+      "RES-UI-03-cancel",
+      "RES-UI-04-role-denied",
+      "HOST-STOP"
+    ]
+  },
+  "RC60": {
+    "script": "rc60-browser.py",
+    "args": [],
+    "ids": [
+      "PROD-UI-01-recipe",
+      "PROD-UI-02-post",
+      "PROD-UI-03-buyer-denied",
+      "HOST-STOP"
+    ]
+  },
+  "RC66": {
+    "script": "rc66-browser.py",
+    "args": [],
+    "ids": [
+      "DEL-UI-01-channel-mapping",
+      "DEL-UI-02-review-reject",
+      "DEL-UI-03-denied",
+      "HOST-STOP"
+    ]
+  },
+  "RC72": {
+    "script": "rc72-browser.py",
+    "args": [],
+    "ids": [
+      "DEL72-01-approved-queue",
+      "DEL72-02-cashier-admission",
+      "DEL72-03-owner-reconciliation",
+      "HOST-STOP"
+    ]
+  },
+  "RC78": {
+    "script": "rc78-browser.py",
+    "args": [],
+    "ids": [
+      "RC78-UI-01-hold",
+      "RC78-UI-02-seat",
+      "RC78-UI-03-open-order",
+      "HOST-STOP"
+    ]
+  },
+  "RC90": {
+    "script": "rc90-browser.py",
+    "args": [],
+    "ids": [
+      "RC90-UI-01-expense-selector",
+      "RC90-UI-02-overallocation-validation",
+      "RC90-UI-03-post-and-refresh",
+      "HOST-STOP"
+    ]
+  }
+}

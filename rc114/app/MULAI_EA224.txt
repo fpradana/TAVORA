@@ -1,0 +1,5 @@
+TAVORA EA224 — native shift readiness / synthetic web pilot candidate
+1. Extract to new folder. Run VERIFY_TAVORA.cmd, CHECK_TAVORA.cmd, START_TAVORA.cmd for web pilot.
+2. Android: CHECK_ANDROID_READINESS.cmd --registry. Follow docs/EA218_NATIVE_RECOVERY.md; do not build while blocked.
+3. Read docs/EA224_NATIVE_SHIFT_RECOVERY.md and additional device UAT matrix. Existing native version 0.90.27; no APK supplied.
+4. Keep EA218 and verified pre-upgrade database backup. Independent UAT NOT_RUN; no production use.

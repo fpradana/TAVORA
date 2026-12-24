@@ -1,0 +1,8 @@
+PASS clean setup indicators
+PASS service excluded from operational readiness
+PASS menu invalid row, read-only preview and publication
+PASS ingredient preview and zero-stock atomic publication
+PASS guided opening stock without ledger mutation
+PASS downloadable local QR SVG
+PASS printable QR table label SVG
+PASS import mobile width

@@ -1,0 +1,260 @@
+TAP version 13
+# (node:17828) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: tables catalog list
+ok 1 - tables catalog list
+  ---
+  duration_ms: 28.628364
+  type: 'test'
+  ...
+# Subtest: tables assign and replay
+ok 2 - tables assign and replay
+  ---
+  duration_ms: 20.953858
+  type: 'test'
+  ...
+# Subtest: tables mismatched replay
+ok 3 - tables mismatched replay
+  ---
+  duration_ms: 17.915339
+  type: 'test'
+  ...
+# Subtest: tables capacity
+ok 4 - tables capacity
+  ---
+  duration_ms: 19.072661
+  type: 'test'
+  ...
+# Subtest: tables zero guests
+ok 5 - tables zero guests
+  ---
+  duration_ms: 16.725408
+  type: 'test'
+  ...
+# Subtest: tables invalid table
+ok 6 - tables invalid table
+  ---
+  duration_ms: 16.108711
+  type: 'test'
+  ...
+# Subtest: tables takeaway denied
+ok 7 - tables takeaway denied
+  ---
+  duration_ms: 16.501439
+  type: 'test'
+  ...
+# Subtest: tables stale catalog
+ok 8 - tables stale catalog
+  ---
+  duration_ms: 14.749843
+  type: 'test'
+  ...
+# Subtest: tables stale order
+ok 9 - tables stale order
+  ---
+  duration_ms: 15.002084
+  type: 'test'
+  ...
+# Subtest: tables concurrent assignment
+ok 10 - tables concurrent assignment
+  ---
+  duration_ms: 39.678907
+  type: 'test'
+  ...
+# Subtest: tables move and history
+ok 11 - tables move and history
+  ---
+  duration_ms: 23.476551
+  type: 'test'
+  ...
+# Subtest: tables stale move
+ok 12 - tables stale move
+  ---
+  duration_ms: 18.458287
+  type: 'test'
+  ...
+# Subtest: tables occupied destination leaves source intact
+ok 13 - tables occupied destination leaves source intact
+  ---
+  duration_ms: 21.419282
+  type: 'test'
+  ...
+# Subtest: tables restart persists
+ok 14 - tables restart persists
+  ---
+  duration_ms: 17.076144
+  type: 'test'
+  ...
+# Subtest: tables void releases
+ok 15 - tables void releases
+  ---
+  duration_ms: 19.335487
+  type: 'test'
+  ...
+# Subtest: tables hold retains
+ok 16 - tables hold retains
+  ---
+  duration_ms: 16.865775
+  type: 'test'
+  ...
+# Subtest: tables payment releases
+ok 17 - tables payment releases
+  ---
+  duration_ms: 19.162463
+  type: 'test'
+  ...
+# Subtest: tables audit rollback preserves table
+ok 18 - tables audit rollback preserves table
+  ---
+  duration_ms: 17.349105
+  type: 'test'
+  ...
+# Subtest: tables removed catalog table remains visible
+ok 19 - tables removed catalog table remains visible
+  ---
+  duration_ms: 17.341054
+  type: 'test'
+  ...
+# Subtest: tables split attached order denied
+ok 20 - tables split attached order denied
+  ---
+  duration_ms: 16.029865
+  type: 'test'
+  ...
+# Subtest: tables merge attached order denied
+ok 21 - tables merge attached order denied
+  ---
+  duration_ms: 17.414562
+  type: 'test'
+  ...
+# Subtest: tables separate terminals are not shared authority
+ok 22 - tables separate terminals are not shared authority
+  ---
+  duration_ms: 32.90937
+  type: 'test'
+  ...
+# Subtest: tables stale assignment ABA rejected
+ok 23 - tables stale assignment ABA rejected
+  ---
+  duration_ms: 20.305453
+  type: 'test'
+  ...
+# Subtest: tables advanced partial payment retains assignment and full payment releases
+ok 24 - tables advanced partial payment retains assignment and full payment releases
+  ---
+  duration_ms: 35.849099
+  type: 'test'
+  ...
+# (node:17829) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: waiter unauthorized
+ok 25 - waiter unauthorized
+  ---
+  duration_ms: 564.570334
+  type: 'test'
+  ...
+# Subtest: waiter creates quoted request
+ok 26 - waiter creates quoted request
+  ---
+  duration_ms: 6.457888
+  type: 'test'
+  ...
+# Subtest: waiter same request replay
+ok 27 - waiter same request replay
+  ---
+  duration_ms: 9.793162
+  type: 'test'
+  ...
+# Subtest: waiter altered replay rejected
+ok 28 - waiter altered replay rejected
+  ---
+  duration_ms: 4.390267
+  type: 'test'
+  ...
+# Subtest: cashier read-only inbox
+ok 29 - cashier read-only inbox
+  ---
+  duration_ms: 4.972764
+  type: 'test'
+  ...
+# Subtest: owner without operational device denied
+ok 30 - owner without operational device denied
+  ---
+  duration_ms: 2.105727
+  type: 'test'
+  ...
+# Subtest: cross tenant denied
+ok 31 - cross tenant denied
+  ---
+  duration_ms: 3.994825
+  type: 'test'
+  ...
+# Subtest: capacity denied
+ok 32 - capacity denied
+  ---
+  duration_ms: 3.299272
+  type: 'test'
+  ...
+# Subtest: stale catalog denied
+ok 33 - stale catalog denied
+  ---
+  duration_ms: 2.2029
+  type: 'test'
+  ...
+# Subtest: invalid menu denied
+ok 34 - invalid menu denied
+  ---
+  duration_ms: 1.954645
+  type: 'test'
+  ...
+# Subtest: cashier cannot cancel
+ok 35 - cashier cannot cancel
+  ---
+  duration_ms: 1.667893
+  type: 'test'
+  ...
+# Subtest: waiter cancellation idempotent
+ok 36 - waiter cancellation idempotent
+  ---
+  duration_ms: 4.223672
+  type: 'test'
+  ...
+# Subtest: concurrent duplicate request stored once
+ok 37 - concurrent duplicate request stored once
+  ---
+  duration_ms: 7.167221
+  type: 'test'
+  ...
+# Subtest: request not financial sale
+ok 38 - request not financial sale
+  ---
+  duration_ms: 0.233093
+  type: 'test'
+  ...
+# Subtest: waiter from different outlet cannot read or cancel request
+ok 39 - waiter from different outlet cannot read or cancel request
+  ---
+  duration_ms: 84.710816
+  type: 'test'
+  ...
+# Subtest: waiter same outlet other user cannot cancel or replay another request
+ok 40 - waiter same outlet other user cannot cancel or replay another request
+  ---
+  duration_ms: 75.932986
+  type: 'test'
+  ...
+# Subtest: waiter requests persist after server restart
+ok 41 - waiter requests persist after server restart
+  ---
+  duration_ms: 11.135357
+  type: 'test'
+  ...
+1..41
+# tests 41
+# suites 0
+# pass 41
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 949.976699

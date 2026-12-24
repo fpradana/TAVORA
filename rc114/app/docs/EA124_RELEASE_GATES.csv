@@ -1,0 +1,12 @@
+Gate,Status,Scope
+Capital-only cash and stock cutover,TESTED,Pristine outlet only; cash and owned inventory against paid-in capital
+CSV read-only preview,TESTED,Exact three accounts and matched stock detail
+Maker-checker and atomic journal,TESTED,Separate actor rejection replay rollback and pristine guard
+Treasury reconciliation,TESTED,Opening cash separate from new funding; balanced ledger
+Full trial balance migration,PARTIAL,No AP AR bank retained earnings other assets or historical dates
+Opening evidence attachment and verification,NOT_IMPLEMENTED,External reference only
+Mutable operating policy,NOT_IMPLEMENTED,Inherited read-only settings
+Windows physical and phone LAN,NOT_RUN,Physical acceptance
+Android APK and iOS,BLOCKED,Inherited toolchain gate not rechecked
+Physical printer,NOT_RUN,No physical output test
+Independent UAT and production,NO_GO,Synthetic pilot only

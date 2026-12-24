@@ -1,0 +1,3 @@
+(node:46956) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"source":"actual DEV 0.90.12 runtime","from":8,"to":9,"offlineSales":1,"offlineDrawer":80850,"COGS":4000,"balanceDifference":0,"legacyAllocationCount":0,"sessionsRevoked":true}

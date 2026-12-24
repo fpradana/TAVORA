@@ -1,0 +1,7 @@
+TAVORA EA300 — Kandidat pilot web localhost, data sintetis saja
+1. Ekstrak ZIP ke folder baru. Gunakan Node.js 22.x minimum 22.13.
+2. Jalankan START_PILOT.cmd tanpa opsi. Source harus MATCH, preflight READY, login manual.
+3. Buka URL localhost yang tampil. Baca akun demo pada OPS_DEMO_LOCAL.json di folder data lokal. Jangan bagikan file akun atau backup.
+4. Ikuti skenario pada halaman masuk dan docs/EA300_PILOT_FREEZE.md. Salin EA300_PILOT_UAT.csv keluar folder source, isi hasil nyata.
+5. Hentikan server secara normal. Backup sebelum perubahan atau upgrade. Jangan hapus database/lock otomatis.
+6. Tidak untuk transaksi sungguhan, internet publik, LAN, Android/iOS atau printer fisik. EA300 bukan izin rilis; independent UAT masih terbuka.

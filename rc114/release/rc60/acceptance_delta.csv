@@ -1,0 +1,4 @@
+case_id,evidence,scope,formal_status,remaining
+QA-PROD-001-01,"production.tap: atomic stock/cost/yield, variance, diagnostics",local API/SQLite,NOT_RUN,"UI, independent acceptance, costing policy"
+QA-PROD-001-02,"production.tap: RBAC, tenant isolation, unchanged state",local API/SQLite,NOT_RUN,UI and Windows acceptance
+QA-X-047,"production.tap: duplicate batch rejected; exact replay, concurrency",local API/SQLite,NOT_RUN,UI and Windows acceptance

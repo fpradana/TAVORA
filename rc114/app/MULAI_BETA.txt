@@ -1,0 +1,28 @@
+TAVORA BETA 0.1 WEB — EARLY ACCESS 09 (LOKAL)
+
+Tester baru: ikuti langkah di bawah. Sudah memakai kandidat lama? Jangan reset data.
+Ikuti docs/BETA_EARLY_ACCESS_01.md untuk backup dan menggunakan kembali database.
+
+1. Ekstrak seluruh ZIP ke folder baru yang dapat ditulis, misalnya C:\TAVORA\beta01.
+2. Gunakan Node.js >=22.13 dengan node:sqlite. Baseline QA 22.16; versi baru perlu smoke test.
+3. Untuk demo kaya data (rekomendasi EA09), jalankan .\RUN_BETA_RICH_DEMO.cmd. Database terpisah di demo-data\beta-rich-demo; 34 transaksi sintetis selama 7 hari dibuat sekali saat setup. Jangan salin database lama ke folder tersebut. Tunggu pesan server siap.
+   Untuk simulasi kosong, jalankan .\RUN_BETA_DEMO.cmd di PowerShell. Pilih peran pada login. Hanya pada komputer lokal yang kamu kendalikan. Untuk login manual, jalankan .\RUN_BETA_LOCAL.cmd. Biarkan jendela terbuka.
+4. Buka http://127.0.0.1:4310/beta di Edge atau Chrome.
+5. Untuk login manual, buka OPS_DEMO_LOCAL.json dalam folder data yang tercetak pada terminal (beta-local atau beta-rich-demo) di komputer sendiri.
+   Salin tenantId, outletId, username, password dan (untuk operasional)
+   deviceId serta deviceSecret sesuai role. Jangan kirim file ini ke siapa pun.
+6. Untuk pelanggan: http://127.0.0.1:4310/customer (tanpa login).
+   Pilih meja dan makanan, kirim ke kasir, periksa status.
+   Buka tab terpisah untuk Owner, Manager (back office), CASH, WAIT, KIT (operasional).
+7. Ikuti panduan docs/BETA_01_TESTER_GUIDE.md. Catat feedback di docs/BETA_FEEDBACK_TEMPLATE.csv.
+8. Ctrl+C untuk berhenti secara normal; jalankan lagi untuk melanjutkan data yang sama.
+
+HANYA simulasi lokal. Jangan gunakan data pelanggan, uang sungguhan, atau transaksi bisnis nyata.
+Tidak perlu npm install, Docker atau layanan berbayar untuk preview web ini.
+Belum ada APK. Aplikasi web memerlukan server lokal yang aktif; bukan offline-first native.
+Jika port 4310 sudah dipakai, hentikan aplikasi pemilik port secara normal lalu coba lagi.
+Jangan hapus database atau RUNNING.lock saat proses masih berjalan.
+
+Sebelum distribusi: isi WINDOWS_SMOKE_TEST.txt. APK tidak disertakan.
+
+EA03: Untuk melihat keenam menu demo, jalankan paket hasil ekstrak baru tanpa menyalin demo-data. Database lama tidak akan direset. Gunakan backup/update jika ingin mempertahankan data lama. Foto hanya ilustrasi sintetis.

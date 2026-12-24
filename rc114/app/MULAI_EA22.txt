@@ -1,0 +1,9 @@
+TAVORA EA22 - Product Image Workbench (LOCAL SYNTHETIC DEMO)
+1. Stop previous server. Extract to new folder. Preserve old tester data using existing backup instructions.
+2. PowerShell: .\SETUP_IMAGE_STUDIO.cmd (Python 3.11/3.12 required)
+3. Optional AI: .\SETUP_IMAGE_AI.cmd (internet for setup/model download; no paid API)
+4. .\RUN_BETA_LIVE_DEMO.cmd
+5. http://127.0.0.1:4310/owner/catalog -> Owner quick login -> Edit menu.
+6. Upload JPG/PNG/WebP or choose an existing photo. Select flat/AI for cutout. Open framing controls, choose scale, position and optional shadow. Process & preview. Select the preferred result and publish menu.
+7. Check engine again after setup. AI dependency/model presence is not proof of inference; use original or flat mode if unavailable.
+Limit: 100 assets/128 MiB per outlet; each reprocessing creates a new asset. No deletion yet. Local synthetic only, not production.

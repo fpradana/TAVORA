@@ -1,0 +1,210 @@
+TAP version 13
+# (node:12138) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: projection replays two cash captures and reconciles report
+ok 1 - projection replays two cash captures and reconciles report
+  ---
+  duration_ms: 16.93368
+  type: 'test'
+  ...
+# Subtest: projection denies unstaged input
+ok 2 - projection denies unstaged input
+  ---
+  duration_ms: 5.954109
+  type: 'test'
+  ...
+# Subtest: projection rejects validly signed forged result and rolls back
+ok 3 - projection rejects validly signed forged result and rolls back
+  ---
+  duration_ms: 7.591167
+  type: 'test'
+  ...
+# Subtest: projection rejects trusted baseline mismatch
+ok 4 - projection rejects trusted baseline mismatch
+  ---
+  duration_ms: 6.038383
+  type: 'test'
+  ...
+# Subtest: projection batch rolls back earlier successful replay
+ok 5 - projection batch rolls back earlier successful replay
+  ---
+  duration_ms: 8.228205
+  type: 'test'
+  ...
+# Subtest: projection refuses out-of-order staged events
+ok 6 - projection refuses out-of-order staged events
+  ---
+  duration_ms: 7.751953
+  type: 'test'
+  ...
+# Subtest: projection rejects signed future event
+ok 7 - projection rejects signed future event
+  ---
+  duration_ms: 5.304803
+  type: 'test'
+  ...
+# Subtest: projection rejects wrong event signature
+ok 8 - projection rejects wrong event signature
+  ---
+  duration_ms: 5.715478
+  type: 'test'
+  ...
+# Subtest: projection validates independent approval and discount
+ok 9 - projection validates independent approval and discount
+  ---
+  duration_ms: 8.186703
+  type: 'test'
+  ...
+# Subtest: projection missing approval remains quarantined
+ok 10 - projection missing approval remains quarantined
+  ---
+  duration_ms: 6.21336
+  type: 'test'
+  ...
+# Subtest: projection refuses tampered approval
+ok 11 - projection refuses tampered approval
+  ---
+  duration_ms: 6.04304
+  type: 'test'
+  ...
+# Subtest: projection refuses correctly signed approval for different outlet
+ok 12 - projection refuses correctly signed approval for different outlet
+  ---
+  duration_ms: 6.632506
+  type: 'test'
+  ...
+# Subtest: projection refuses expired approval at claimed event time
+ok 13 - projection refuses expired approval at claimed event time
+  ---
+  duration_ms: 7.396681
+  type: 'test'
+  ...
+# Subtest: projection rolls back approval consumption on result mismatch
+ok 14 - projection rolls back approval consumption on result mismatch
+  ---
+  duration_ms: 5.73061
+  type: 'test'
+  ...
+# Subtest: projection replays amend, item split and merge
+ok 15 - projection replays amend, item split and merge
+  ---
+  duration_ms: 8.79662
+  type: 'test'
+  ...
+# Subtest: projection replays refund with signed evidence
+ok 16 - projection replays refund with signed evidence
+  ---
+  duration_ms: 7.326236
+  type: 'test'
+  ...
+# Subtest: allocation conserves each component and exact nominal
+ok 17 - allocation conserves each component and exact nominal
+  ---
+  duration_ms: 0.396363
+  type: 'test'
+  ...
+# Subtest: allocation handles one-rupiah parts and zero tax
+ok 18 - allocation handles one-rupiah parts and zero tax
+  ---
+  duration_ms: 0.151413
+  type: 'test'
+  ...
+# Subtest: allocation refuses inconsistent nominal sum
+ok 19 - allocation refuses inconsistent nominal sum
+  ---
+  duration_ms: 0.130822
+  type: 'test'
+  ...
+# Subtest: allocation refuses negative and fractional parts
+ok 20 - allocation refuses negative and fractional parts
+  ---
+  duration_ms: 0.151954
+  type: 'test'
+  ...
+# Subtest: refund preview conserves cumulative component limits
+ok 21 - refund preview conserves cumulative component limits
+  ---
+  duration_ms: 0.154738
+  type: 'test'
+  ...
+# Subtest: refund preview rejects excessive prior and amount
+ok 22 - refund preview rejects excessive prior and amount
+  ---
+  duration_ms: 0.107849
+  type: 'test'
+  ...
+# Subtest: projection replays approved manual external tender without adding cash
+ok 23 - projection replays approved manual external tender without adding cash
+  ---
+  duration_ms: 6.637835
+  type: 'test'
+  ...
+# Subtest: projection refuses unrecognized baseline order
+ok 24 - projection refuses unrecognized baseline order
+  ---
+  duration_ms: 5.384992
+  type: 'test'
+  ...
+# Subtest: projection reinitialization refuses different scope
+ok 25 - projection reinitialization refuses different scope
+  ---
+  duration_ms: 4.119339
+  type: 'test'
+  ...
+# Subtest: projection refuses unexpected approval on cash capture
+ok 26 - projection refuses unexpected approval on cash capture
+  ---
+  duration_ms: 4.908551
+  type: 'test'
+  ...
+# Subtest: projection refuses mismatched approval command even when signature valid
+ok 27 - projection refuses mismatched approval command even when signature valid
+  ---
+  duration_ms: 6.277124
+  type: 'test'
+  ...
+# Subtest: allocation property sweep conserves all components
+ok 28 - allocation property sweep conserves all components
+  ---
+  duration_ms: 6.25407
+  type: 'test'
+  ...
+# Subtest: projection key substitution denied on reopen and before staging
+ok 29 - projection key substitution denied on reopen and before staging
+  ---
+  duration_ms: 4.436536
+  type: 'test'
+  ...
+# Subtest: projection approval key substitution denied
+ok 30 - projection approval key substitution denied
+  ---
+  duration_ms: 3.905395
+  type: 'test'
+  ...
+# Subtest: projection rejects baseline already containing source journal
+ok 31 - projection rejects baseline already containing source journal
+  ---
+  duration_ms: 4.492759
+  type: 'test'
+  ...
+# Subtest: projection concurrent replay posts once
+ok 32 - projection concurrent replay posts once
+  ---
+  duration_ms: 5.120362
+  type: 'test'
+  ...
+# Subtest: projection denies event before trusted shift opening
+ok 33 - projection denies event before trusted shift opening
+  ---
+  duration_ms: 4.714225
+  type: 'test'
+  ...
+1..33
+# tests 33
+# suites 0
+# pass 33
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 251.023137

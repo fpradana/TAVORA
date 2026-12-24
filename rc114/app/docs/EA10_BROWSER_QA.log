@@ -1,0 +1,7 @@
+PASS real seeded history in dashboard
+PASS 30 and 14 day periods, historical ranking
+PASS dashboard responsive width
+PASS inventory filter and summary
+PASS 34 payment history rows
+PASS cashier visual catalog to authenticated inbox
+SUMMARY 6 PASS 0 FAIL

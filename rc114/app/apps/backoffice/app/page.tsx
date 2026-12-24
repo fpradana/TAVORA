@@ -1,0 +1,1 @@
+import Link from 'next/link';export default function Home(){return <><h1>Overview</h1><p>Fondasi back office. Belum terhubung ke transaksi restoran.</p><section><h2>Development environment</h2><p>Periksa koneksi API dan database sebelum pengembangan modul administrasi.</p><Link href="/system">Periksa status sistem</Link></section></>}

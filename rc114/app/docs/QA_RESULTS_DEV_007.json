@@ -1,0 +1,28 @@
+{
+  "version": "0.0.7",
+  "executed": 118,
+  "passed": 118,
+  "failed": 0,
+  "suites": {
+    "poc_regression": 39,
+    "foundation_regression": 28,
+    "auth_service_sqlite": 39,
+    "offline_pin_lab": 12
+  },
+  "static": {
+    "core_strict_ts": "PASS",
+    "ts_tsx_syntax_relative_imports": 29
+  },
+  "blocked": [
+    "npm registry EAI_AGAIN"
+  ],
+  "not_run": [
+    "PostgreSQL/RLS",
+    "Nest HTTP",
+    "Next browser",
+    "Expo native Android/iOS",
+    "physical LAN/printer",
+    "186 PRD product acceptance cases"
+  ],
+  "status": "PARTIAL"
+}

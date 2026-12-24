@@ -1,0 +1,98 @@
+{
+  "manifest_sha256": "a98919bc87c2d249647dc6469fc56a7076152ef6bb7894d6edaf160afbafa91b",
+  "runtime": "Windows Node v26.14.0",
+  "archives": [
+    {
+      "run_id": "20261214-221408-30752",
+      "runner": "4.0",
+      "archive_sha256": "e869026b487058f2d6c16b5c918799b2883ba6bf9873240df5ea23c74c1d5803",
+      "verified_evidence_hashes": 122,
+      "counts": {
+        "PASS": 122,
+        "FAIL": 0,
+        "TIMEOUT": 0,
+        "BLOCKED": 0,
+        "INCOMPLETE": 0,
+        "INTERRUPTED": 0
+      }
+    },
+    {
+      "run_id": "20261214-225852-20832",
+      "runner": "10.0",
+      "archive_sha256": "9d09d20278911a937185bc9f95d617eae1fe6010659c9fbf8aeeeff9c91a72b3",
+      "verified_evidence_hashes": 58,
+      "counts": {
+        "PASS": 56,
+        "FAIL": 4,
+        "BLOCKED": 3,
+        "TIMEOUT": 0,
+        "INCOMPLETE": 0,
+        "INTERRUPTED": 0
+      }
+    },
+    {
+      "run_id": "20261214-231041-8388",
+      "runner": "11.0",
+      "archive_sha256": "3dc35dc9a21799b1eeeccc9b75d10bd74e30b65d9f7a87ef3a584baa0fe8b769",
+      "verified_evidence_hashes": 14,
+      "counts": {
+        "PASS": 12,
+        "FAIL": 1,
+        "BLOCKED": 5,
+        "TIMEOUT": 0,
+        "INCOMPLETE": 0,
+        "INTERRUPTED": 0
+      }
+    },
+    {
+      "run_id": "20261214-232056-36784",
+      "runner": "12.0",
+      "archive_sha256": "36c04484b0970a8601a84f8b8750627fc5b8d58d8b41b43e37888d65b93b7a7d",
+      "verified_evidence_hashes": 11,
+      "counts": {
+        "PASS": 10,
+        "FAIL": 0,
+        "BLOCKED": 0,
+        "TIMEOUT": 0,
+        "INCOMPLETE": 0,
+        "INTERRUPTED": 0
+      }
+    },
+    {
+      "run_id": "20261214-235212-21628",
+      "runner": "40.0",
+      "archive_sha256": "f3ff5ccf47b244d847c565187d3788893527d9bd8b29b665123e0775a459277c",
+      "verified_evidence_hashes": 128,
+      "counts": {
+        "PASS": 85,
+        "FAIL": 2,
+        "BLOCKED": 0,
+        "TIMEOUT": 0,
+        "INCOMPLETE": 0,
+        "INTERRUPTED": 0
+      }
+    },
+    {
+      "run_id": "20261215-001015-27936",
+      "runner": "41.0",
+      "archive_sha256": "6abad750f50c8f9faca3bf0ac8a3098864f24519122715f38b210060ac70fad5",
+      "verified_evidence_hashes": 10,
+      "counts": {
+        "PASS": 7,
+        "FAIL": 0,
+        "BLOCKED": 0,
+        "TIMEOUT": 0,
+        "INCOMPLETE": 0,
+        "INTERRUPTED": 0
+      }
+    }
+  ],
+  "verified_evidence_hashes": 343,
+  "regression_files": 122,
+  "regression_tests": 1234,
+  "extended_checks": 63,
+  "master_checks": 87,
+  "historical_only": true,
+  "independent_uat": "NOT_RUN",
+  "formal_acceptance": "NOT_RUN"
+}

@@ -1,0 +1,351 @@
+TAP version 13
+# Subtest: normal app configuration does not enable acceptance plugin
+ok 1 - normal app configuration does not enable acceptance plugin
+  ---
+  duration_ms: 1.290423
+  type: 'test'
+  ...
+# Subtest: acceptance build requires fixed local profile and distinct package
+ok 2 - acceptance build requires fixed local profile and distinct package
+  ---
+  duration_ms: 0.643873
+  type: 'test'
+  ...
+# Subtest: missing lock fails closed
+ok 3 - missing lock fails closed
+  ---
+  duration_ms: 2.340082
+  type: 'test'
+  ...
+# Subtest: workspace lock with integrity and registry references gets stable hash
+ok 4 - workspace lock with integrity and registry references gets stable hash
+  ---
+  duration_ms: 3.328685
+  type: 'test'
+  ...
+# Subtest: changed workspace manifest cannot reuse lock
+ok 5 - changed workspace manifest cannot reuse lock
+  ---
+  duration_ms: 1.362804
+  type: 'test'
+  ...
+# Subtest: external package registry and absent integrity denied
+ok 6 - external package registry and absent integrity denied
+  ---
+  duration_ms: 1.669799
+  type: 'test'
+  ...
+# Subtest: unapproved external workspace link denied
+ok 7 - unapproved external workspace link denied
+  ---
+  duration_ms: 1.218459
+  type: 'test'
+  ...
+# Subtest: only correct non-debuggable package with embedded bundle passes metadata gate
+ok 8 - only correct non-debuggable package with embedded bundle passes metadata gate
+  ---
+  duration_ms: 0.540317
+  type: 'test'
+  ...
+# Subtest: SDK inspection requires platform 37 and both artifact verification tools
+ok 9 - SDK inspection requires platform 37 and both artifact verification tools
+  ---
+  duration_ms: 2.742994
+  type: 'test'
+  ...
+# Subtest: explicit lock import verifies hash, matches workspace and refuses overwrite
+ok 10 - explicit lock import verifies hash, matches workspace and refuses overwrite
+  ---
+  duration_ms: 2.864662
+  type: 'test'
+  ...
+# Subtest: valid hash does not allow a lock from a different workspace manifest
+ok 11 - valid hash does not allow a lock from a different workspace manifest
+  ---
+  duration_ms: 2.21903
+  type: 'test'
+  ...
+# Subtest: installed APK path rejects split packages, shell metacharacters and traversal
+ok 12 - installed APK path rejects split packages, shell metacharacters and traversal
+  ---
+  duration_ms: 0.358328
+  type: 'test'
+  ...
+# Subtest: installed APK hash must exactly match verified artifact
+ok 13 - installed APK hash must exactly match verified artifact
+  ---
+  duration_ms: 0.381719
+  type: 'test'
+  ...
+# Subtest: shared acceptance package is isolated from offline package and uses shared profile
+ok 14 - shared acceptance package is isolated from offline package and uses shared profile
+  ---
+  duration_ms: 0.380846
+  type: 'test'
+  ...
+# Subtest: offline acceptance refuses shared environment and unknown profiles fail closed
+ok 15 - offline acceptance refuses shared environment and unknown profiles fail closed
+  ---
+  duration_ms: 0.192098
+  type: 'test'
+  ...
+# Subtest: shared APK gate rejects offline and dev binaries, debug, wrong version, missing bundle
+ok 16 - shared APK gate rejects offline and dev binaries, debug, wrong version, missing bundle
+  ---
+  duration_ms: 0.319522
+  type: 'test'
+  ...
+# (node:26935) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:26935) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/ea254work/tavora_dev_0924/apps/mobile/src/offline-access-core.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/ea254work/tavora_dev_0924/apps/mobile/package.json.
+# Subtest: stage rejects unexpected route and root npm configuration without deleting them
+ok 17 - stage rejects unexpected route and root npm configuration without deleting them
+  ---
+  duration_ms: 149.518036
+  type: 'test'
+  ...
+# Subtest: stage permits known build output but rejects an artifact-shaped directory outside allowed scope
+ok 18 - stage permits known build output but rejects an artifact-shaped directory outside allowed scope
+  ---
+  duration_ms: 25.582664
+  type: 'test'
+  ...
+# Subtest: lock requires actual npm registry tarball URL without credentials, query, fragment or backslash
+ok 19 - lock requires actual npm registry tarball URL without credentials, query, fragment or backslash
+  ---
+  duration_ms: 16.626071
+  type: 'test'
+  ...
+# Subtest: activation cannot report success if secure persistence crosses expiry
+ok 20 - activation cannot report success if secure persistence crosses expiry
+  ---
+  duration_ms: 1.311348
+  type: 'test'
+  ...
+# Subtest: unlock rejects expiry during final successful-attempt write and persists observed expiry
+ok 21 - unlock rejects expiry during final successful-attempt write and persists observed expiry
+  ---
+  duration_ms: 0.460104
+  type: 'test'
+  ...
+# Subtest: unlock rejects clock rollback during final write and never returns active access
+ok 22 - unlock rejects clock rollback during final write and never returns active access
+  ---
+  duration_ms: 0.466187
+  type: 'test'
+  ...
+# (node:26937) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:26937) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (node:26937) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/ea254work/tavora_dev_0924/apps/mobile/src/offline-access-core.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/ea254work/tavora_dev_0924/apps/mobile/package.json.
+# Subtest: online activation requires successful online check twice and persists no PIN or bearer; local restart works
+ok 23 - online activation requires successful online check twice and persists no PIN or bearer; local restart works
+  ---
+  duration_ms: 249.584829
+  type: 'test'
+  ...
+# Subtest: failed online check never provisions permit; weak PIN and noncash scope rejected
+ok 24 - failed online check never provisions permit; weak PIN and noncash scope rejected
+  ---
+  duration_ms: 0.927337
+  type: 'test'
+  ...
+# Subtest: five invalid attempts persist across restarts; correct PIN cannot bypass lock; new online activation resets
+ok 25 - five invalid attempts persist across restarts; correct PIN cannot bypass lock; new online activation resets
+  ---
+  duration_ms: 462.469111
+  type: 'test'
+  ...
+# Subtest: expiry is capped at eight hours and at original online session; expiry observation persists across clock rollback
+ok 26 - expiry is capped at eight hours and at original online session; expiry observation persists across clock rollback
+  ---
+  duration_ms: 107.25052
+  type: 'test'
+  ...
+# Subtest: checkpoint persists time before transaction; backwards clock denies restart
+ok 27 - checkpoint persists time before transaction; backwards clock denies restart
+  ---
+  duration_ms: 108.640278
+  type: 'test'
+  ...
+# Subtest: missing/malformed permit and missing local database/key are fail closed
+ok 28 - missing/malformed permit and missing local database/key are fail closed
+  ---
+  duration_ms: 106.930411
+  type: 'test'
+  ...
+# Subtest: failure to persist an attempt prevents PIN verification and grants no local access
+ok 29 - failure to persist an attempt prevents PIN verification and grants no local access
+  ---
+  duration_ms: 52.482729
+  type: 'test'
+  ...
+# Subtest: concurrent invalidation while local binding verified never unlocks and clears permit
+ok 30 - concurrent invalidation while local binding verified never unlocks and clears permit
+  ---
+  duration_ms: 106.12373
+  type: 'test'
+  ...
+# Subtest: SQLite rolls back if secure checkpoint fails before commit; no financial mutation persists
+ok 31 - SQLite rolls back if secure checkpoint fails before commit; no financial mutation persists
+  ---
+  duration_ms: 107.581539
+  type: 'test'
+  ...
+# Subtest: existing-only offline workspace cannot register or install new lane if database missing
+ok 32 - existing-only offline workspace cannot register or install new lane if database missing
+  ---
+  duration_ms: 2.859541
+  type: 'test'
+  ...
+# Subtest: verified local access and nested scope cannot be mutated by UI or verifier
+ok 33 - verified local access and nested scope cannot be mutated by UI or verifier
+  ---
+  duration_ms: 110.517609
+  type: 'test'
+  ...
+# Subtest: vault failure or permit replacement during checkpoint locks current access
+ok 34 - vault failure or permit replacement during checkpoint locks current access
+  ---
+  duration_ms: 159.892304
+  type: 'test'
+  ...
+# Subtest: clock observed by synchronous guard cannot regress at checkpoint
+ok 35 - clock observed by synchronous guard cannot regress at checkpoint
+  ---
+  duration_ms: 105.822542
+  type: 'test'
+  ...
+# Subtest: mobile stage includes only required workspace packages
+ok 36 - mobile stage includes only required workspace packages
+  ---
+  duration_ms: 109.678472
+  type: 'test'
+  ...
+# Subtest: stage retry preserves installed lock and generated platform directory
+ok 37 - stage retry preserves installed lock and generated platform directory
+  ---
+  duration_ms: 44.56042
+  type: 'test'
+  ...
+# Subtest: stage refuses modified source file
+ok 38 - stage refuses modified source file
+  ---
+  duration_ms: 22.491187
+  type: 'test'
+  ...
+# Subtest: stage refuses source revision changes without overwrite
+ok 39 - stage refuses source revision changes without overwrite
+  ---
+  duration_ms: 41.681558
+  type: 'test'
+  ...
+# Subtest: stage refuses unmanaged destination
+ok 40 - stage refuses unmanaged destination
+  ---
+  duration_ms: 4.00215
+  type: 'test'
+  ...
+# Subtest: stage excludes secrets, database, build artifacts and installed packages
+ok 41 - stage excludes secrets, database, build artifacts and installed packages
+  ---
+  duration_ms: 35.738445
+  type: 'test'
+  ...
+# Subtest: missing or mismatched internal dependency rejected
+ok 42 - missing or mismatched internal dependency rejected
+  ---
+  duration_ms: 19.251754
+  type: 'test'
+  ...
+# Subtest: stage refuses symlink in source
+ok 43 - stage refuses symlink in source
+  ---
+  duration_ms: 17.678033
+  type: 'test'
+  ...
+# Subtest: stage refuses destination inside canonical mobile source
+ok 44 - stage refuses destination inside canonical mobile source
+  ---
+  duration_ms: 0.336289
+  type: 'test'
+  ...
+# Subtest: ADB accepts exactly one emulator
+ok 45 - ADB accepts exactly one emulator
+  ---
+  duration_ms: 0.776772
+  type: 'test'
+  ...
+# Subtest: ADB accepts exactly one USB device
+ok 46 - ADB accepts exactly one USB device
+  ---
+  duration_ms: 0.315547
+  type: 'test'
+  ...
+# Subtest: ADB rejects no device
+ok 47 - ADB rejects no device
+  ---
+  duration_ms: 0.134868
+  type: 'test'
+  ...
+# Subtest: ADB rejects unauthorized
+ok 48 - ADB rejects unauthorized
+  ---
+  duration_ms: 0.080559
+  type: 'test'
+  ...
+# Subtest: ADB rejects offline
+ok 49 - ADB rejects offline
+  ---
+  duration_ms: 0.140553
+  type: 'test'
+  ...
+# Subtest: ADB rejects multiple
+ok 50 - ADB rejects multiple
+  ---
+  duration_ms: 0.068
+  type: 'test'
+  ...
+# Subtest: ADB rejects wrong target
+ok 51 - ADB rejects wrong target
+  ---
+  duration_ms: 0.119189
+  type: 'test'
+  ...
+# Subtest: ADB rejects physical instead of emulator
+ok 52 - ADB rejects physical instead of emulator
+  ---
+  duration_ms: 0.06868
+  type: 'test'
+  ...
+# Subtest: ADB rejects wireless
+ok 53 - ADB rejects wireless
+  ---
+  duration_ms: 0.067031
+  type: 'test'
+  ...
+# Subtest: ADB rejects bad mode
+ok 54 - ADB rejects bad mode
+  ---
+  duration_ms: 0.091093
+  type: 'test'
+  ...
+# Subtest: preflight accepts only explicit SQLite lab health
+ok 55 - preflight accepts only explicit SQLite lab health
+  ---
+  duration_ms: 0.321989
+  type: 'test'
+  ...
+1..55
+# tests 55
+# suites 0
+# pass 55
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1936.853164

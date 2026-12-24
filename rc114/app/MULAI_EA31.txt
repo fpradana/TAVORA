@@ -1,0 +1,9 @@
+TAVORA EA31 — Catalog Workbench & Live Navigation
+Hentikan server lama (Ctrl+C). Ekstrak ke folder baru. Dari PowerShell jalankan:
+.\RUN_BETA_RESTAURANT_DEMO.cmd
+Buka http://127.0.0.1:4310/beta untuk akses seluruh workspace.
+Quick Demo Login khusus data sintetis lokal. Profil restoran: 14 menu, 136 histori penjualan.
+Untuk katalog: buka Owner > Katalog. Filter kategori, status, pencarian dan urutan berlaku untuk Galeri dan Tabel & CSV.
+Untuk navigasi: klik judul kelompok modul untuk ringkas/lebarkan. Pencarian menampilkan menu yang sesuai termasuk kelompok tertutup.
+Untuk KDS: pencarian dapat tetap fokus ketika polling berjalan. Kontrol aksi aktif tetap menunda polling.
+Lihat docs/EA31_CATALOG_NAVIGATION.md, QA_EA31_*.log, screenshots_ea31.

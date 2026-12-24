@@ -1,0 +1,2 @@
+PASS owner sets persistent defaults
+PASS cashier defaults, local override, reset and immutable receipt

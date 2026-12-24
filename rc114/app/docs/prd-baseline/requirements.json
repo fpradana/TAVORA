@@ -1,0 +1,873 @@
+[
+  {
+    "id": "AUTH-001",
+    "priority": "P0",
+    "roles": [
+      "ALL"
+    ],
+    "screen": "Device enrollment",
+    "route": "/enroll",
+    "fields": "company code*, outlet*, device name*",
+    "rules": "Online only; one tenant binding; enrollment token single-use",
+    "acceptance": "Unknown or revoked device denied; successful enrollment downloads signed configuration"
+  },
+  {
+    "id": "AUTH-002",
+    "priority": "P0",
+    "roles": [
+      "ALL"
+    ],
+    "screen": "Sign in and unlock",
+    "route": "/login",
+    "fields": "user*, password* or PIN*, outlet (registered)",
+    "rules": "Offline PIN only enrolled staff within signed policy and expiry; rate limiting",
+    "acceptance": "Correct PIN offline unlocks; expired policy blocks new session"
+  },
+  {
+    "id": "AUTH-003",
+    "priority": "P0",
+    "roles": [
+      "ALL"
+    ],
+    "screen": "Session and lock",
+    "route": "/lock",
+    "fields": "PIN*, switch user",
+    "rules": "Lock on timeout; preserve unsynced records; user switch rechecks role",
+    "acceptance": "No access after lock; queued sales survive logout"
+  },
+  {
+    "id": "ORG-001",
+    "priority": "P0",
+    "roles": [
+      "OWN"
+    ],
+    "screen": "Business settings",
+    "route": "/admin/company",
+    "fields": "name*, timezone*, currency*, address, business mode*",
+    "rules": "Tenant scope; changes versioned; currency locked after sales",
+    "acceptance": "Invalid timezone rejected; audit configuration changes"
+  },
+  {
+    "id": "ORG-002",
+    "priority": "P0",
+    "roles": [
+      "OWN",
+      "MGR"
+    ],
+    "screen": "Outlet list",
+    "route": "/admin/outlets",
+    "fields": "search, status, business mode",
+    "rules": "Auto-load first page; tenant scope",
+    "acceptance": "New outlet visible without manual search"
+  },
+  {
+    "id": "ORG-003",
+    "priority": "P0",
+    "roles": [
+      "OWN",
+      "MGR"
+    ],
+    "screen": "Outlet editor",
+    "route": "/admin/outlets/:id",
+    "fields": "name*, code*, address, business hours*, tax profile*, negative-stock policy*",
+    "rules": "Unique code per tenant; manager assigned scope only",
+    "acceptance": "Duplicate code blocked; archived outlet retains history"
+  },
+  {
+    "id": "ORG-004",
+    "priority": "P0",
+    "roles": [
+      "OWN",
+      "MGR"
+    ],
+    "screen": "Users and permissions",
+    "route": "/admin/users",
+    "fields": "name*, login*, role*, outlets*, active, PIN reset",
+    "rules": "Least privilege; manager cannot grant beyond own authority",
+    "acceptance": "Revoked user blocked online; offline revocation bound by policy expiry"
+  },
+  {
+    "id": "ORG-005",
+    "priority": "P0",
+    "roles": [
+      "OWN"
+    ],
+    "screen": "Role editor",
+    "route": "/admin/roles/:id",
+    "fields": "name*, permission keys*, approval limits",
+    "rules": "No self-escalation; protected owner role; deny by default",
+    "acceptance": "Forbidden role grant rejected API-side"
+  },
+  {
+    "id": "ORG-006",
+    "priority": "P0",
+    "roles": [
+      "OWN",
+      "MGR"
+    ],
+    "screen": "Device management",
+    "route": "/admin/devices",
+    "fields": "device name, outlet, status, last sync, revoke reason*",
+    "rules": "Revocation audited; no silent wipe pending data",
+    "acceptance": "Revoked device cannot sync new unauthorized commands"
+  },
+  {
+    "id": "CAT-001",
+    "priority": "P0",
+    "roles": [
+      "OWN",
+      "MGR"
+    ],
+    "screen": "Menu list",
+    "route": "/catalog/items",
+    "fields": "search, category, availability, outlet",
+    "rules": "Auto-load; paginate; cached catalog clearly marked",
+    "acceptance": "Default shows current menu; empty state actionable"
+  },
+  {
+    "id": "CAT-002",
+    "priority": "P0",
+    "roles": [
+      "OWN",
+      "MGR"
+    ],
+    "screen": "Menu editor",
+    "route": "/catalog/items/:id",
+    "fields": "name*, SKU*, category*, base price*, tax class*, station, image, active",
+    "rules": "SKU unique tenant; money integer; price versions; archive instead delete",
+    "acceptance": "Price changes do not alter existing orders"
+  },
+  {
+    "id": "CAT-003",
+    "priority": "P0",
+    "roles": [
+      "OWN",
+      "MGR"
+    ],
+    "screen": "Category editor",
+    "route": "/catalog/categories/:id",
+    "fields": "name*, sort order*, parent, active",
+    "rules": "No parent cycles; referenced category archived/reassigned",
+    "acceptance": "Cycle rejected; sorting deterministic"
+  },
+  {
+    "id": "CAT-004",
+    "priority": "P0",
+    "roles": [
+      "OWN",
+      "MGR"
+    ],
+    "screen": "Variants and modifiers",
+    "route": "/catalog/items/:id/options",
+    "fields": "group name*, min*, max*, option name*, price delta*, default choices",
+    "rules": "min <= max; defaults valid; allowed combinations only",
+    "acceptance": "Required choice and max enforced offline and server-side"
+  },
+  {
+    "id": "CAT-005",
+    "priority": "P0",
+    "roles": [
+      "OWN",
+      "MGR"
+    ],
+    "screen": "Price and availability",
+    "route": "/catalog/prices",
+    "fields": "outlet*, item*, price*, effective date*, availability, reason",
+    "rules": "Versioned price/availability; no retroactive edit",
+    "acceptance": "New order uses active revision; old item snapshot retained"
+  },
+  {
+    "id": "CAT-006",
+    "priority": "P0",
+    "roles": [
+      "OWN",
+      "MGR"
+    ],
+    "screen": "Tax and service profiles",
+    "route": "/catalog/tax-profiles/:id",
+    "fields": "name*, tax rate*, inclusive*, service rate*, base policy*, rounding policy*, effective date*",
+    "rules": "Local legal validation gate; snapshot revision; no hardcoded tax",
+    "acceptance": "Calculation reproducible under same profile"
+  },
+  {
+    "id": "CAT-007",
+    "priority": "P0",
+    "roles": [
+      "OWN",
+      "MGR"
+    ],
+    "screen": "Import catalog",
+    "route": "/catalog/import",
+    "fields": "file*, mode*, mapping*, preview confirmation*",
+    "rules": "Staged validation; row error; atomic apply for accepted batch; idempotent import",
+    "acceptance": "Invalid rows reported; duplicate submission does not duplicate items"
+  },
+  {
+    "id": "POS-001",
+    "priority": "P0",
+    "roles": [
+      "CASH",
+      "WAIT",
+      "SUP"
+    ],
+    "screen": "Cashier workspace",
+    "route": "/pos",
+    "fields": "order type*, search, category, table if applicable, item quantity*",
+    "rules": "Active shift for cashiers; waiter permission for create; local-first catalog",
+    "acceptance": "Items immediately available; cart persists on restart"
+  },
+  {
+    "id": "POS-002",
+    "priority": "P0",
+    "roles": [
+      "CASH",
+      "WAIT",
+      "SUP"
+    ],
+    "screen": "Order details",
+    "route": "/pos/orders/:id",
+    "fields": "customer optional, notes, quantity*, modifiers, order type, table",
+    "rules": "Ownership/authority and revision enforced; no edits to paid lines",
+    "acceptance": "Stale revision denied; route restores durable order"
+  },
+  {
+    "id": "POS-003",
+    "priority": "P0",
+    "roles": [
+      "CASH",
+      "WAIT",
+      "SUP"
+    ],
+    "screen": "Order list and hold",
+    "route": "/pos/orders",
+    "fields": "search, status, order type, date, table",
+    "rules": "Auto-load; hold is open order, not payment state",
+    "acceptance": "Held order appears after app kill; foreign owned order restricted"
+  },
+  {
+    "id": "POS-004",
+    "priority": "P0",
+    "roles": [
+      "CASH",
+      "SUP"
+    ],
+    "screen": "Discount",
+    "route": "/pos/orders/:id/discount",
+    "fields": "scope*, type*, amount*, reason*, approval if required",
+    "rules": "Discount cap and eligibility; never negative; allocate by largest remainder",
+    "acceptance": "Over-limit blocked or approved by another authorized user"
+  },
+  {
+    "id": "POS-005",
+    "priority": "P0",
+    "roles": [
+      "CASH",
+      "SUP"
+    ],
+    "screen": "Split bill",
+    "route": "/pos/orders/:id/split",
+    "fields": "target bills*, item quantities*, allocation method*",
+    "rules": "Unpaid only in pilot; atomic conservation of item quantities and value",
+    "acceptance": "Totals of children equal parent; stale operation rejected"
+  },
+  {
+    "id": "POS-006",
+    "priority": "P0",
+    "roles": [
+      "CASH",
+      "SUP"
+    ],
+    "screen": "Merge bill",
+    "route": "/pos/orders/:id/merge",
+    "fields": "source bills*, target*, reason",
+    "rules": "Same tenant/outlet, currency/profile, unpaid, same authority",
+    "acceptance": "Source closed as merged; target references originals"
+  },
+  {
+    "id": "POS-007",
+    "priority": "P0",
+    "roles": [
+      "CASH",
+      "WAIT",
+      "SUP"
+    ],
+    "screen": "Cancel or void item",
+    "route": "/pos/orders/:id/void",
+    "fields": "item*, quantity*, reason*, approval conditional",
+    "rules": "No paid item void; sent items require delta and waste policy",
+    "acceptance": "Kitchen cancellation event survives retry"
+  },
+  {
+    "id": "TAB-001",
+    "priority": "P0",
+    "roles": [
+      "CASH",
+      "WAIT",
+      "SUP"
+    ],
+    "screen": "Table map",
+    "route": "/tables",
+    "fields": "area filter, status, capacity",
+    "rules": "Live authority state; isolated shared state read-only",
+    "acceptance": "Occupied table visible; status has text not color only"
+  },
+  {
+    "id": "TAB-002",
+    "priority": "P0",
+    "roles": [
+      "OWN",
+      "MGR"
+    ],
+    "screen": "Table configuration",
+    "route": "/admin/tables",
+    "fields": "area*, table code*, capacity*, position, active",
+    "rules": "Unique table code outlet; occupied cannot archive",
+    "acceptance": "Duplicate rejected; draft layout can preview"
+  },
+  {
+    "id": "TAB-003",
+    "priority": "P0",
+    "roles": [
+      "CASH",
+      "WAIT",
+      "SUP"
+    ],
+    "screen": "Assign or move table",
+    "route": "/tables/:id",
+    "fields": "order*, target table*, reason conditional",
+    "rules": "Authority locks both tables; atomic move; occupied target requires explicit merge workflow",
+    "acceptance": "Two simultaneous assignments yield one success"
+  },
+  {
+    "id": "TAB-004",
+    "priority": "P1",
+    "roles": [
+      "WAIT",
+      "SUP"
+    ],
+    "screen": "Reservations",
+    "route": "/tables/reservations",
+    "fields": "name*, contact, party size*, time*, duration*, table",
+    "rules": "Overlap policy; minimum personal info; cancellation audited",
+    "acceptance": "Overlapping booking flagged, manager override if configured"
+  },
+  {
+    "id": "PAY-001",
+    "priority": "P0",
+    "roles": [
+      "CASH",
+      "SUP"
+    ],
+    "screen": "Checkout",
+    "route": "/pos/orders/:id/checkout",
+    "fields": "tender type*, amount*, cash received*, reference optional",
+    "rules": "Recalculate server/hub/local authority; due and change explicit",
+    "acceptance": "Atomic payment/ledger/outbox; double tap same key gives one effect"
+  },
+  {
+    "id": "PAY-002",
+    "priority": "P0",
+    "roles": [
+      "CASH",
+      "SUP"
+    ],
+    "screen": "Partial and mixed payments",
+    "route": "/pos/orders/:id/payments",
+    "fields": "tender*, amount*, reference, cash received conditional",
+    "rules": "No overpayment except cash tender change; pending external amount reserves due",
+    "acceptance": "Remaining due shown; pending not paid"
+  },
+  {
+    "id": "PAY-003",
+    "priority": "P0",
+    "roles": [
+      "CASH",
+      "SUP"
+    ],
+    "screen": "Transaction receipt",
+    "route": "/receipts/:id",
+    "fields": "print, reprint reason, delivery channel optional",
+    "rules": "Receipt immutable; reprint marked copy; printer independent of payment",
+    "acceptance": "Printer failure not payment failure; duplicate callback no new receipt"
+  },
+  {
+    "id": "PAY-004",
+    "priority": "P0",
+    "roles": [
+      "SUP",
+      "MGR"
+    ],
+    "screen": "Refund",
+    "route": "/receipts/:id/refund",
+    "fields": "items or amount*, reason*, method*, approval*, evidence optional",
+    "rules": "Original sale reference; refundable balance bound; offline only device-owned authorized cash sale",
+    "acceptance": "Partial repeated refund cannot exceed original; other refunds restricted"
+  },
+  {
+    "id": "PAY-005",
+    "priority": "P1",
+    "roles": [
+      "CASH",
+      "SUP"
+    ],
+    "screen": "Electronic payment",
+    "route": "/pos/orders/:id/checkout/electronic",
+    "fields": "provider*, payment intent, QR, status",
+    "rules": "Provider signed webhook/query; match amount/currency/reference; no client paid flag",
+    "acceptance": "Wrong amount pending/review; duplicate callbacks single effect"
+  },
+  {
+    "id": "PAY-006",
+    "priority": "P1",
+    "roles": [
+      "FIN",
+      "MGR"
+    ],
+    "screen": "Payment reconciliation",
+    "route": "/finance/payments",
+    "fields": "provider, status, date, reference, mismatch reason",
+    "rules": "Provider statement separate from sales; no manual false paid",
+    "acceptance": "Unmatched payments queued for review"
+  },
+  {
+    "id": "SHIFT-001",
+    "priority": "P0",
+    "roles": [
+      "CASH",
+      "SUP"
+    ],
+    "screen": "Open shift",
+    "route": "/shifts/open",
+    "fields": "terminal*, opening cash*, denominations optional",
+    "rules": "One active cash session per terminal/drawer; opening cash not revenue",
+    "acceptance": "Second active shift rejected; opening ledger recorded"
+  },
+  {
+    "id": "SHIFT-002",
+    "priority": "P0",
+    "roles": [
+      "CASH",
+      "SUP"
+    ],
+    "screen": "Cash movement",
+    "route": "/shifts/:id/cash-movement",
+    "fields": "type*, amount*, reason*, reference, approval conditional",
+    "rules": "Positive input; signed ledger by movement type; no direct balance edits",
+    "acceptance": "Cash out changes expected cash not sales"
+  },
+  {
+    "id": "SHIFT-003",
+    "priority": "P0",
+    "roles": [
+      "CASH",
+      "SUP"
+    ],
+    "screen": "Close shift",
+    "route": "/shifts/:id/close",
+    "fields": "counted cash*, denominations, variance reason*, approval conditional",
+    "rules": "Blind count option; open bills policy; offline close provisional",
+    "acceptance": "Expected/count variance exact; unsynced marked provisional"
+  },
+  {
+    "id": "SHIFT-004",
+    "priority": "P0",
+    "roles": [
+      "SUP",
+      "MGR",
+      "FIN"
+    ],
+    "screen": "Shift history",
+    "route": "/shifts",
+    "fields": "date, cashier, outlet, status",
+    "rules": "Scope and business date; immutable close snapshot",
+    "acceptance": "Ledger totals reconcile; unresolved shifts highlighted"
+  },
+  {
+    "id": "PRT-001",
+    "priority": "P0",
+    "roles": [
+      "MGR",
+      "SUP"
+    ],
+    "screen": "Printer settings",
+    "route": "/settings/printers",
+    "fields": "name*, transport*, host/port or device*, station, paper width*, test print",
+    "rules": "Compatible model only; local permission; no arbitrary external address",
+    "acceptance": "Test status real; failed connection actionable"
+  },
+  {
+    "id": "PRT-002",
+    "priority": "P0",
+    "roles": [
+      "CASH",
+      "SUP",
+      "KIT"
+    ],
+    "screen": "Print queue",
+    "route": "/settings/print-jobs",
+    "fields": "status, order, retry, reprint reason",
+    "rules": "Durable jobs; uncertain delivery not blindly retried",
+    "acceptance": "Disconnect after send marked uncertain; reprint flagged"
+  },
+  {
+    "id": "SYN-001",
+    "priority": "P0",
+    "roles": [
+      "ALL"
+    ],
+    "screen": "Sync status",
+    "route": "/settings/sync",
+    "fields": "mode, pending count, last sync, retry",
+    "rules": "Foreground startup/resume; durable retry; status based on actual reachability",
+    "acceptance": "No silent loss; permission failures separate from no WAN"
+  },
+  {
+    "id": "SYN-002",
+    "priority": "P0",
+    "roles": [
+      "MGR",
+      "FIN"
+    ],
+    "screen": "Conflict reconciliation",
+    "route": "/admin/reconciliation/:id",
+    "fields": "event*, conflict reason, resolution*, justification*, approver",
+    "rules": "No destructive overwrite; compensating events; scope validation",
+    "acceptance": "Duplicate resolution denied; money conflict remains visible until resolved"
+  },
+  {
+    "id": "HUB-001",
+    "priority": "P0",
+    "roles": [
+      "MGR"
+    ],
+    "screen": "Local hub setup",
+    "route": "/settings/hub",
+    "fields": "hub address*, pairing code*, outlet*, status",
+    "rules": "Authenticated pairing, outlet authority epoch; no auto split-brain failover",
+    "acceptance": "WAN cut works with hub; no shared writes without authority"
+  },
+  {
+    "id": "KDS-001",
+    "priority": "P1",
+    "roles": [
+      "KIT"
+    ],
+    "screen": "Kitchen board",
+    "route": "/kitchen/:stationId",
+    "fields": "station*, status filter, order age, priority",
+    "rules": "Per-item station routing; cached pending tickets; no unrelated outlets",
+    "acceptance": "Sent order appears once; offline LAN delivery if hub available"
+  },
+  {
+    "id": "KDS-002",
+    "priority": "P1",
+    "roles": [
+      "KIT",
+      "SUP"
+    ],
+    "screen": "Kitchen ticket",
+    "route": "/kitchen/:stationId/tickets/:id",
+    "fields": "item status*, quantity, reason conditional",
+    "rules": "Allowed state transitions; amendments distinct; ack required",
+    "acceptance": "Out-of-order version detected; void after prep shows waste handling"
+  },
+  {
+    "id": "KDS-003",
+    "priority": "P1",
+    "roles": [
+      "MGR"
+    ],
+    "screen": "Station configuration",
+    "route": "/admin/kitchen/stations",
+    "fields": "name*, outlet*, assigned categories/items*, printer, active",
+    "rules": "Station scope; no orphan routable item",
+    "acceptance": "Routing validation warns missing station"
+  },
+  {
+    "id": "INV-001",
+    "priority": "P1",
+    "roles": [
+      "INV",
+      "MGR"
+    ],
+    "screen": "Stock overview",
+    "route": "/inventory",
+    "fields": "search, location, item, low stock, as-of date",
+    "rules": "Quantity ledger derived; show incomplete sync",
+    "acceptance": "Stock balance equals movement sum"
+  },
+  {
+    "id": "INV-002",
+    "priority": "P1",
+    "roles": [
+      "INV",
+      "MGR"
+    ],
+    "screen": "Ingredient editor",
+    "route": "/inventory/items/:id",
+    "fields": "name*, SKU*, base unit*, precision*, reorder level*, cost method*",
+    "rules": "Unit dimensions compatible; no retroactive base-unit change with movements",
+    "acceptance": "Invalid unit conversion rejected"
+  },
+  {
+    "id": "INV-003",
+    "priority": "P1",
+    "roles": [
+      "INV",
+      "MGR"
+    ],
+    "screen": "Recipe editor",
+    "route": "/inventory/recipes/:id",
+    "fields": "menu/variant*, ingredients*, quantity*, unit*, yield*, effective date*",
+    "rules": "Versioned BOM; positive yield; no cycle if subrecipe enabled",
+    "acceptance": "Order consumption uses frozen recipe and unit conversion"
+  },
+  {
+    "id": "INV-004",
+    "priority": "P1",
+    "roles": [
+      "INV",
+      "MGR"
+    ],
+    "screen": "Stock movement",
+    "route": "/inventory/movements/new",
+    "fields": "item*, location*, type*, quantity*, unit*, reason*, cost conditional",
+    "rules": "Append-only; policy for negative stock; adjustment approval",
+    "acceptance": "Duplicate movement id ignored; stock recalculated"
+  },
+  {
+    "id": "INV-005",
+    "priority": "P1",
+    "roles": [
+      "INV",
+      "MGR"
+    ],
+    "screen": "Waste",
+    "route": "/inventory/waste/new",
+    "fields": "item*, quantity*, unit*, reason*, related ticket, approval conditional",
+    "rules": "Waste not automatically double-deducted after consumption",
+    "acceptance": "Cooked cancelled item recorded without second consumption"
+  },
+  {
+    "id": "INV-006",
+    "priority": "P1",
+    "roles": [
+      "INV",
+      "MGR"
+    ],
+    "screen": "Stock count",
+    "route": "/inventory/counts/:id",
+    "fields": "location*, item lines*, counted quantity*, reason, approval",
+    "rules": "Freeze count snapshot or account intervening movements; one posting",
+    "acceptance": "Duplicate count approval has no effect"
+  },
+  {
+    "id": "RPT-001",
+    "priority": "P0",
+    "roles": [
+      "OWN",
+      "MGR",
+      "FIN"
+    ],
+    "screen": "Sales and payment reports",
+    "route": "/reports/sales",
+    "fields": "date range*, outlet, channel, tender, status",
+    "rules": "Business date timezone; sales not tender totals; pending excluded from settled cash",
+    "acceptance": "Report ties to ledger; completeness indicator"
+  },
+  {
+    "id": "RPT-002",
+    "priority": "P0",
+    "roles": [
+      "OWN",
+      "MGR",
+      "FIN"
+    ],
+    "screen": "Shift and transaction reports",
+    "route": "/reports/shifts",
+    "fields": "date range*, outlet, cashier, status",
+    "rules": "Opening float distinct; cash movement and variance separate",
+    "acceptance": "Expected cash formula matches receipt ledger"
+  },
+  {
+    "id": "RPT-003",
+    "priority": "P1",
+    "roles": [
+      "OWN",
+      "MGR",
+      "FIN"
+    ],
+    "screen": "Menu, margin and inventory reports",
+    "route": "/reports/performance",
+    "fields": "date range*, outlet, category, metric",
+    "rules": "Cost snapshot availability; unknown margin not zero; refund treatment explicit",
+    "acceptance": "Known sales/COGS reconcile; missing costs flagged"
+  },
+  {
+    "id": "RPT-004",
+    "priority": "P1",
+    "roles": [
+      "OWN",
+      "MGR",
+      "FIN"
+    ],
+    "screen": "Export reports",
+    "route": "/reports/exports",
+    "fields": "report*, format*, filter*, timezone*",
+    "rules": "Server authorization; no cross-tenant files; CSV injection escaped",
+    "acceptance": "Export totals equal filtered report; expired download denied"
+  },
+  {
+    "id": "AUD-001",
+    "priority": "P0",
+    "roles": [
+      "OWN",
+      "MGR",
+      "FIN"
+    ],
+    "screen": "Audit log",
+    "route": "/admin/audit",
+    "fields": "actor, device, outlet, action, date, entity id",
+    "rules": "Append-only audit; sensitive values redacted; scope filter",
+    "acceptance": "Refund and role change searchable; no secrets in export"
+  },
+  {
+    "id": "PROC-001",
+    "priority": "P2",
+    "roles": [
+      "BUY",
+      "MGR"
+    ],
+    "screen": "Supplier editor",
+    "route": "/procurement/suppliers/:id",
+    "fields": "name*, code*, contact, address, terms",
+    "rules": "Unique supplier code; archive referenced record",
+    "acceptance": "Duplicate code rejected"
+  },
+  {
+    "id": "PROC-002",
+    "priority": "P2",
+    "roles": [
+      "BUY",
+      "MGR"
+    ],
+    "screen": "Purchase order",
+    "route": "/procurement/orders/:id",
+    "fields": "supplier*, outlet*, items*, quantity*, unit cost*, expected date, approval",
+    "rules": "Draft->submitted->approved->ordered; approval independent",
+    "acceptance": "Unapproved PO cannot receive unless explicit exception"
+  },
+  {
+    "id": "PROC-003",
+    "priority": "P2",
+    "roles": [
+      "INV",
+      "BUY"
+    ],
+    "screen": "Goods receipt",
+    "route": "/procurement/receipts/:id",
+    "fields": "PO*, item quantities*, batch, expiry, discrepancy reason",
+    "rules": "Partial receiving; no excess without approval; cost and ledger atomic",
+    "acceptance": "Repeat receiving event not duplicated"
+  },
+  {
+    "id": "PROC-004",
+    "priority": "P2",
+    "roles": [
+      "INV",
+      "MGR"
+    ],
+    "screen": "Stock transfer",
+    "route": "/inventory/transfers/:id",
+    "fields": "source*, destination*, items*, quantity*, dispatch and receive confirmation",
+    "rules": "In-transit ledger; distinct roles; no negative quantity",
+    "acceptance": "Dispatch and receipt conserve stock; repeated receive rejected"
+  },
+  {
+    "id": "PROD-001",
+    "priority": "P2",
+    "roles": [
+      "INV",
+      "MGR"
+    ],
+    "screen": "Production batch",
+    "route": "/inventory/production/:id",
+    "fields": "recipe*, quantity*, inputs*, actual yield*, waste",
+    "rules": "Atomic consumption and output; variance captured",
+    "acceptance": "Duplicate posting denied; yield cost auditable"
+  },
+  {
+    "id": "CRM-001",
+    "priority": "P2",
+    "roles": [
+      "CASH",
+      "MGR"
+    ],
+    "screen": "Customer directory",
+    "route": "/customers",
+    "fields": "search, name*, contact, consent, status",
+    "rules": "Minimal data, scope, consent; dedup suggestions not silent merge",
+    "acceptance": "Customer can opt out; unauthorized PII masked"
+  },
+  {
+    "id": "CRM-002",
+    "priority": "P2",
+    "roles": [
+      "OWN",
+      "MGR"
+    ],
+    "screen": "Loyalty and vouchers",
+    "route": "/customers/loyalty",
+    "fields": "program*, points rule*, voucher code*, expiry*, eligibility",
+    "rules": "Ledger-based points; atomic redemption; offline shared redemption disabled",
+    "acceptance": "Double redemption rejected; reversal tied to sale"
+  },
+  {
+    "id": "WEB-001",
+    "priority": "P2",
+    "roles": [
+      "CUSTOMER"
+    ],
+    "screen": "QR menu and self-order",
+    "route": "/order/:tableToken",
+    "fields": "items*, modifiers*, notes, contact optional",
+    "rules": "Short-lived table token; untrusted order needs outlet acceptance; availability verified",
+    "acceptance": "Expired token rejected; duplicate submit same order"
+  },
+  {
+    "id": "WEB-002",
+    "priority": "P2",
+    "roles": [
+      "MGR"
+    ],
+    "screen": "External delivery orders",
+    "route": "/integrations/delivery",
+    "fields": "provider*, external order id*, status, mapping, retry",
+    "rules": "Provider signature; idempotent external ID; channel availability",
+    "acceptance": "Duplicate event one order; unmapped SKU review"
+  },
+  {
+    "id": "SAAS-001",
+    "priority": "P2",
+    "roles": [
+      "OWN"
+    ],
+    "screen": "Subscription",
+    "route": "/billing",
+    "fields": "plan*, billing contact*, payment method, invoice",
+    "rules": "Entitlement cached with bounded grace; no abrupt interruption active shift",
+    "acceptance": "Expired plan blocks new restricted feature after grace not data access"
+  },
+  {
+    "id": "SAAS-002",
+    "priority": "P2",
+    "roles": [
+      "PLAT"
+    ],
+    "screen": "Platform tenant admin",
+    "route": "/platform/tenants",
+    "fields": "tenant, plan, status, support reason, access expiry",
+    "rules": "No automatic tenant data access; time-bound audited support grant",
+    "acceptance": "Cross-tenant access without grant denied"
+  }
+]

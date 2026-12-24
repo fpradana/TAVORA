@@ -1,0 +1,29 @@
+{
+  "release": "RC66",
+  "node": "v22.16.0",
+  "platform": "Linux",
+  "logs": {
+    "delivery.tap": {
+      "tests": 6,
+      "pass": 6,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "sha256": "8d304a1dbd839790f1fb16c36843e21486b72a5e56c7de7fdb463ac190c58d15"
+    },
+    "full-regression.tap": {
+      "tests": 1234,
+      "pass": 1234,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "sha256": "628559c08950c543f8ae91b21110258ac7f3c16484742955052690a5551bc392"
+    }
+  },
+  "browser": "BLOCKED_LOCALHOST",
+  "formal_acceptance": "NOT_RUN",
+  "independent_uat": "NOT_RUN",
+  "commercial_gate": "HOLD"
+}

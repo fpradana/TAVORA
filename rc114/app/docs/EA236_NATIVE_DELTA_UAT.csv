@@ -1,0 +1,10 @@
+id,profile,procedure,expected,status,evidence
+N26,shared,Rotate cashier worklist between portrait and tablet landscape,Measured cards wrap without clipping and retained search results keep existing action guards,NOT_RUN,
+N27,shared,Select waiter table and product then change font scale or orientation,Selected table and draft persist and all actionable text remains visible,NOT_RUN,
+N28,shared,Filter menu by SKU and select product card,Product choice shows SKU price and selected state and existing variant validation remains authoritative,NOT_RUN,
+N29,shared,Rotate kitchen and serving worklists while polling,Grid wraps and station filter and ready-only serving rule remain intact,NOT_RUN,
+N30,shared,Settle a synthetic cash receipt then search by table and exact ID,Visible count and subtotal agree with loaded receipts and immutable detail remains unchanged,NOT_RUN,
+N31,shared,Open receipt history from another cash terminal,Other device cannot read first device receipts and no outlet-wide subtotal is implied,NOT_RUN,
+N32,shared,Interrupt receipt refresh then retry,Stale list is marked and detail actions locked until valid read returns,NOT_RUN,
+N33,offline,Inspect queue and select exception sequence after synchronization,Sequence must exist uniquely and view filter never removes or replays an event,NOT_RUN,
+N34,both,Test large text and long names with keyboard and back navigation,Controls wrap without clipping and no duplicate transaction is recorded,NOT_RUN,

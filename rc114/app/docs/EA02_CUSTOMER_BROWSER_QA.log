@@ -1,0 +1,2 @@
+PASS mobile menu, modifier, cart, totals, no overflow
+PASS guest validation, lost response, same-ID retry, success UI

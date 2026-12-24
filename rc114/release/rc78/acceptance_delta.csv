@@ -1,0 +1,4 @@
+case_id,evidence,scope,formal_status,remaining
+QA-TAB-004-01,cross-module.tap: explicit seating and reserved table hold and completion,local HTTP SQLite,NOT_RUN,Windows browser and independent acceptance
+QA-TAB-004-02,cross-module.tap: scoped hold metadata and cashier confirmation,local HTTP SQLite,NOT_RUN,Actual guest verification and independent acceptance
+QA-PROD-001-01,cross-module.tap: produced ingredient consumed through kitchen recipe and weighted estimate,local HTTP SQLite,NOT_RUN,Production overhead and abnormal waste policy; browser UAT

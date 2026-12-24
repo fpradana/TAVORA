@@ -1,0 +1,9 @@
+{
+  "version":"0.90.25", "status":"PARTIAL",
+  "full_regression":{"status":"PASS","tests":928,"passed":928,"failed":0,"exit":0,"duration_ms":34270.137459,"initial_attempt":"timeout at 578 PASS; next run 923 PASS, 5 historical migration fixture failures; fixture corrected without changing historical schema digest; final rerun PASS"},
+  "focused":{"tests":105,"passed":105,"failed":0,"new_refund_tests_including_parent":11},
+  "migration":{"tests":5,"passed":5,"failed":0},
+  "core_typecheck":"PASS", "framework_typecheck":"NOT_RUN",
+  "android":{"stage_files":102,"build":"BLOCKED","missing":["lockfile","SDK 37","ADB"]},
+  "formal_acceptance":{"NOT_RUN":186}, "device_acceptance":{"shared_NOT_RUN":38,"offline_NOT_RUN":14}, "release":"NO_GO"
+}

@@ -1,0 +1,61 @@
+{
+  "platform": "linux",
+  "arch": "x64",
+  "checks": [
+    {
+      "id": "node",
+      "status": "PASS",
+      "detail": "22.16.0"
+    },
+    {
+      "id": "npm",
+      "status": "PASS",
+      "detail": "Command completed"
+    },
+    {
+      "id": "registry_dns",
+      "status": "BLOCKED",
+      "detail": "EAI_AGAIN"
+    },
+    {
+      "id": "registry_ping",
+      "status": "NOT_RUN",
+      "detail": "DNS unavailable"
+    },
+    {
+      "id": "docker",
+      "status": "BLOCKED",
+      "detail": "ENOENT"
+    },
+    {
+      "id": "docker_engine",
+      "status": "BLOCKED",
+      "detail": "ENOENT"
+    },
+    {
+      "id": "java",
+      "status": "PASS",
+      "detail": "Command completed"
+    },
+    {
+      "id": "adb",
+      "status": "BLOCKED",
+      "detail": "ENOENT"
+    },
+    {
+      "id": "android_sdk",
+      "status": "BLOCKED",
+      "detail": "SDK directory not configured"
+    },
+    {
+      "id": "lockfile",
+      "status": "BLOCKED",
+      "detail": "Lockfile not generated"
+    },
+    {
+      "id": "dependencies",
+      "status": "BLOCKED",
+      "detail": "Expo dependency presence only"
+    }
+  ]
+}

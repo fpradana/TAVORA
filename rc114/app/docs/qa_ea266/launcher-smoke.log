@@ -1,0 +1,5 @@
+PASS preflight clean path is read-only
+PASS clean CLI startup, active lock report
+PASS graceful shutdown, sanitized cold report
+PASS existing profile preflight
+PASS interrupted metadata blocks CLI without changing evidence

@@ -1,0 +1,90 @@
+TAP version 13
+# (node:1199) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: RC66 unmapped SKU review, mapping retry, manager review approval; no POS or ledger mutation
+ok 1 - RC66 unmapped SKU review, mapping retry, manager review approval; no POS or ledger mutation
+  ---
+  duration_ms: 816.155965
+  type: 'test'
+  ...
+# Subtest: RC66 signed callback rejects bad signature, expired timestamp, disabled channel and cross-scope signature
+ok 2 - RC66 signed callback rejects bad signature, expired timestamp, disabled channel and cross-scope signature
+  ---
+  duration_ms: 549.192878
+  type: 'test'
+  ...
+# Subtest: RC66 exact event replay, concurrent external duplicate, conflict and restart preserve a single review
+ok 3 - RC66 exact event replay, concurrent external duplicate, conflict and restart preserve a single review
+  ---
+  duration_ms: 583.319295
+  type: 'test'
+  ...
+# Subtest: RC66 authorization, foreign scope, mapping and stale review version reject without side effects
+ok 4 - RC66 authorization, foreign scope, mapping and stale review version reject without side effects
+  ---
+  duration_ms: 627.988495
+  type: 'test'
+  ...
+# Subtest: RC66 amount mismatch and invalid line payload fail closed; rejection and immutable audit survive backup restore
+ok 5 - RC66 amount mismatch and invalid line payload fail closed; rejection and immutable audit survive backup restore
+  ---
+  duration_ms: 669.489261
+  type: 'test'
+  ...
+# Subtest: RC66 missing simulator key disables callback and channel activation, secret not exposed by read
+ok 6 - RC66 missing simulator key disables callback and channel activation, secret not exposed by read
+  ---
+  duration_ms: 620.796822
+  type: 'test'
+  ...
+# Subtest: RC72 cashier admission dispatches kitchen once, local settlement and finance reconciliation; no provider paid claim
+ok 7 - RC72 cashier admission dispatches kitchen once, local settlement and finance reconciliation; no provider paid claim
+  ---
+  duration_ms: 628.717308
+  type: 'test'
+  ...
+# Subtest: RC72 concurrent admission, duplicate command, wrong scope and recovery status
+ok 8 - RC72 concurrent admission, duplicate command, wrong scope and recovery status
+  ---
+  duration_ms: 561.701673
+  type: 'test'
+  ...
+# Subtest: RC72 quote mismatch, stale mapping and authority reject; manager can reopen approved order
+ok 9 - RC72 quote mismatch, stale mapping and authority reject; manager can reopen approved order
+  ---
+  duration_ms: 591.694245
+  type: 'test'
+  ...
+# Subtest: RC72 staging blocks pending and reserved tables, no partial order or kitchen writes
+ok 10 - RC72 staging blocks pending and reserved tables, no partial order or kitchen writes
+  ---
+  duration_ms: 566.978122
+  type: 'test'
+  ...
+# Subtest: RC72 queued cancellation prevents stock/financial changes and re-admission
+ok 11 - RC72 queued cancellation prevents stock/financial changes and re-admission
+  ---
+  duration_ms: 668.255799
+  type: 'test'
+  ...
+# Subtest: RC72 local approved refund is visible as reconciliation review, with immutable original settlement
+ok 12 - RC72 local approved refund is visible as reconciliation review, with immutable original settlement
+  ---
+  duration_ms: 695.199003
+  type: 'test'
+  ...
+# Subtest: RC72 linked order rejects addition and table move, ordinary payment remains available
+ok 13 - RC72 linked order rejects addition and table move, ordinary payment remains available
+  ---
+  duration_ms: 575.021301
+  type: 'test'
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 13
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 8307.524321

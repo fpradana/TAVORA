@@ -1,0 +1,18 @@
+{
+  "focused": {
+    "tests": 143,
+    "pass": 143,
+    "fail": 0
+  },
+  "newScenarios": 5,
+  "coreTypecheckExit": 0,
+  "fullRegression": {
+    "status": "INCOMPLETE_TIMEOUT",
+    "observedTopLevelPass": 887,
+    "observedFailures": 0,
+    "exitCode": null
+  },
+  "browserInteractive": "NOT_RUN",
+  "native": "NOT_RUN",
+  "formalAcceptance": "NOT_RUN"
+}

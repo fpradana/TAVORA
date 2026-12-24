@@ -1,0 +1,51 @@
+TAP version 13
+# (node:24790) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:24790) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/ea248work/tavora_dev_0924/apps/mobile/src/unified-commerce.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/ea248work/tavora_dev_0924/apps/mobile/package.json.
+# Subtest: modifier maximum prevents additional selections but allows deselection and independent groups
+ok 1 - modifier maximum prevents additional selections but allows deselection and independent groups
+  ---
+  duration_ms: 4.282918
+  type: 'test'
+  ...
+# Subtest: subtotal preview uses same quote as actual line and rejects incomplete selection
+ok 2 - subtotal preview uses same quote as actual line and rejects incomplete selection
+  ---
+  duration_ms: 0.838372
+  type: 'test'
+  ...
+# Subtest: held draft labels match core trim and control character validation
+ok 3 - held draft labels match core trim and control character validation
+  ---
+  duration_ms: 0.288059
+  type: 'test'
+  ...
+# Subtest: held draft filtering preserves actual reference and full count
+ok 4 - held draft filtering preserves actual reference and full count
+  ---
+  duration_ms: 0.46817
+  type: 'test'
+  ...
+# Subtest: paper previews preserve all original text including COPY and synthetic disclaimer
+ok 5 - paper previews preserve all original text including COPY and synthetic disclaimer
+  ---
+  duration_ms: 14.076393
+  type: 'test'
+  ...
+# Subtest: paper preview cannot bypass existing receipt validation
+ok 6 - paper preview cannot bypass existing receipt validation
+  ---
+  duration_ms: 0.342459
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 288.780483

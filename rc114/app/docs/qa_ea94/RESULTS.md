@@ -1,0 +1,7 @@
+# EA94 QA results
+
+Node v22.16.0, Linux, synthetic data. Full Node suite at initial integration checkpoint: critical 133/133, media 4/4, extended 942/942, total 1079/1079 (see summary.json and TAP evidence). After initial checkpoint, fixed the route allowlist for both imports and added explicit read-only clean customer ordering guard, UI warning, and staff-mediated first-sale test. Final focused regression: 11/11 across clean/import, customer beta, LAN isolation, LAN recovery and menu setup (see focused-final.tap). The full suite was not rerun after these final changes; focused counts overlap, do not add 11 to full total.
+
+Browser: 5/5 workflow scenarios via actual assets and HTTP bridge (not direct browser network/device QA). Initial browser attempt failed at route guard; corrected and rerun passed. Final browser results predate the read-only customer guard, which is covered by the final HTTP regression, not a browser-specific rerun. Browser screenshots show actual rendered back office with synthetic data.
+
+The first-sale focused test provisions staff and devices, imports menu and ingredients, receives inventory via PO, creates a recipe, accepts staff-mediated order, progresses kitchen tickets and settles exactly once. Stock decrements from 2000 g to 1900 g. No native or physical hardware acceptance. Clean customer self-order intentionally disabled pending dedicated identity setup. No production use.

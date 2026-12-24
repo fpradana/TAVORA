@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "responseHeadersBeforeTimeout": true,
+  "explicitAttempts": 2,
+  "syntheticCommitCount": 1,
+  "pendingClearedAfterValidatedReplay": true
+}

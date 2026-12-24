@@ -1,0 +1,14 @@
+import {test,before,after} from 'node:test';import assert from 'node:assert/strict';import {generateKeyPairSync,randomUUID} from 'node:crypto';import {mkdtempSync,rmSync} from 'node:fs';import {tmpdir} from 'node:os';import {join} from 'node:path';import {OfflineLab,issueLabGrant,verifyGrant} from '../packages/auth-core/offline-lab.js';
+const key=generateKeyPairSync('ed25519'),scope={tenantId:randomUUID(),outletId:randomUUID(),userId:randomUUID(),deviceId:randomUUID()},claims={...scope,role:'CASH',capabilities:['pos']};let now=1800000000000,dir,path,lab,g;const fail=(p,code)=>assert.rejects(p,e=>e.code===code);before(()=>{dir=mkdtempSync(join(tmpdir(),'tavora-pin-'));path=join(dir,'pin.db');lab=new OfflineLab(path,key.publicKey,scope,()=>now);g=issueLabGrant(key.privateKey,claims,now);});after(()=>{lab.close();rmSync(dir,{recursive:true,force:true});});
+test('unlock without grant fails',()=>fail(lab.unlock('123456'),'NO_OFFLINE_GRANT'));
+test('unsigned payload tamper rejected',()=>assert.throws(()=>verifyGrant(key.publicKey,{...g,payload:g.payload.replace('CASH','SUP')},scope,now),/INVALID_SIGNATURE/));
+test('grant cannot be used by other device',()=>assert.throws(()=>verifyGrant(key.publicKey,g,{...scope,deviceId:randomUUID()},now),/SCOPE_MISMATCH/));
+test('grant cannot include admin permission',()=>assert.throws(()=>issueLabGrant(key.privateKey,{...claims,capabilities:['user.write']},now),/INVALID_GRANT/));
+test('grant maximum lifetime enforced',()=>assert.throws(()=>issueLabGrant(key.privateKey,claims,now,72*3600000+1),/INVALID_GRANT/));
+test('short PIN rejected',()=>fail(lab.install(g,'1234'),'INVALID_PIN'));
+test('install and offline unlock',async()=>{await lab.install(g,'123456');const s=await lab.unlock('123456');assert.deepEqual(s.capabilities,['pos']);assert.notEqual(lab.db.prepare('SELECT pin_hash FROM offline_auth').get().pin_hash,'123456');});
+test('replay same signed grant cannot reset PIN',()=>fail(lab.install(g,'654321'),'GRANT_REPLAY'));
+test('five wrong attempts lock, persists after reopen',async()=>{for(let i=0;i<5;i++)await fail(lab.unlock('999999'),'INVALID_PIN');lab.close();lab=new OfflineLab(path,key.publicKey,scope,()=>now);await fail(lab.unlock('123456'),'PIN_LOCKED');now+=15*60_000;assert((await lab.unlock('123456')).role==='CASH');});
+test('clock rollback detected',async()=>{now-=1;await fail(lab.unlock('123456'),'CLOCK_ROLLBACK');now+=1;});
+test('renewal requires newer signed grant',async()=>{now+=1;const next=issueLabGrant(key.privateKey,claims,now,1000);await lab.install(next,'654321');await fail(lab.unlock('123456'),'INVALID_PIN');assert((await lab.unlock('654321')).role==='CASH');});
+test('expired exact boundary denied',async()=>{now+=1000;await fail(lab.unlock('654321'),'GRANT_EXPIRED_OR_NOT_YET_VALID');});

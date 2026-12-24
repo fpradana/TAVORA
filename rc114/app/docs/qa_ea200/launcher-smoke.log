@@ -1,0 +1,2 @@
+PASS actual CLI existing-data disables quick login, credential login works, clean shutdown
+PASS actual CLI preflight rejects demo-to-clean conversion, marker unchanged

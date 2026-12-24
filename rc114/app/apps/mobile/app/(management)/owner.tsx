@@ -1,0 +1,1 @@
+import React from 'react';import {Text} from 'react-native';import {Page,styles} from '../../src/ui';export default function Screen(){return <Page><Text style={styles.heading}>Owner</Text><Text style={styles.muted}>Ruang kerja dicadangkan. Workflow belum diimplementasikan pada DEV 0.06.</Text></Page>}

@@ -1,0 +1,9 @@
+id,profile,procedure,expected,status,evidence
+N10,offline,Select existing open order and tap Uang pas,Exact amount entered but no payment until explicit confirm,NOT_RUN,
+N11,offline,Enter cash above bill and invalid cash values,Change preview matches existing cash validator and invalid input cannot submit,NOT_RUN,
+N12,offline,Try close with unpaid orders or held and active drafts,Close blocked and blocker visible,NOT_RUN,
+N13,offline,Preview exact shortage and surplus counted cash,Preview matches local expected cash without posting,NOT_RUN,
+N14,offline,Interrupt response during seal or closing and reopen sync,Local seal distinguished from remote confirmation and explicit retry remains available,NOT_RUN,
+N15,shared,Open recovery then background during a slow read or action,Stale result not displayed on return and latest durable record loaded,NOT_RUN,
+N16,shared,Change pending record between displayed recovery and action in disposable lab,No different command sent and reload required,NOT_RUN,
+N17,offline,Stall JSON response during online synchronization,Timeout with pending state retained and no automatic mutation resend,NOT_RUN,

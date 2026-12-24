@@ -1,0 +1,260 @@
+TAP version 13
+# (node:11408) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: existing-data mode never provisions missing or empty directory
+ok 1 - existing-data mode never provisions missing or empty directory
+  ---
+  duration_ms: 6.108567
+  type: 'test'
+  ...
+# Subtest: backup and restore preserve identity and open shift, revoke restored sessions and allow restart
+ok 2 - backup and restore preserve identity and open shift, revoke restored sessions and allow restart
+  ---
+  duration_ms: 2380.239426
+  type: 'test'
+  ...
+# Subtest: tampered backup rejected, existing destination never overwritten, nested destination refused
+ok 3 - tampered backup rejected, existing destination never overwritten, nested destination refused
+  ---
+  duration_ms: 1422.095309
+  type: 'test'
+  ...
+# (node:11409) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: single launcher provisions both lanes, complete shared cash flow, preserves ledger on restart and protects credentials
+ok 4 - single launcher provisions both lanes, complete shared cash flow, preserves ledger on restart and protects credentials
+  ---
+  duration_ms: 2505.399688
+  type: 'test'
+  ...
+# Subtest: incomplete setup and nonempty foreign directory fail closed without deleting data
+ok 5 - incomplete setup and nonempty foreign directory fail closed without deleting data
+  ---
+  duration_ms: 2.442873
+  type: 'test'
+  ...
+# Subtest: occupied port fails before provisioning; same directory can retry without manual reset
+ok 6 - occupied port fails before provisioning; same directory can retry without manual reset
+  ---
+  duration_ms: 1560.878142
+  type: 'test'
+  ...
+# Subtest: EA34: preflight is read-only, detects port conflict and incomplete or locked data
+ok 7 - EA34: preflight is read-only, detects port conflict and incomplete or locked data
+  ---
+  duration_ms: 1352.90598
+  type: 'test'
+  ...
+# (node:11410) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: EA36 accepts explicit launch options only; LAN cannot be accidentally public
+ok 8 - EA36 accepts explicit launch options only; LAN cannot be accidentally public
+  ---
+  duration_ms: 2.169633
+  type: 'test'
+  ...
+# Subtest: EA36 reports private adapter IPs and blocks unassigned LAN address before provisioning
+ok 9 - EA36 reports private adapter IPs and blocks unassigned LAN address before provisioning
+  ---
+  duration_ms: 19.189773
+  type: 'test'
+  ...
+# Subtest: EA36 explicit existing directory never provisions missing data; checks remain read-only
+ok 10 - EA36 explicit existing directory never provisions missing data; checks remain read-only
+  ---
+  duration_ms: 276.158234
+  type: 'test'
+  ...
+# Subtest: EA36 blocks occupied staff port and preserves foreign data
+ok 11 - EA36 blocks occupied staff port and preserves foreign data
+  ---
+  duration_ms: 6.578681
+  type: 'test'
+  ...
+# Subtest: EA36 actual launcher rejects non-synthetic marker and retains database and lock state
+ok 12 - EA36 actual launcher rejects non-synthetic marker and retains database and lock state
+  ---
+  duration_ms: 1897.193856
+  type: 'test'
+  ...
+# (node:11454) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: ops deep links and assets are served, CSP present, no credential path
+ok 13 - ops deep links and assets are served, CSP present, no credential path
+  ---
+  duration_ms: 1446.609882
+  type: 'test'
+  ...
+# Subtest: real device login capability and scope
+ok 14 - real device login capability and scope
+  ---
+  duration_ms: 24.989027
+  type: 'test'
+  ...
+# Subtest: waiter sends multi-line modifier order, stable replay and cashier accepts
+ok 15 - waiter sends multi-line modifier order, stable replay and cashier accepts
+  ---
+  duration_ms: 40.404182
+  type: 'test'
+  ...
+# Subtest: unserved checkout blocked, kitchen and service role enforcement
+ok 16 - unserved checkout blocked, kitchen and service role enforcement
+  ---
+  duration_ms: 12.512767
+  type: 'test'
+  ...
+# Subtest: cooking and serving are versioned, replay consumes stock only once
+ok 17 - cooking and serving are versioned, replay consumes stock only once
+  ---
+  duration_ms: 39.001059
+  type: 'test'
+  ...
+# Subtest: cash checkout and lost-response replay have single journal and release table
+ok 18 - cash checkout and lost-response replay have single journal and release table
+  ---
+  duration_ms: 29.735165
+  type: 'test'
+  ...
+# Subtest: receipt history scoped to settling actor and device; excludes member identity
+ok 19 - receipt history scoped to settling actor and device; excludes member identity
+  ---
+  duration_ms: 95.546527
+  type: 'test'
+  ...
+# Subtest: unified member voucher quote, stale quote rejection, atomic settlement and receipt
+ok 20 - unified member voucher quote, stale quote rejection, atomic settlement and receipt
+  ---
+  duration_ms: 74.196485
+  type: 'test'
+  ...
+# (node:11465) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Owner deep-link returns shell with CSP, no cache
+ok 21 - Owner deep-link returns shell with CSP, no cache
+  ---
+  duration_ms: 817.366997
+  type: 'test'
+  ...
+# Subtest: Bootstrap exposes only synthetic outlet metadata
+ok 22 - Bootstrap exposes only synthetic outlet metadata
+  ---
+  duration_ms: 5.032257
+  type: 'test'
+  ...
+# Subtest: Assets available and arbitrary filesystem paths denied
+ok 23 - Assets available and arbitrary filesystem paths denied
+  ---
+  duration_ms: 21.829673
+  type: 'test'
+  ...
+# Subtest: Reports require authenticated session
+ok 24 - Reports require authenticated session
+  ---
+  duration_ms: 7.93435
+  type: 'test'
+  ...
+# Subtest: Owner report and all read modules respond with expected shape
+ok 25 - Owner report and all read modules respond with expected shape
+  ---
+  duration_ms: 50.896433
+  type: 'test'
+  ...
+# Subtest: Owner catalog is scoped and available
+ok 26 - Owner catalog is scoped and available
+  ---
+  duration_ms: 4.323519
+  type: 'test'
+  ...
+# Subtest: Ingredient creation replay and default list
+ok 27 - Ingredient creation replay and default list
+  ---
+  duration_ms: 17.434796
+  type: 'test'
+  ...
+# Subtest: Finance cannot add ingredients or view kitchen admin report
+ok 28 - Finance cannot add ingredients or view kitchen admin report
+  ---
+  duration_ms: 5.918861
+  type: 'test'
+  ...
+# Subtest: Expense review independent identity and financial report update
+ok 29 - Expense review independent identity and financial report update
+  ---
+  duration_ms: 23.130642
+  type: 'test'
+  ...
+# Subtest: Wrong origin denied
+ok 30 - Wrong origin denied
+  ---
+  duration_ms: 2.407132
+  type: 'test'
+  ...
+# Subtest: Owner web origin allows same-origin API call
+ok 31 - Owner web origin allows same-origin API call
+  ---
+  duration_ms: 2.058457
+  type: 'test'
+  ...
+# Subtest: Logout revokes session
+ok 32 - Logout revokes session
+  ---
+  duration_ms: 6.519518
+  type: 'test'
+  ...
+# Subtest: Buyer can read scoped supplier list and make PO without catalog administrator permissions
+ok 33 - Buyer can read scoped supplier list and make PO without catalog administrator permissions
+  ---
+  duration_ms: 84.390061
+  type: 'test'
+  ...
+# Subtest: Action deep links serve same shell
+ok 34 - Action deep links serve same shell
+  ---
+  duration_ms: 13.747818
+  type: 'test'
+  ...
+# Subtest: Multi-line PO contract, duplicate ingredient and unit rejection
+ok 35 - Multi-line PO contract, duplicate ingredient and unit rejection
+  ---
+  duration_ms: 224.586298
+  type: 'test'
+  ...
+# Subtest: Recipe editor exact contract and version conflict
+ok 36 - Recipe editor exact contract and version conflict
+  ---
+  duration_ms: 15.888661
+  type: 'test'
+  ...
+# Subtest: Transfer dispatch and destination receipt preserve scoped balance
+ok 37 - Transfer dispatch and destination receipt preserve scoped balance
+  ---
+  duration_ms: 85.141924
+  type: 'test'
+  ...
+# Subtest: Count payload includes expected revisions, independent review
+ok 38 - Count payload includes expected revisions, independent review
+  ---
+  duration_ms: 14.537906
+  type: 'test'
+  ...
+# Subtest: Invoice and payment request workflow uses receipt, not PO id
+ok 39 - Invoice and payment request workflow uses receipt, not PO id
+  ---
+  duration_ms: 27.746712
+  type: 'test'
+  ...
+# Subtest: Menu editing retains historical catalog and rejects stale publication
+ok 40 - Menu editing retains historical catalog and rejects stale publication
+  ---
+  duration_ms: 8.096575
+  type: 'test'
+  ...
+1..40
+# tests 40
+# suites 0
+# pass 40
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5995.171731

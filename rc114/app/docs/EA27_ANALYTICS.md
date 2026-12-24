@@ -1,0 +1,7 @@
+# EA27 — Back Office analytics
+Baseline: EA26. Two application files changed (owner-lab/app.js and style.css). No API, database schema, seed or accounting changes.
+
+- Dashboard: switch the selected period chart between gross shared payments (before refunds) and transaction count; selected date remains intact. Compact rupiah labels with full values in daily detail and accessible labels. Responsive KPI cards and compact chart spacing. Period selector remains 7/14/30 days.
+- Ingredient detail: compare positive and negative movements using a shared magnitude scale within the same ingredient/unit, filter all/in/out, show count, maintain focus when closing. Data remains limited to latest 200 outlet-wide movements when truncated; volume shown is not a balance or full-period total.
+- Finance: provisional assets, liabilities and equity shown on common absolute-value scale, signed numbers and reconciliation difference preserved. Existing report caveats remain.
+- QA: critical 73/73 TAP, exit 0, before final CSS-only bar styling. Browser 5/5 exit 0 after styling, using live synthetic server HTTP bridge and simulated navigation/storage; checks count series against API, selected date, mobile page width, movement direction/filter/focus and balance values against API. Screenshots in docs/screenshots_ea27. Full regression, direct-network browser, Windows, native APK, printer and Rembg inference not tested; no new data or fonts. No change to customer/ops source.

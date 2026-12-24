@@ -1,0 +1,54 @@
+TAP version 13
+# (node:12305) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: untouched pilot template is HOLD with all 60 required checks open
+ok 1 - untouched pilot template is HOLD with all 60 required checks open
+  ---
+  duration_ms: 2.531624
+  type: 'test'
+  ...
+# Subtest: reported local scope completion is review only, not approval
+ok 2 - reported local scope completion is review only, not approval
+  ---
+  duration_ms: 3.937525
+  type: 'test'
+  ...
+# Subtest: required P41 and browser printing P15 cannot be silently deferred
+ok 3 - required P41 and browser printing P15 cannot be silently deferred
+  ---
+  duration_ms: 4.457702
+  type: 'test'
+  ...
+# Subtest: reported blocked excluded capability still requires investigation
+ok 4 - reported blocked excluded capability still requires investigation
+  ---
+  duration_ms: 3.346202
+  type: 'test'
+  ...
+# Subtest: tampering, missing rows and unsupported status invalidate report
+ok 5 - tampering, missing rows and unsupported status invalidate report
+  ---
+  duration_ms: 3.216026
+  type: 'test'
+  ...
+# Subtest: local pilot Windows entry explicitly verifies and checks, no option passthrough
+ok 6 - local pilot Windows entry explicitly verifies and checks, no option passthrough
+  ---
+  duration_ms: 0.371265
+  type: 'test'
+  ...
+# Subtest: actual HTTP landing uses EA300 guidance, safe navigation and no private credentials
+ok 7 - actual HTTP landing uses EA300 guidance, safe navigation and no private credentials
+  ---
+  duration_ms: 933.525539
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1072.541796

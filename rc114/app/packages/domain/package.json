@@ -1,0 +1,12 @@
+{
+  "name": "@tavora/domain",
+  "private": true,
+  "version": "0.0.6",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@tavora/poc-core": "0.0.6"
+  }
+}

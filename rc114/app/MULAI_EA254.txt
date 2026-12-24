@@ -1,0 +1,5 @@
+TAVORA EA254 — Native build integrity & offline access / synthetic pilot
+1. Extract into a new directory; run VERIFY_TAVORA.cmd. For web pilot CHECK_TAVORA.cmd and START_TAVORA.cmd.
+2. Native: CHECK_ANDROID_READINESS.cmd --registry. Follow docs/EA254_BUILD_AND_DEVICE_GATE.md and docs/EA218_NATIVE_RECOVERY.md.
+3. Do not build while prerequisites remain blocked. No APK supplied. Runtime 0.90.27 unchanged. Do not clear pending offline data to get a passing test.
+4. Keep EA248 and verified pre-upgrade backup. Device, printer and independent UAT are NOT_RUN; production NO_GO.

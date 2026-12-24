@@ -1,0 +1,7 @@
+PASS actual HTTP landing HTML, CSS and CSP headers
+DIRECT navigation unavailable; using exact HTTP HTML/CSS and fetched images in set_content, no direct browser network/CSP acceptance.
+PASS role workspace links and scope notice
+PASS desktop assets and render
+PASS keyboard help disclosure
+PASS responsive 390px and 320px no horizontal overflow
+MODE STATIC_HTTP_ASSET_BRIDGE

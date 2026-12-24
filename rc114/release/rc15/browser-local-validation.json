@@ -1,0 +1,92 @@
+{
+  "release": "RC15",
+  "mode": "browser",
+  "state": "NON_PASS",
+  "node": "v22.16.0",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "package_manifest_sha256": "f4b53d14f8147d46abc99a8279806ecdd028826bf53c04c2e57ec7af7a7ca268",
+  "source_manifest_sha256": "a98919bc87c2d249647dc6469fc56a7076152ef6bb7894d6edaf160afbafa91b",
+  "planned_groups": 4,
+  "results": [
+    {
+      "group": "package",
+      "status": "PASS",
+      "exit": 0,
+      "seconds": 0.41,
+      "log": "package.log",
+      "sha256": "9dd7ac080e7eeabd3b047aa3be4f87f15a82eb45d8ee630cad0e6ee90806bcf0"
+    },
+    {
+      "group": "source",
+      "status": "PASS",
+      "exit": 0,
+      "seconds": 0.4,
+      "log": "source.log",
+      "sha256": "4e757962361a8ba1144efb70bcd5197f7d92485e18261da5613419392b4fe15b"
+    },
+    {
+      "group": "copy",
+      "status": "PASS",
+      "exit": 0,
+      "seconds": 0.6,
+      "log": "copy.log",
+      "sha256": "9dd7ac080e7eeabd3b047aa3be4f87f15a82eb45d8ee630cad0e6ee90806bcf0"
+    },
+    {
+      "group": "browser",
+      "status": "BLOCKED",
+      "tests": 6,
+      "pass": 1,
+      "fail": 0,
+      "exit": 1,
+      "seconds": 13.03,
+      "log": "browser.log",
+      "sha256": "69b6609fdcbc6d76d1659a578b84e45e70d5b7669309fd7778d32a35c5563d50",
+      "browser_results": [
+        {
+          "id": "GROUP-START",
+          "status": "BLOCKED",
+          "detail": "Blocked at navigate beta",
+          "evidence": ""
+        },
+        {
+          "id": "HOST-STOP",
+          "status": "PASS",
+          "detail": "Graceful isolated shutdown",
+          "evidence": ""
+        },
+        {
+          "id": "RC15-B01-journal-export",
+          "status": "BLOCKED",
+          "detail": "Scenario not reached",
+          "evidence": ""
+        },
+        {
+          "id": "RC15-B02-invoice-filter-totals",
+          "status": "BLOCKED",
+          "detail": "Scenario not reached",
+          "evidence": ""
+        },
+        {
+          "id": "RC15-B03-invoice-partial-paid",
+          "status": "BLOCKED",
+          "detail": "Scenario not reached",
+          "evidence": ""
+        },
+        {
+          "id": "RC15-B04-local-only-network",
+          "status": "BLOCKED",
+          "detail": "Scenario not reached",
+          "evidence": ""
+        }
+      ],
+      "evidence": {
+        "browser/summary.json": "a63e352b831dec07e17bc9b9e3083f2773dec6aa08976f8cf947bd144dbae306"
+      }
+    }
+  ],
+  "independent_uat": "NOT_RUN",
+  "formal_acceptance": "NOT_RUN",
+  "release_gate": "HOLD_INDEPENDENT_ACCEPTANCE",
+  "scope": "synthetic localhost only; PASS never authorizes release"
+}

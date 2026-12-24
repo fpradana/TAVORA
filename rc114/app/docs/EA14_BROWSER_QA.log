@@ -1,0 +1,6 @@
+PASS owner rail persistence across route load
+PASS payment drawer, Escape and focus restoration
+PASS export feedback reflects filtered rows
+PASS ops compact rail and mobile disclosure
+PASS customer persisted cart feedback and expiry
+SUMMARY 5 PASS 0 FAIL

@@ -1,0 +1,10 @@
+id,profile,procedure,expected,status,evidence
+N35,shared,Rotate checkout while entering member code and cash,Form values remain mounted and bill and payment panels stack or split without clipping,NOT_RUN,
+N36,shared,Increase system font scale while checking a voucher,Layout stacks when needed and stale quote cannot authorize settlement,NOT_RUN,
+N37,shared,Enter less than total then press exact cash,Shortage and change preview are correct and no payment is created until explicit settlement,NOT_RUN,
+N38,offline,Search recipe by SKU variant and modifier and change page,Only authorized choices appear and current draft remains unchanged,NOT_RUN,
+N39,offline,Filter a selected open bill out of the list,Selected ID remains visible in payment panel and payment cannot target a different order,NOT_RUN,
+N40,offline,Create and hold a draft then search recipes and recall draft,Revision guard and quantities remain intact,NOT_RUN,
+N41,offline,Inspect more than 50 queued events then sync,Page clamps to available data and full counts remain correct,NOT_RUN,
+N42,offline,Select a conflict on a later page and refresh queue,Only unique current sequence may be reported and no event is removed by filtering,NOT_RUN,
+N43,both,Test large font long labels orientation and hardware back,No actionable content clipped and no duplicate settlement,NOT_RUN,

@@ -1,0 +1,7 @@
+TAVORA EA306 - stabilization candidate, feature scope frozen at EA300
+1. Extract a fresh ZIP to a new user-owned folder. Node.js 22.x minimum 22.13.
+2. Run VERIFY_TAVORA.cmd. Expected MATCH.
+3. Optionally run RUN_PILOT_QA.cmd. Disposable automated test, not independent UAT.
+4. Run START_PILOT.cmd. Open displayed localhost URL, use manual logins from local OPS_DEMO_LOCAL.json. Synthetic data only.
+5. Copy docs/EA306_PILOT_UAT.csv outside source. Follow docs/EA306_ACCEPTANCE_HANDOFF.md; document actual tester results.
+6. Stop server normally. Never share account files, backups, tokens, or real data. No public network, LAN, physical printer, or native app use approved.

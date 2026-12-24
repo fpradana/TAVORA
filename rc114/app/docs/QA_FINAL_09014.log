@@ -1,0 +1,5074 @@
+
+> tavora@0.0.9014 test
+> node --experimental-strip-types --test tests/poc.test.mjs tests/foundation.test.mjs tests/auth.test.mjs tests/offline-auth.test.mjs tests/sync.test.mjs tests/catalog.test.mjs tests/pos.test.mjs tests/advanced.test.mjs tests/financial-hardening.test.mjs tests/projection.test.mjs tests/integration-gates.test.mjs tests/native-bridge.test.mjs tests/native-stage.test.mjs tests/tables.test.mjs tests/waiter.test.mjs tests/shared-authority.test.mjs tests/kitchen.test.mjs tests/kitchen-completion.test.mjs tests/inventory.test.mjs tests/inventory-completion.test.mjs tests/finance.test.mjs tests/finance-completion.test.mjs tests/owner-web.test.mjs tests/growth.test.mjs tests/promotion.test.mjs tests/hardware.test.mjs tests/payment.test.mjs tests/saas.test.mjs tests/unified.test.mjs tests/unified-workspace.test.mjs tests/ops-workspace.test.mjs tests/shift-controls.test.mjs tests/admin-controls.test.mjs tests/handover.test.mjs tests/native-unified.test.mjs tests/offline-ledger.test.mjs tests/offline-inventory.test.mjs tests/offline-allocation.test.mjs tests/migration.test.mjs tests/offline-shift.test.mjs
+
+TAP version 13
+# (node:48913) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: admin lists scoped and sanitized, audit readable only by entitled back office; deep links
+ok 1 - admin lists scoped and sanitized, audit readable only by entitled back office; deep links
+  ---
+  duration_ms: 906.585982
+  type: 'test'
+  ...
+# Subtest: user creation validates fields, idempotent replay, duplicate username and no raw password in command
+ok 2 - user creation validates fields, idempotent replay, duplicate username and no raw password in command
+  ---
+  duration_ms: 121.299597
+  type: 'test'
+  ...
+# Subtest: device secret one-time, exact replay without secret, duplicate active name and no plaintext storage
+ok 3 - device secret one-time, exact replay without secret, duplicate active name and no plaintext storage
+  ---
+  duration_ms: 46.995638
+  type: 'test'
+  ...
+# Subtest: manager cannot grant manager role or edit peer or self; owner changes role and revokes previous session
+ok 4 - manager cannot grant manager role or edit peer or self; owner changes role and revokes previous session
+  ---
+  duration_ms: 119.393253
+  type: 'test'
+  ...
+# Subtest: device revoke is version checked, concurrent single winner and previous device session invalidated
+ok 5 - device revoke is version checked, concurrent single winner and previous device session invalidated
+  ---
+  duration_ms: 13.149257
+  type: 'test'
+  ...
+# Subtest: active cashier shift prevents role change and device revocation atomically
+ok 6 - active cashier shift prevents role change and device revocation atomically
+  ---
+  duration_ms: 17.287967
+  type: 'test'
+  ...
+# Subtest: audit failure rolls back enrollment and command; audit rows and command history retained
+ok 7 - audit failure rolls back enrollment and command; audit rows and command history retained
+  ---
+  duration_ms: 8.334158
+  type: 'test'
+  ...
+# Subtest: cross outlet owner scope and revoked device secret cannot authenticate
+ok 8 - cross outlet owner scope and revoked device secret cannot authenticate
+  ---
+  duration_ms: 130.712025
+  type: 'test'
+  ...
+# Subtest: claimed print job blocks device revoke and role change until resolved
+ok 9 - claimed print job blocks device revoke and role change until resolved
+  ---
+  duration_ms: 31.222812
+  type: 'test'
+  ...
+# Subtest: supervisor void is separately authorized, atomic and replayable; cashier denied
+ok 10 - supervisor void is separately authorized, atomic and replayable; cashier denied
+  ---
+  duration_ms: 123.355416
+  type: 'test'
+  ...
+# Subtest: closed shift with unremitted cash prevents revocation until exact handover; served order cannot be voided
+ok 11 - closed shift with unremitted cash prevents revocation until exact handover; served order cannot be voided
+  ---
+  duration_ms: 40.607729
+  type: 'test'
+  ...
+# (node:48914) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Advanced partial cash
+ok 12 - Advanced partial cash
+  ---
+  duration_ms: 36.438257
+  type: 'test'
+  ...
+# Subtest: Advanced second cash settles
+ok 13 - Advanced second cash settles
+  ---
+  duration_ms: 32.211794
+  type: 'test'
+  ...
+# Subtest: Advanced partial survives restart
+ok 14 - Advanced partial survives restart
+  ---
+  duration_ms: 26.196309
+  type: 'test'
+  ...
+# Subtest: Advanced same command replay
+ok 15 - Advanced same command replay
+  ---
+  duration_ms: 25.398872
+  type: 'test'
+  ...
+# Subtest: Advanced changed replay rejected
+ok 16 - Advanced changed replay rejected
+  ---
+  duration_ms: 26.01906
+  type: 'test'
+  ...
+# Subtest: Advanced stale version denied
+ok 17 - Advanced stale version denied
+  ---
+  duration_ms: 35.554591
+  type: 'test'
+  ...
+# Subtest: Advanced concurrent requests
+ok 18 - Advanced concurrent requests
+  ---
+  duration_ms: 27.667574
+  type: 'test'
+  ...
+# Subtest: Advanced overpayment allocation denied
+ok 19 - Advanced overpayment allocation denied
+  ---
+  duration_ms: 23.452949
+  type: 'test'
+  ...
+# Subtest: Advanced insufficient cash denied
+ok 20 - Advanced insufficient cash denied
+  ---
+  duration_ms: 51.316149
+  type: 'test'
+  ...
+# Subtest: Advanced zero tender denied
+ok 21 - Advanced zero tender denied
+  ---
+  duration_ms: 26.288869
+  type: 'test'
+  ...
+# Subtest: Advanced fraction rejected
+ok 22 - Advanced fraction rejected
+  ---
+  duration_ms: 36.097026
+  type: 'test'
+  ...
+# Subtest: Advanced negative tender rejected
+ok 23 - Advanced negative tender rejected
+  ---
+  duration_ms: 46.038645
+  type: 'test'
+  ...
+# Subtest: Advanced unknown method
+ok 24 - Advanced unknown method
+  ---
+  duration_ms: 52.418531
+  type: 'test'
+  ...
+# Subtest: Advanced legacy checkout blocked
+ok 25 - Advanced legacy checkout blocked
+  ---
+  duration_ms: 39.100544
+  type: 'test'
+  ...
+# Subtest: Advanced void after partial blocked
+ok 26 - Advanced void after partial blocked
+  ---
+  duration_ms: 21.946079
+  type: 'test'
+  ...
+# Subtest: Advanced close with partial blocked
+ok 27 - Advanced close with partial blocked
+  ---
+  duration_ms: 22.541014
+  type: 'test'
+  ...
+# Subtest: Advanced hold after partial blocked
+ok 28 - Advanced hold after partial blocked
+  ---
+  duration_ms: 29.770029
+  type: 'test'
+  ...
+# Subtest: Advanced held not payable
+ok 29 - Advanced held not payable
+  ---
+  duration_ms: 21.414991
+  type: 'test'
+  ...
+# Subtest: Advanced edit quantity with quote
+ok 30 - Advanced edit quantity with quote
+  ---
+  duration_ms: 23.621232
+  type: 'test'
+  ...
+# Subtest: Advanced edit after payment denied
+ok 31 - Advanced edit after payment denied
+  ---
+  duration_ms: 26.743817
+  type: 'test'
+  ...
+# Subtest: Advanced edit after catalog update denied
+ok 32 - Advanced edit after catalog update denied
+  ---
+  duration_ms: 22.89187
+  type: 'test'
+  ...
+# Subtest: Advanced discount default denied
+ok 33 - Advanced discount default denied
+  ---
+  duration_ms: 30.169138
+  type: 'test'
+  ...
+# Subtest: Advanced item split preserves totals
+ok 34 - Advanced item split preserves totals
+  ---
+  duration_ms: 39.84761
+  type: 'test'
+  ...
+# Subtest: Advanced empty split blocked
+ok 35 - Advanced empty split blocked
+  ---
+  duration_ms: 26.551025
+  type: 'test'
+  ...
+# Subtest: Advanced oversplit blocked
+ok 36 - Advanced oversplit blocked
+  ---
+  duration_ms: 24.621992
+  type: 'test'
+  ...
+# Subtest: Advanced split replay no new child
+ok 37 - Advanced split replay no new child
+  ---
+  duration_ms: 17.674923
+  type: 'test'
+  ...
+# Subtest: Advanced merge restores exact amount
+ok 38 - Advanced merge restores exact amount
+  ---
+  duration_ms: 22.835985
+  type: 'test'
+  ...
+# Subtest: Advanced self merge blocked
+ok 39 - Advanced self merge blocked
+  ---
+  duration_ms: 19.132713
+  type: 'test'
+  ...
+# Subtest: Advanced external default denied
+ok 40 - Advanced external default denied
+  ---
+  duration_ms: 17.247281
+  type: 'test'
+  ...
+# Subtest: Advanced event separate from legacy outbox
+ok 41 - Advanced event separate from legacy outbox
+  ---
+  duration_ms: 21.62296
+  type: 'test'
+  ...
+# Subtest: Advanced audit rollback atomic
+ok 42 - Advanced audit rollback atomic
+  ---
+  duration_ms: 26.617881
+  type: 'test'
+  ...
+# Subtest: Advanced ledger immutable
+ok 43 - Advanced ledger immutable
+  ---
+  duration_ms: 25.866129
+  type: 'test'
+  ...
+# Subtest: Advanced refund requires approval
+ok 44 - Advanced refund requires approval
+  ---
+  duration_ms: 19.101346
+  type: 'test'
+  ...
+# Subtest: Advanced legacy remains readable
+ok 45 - Advanced legacy remains readable
+  ---
+  duration_ms: 20.907713
+  type: 'test'
+  ...
+# Subtest: Advanced approved discount computes totals
+ok 46 - Advanced approved discount computes totals
+  ---
+  duration_ms: 34.577668
+  type: 'test'
+  ...
+# Subtest: Advanced discount exceeding gross rejected
+ok 47 - Advanced discount exceeding gross rejected
+  ---
+  duration_ms: 23.729427
+  type: 'test'
+  ...
+# Subtest: Advanced synthetic mixed tender keeps external out of drawer
+ok 48 - Advanced synthetic mixed tender keeps external out of drawer
+  ---
+  duration_ms: 21.637733
+  type: 'test'
+  ...
+# Subtest: Advanced partial refund and replay
+ok 49 - Advanced partial refund and replay
+  ---
+  duration_ms: 21.242996
+  type: 'test'
+  ...
+# Subtest: Advanced full cash refund and shift close
+ok 50 - Advanced full cash refund and shift close
+  ---
+  duration_ms: 23.86387
+  type: 'test'
+  ...
+# Subtest: Advanced over refund denied
+ok 51 - Advanced over refund denied
+  ---
+  duration_ms: 21.183836
+  type: 'test'
+  ...
+# Subtest: Advanced refund after cash out denied
+ok 52 - Advanced refund after cash out denied
+  ---
+  duration_ms: 21.865853
+  type: 'test'
+  ...
+# Subtest: Advanced split rounding difference rejected
+ok 53 - Advanced split rounding difference rejected
+  ---
+  duration_ms: 45.932254
+  type: 'test'
+  ...
+# Subtest: Advanced zero-total discount blocked until complimentary workflow
+ok 54 - Advanced zero-total discount blocked until complimentary workflow
+  ---
+  duration_ms: 36.187609
+  type: 'test'
+  ...
+# Subtest: Advanced event cannot be overwritten or deleted
+ok 55 - Advanced event cannot be overwritten or deleted
+  ---
+  duration_ms: 34.377345
+  type: 'test'
+  ...
+# Subtest: Advanced draft submit replay after restart returns original
+ok 56 - Advanced draft submit replay after restart returns original
+  ---
+  duration_ms: 31.091905
+  type: 'test'
+  ...
+# Subtest: Advanced cash movement retry after shift close does not duplicate
+ok 57 - Advanced cash movement retry after shift close does not duplicate
+  ---
+  duration_ms: 40.259734
+  type: 'test'
+  ...
+# Subtest: Advanced refund in next shift reconciles independently
+ok 58 - Advanced refund in next shift reconciles independently
+  ---
+  duration_ms: 29.266734
+  type: 'test'
+  ...
+# Subtest: Advanced optional selection properties generate valid JSON event
+ok 59 - Advanced optional selection properties generate valid JSON event
+  ---
+  duration_ms: 32.093319
+  type: 'test'
+  ...
+# Subtest: Advanced duplicate manual external reference rejected atomically
+ok 60 - Advanced duplicate manual external reference rejected atomically
+  ---
+  duration_ms: 34.301764
+  type: 'test'
+  ...
+# Subtest: Advanced full old checkout and partial race does not double charge
+ok 61 - Advanced full old checkout and partial race does not double charge
+  ---
+  duration_ms: 25.067892
+  type: 'test'
+  ...
+# (node:48915) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: invalid provisioning fields rejected
+ok 62 - invalid provisioning fields rejected
+  ---
+  duration_ms: 218.320991
+  type: 'test'
+  ...
+# Subtest: password is salted hash and not returned
+ok 63 - password is salted hash and not returned
+  ---
+  duration_ms: 0.639628
+  type: 'test'
+  ...
+# Subtest: session stored as digest, no raw token
+ok 64 - session stored as digest, no raw token
+  ---
+  duration_ms: 0.248166
+  type: 'test'
+  ...
+# Subtest: owner session excludes transactional workspace without device
+ok 65 - owner session excludes transactional workspace without device
+  ---
+  duration_ms: 0.629012
+  type: 'test'
+  ...
+# Subtest: tenant token substitution forbidden
+ok 66 - tenant token substitution forbidden
+  ---
+  duration_ms: 0.440537
+  type: 'test'
+  ...
+# Subtest: invalid token forbidden
+ok 67 - invalid token forbidden
+  ---
+  duration_ms: 0.228085
+  type: 'test'
+  ...
+# Subtest: unknown tenant login generic denial
+ok 68 - unknown tenant login generic denial
+  ---
+  duration_ms: 76.036114
+  type: 'test'
+  ...
+# Subtest: foreign outlet login generic denial
+ok 69 - foreign outlet login generic denial
+  ---
+  duration_ms: 52.026173
+  type: 'test'
+  ...
+# Subtest: owner creates second outlet
+ok 70 - owner creates second outlet
+  ---
+  duration_ms: 1.46739
+  type: 'test'
+  ...
+# Subtest: duplicate outlet code is rejected case insensitive
+ok 71 - duplicate outlet code is rejected case insensitive
+  ---
+  duration_ms: 0.626708
+  type: 'test'
+  ...
+# Subtest: invalid outlet mode rejected
+ok 72 - invalid outlet mode rejected
+  ---
+  duration_ms: 0.57513
+  type: 'test'
+  ...
+# Subtest: company rename is tenant isolated
+ok 73 - company rename is tenant isolated
+  ---
+  duration_ms: 1.185163
+  type: 'test'
+  ...
+# Subtest: owner cannot update foreign outlet
+ok 74 - owner cannot update foreign outlet
+  ---
+  duration_ms: 0.570684
+  type: 'test'
+  ...
+# Subtest: manager employee created
+ok 75 - manager employee created
+  ---
+  duration_ms: 101.616361
+  type: 'test'
+  ...
+# Subtest: manager sees assigned outlet only
+ok 76 - manager sees assigned outlet only
+  ---
+  duration_ms: 1.138242
+  type: 'test'
+  ...
+# Subtest: manager cannot create outlet
+ok 77 - manager cannot create outlet
+  ---
+  duration_ms: 0.454829
+  type: 'test'
+  ...
+# Subtest: manager cannot edit different outlet
+ok 78 - manager cannot edit different outlet
+  ---
+  duration_ms: 0.403761
+  type: 'test'
+  ...
+# Subtest: manager cannot edit company
+ok 79 - manager cannot edit company
+  ---
+  duration_ms: 0.292392
+  type: 'test'
+  ...
+# Subtest: manager cannot create owner or manager
+ok 80 - manager cannot create owner or manager
+  ---
+  duration_ms: 1.096729
+  type: 'test'
+  ...
+# Subtest: manager cannot change own role
+ok 81 - manager cannot change own role
+  ---
+  duration_ms: 0.611194
+  type: 'test'
+  ...
+# Subtest: manager creates cashier
+ok 82 - manager creates cashier
+  ---
+  duration_ms: 49.77088
+  type: 'test'
+  ...
+# Subtest: staff username unique across outlet
+ok 83 - staff username unique across outlet
+  ---
+  duration_ms: 0.415389
+  type: 'test'
+  ...
+# Subtest: cashier cannot log in without registered device
+ok 84 - cashier cannot log in without registered device
+  ---
+  duration_ms: 47.488749
+  type: 'test'
+  ...
+# Subtest: enrollment returns one-time random device secret, list excludes it
+ok 85 - enrollment returns one-time random device secret, list excludes it
+  ---
+  duration_ms: 1.296041
+  type: 'test'
+  ...
+# Subtest: incorrect device secret denied
+ok 86 - incorrect device secret denied
+  ---
+  duration_ms: 48.468031
+  type: 'test'
+  ...
+# Subtest: device ID cannot be used across outlet
+ok 87 - device ID cannot be used across outlet
+  ---
+  duration_ms: 44.022765
+  type: 'test'
+  ...
+# Subtest: cashier device login is scoped
+ok 88 - cashier device login is scoped
+  ---
+  duration_ms: 38.054146
+  type: 'test'
+  ...
+# Subtest: cashier cannot list staff or devices, change role, read audit
+ok 89 - cashier cannot list staff or devices, change role, read audit
+  ---
+  duration_ms: 1.238593
+  type: 'test'
+  ...
+# Subtest: cashier cannot access other outlet
+ok 90 - cashier cannot access other outlet
+  ---
+  duration_ms: 39.628833
+  type: 'test'
+  ...
+# Subtest: manager access change invalidates prior session
+ok 91 - manager access change invalidates prior session
+  ---
+  duration_ms: 39.88759
+  type: 'test'
+  ...
+# Subtest: device role capability intersection removes admin rights
+ok 92 - device role capability intersection removes admin rights
+  ---
+  duration_ms: 36.707219
+  type: 'test'
+  ...
+# Subtest: device revocation terminates live sessions and new login
+ok 93 - device revocation terminates live sessions and new login
+  ---
+  duration_ms: 36.956547
+  type: 'test'
+  ...
+# Subtest: logout revokes token
+ok 94 - logout revokes token
+  ---
+  duration_ms: 38.494747
+  type: 'test'
+  ...
+# Subtest: five invalid passwords lock account, persists in SQL
+ok 95 - five invalid passwords lock account, persists in SQL
+  ---
+  duration_ms: 285.995351
+  type: 'test'
+  ...
+# Subtest: audit only scoped and no credentials
+ok 96 - audit only scoped and no credentials
+  ---
+  duration_ms: 0.852229
+  type: 'test'
+  ...
+# Subtest: foreign key rejects membership crossing tenant
+ok 97 - foreign key rejects membership crossing tenant
+  ---
+  duration_ms: 0.258491
+  type: 'test'
+  ...
+# Subtest: foreign key rejects device credential crossing outlet
+ok 98 - foreign key rejects device credential crossing outlet
+  ---
+  duration_ms: 0.186031
+  type: 'test'
+  ...
+# Subtest: removed membership revokes new and existing access
+ok 99 - removed membership revokes new and existing access
+  ---
+  duration_ms: 105.583001
+  type: 'test'
+  ...
+# Subtest: expiry exact boundary rejects session
+ok 100 - expiry exact boundary rejects session
+  ---
+  duration_ms: 51.64393
+  type: 'test'
+  ...
+# (node:48946) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: empty catalog valid, no hardcoded demo items and cash available
+ok 101 - empty catalog valid, no hardcoded demo items and cash available
+  ---
+  duration_ms: 454.490017
+  type: 'test'
+  ...
+# Subtest: full catalog valid
+ok 102 - full catalog valid
+  ---
+  duration_ms: 0.749634
+  type: 'test'
+  ...
+# Subtest: normalizes SKU and trims name
+ok 103 - normalizes SKU and trims name
+  ---
+  duration_ms: 0.316539
+  type: 'test'
+  ...
+# Subtest: duplicate ID rejected
+ok 104 - duplicate ID rejected
+  ---
+  duration_ms: 0.405103
+  type: 'test'
+  ...
+# Subtest: case insensitive duplicate SKU rejected
+ok 105 - case insensitive duplicate SKU rejected
+  ---
+  duration_ms: 0.386605
+  type: 'test'
+  ...
+# Subtest: category cycle rejected
+ok 106 - category cycle rejected
+  ---
+  duration_ms: 0.182827
+  type: 'test'
+  ...
+# Subtest: missing category rejected
+ok 107 - missing category rejected
+  ---
+  duration_ms: 0.226102
+  type: 'test'
+  ...
+# Subtest: active child cannot reference inactive category
+ok 108 - active child cannot reference inactive category
+  ---
+  duration_ms: 0.289187
+  type: 'test'
+  ...
+# Subtest: missing variant parent rejected
+ok 109 - missing variant parent rejected
+  ---
+  duration_ms: 0.3835
+  type: 'test'
+  ...
+# Subtest: missing modifier group rejected
+ok 110 - missing modifier group rejected
+  ---
+  duration_ms: 0.267374
+  type: 'test'
+  ...
+# Subtest: modifier range invalid
+ok 111 - modifier range invalid
+  ---
+  duration_ms: 0.134584
+  type: 'test'
+  ...
+# Subtest: modifier minimum must be satisfiable
+ok 112 - modifier minimum must be satisfiable
+  ---
+  duration_ms: 0.245021
+  type: 'test'
+  ...
+# Subtest: invalid table capacity and area rejected
+ok 113 - invalid table capacity and area rejected
+  ---
+  duration_ms: 0.198691
+  type: 'test'
+  ...
+# Subtest: invalid monetary values rejected
+ok 114 - invalid monetary values rejected
+  ---
+  duration_ms: 0.221175
+  type: 'test'
+  ...
+# Subtest: tax and service boundaries enforced
+ok 115 - tax and service boundaries enforced
+  ---
+  duration_ms: 0.259603
+  type: 'test'
+  ...
+# Subtest: cash payment method required
+ok 116 - cash payment method required
+  ---
+  duration_ms: 0.14547
+  type: 'test'
+  ...
+# Subtest: missing required text rejected
+ok 117 - missing required text rejected
+  ---
+  duration_ms: 0.159751
+  type: 'test'
+  ...
+# Subtest: variant and modifier quote
+ok 118 - variant and modifier quote
+  ---
+  duration_ms: 0.247935
+  type: 'test'
+  ...
+# Subtest: required modifier cannot be skipped
+ok 119 - required modifier cannot be skipped
+  ---
+  duration_ms: 0.114033
+  type: 'test'
+  ...
+# Subtest: duplicate modifier selection rejected
+ok 120 - duplicate modifier selection rejected
+  ---
+  duration_ms: 0.093943
+  type: 'test'
+  ...
+# Subtest: foreign variant and option rejected
+ok 121 - foreign variant and option rejected
+  ---
+  duration_ms: 0.109515
+  type: 'test'
+  ...
+# Subtest: inactive menu and zero quantity rejected
+ok 122 - inactive menu and zero quantity rejected
+  ---
+  duration_ms: 0.114543
+  type: 'test'
+  ...
+# Subtest: CSV quotes and CRLF
+ok 123 - CSV quotes and CRLF
+  ---
+  duration_ms: 0.357802
+  type: 'test'
+  ...
+# Subtest: malformed CSV header, quote and number rejected
+ok 124 - malformed CSV header, quote and number rejected
+  ---
+  duration_ms: 0.181975
+  type: 'test'
+  ...
+# Subtest: customer and supplier omitted from operational projection
+ok 125 - customer and supplier omitted from operational projection
+  ---
+  duration_ms: 0.166482
+  type: 'test'
+  ...
+# Subtest: owner sees empty initial catalog then publishes v1
+ok 126 - owner sees empty initial catalog then publishes v1
+  ---
+  duration_ms: 1.34215
+  type: 'test'
+  ...
+# Subtest: cashier can read own outlet but private master omitted
+ok 127 - cashier can read own outlet but private master omitted
+  ---
+  duration_ms: 1.506889
+  type: 'test'
+  ...
+# Subtest: cashier cannot write catalog
+ok 128 - cashier cannot write catalog
+  ---
+  duration_ms: 0.481618
+  type: 'test'
+  ...
+# Subtest: manager cannot access other outlet
+ok 129 - manager cannot access other outlet
+  ---
+  duration_ms: 0.458514
+  type: 'test'
+  ...
+# Subtest: other tenant cannot read or write catalog
+ok 130 - other tenant cannot read or write catalog
+  ---
+  duration_ms: 0.327606
+  type: 'test'
+  ...
+# Subtest: owner can publish independent second outlet price
+ok 131 - owner can publish independent second outlet price
+  ---
+  duration_ms: 0.708712
+  type: 'test'
+  ...
+# Subtest: manager may publish own outlet, old version preserved
+ok 132 - manager may publish own outlet, old version preserved
+  ---
+  duration_ms: 0.453306
+  type: 'test'
+  ...
+# Subtest: stale expected version rejected
+ok 133 - stale expected version rejected
+  ---
+  duration_ms: 0.295908
+  type: 'test'
+  ...
+# Subtest: concurrent publishes only one succeeds
+ok 134 - concurrent publishes only one succeeds
+  ---
+  duration_ms: 0.720339
+  type: 'test'
+  ...
+# Subtest: invalid publish atomic, no new version
+ok 135 - invalid publish atomic, no new version
+  ---
+  duration_ms: 0.521379
+  type: 'test'
+  ...
+# Subtest: CSV batch invalid reference rolls back all
+ok 136 - CSV batch invalid reference rolls back all
+  ---
+  duration_ms: 0.733199
+  type: 'test'
+  ...
+# Subtest: CSV upsert preserves modifiers and publishes atomically
+ok 137 - CSV upsert preserves modifiers and publishes atomically
+  ---
+  duration_ms: 0.4561
+  type: 'test'
+  ...
+# Subtest: catalog audit published for successful versions only
+ok 138 - catalog audit published for successful versions only
+  ---
+  duration_ms: 0.130858
+  type: 'test'
+  ...
+# Subtest: cache empty then persists after close and reopen; private records excluded
+ok 139 - cache empty then persists after close and reopen; private records excluded
+  ---
+  duration_ms: 5.038297
+  type: 'test'
+  ...
+# Subtest: cache downgrade and same-version substitution rejected
+ok 140 - cache downgrade and same-version substitution rejected
+  ---
+  duration_ms: 0.788482
+  type: 'test'
+  ...
+# Subtest: catalog snapshot historical quote accepted by signed receiver
+ok 141 - catalog snapshot historical quote accepted by signed receiver
+  ---
+  duration_ms: 8.413078
+  type: 'test'
+  ...
+# Subtest: forged catalog-tagged price rejected despite correct totals/signature
+ok 142 - forged catalog-tagged price rejected despite correct totals/signature
+  ---
+  duration_ms: 5.49987
+  type: 'test'
+  ...
+# Subtest: revocation blocks catalog access
+ok 143 - revocation blocks catalog access
+  ---
+  duration_ms: 0.72062
+  type: 'test'
+  ...
+# (node:48957) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: completion profile starts balanced
+ok 144 - completion profile starts balanced
+  ---
+  duration_ms: 978.092464
+  type: 'test'
+  ...
+# Subtest: prepare purchase and recipe; pending shared order has no revenue
+ok 145 - prepare purchase and recipe; pending shared order has no revenue
+  ---
+  duration_ms: 68.581167
+  type: 'test'
+  ...
+# Subtest: unserved order settlement blocked
+ok 146 - unserved order settlement blocked
+  ---
+  duration_ms: 16.478628
+  type: 'test'
+  ...
+# Subtest: cash settlement denies other roles and outlet
+ok 147 - cash settlement denies other roles and outlet
+  ---
+  duration_ms: 11.940423
+  type: 'test'
+  ...
+# Subtest: serve posts cost, no revenue yet
+ok 148 - serve posts cost, no revenue yet
+  ---
+  duration_ms: 18.97173
+  type: 'test'
+  ...
+# Subtest: underpayment, invalid tender and stale version rejected
+ok 149 - underpayment, invalid tender and stale version rejected
+  ---
+  duration_ms: 18.751747
+  type: 'test'
+  ...
+# Subtest: stale epoch rejected
+ok 150 - stale epoch rejected
+  ---
+  duration_ms: 6.394552
+  type: 'test'
+  ...
+# Subtest: tampered stored totals rejected before posting
+ok 151 - tampered stored totals rejected before posting
+  ---
+  duration_ms: 5.615154
+  type: 'test'
+  ...
+# Subtest: tampered line price plus matching totals rejected against historical catalog
+ok 152 - tampered line price plus matching totals rejected against historical catalog
+  ---
+  duration_ms: 4.125025
+  type: 'test'
+  ...
+# Subtest: audit failure rolls back settlement journal and table release
+ok 153 - audit failure rolls back settlement journal and table release
+  ---
+  duration_ms: 6.972308
+  type: 'test'
+  ...
+# Subtest: cash settlement posts revenue liabilities and change exactly
+ok 154 - cash settlement posts revenue liabilities and change exactly
+  ---
+  duration_ms: 3.998088
+  type: 'test'
+  ...
+# Subtest: lost response exact replay, altered payload conflict
+ok 155 - lost response exact replay, altered payload conflict
+  ---
+  duration_ms: 5.245525
+  type: 'test'
+  ...
+# Subtest: paid table released; paid order cannot be voided or amended
+ok 156 - paid table released; paid order cannot be voided or amended
+  ---
+  duration_ms: 3.951538
+  type: 'test'
+  ...
+# Subtest: remittance rejects mismatched counted cash and nonmanager
+ok 157 - remittance rejects mismatched counted cash and nonmanager
+  ---
+  duration_ms: 8.476243
+  type: 'test'
+  ...
+# Subtest: concurrent remittance posts once and never recognizes revenue twice
+ok 158 - concurrent remittance posts once and never recognizes revenue twice
+  ---
+  duration_ms: 8.637045
+  type: 'test'
+  ...
+# Subtest: new order on same table; concurrent settlement once
+ok 159 - new order on same table; concurrent settlement once
+  ---
+  duration_ms: 20.296369
+  type: 'test'
+  ...
+# Subtest: direct supplier payment bypass disabled
+ok 160 - direct supplier payment bypass disabled
+  ---
+  duration_ms: 7.97285
+  type: 'test'
+  ...
+# Subtest: request does not post and self approval rejected
+ok 161 - request does not post and self approval rejected
+  ---
+  duration_ms: 14.632015
+  type: 'test'
+  ...
+# Subtest: approval concurrent and replay safe
+ok 162 - approval concurrent and replay safe
+  ---
+  duration_ms: 7.717004
+  type: 'test'
+  ...
+# Subtest: stale invoice payment request blocked; can reject
+ok 163 - stale invoice payment request blocked; can reject
+  ---
+  duration_ms: 9.381652
+  type: 'test'
+  ...
+# Subtest: payment approval journal failure rolls back status and cash
+ok 164 - payment approval journal failure rolls back status and cash
+  ---
+  duration_ms: 9.244866
+  type: 'test'
+  ...
+# Subtest: drawer remittance journal failure rolls back
+ok 165 - drawer remittance journal failure rolls back
+  ---
+  duration_ms: 5.123981
+  type: 'test'
+  ...
+# Subtest: immutable settlement and remittance
+ok 166 - immutable settlement and remittance
+  ---
+  duration_ms: 0.577734
+  type: 'test'
+  ...
+# Subtest: balance sheet and cash remain reconciled after restart
+ok 167 - balance sheet and cash remain reconciled after restart
+  ---
+  duration_ms: 15.222739
+  type: 'test'
+  ...
+# Subtest: old profile cannot open completion database
+ok 168 - old profile cannot open completion database
+  ---
+  duration_ms: 2.058233
+  type: 'test'
+  ...
+# (node:48968) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: finance profile and zero balanced opening
+ok 169 - finance profile and zero balanced opening
+  ---
+  duration_ms: 882.366078
+  type: 'test'
+  ...
+# Subtest: finance reports and funding reject cashier, buyer and unauthenticated session
+ok 170 - finance reports and funding reject cashier, buyer and unauthenticated session
+  ---
+  duration_ms: 10.72208
+  type: 'test'
+  ...
+# Subtest: funding integer bounds and idempotent replay
+ok 171 - funding integer bounds and idempotent replay
+  ---
+  duration_ms: 49.200538
+  type: 'test'
+  ...
+# Subtest: expense proposal does not post; self approval rejected
+ok 172 - expense proposal does not post; self approval rejected
+  ---
+  duration_ms: 14.877926
+  type: 'test'
+  ...
+# Subtest: concurrent expense approval posts once
+ok 173 - concurrent expense approval posts once
+  ---
+  duration_ms: 7.039749
+  type: 'test'
+  ...
+# Subtest: insufficient funds leaves expense pending; independent rejection
+ok 174 - insufficient funds leaves expense pending; independent rejection
+  ---
+  duration_ms: 11.661681
+  type: 'test'
+  ...
+# Subtest: expense audit failure rolls back cash and journal
+ok 175 - expense audit failure rolls back cash and journal
+  ---
+  duration_ms: 11.396581
+  type: 'test'
+  ...
+# Subtest: approved PO not posted; receipt creates inventory and GRNI
+ok 176 - approved PO not posted; receipt creates inventory and GRNI
+  ---
+  duration_ms: 25.315766
+  type: 'test'
+  ...
+# Subtest: receipt replay does not double accrual
+ok 177 - receipt replay does not double accrual
+  ---
+  duration_ms: 4.076246
+  type: 'test'
+  ...
+# Subtest: return before invoice reverses GRNI and inventory
+ok 178 - return before invoice reverses GRNI and inventory
+  ---
+  duration_ms: 5.505568
+  type: 'test'
+  ...
+# Subtest: invoice match to receipt net of returns; invalid receipt or amount rejected
+ok 179 - invoice match to receipt net of returns; invalid receipt or amount rejected
+  ---
+  duration_ms: 6.984115
+  type: 'test'
+  ...
+# Subtest: duplicate invoice rejected; same command replays
+ok 180 - duplicate invoice rejected; same command replays
+  ---
+  duration_ms: 4.487168
+  type: 'test'
+  ...
+# Subtest: invoiced supplier return blocked without credit workflow
+ok 181 - invoiced supplier return blocked without credit workflow
+  ---
+  duration_ms: 9.864482
+  type: 'test'
+  ...
+# Subtest: partial supplier payment, duplicate replay, stale and overpay
+ok 182 - partial supplier payment, duplicate replay, stale and overpay
+  ---
+  duration_ms: 11.082105
+  type: 'test'
+  ...
+# Subtest: concurrent final invoice settlement once
+ok 183 - concurrent final invoice settlement once
+  ---
+  duration_ms: 9.658311
+  type: 'test'
+  ...
+# Subtest: transfer clearing conserves value across outlets
+ok 184 - transfer clearing conserves value across outlets
+  ---
+  duration_ms: 20.69768
+  type: 'test'
+  ...
+# Subtest: kitchen consumption posts moving average cost once
+ok 185 - kitchen consumption posts moving average cost once
+  ---
+  duration_ms: 25.811827
+  type: 'test'
+  ...
+# Subtest: stock gain with unknown cost rejected atomically
+ok 186 - stock gain with unknown cost rejected atomically
+  ---
+  duration_ms: 7.890317
+  type: 'test'
+  ...
+# Subtest: stock loss posts expense and journal is immutable
+ok 187 - stock loss posts expense and journal is immutable
+  ---
+  duration_ms: 5.610742
+  type: 'test'
+  ...
+# Subtest: inventory journal insert failure rolls back stock receipt
+ok 188 - inventory journal insert failure rolls back stock receipt
+  ---
+  duration_ms: 5.00424
+  type: 'test'
+  ...
+# Subtest: period close rejects current month and duplicate close
+ok 189 - period close rejects current month and duplicate close
+  ---
+  duration_ms: 10.406323
+  type: 'test'
+  ...
+# Subtest: cross-outlet invoice not visible, wrong tenant token denied
+ok 190 - cross-outlet invoice not visible, wrong tenant token denied
+  ---
+  duration_ms: 101.930556
+  type: 'test'
+  ...
+# Subtest: restart preserves journals, invoice and trial balance
+ok 191 - restart preserves journals, invoice and trial balance
+  ---
+  duration_ms: 18.356338
+  type: 'test'
+  ...
+# Subtest: cash flow reconciles funding, operating expenses and supplier payments
+ok 192 - cash flow reconciles funding, operating expenses and supplier payments
+  ---
+  duration_ms: 1.698349
+  type: 'test'
+  ...
+# Subtest: supplier return cost variance after new receipt at higher cost
+ok 193 - supplier return cost variance after new receipt at higher cost
+  ---
+  duration_ms: 19.273305
+  type: 'test'
+  ...
+# Subtest: finance and nonfinance outlet transfer cannot mix ledgers
+ok 194 - finance and nonfinance outlet transfer cannot mix ledgers
+  ---
+  duration_ms: 67.705282
+  type: 'test'
+  ...
+# (node:48979) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Hardening valid manager grant consumed atomically; command replay safe
+ok 195 - Hardening valid manager grant consumed atomically; command replay safe
+  ---
+  duration_ms: 536.394469
+  type: 'test'
+  ...
+# Subtest: Hardening cashier cannot approve
+ok 196 - Hardening cashier cannot approve
+  ---
+  duration_ms: 0.843375
+  type: 'test'
+  ...
+# Subtest: Hardening self approval denied
+ok 197 - Hardening self approval denied
+  ---
+  duration_ms: 0.632376
+  type: 'test'
+  ...
+# Subtest: Hardening missing device denied
+ok 198 - Hardening missing device denied
+  ---
+  duration_ms: 0.50908
+  type: 'test'
+  ...
+# Subtest: Hardening invalid TTL rejected
+ok 199 - Hardening invalid TTL rejected
+  ---
+  duration_ms: 0.334396
+  type: 'test'
+  ...
+# Subtest: Hardening unknown action denied
+ok 200 - Hardening unknown action denied
+  ---
+  duration_ms: 0.210338
+  type: 'test'
+  ...
+# Subtest: Hardening zero amount denied
+ok 201 - Hardening zero amount denied
+  ---
+  duration_ms: 0.292914
+  type: 'test'
+  ...
+# Subtest: Hardening altered body denied
+ok 202 - Hardening altered body denied
+  ---
+  duration_ms: 22.810928
+  type: 'test'
+  ...
+# Subtest: Hardening wrong key denied
+ok 203 - Hardening wrong key denied
+  ---
+  duration_ms: 28.576333
+  type: 'test'
+  ...
+# Subtest: Hardening wrong cashier denied
+ok 204 - Hardening wrong cashier denied
+  ---
+  duration_ms: 34.107516
+  type: 'test'
+  ...
+# Subtest: Hardening wrong outlet denied
+ok 205 - Hardening wrong outlet denied
+  ---
+  duration_ms: 31.98735
+  type: 'test'
+  ...
+# Subtest: Hardening expiry exact boundary denied
+ok 206 - Hardening expiry exact boundary denied
+  ---
+  duration_ms: 45.457416
+  type: 'test'
+  ...
+# Subtest: Hardening future-issued grant denied
+ok 207 - Hardening future-issued grant denied
+  ---
+  duration_ms: 38.574584
+  type: 'test'
+  ...
+# Subtest: Hardening amount substitution denied
+ok 208 - Hardening amount substitution denied
+  ---
+  duration_ms: 27.093365
+  type: 'test'
+  ...
+# Subtest: Hardening command substitution denied
+ok 209 - Hardening command substitution denied
+  ---
+  duration_ms: 37.584836
+  type: 'test'
+  ...
+# Subtest: Hardening reason substitution denied
+ok 210 - Hardening reason substitution denied
+  ---
+  duration_ms: 52.701794
+  type: 'test'
+  ...
+# Subtest: Hardening audit rollback restores unused approval
+ok 211 - Hardening audit rollback restores unused approval
+  ---
+  duration_ms: 40.388784
+  type: 'test'
+  ...
+# Subtest: Hardening grant expiry between import and use
+ok 212 - Hardening grant expiry between import and use
+  ---
+  duration_ms: 24.803362
+  type: 'test'
+  ...
+# Subtest: Hardening grant consumption immutable
+ok 213 - Hardening grant consumption immutable
+  ---
+  duration_ms: 22.87934
+  type: 'test'
+  ...
+# Subtest: Hardening revoked approver session denied issuance
+ok 214 - Hardening revoked approver session denied issuance
+  ---
+  duration_ms: 45.741726
+  type: 'test'
+  ...
+# Subtest: Hardening rounding conservation exhaustive small inputs
+ok 215 - Hardening rounding conservation exhaustive small inputs
+  ---
+  duration_ms: 4.121164
+  type: 'test'
+  ...
+# Subtest: Hardening largest remainder stable tie
+ok 216 - Hardening largest remainder stable tie
+  ---
+  duration_ms: 0.114273
+  type: 'test'
+  ...
+# Subtest: Hardening invalid allocation bounds
+ok 217 - Hardening invalid allocation bounds
+  ---
+  duration_ms: 0.182406
+  type: 'test'
+  ...
+# Subtest: Hardening unified legacy cash flow
+ok 218 - Hardening unified legacy cash flow
+  ---
+  duration_ms: 42.415254
+  type: 'test'
+  ...
+# Subtest: Hardening unified advanced cash and refund
+ok 219 - Hardening unified advanced cash and refund
+  ---
+  duration_ms: 28.496388
+  type: 'test'
+  ...
+# Subtest: Hardening external tender not in drawer
+ok 220 - Hardening external tender not in drawer
+  ---
+  duration_ms: 25.656142
+  type: 'test'
+  ...
+# Subtest: Hardening closed variance matches stored shift
+ok 221 - Hardening closed variance matches stored shift
+  ---
+  duration_ms: 35.37333
+  type: 'test'
+  ...
+# Subtest: Hardening signed journal quarantines and replays without marking local sync
+ok 222 - Hardening signed journal quarantines and replays without marking local sync
+  ---
+  duration_ms: 38.382583
+  type: 'test'
+  ...
+# Subtest: Hardening gap blocked
+ok 223 - Hardening gap blocked
+  ---
+  duration_ms: 48.880764
+  type: 'test'
+  ...
+# Subtest: Hardening tampered signature rollback entire batch
+ok 224 - Hardening tampered signature rollback entire batch
+  ---
+  duration_ms: 31.222412
+  type: 'test'
+  ...
+# Subtest: Hardening signed conflicting event rejected
+ok 225 - Hardening signed conflicting event rejected
+  ---
+  duration_ms: 28.934421
+  type: 'test'
+  ...
+# Subtest: Hardening bounded incremental export
+ok 226 - Hardening bounded incremental export
+  ---
+  duration_ms: 28.491411
+  type: 'test'
+  ...
+# Subtest: Hardening signed refund binds original payment
+ok 227 - Hardening signed refund binds original payment
+  ---
+  duration_ms: 38.621976
+  type: 'test'
+  ...
+# Subtest: Hardening signed external grant binds payment reference
+ok 228 - Hardening signed external grant binds payment reference
+  ---
+  duration_ms: 48.336145
+  type: 'test'
+  ...
+# Subtest: Hardening direct second approval consumption denied
+ok 229 - Hardening direct second approval consumption denied
+  ---
+  duration_ms: 25.256447
+  type: 'test'
+  ...
+# Subtest: Hardening report combines two sale paths within same shift
+ok 230 - Hardening report combines two sale paths within same shift
+  ---
+  duration_ms: 43.125413
+  type: 'test'
+  ...
+# Subtest: Hardening valid signed but divergent journal event quarantined conflict
+ok 231 - Hardening valid signed but divergent journal event quarantined conflict
+  ---
+  duration_ms: 28.569293
+  type: 'test'
+  ...
+# Subtest: Hardening report shift list default populated
+ok 232 - Hardening report shift list default populated
+  ---
+  duration_ms: 21.999415
+  type: 'test'
+  ...
+# (node:48990) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:48990) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# Subtest: catalog visible by default
+ok 233 - catalog visible by default
+  ---
+  duration_ms: 0.964389
+  type: 'test'
+  ...
+# Subtest: search case insensitive and category filter
+ok 234 - search case insensitive and category filter
+  ---
+  duration_ms: 0.139742
+  type: 'test'
+  ...
+# Subtest: search empty state
+ok 235 - search empty state
+  ---
+  duration_ms: 1.726893
+  type: 'test'
+  ...
+# Subtest: cart add and remove immutable
+ok 236 - cart add and remove immutable
+  ---
+  duration_ms: 0.286333
+  type: 'test'
+  ...
+# Subtest: unknown product rejected
+ok 237 - unknown product rejected
+  ---
+  duration_ms: 0.344061
+  type: 'test'
+  ...
+# Subtest: qty boundary
+ok 238 - qty boundary
+  ---
+  duration_ms: 0.106912
+  type: 'test'
+  ...
+# Subtest: invalid cart quantity 0
+ok 239 - invalid cart quantity 0
+  ---
+  duration_ms: 0.210879
+  type: 'test'
+  ...
+# Subtest: invalid cart quantity -1
+ok 240 - invalid cart quantity -1
+  ---
+  duration_ms: 0.072079
+  type: 'test'
+  ...
+# Subtest: invalid cart quantity 1.5
+ok 241 - invalid cart quantity 1.5
+  ---
+  duration_ms: 0.633338
+  type: 'test'
+  ...
+# Subtest: invalid cart quantity 10001
+ok 242 - invalid cart quantity 10001
+  ---
+  duration_ms: 0.272412
+  type: 'test'
+  ...
+# Subtest: invalid cart quantity NaN
+ok 243 - invalid cart quantity NaN
+  ---
+  duration_ms: 0.131119
+  type: 'test'
+  ...
+# Subtest: shared engine calculation fixture from cart
+ok 244 - shared engine calculation fixture from cart
+  ---
+  duration_ms: 0.259152
+  type: 'test'
+  ...
+# Subtest: invalid cash ""
+ok 245 - invalid cash ""
+  ---
+  duration_ms: 0.117518
+  type: 'test'
+  ...
+# Subtest: invalid cash " "
+ok 246 - invalid cash " "
+  ---
+  duration_ms: 0.041022
+  type: 'test'
+  ...
+# Subtest: invalid cash "1.5"
+ok 247 - invalid cash "1.5"
+  ---
+  duration_ms: 0.068784
+  type: 'test'
+  ...
+# Subtest: invalid cash "-1"
+ok 248 - invalid cash "-1"
+  ---
+  duration_ms: 0.057247
+  type: 'test'
+  ...
+# Subtest: invalid cash "1e5"
+ok 249 - invalid cash "1e5"
+  ---
+  duration_ms: 0.031508
+  type: 'test'
+  ...
+# Subtest: invalid cash "9007199254740992"
+ok 250 - invalid cash "9007199254740992"
+  ---
+  duration_ms: 0.124268
+  type: 'test'
+  ...
+# Subtest: invalid cash "1000000000001"
+ok 251 - invalid cash "1000000000001"
+  ---
+  duration_ms: 0.048934
+  type: 'test'
+  ...
+# Subtest: invalid cash "149999"
+ok 252 - invalid cash "149999"
+  ---
+  duration_ms: 13.033858
+  type: 'test'
+  ...
+# Subtest: cash exact
+ok 253 - cash exact
+  ---
+  duration_ms: 0.138139
+  type: 'test'
+  ...
+# Subtest: cash over
+ok 254 - cash over
+  ---
+  duration_ms: 0.07299
+  type: 'test'
+  ...
+# Subtest: invalid total rejected
+ok 255 - invalid total rejected
+  ---
+  duration_ms: 0.116636
+  type: 'test'
+  ...
+# Subtest: route id scalar only
+ok 256 - route id scalar only
+  ---
+  duration_ms: 0.185731
+  type: 'test'
+  ...
+# Subtest: role routes distinct
+ok 257 - role routes distinct
+  ---
+  duration_ms: 0.080432
+  type: 'test'
+  ...
+# Subtest: sqlite migration creates tables and repeat is safe
+ok 258 - sqlite migration creates tables and repeat is safe
+  ---
+  duration_ms: 1.27599
+  type: 'test'
+  ...
+# Subtest: migration rollback leaves version and schema untouched
+ok 259 - migration rollback leaves version and schema untouched
+  ---
+  duration_ms: 0.642512
+  type: 'test'
+  ...
+# Subtest: future local schema fails closed
+ok 260 - future local schema fails closed
+  ---
+  duration_ms: 0.259693
+  type: 'test'
+  ...
+# (node:49001) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: growth profile and opt-in required, no contact input
+ok 261 - growth profile and opt-in required, no contact input
+  ---
+  duration_ms: 934.727169
+  type: 'test'
+  ...
+# Subtest: enroll unique code, exact replay, altered command rejected
+ok 262 - enroll unique code, exact replay, altered command rejected
+  ---
+  duration_ms: 12.669616
+  type: 'test'
+  ...
+# Subtest: role and outlet isolation, cashier exact lookup only
+ok 263 - role and outlet isolation, cashier exact lookup only
+  ---
+  duration_ms: 28.285779
+  type: 'test'
+  ...
+# Subtest: prepare inventory, order before payment awards no points
+ok 264 - prepare inventory, order before payment awards no points
+  ---
+  duration_ms: 45.14984
+  type: 'test'
+  ...
+# Subtest: unknown member and invalid ID cannot settle
+ok 265 - unknown member and invalid ID cannot settle
+  ---
+  duration_ms: 15.607219
+  type: 'test'
+  ...
+# Subtest: loyalty write failure rolls back payment and journal
+ok 266 - loyalty write failure rolls back payment and journal
+  ---
+  duration_ms: 14.69424
+  type: 'test'
+  ...
+# Subtest: settlement earns seven points from net, not tender or tax
+ok 267 - settlement earns seven points from net, not tender or tax
+  ---
+  duration_ms: 7.649691
+  type: 'test'
+  ...
+# Subtest: replay cannot double points or change member
+ok 268 - replay cannot double points or change member
+  ---
+  duration_ms: 6.998827
+  type: 'test'
+  ...
+# Subtest: anonymous checkout remains supported
+ok 269 - anonymous checkout remains supported
+  ---
+  duration_ms: 21.511953
+  type: 'test'
+  ...
+# Subtest: concurrent checkout awards once
+ok 270 - concurrent checkout awards once
+  ---
+  duration_ms: 22.576764
+  type: 'test'
+  ...
+# Subtest: deactivate protects member, retains historical pseudonymous data
+ok 271 - deactivate protects member, retains historical pseudonymous data
+  ---
+  duration_ms: 43.628328
+  type: 'test'
+  ...
+# Subtest: settlement/deactivation race serializes, no after-deactivation award
+ok 272 - settlement/deactivation race serializes, no after-deactivation award
+  ---
+  duration_ms: 18.708932
+  type: 'test'
+  ...
+# Subtest: loyalty history immutable, restart preserves history and command
+ok 273 - loyalty history immutable, restart preserves history and command
+  ---
+  duration_ms: 17.945987
+  type: 'test'
+  ...
+# Subtest: growth profile mismatch rejected
+ok 274 - growth profile mismatch rejected
+  ---
+  duration_ms: 2.515175
+  type: 'test'
+  ...
+# (node:49012) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: strict mode opt-in, role and preconditions
+ok 275 - strict mode opt-in, role and preconditions
+  ---
+  duration_ms: 921.429987
+  type: 'test'
+  ...
+# Subtest: closed shortage, reject legacy remit and overpayments; request is not posting
+ok 276 - closed shortage, reject legacy remit and overpayments; request is not posting
+  ---
+  duration_ms: 89.58447
+  type: 'test'
+  ...
+# Subtest: partial handover concurrency, replay and drawer reconciliation
+ok 277 - partial handover concurrency, replay and drawer reconciliation
+  ---
+  duration_ms: 14.43417
+  type: 'test'
+  ...
+# Subtest: rejection does not post; final shortage correction atomic rollback and replay
+ok 278 - rejection does not post; final shortage correction atomic rollback and replay
+  ---
+  duration_ms: 27.123231
+  type: 'test'
+  ...
+# Subtest: overage credited only at final; cap partial at drawer amount
+ok 279 - overage credited only at final; cap partial at drawer amount
+  ---
+  duration_ms: 57.873514
+  type: 'test'
+  ...
+# Subtest: float shortage blocked; zero cash shift needs zero finalization
+ok 280 - float shortage blocked; zero cash shift needs zero finalization
+  ---
+  duration_ms: 21.059818
+  type: 'test'
+  ...
+# Subtest: all sales cash missing: zero remittance with full variance posting
+ok 281 - all sales cash missing: zero remittance with full variance posting
+  ---
+  duration_ms: 42.021699
+  type: 'test'
+  ...
+# Subtest: scope, immutable history, restart
+ok 282 - scope, immutable history, restart
+  ---
+  duration_ms: 19.046392
+  type: 'test'
+  ...
+# Subtest: v2 database rejected before mutation
+ok 283 - v2 database rejected before mutation
+  ---
+  duration_ms: 4.142167
+  type: 'test'
+  ...
+# (node:49023) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: ESC/POS kitchen formatting includes quantities and variant/modifier IDs, no prices or cut by default
+ok 284 - ESC/POS kitchen formatting includes quantities and variant/modifier IDs, no prices or cut by default
+  ---
+  duration_ms: 705.312821
+  type: 'test'
+  ...
+# Subtest: copy and cancellation distinct labels with optional cut
+ok 285 - copy and cancellation distinct labels with optional cut
+  ---
+  duration_ms: 0.444322
+  type: 'test'
+  ...
+# Subtest: additional orders distinct from original
+ok 286 - additional orders distinct from original
+  ---
+  duration_ms: 0.167504
+  type: 'test'
+  ...
+# Subtest: untrusted menu text cannot inject ESC/POS control codes or new lines
+ok 287 - untrusted menu text cannot inject ESC/POS control codes or new lines
+  ---
+  duration_ms: 0.352694
+  type: 'test'
+  ...
+# Subtest: invalid qty, oversized text, option fields and layout rejected
+ok 288 - invalid qty, oversized text, option fields and layout rejected
+  ---
+  duration_ms: 1.114526
+  type: 'test'
+  ...
+# Subtest: receipt renderer reconciles cash, discount, service and tax
+ok 289 - receipt renderer reconciles cash, discount, service and tax
+  ---
+  duration_ms: 0.395428
+  type: 'test'
+  ...
+# Subtest: explicit printer target policy, no public IP, DNS, IPv6 or LAN default
+ok 290 - explicit printer target policy, no public IP, DNS, IPv6 or LAN default
+  ---
+  duration_ms: 0.470382
+  type: 'test'
+  ...
+# Subtest: actual TCP simulator receives exact bytes and returns transport outcome
+ok 291 - actual TCP simulator receives exact bytes and returns transport outcome
+  ---
+  duration_ms: 11.671406
+  type: 'test'
+  ...
+# Subtest: refused connection and unclosed socket produce UNKNOWN
+ok 292 - refused connection and unclosed socket produce UNKNOWN
+  ---
+  duration_ms: 102.428459
+  type: 'test'
+  ...
+# Subtest: actual HTTP claim, TCP send, resolution and repeated poll do not print twice
+ok 293 - actual HTTP claim, TCP send, resolution and repeated poll do not print twice
+  ---
+  duration_ms: 40.71357
+  type: 'test'
+  ...
+# Subtest: station routing ignores unknown station without claiming or sending
+ok 294 - station routing ignores unknown station without claiming or sending
+  ---
+  duration_ms: 14.368927
+  type: 'test'
+  ...
+# Subtest: claim response lost: actual server commits but worker never sends; supervisor recovery is UNKNOWN
+ok 295 - claim response lost: actual server commits but worker never sends; supervisor recovery is UNKNOWN
+  ---
+  duration_ms: 25.068452
+  type: 'test'
+  ...
+# Subtest: authorized copy with concurrent workers prints exactly one copy
+ok 296 - authorized copy with concurrent workers prints exactly one copy
+  ---
+  duration_ms: 16.720674
+  type: 'test'
+  ...
+# Subtest: lost resolution response retries same command, never TCP send again
+ok 297 - lost resolution response retries same command, never TCP send again
+  ---
+  duration_ms: 18.700404
+  type: 'test'
+  ...
+# Subtest: transport failure resolved UNKNOWN and never auto-retried
+ok 298 - transport failure resolved UNKNOWN and never auto-retried
+  ---
+  duration_ms: 12.602023
+  type: 'test'
+  ...
+# Subtest: stale epoch does not send or claim
+ok 299 - stale epoch does not send or claim
+  ---
+  duration_ms: 6.931536
+  type: 'test'
+  ...
+# Subtest: cancellation after claim but before recheck suppresses send and prints separate cancel intent
+ok 300 - cancellation after claim but before recheck suppresses send and prints separate cancel intent
+  ---
+  duration_ms: 23.080866
+  type: 'test'
+  ...
+# (node:49034) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: signed lifecycle bootstrap creates receiver order from independent catalog then advanced replay succeeds
+ok 301 - signed lifecycle bootstrap creates receiver order from independent catalog then advanced replay succeeds
+  ---
+  duration_ms: 20.465059
+  type: 'test'
+  ...
+# Subtest: lifecycle lost ACK replay does not duplicate shift/order
+ok 302 - lifecycle lost ACK replay does not duplicate shift/order
+  ---
+  duration_ms: 10.512423
+  type: 'test'
+  ...
+# Subtest: lifecycle gap rejected
+ok 303 - lifecycle gap rejected
+  ---
+  duration_ms: 8.179292
+  type: 'test'
+  ...
+# Subtest: lifecycle signature rejected
+ok 304 - lifecycle signature rejected
+  ---
+  duration_ms: 8.457745
+  type: 'test'
+  ...
+# Subtest: lifecycle forged total rolls back entire batch
+ok 305 - lifecycle forged total rolls back entire batch
+  ---
+  duration_ms: 9.779554
+  type: 'test'
+  ...
+# Subtest: lifecycle foreign scope rejected even with valid signature
+ok 306 - lifecycle foreign scope rejected even with valid signature
+  ---
+  duration_ms: 7.743264
+  type: 'test'
+  ...
+# Subtest: lifecycle unknown trusted catalog rejected
+ok 307 - lifecycle unknown trusted catalog rejected
+  ---
+  duration_ms: 7.635821
+  type: 'test'
+  ...
+# Subtest: lifecycle forged future timestamp rejected
+ok 308 - lifecycle forged future timestamp rejected
+  ---
+  duration_ms: 4.602623
+  type: 'test'
+  ...
+# Subtest: lifecycle source key substitution rejected
+ok 309 - lifecycle source key substitution rejected
+  ---
+  duration_ms: 5.147246
+  type: 'test'
+  ...
+# Subtest: lifecycle event journal immutable
+ok 310 - lifecycle event journal immutable
+  ---
+  duration_ms: 5.439388
+  type: 'test'
+  ...
+# Subtest: lifecycle source journal failure rolls back order submission
+ok 311 - lifecycle source journal failure rolls back order submission
+  ---
+  duration_ms: 3.157656
+  type: 'test'
+  ...
+# Subtest: workspace versions resolve and router peers explicit
+ok 312 - workspace versions resolve and router peers explicit
+  ---
+  duration_ms: 1.297503
+  type: 'test'
+  ...
+# Subtest: bootstrap-only source blocks unsupported cash movement and state changes
+ok 313 - bootstrap-only source blocks unsupported cash movement and state changes
+  ---
+  duration_ms: 4.903167
+  type: 'test'
+  ...
+# Subtest: lifecycle signed selection with extraneous price rejected
+ok 314 - lifecycle signed selection with extraneous price rejected
+  ---
+  duration_ms: 6.110665
+  type: 'test'
+  ...
+# Subtest: lifecycle replay conflict cannot replace original
+ok 315 - lifecycle replay conflict cannot replace original
+  ---
+  duration_ms: 6.073307
+  type: 'test'
+  ...
+# Subtest: concurrent lifecycle replay posts once
+ok 316 - concurrent lifecycle replay posts once
+  ---
+  duration_ms: 7.192931
+  type: 'test'
+  ...
+# (node:49045) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: strict profile enabled and cannot be enabled twice; buyer denied profile management
+ok 317 - strict profile enabled and cannot be enabled twice; buyer denied profile management
+  ---
+  duration_ms: 844.123725
+  type: 'test'
+  ...
+# Subtest: purchase pending approval and stock cannot be received early
+ok 318 - purchase pending approval and stock cannot be received early
+  ---
+  duration_ms: 11.921925
+  type: 'test'
+  ...
+# Subtest: buyer cannot approve; owner cannot self approve
+ok 319 - buyer cannot approve; owner cannot self approve
+  ---
+  duration_ms: 6.065646
+  type: 'test'
+  ...
+# Subtest: approval idempotency and stale version
+ok 320 - approval idempotency and stale version
+  ---
+  duration_ms: 8.637896
+  type: 'test'
+  ...
+# Subtest: partial receive and exact moving average opening value
+ok 321 - partial receive and exact moving average opening value
+  ---
+  duration_ms: 5.965265
+  type: 'test'
+  ...
+# Subtest: partial cancellation preserves received stock and blocks late receipt
+ok 322 - partial cancellation preserves received stock and blocks late receipt
+  ---
+  duration_ms: 5.225815
+  type: 'test'
+  ...
+# Subtest: supplier return references receipt and caps cumulative returns
+ok 323 - supplier return references receipt and caps cumulative returns
+  ---
+  duration_ms: 5.881597
+  type: 'test'
+  ...
+# Subtest: return missing receipt and buyer restriction
+ok 324 - return missing receipt and buyer restriction
+  ---
+  duration_ms: 2.936042
+  type: 'test'
+  ...
+# Subtest: moving weighted average across different purchase prices
+ok 325 - moving weighted average across different purchase prices
+  ---
+  duration_ms: 16.851752
+  type: 'test'
+  ...
+# Subtest: transfer rejects same outlet and mismatched base, rollback all lines
+ok 326 - transfer rejects same outlet and mismatched base, rollback all lines
+  ---
+  duration_ms: 4.813151
+  type: 'test'
+  ...
+# Subtest: dispatch reduces source but not destination and preserves in-transit value
+ok 327 - dispatch reduces source but not destination and preserves in-transit value
+  ---
+  duration_ms: 6.173378
+  type: 'test'
+  ...
+# Subtest: transfer visibility and receive scope
+ok 328 - transfer visibility and receive scope
+  ---
+  duration_ms: 3.379472
+  type: 'test'
+  ...
+# Subtest: concurrent arrival receives exactly once
+ok 329 - concurrent arrival receives exactly once
+  ---
+  duration_ms: 10.235635
+  type: 'test'
+  ...
+# Subtest: transfer after insufficient stock rejected
+ok 330 - transfer after insufficient stock rejected
+  ---
+  duration_ms: 4.019491
+  type: 'test'
+  ...
+# Subtest: direct count disabled; INV waste requires manager
+ok 331 - direct count disabled; INV waste requires manager
+  ---
+  duration_ms: 3.864567
+  type: 'test'
+  ...
+# Subtest: stock count submit does not change stock; approved atomic batch
+ok 332 - stock count submit does not change stock; approved atomic batch
+  ---
+  duration_ms: 13.39298
+  type: 'test'
+  ...
+# Subtest: count self approval and reject by another actor
+ok 333 - count self approval and reject by another actor
+  ---
+  duration_ms: 12.633862
+  type: 'test'
+  ...
+# Subtest: count conflict after stock movement, atomic rollback of earlier ingredient
+ok 334 - count conflict after stock movement, atomic rollback of earlier ingredient
+  ---
+  duration_ms: 19.885091
+  type: 'test'
+  ...
+# Subtest: unknown valuation is not zero; depletion restores known zero
+ok 335 - unknown valuation is not zero; depletion restores known zero
+  ---
+  duration_ms: 5.706262
+  type: 'test'
+  ...
+# Subtest: audit failure rolls back transfer and command
+ok 336 - audit failure rolls back transfer and command
+  ---
+  duration_ms: 6.512231
+  type: 'test'
+  ...
+# Subtest: restart preserves completed and in-transit transfers, count and valuation
+ok 337 - restart preserves completed and in-transit transfers, count and valuation
+  ---
+  duration_ms: 18.531294
+  type: 'test'
+  ...
+# Subtest: stock movement immutable and strict profile persists
+ok 338 - stock movement immutable and strict profile persists
+  ---
+  duration_ms: 0.473796
+  type: 'test'
+  ...
+# Subtest: cross-tenant access denied even with valid session
+ok 339 - cross-tenant access denied even with valid session
+  ---
+  duration_ms: 135.81592
+  type: 'test'
+  ...
+# Subtest: concurrent cancellation and receipt cannot both change PO version
+ok 340 - concurrent cancellation and receipt cannot both change PO version
+  ---
+  duration_ms: 9.661526
+  type: 'test'
+  ...
+# Subtest: receive transfer audit failure rolls back destination and preserves in-transit status
+ok 341 - receive transfer audit failure rolls back destination and preserves in-transit status
+  ---
+  duration_ms: 16.39471
+  type: 'test'
+  ...
+# Subtest: strict kitchen consumption posts moving-average consumption cost once
+ok 342 - strict kitchen consumption posts moving-average consumption cost once
+  ---
+  duration_ms: 197.904876
+  type: 'test'
+  ...
+# (node:49056) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: inventory read scoped to authorized non-device roles
+ok 343 - inventory read scoped to authorized non-device roles
+  ---
+  duration_ms: 804.108557
+  type: 'test'
+  ...
+# Subtest: ingredient base units, minimum and duplicate guard
+ok 344 - ingredient base units, minimum and duplicate guard
+  ---
+  duration_ms: 15.043017
+  type: 'test'
+  ...
+# Subtest: role separation: buyer cannot receive or count; inventory cannot create PO
+ok 345 - role separation: buyer cannot receive or count; inventory cannot create PO
+  ---
+  duration_ms: 5.452288
+  type: 'test'
+  ...
+# Subtest: purchase rejects unknown supplier, incompatible unit, duplicate ingredient, fractional or overflowing amounts
+ok 346 - purchase rejects unknown supplier, incompatible unit, duplicate ingredient, fractional or overflowing amounts
+  ---
+  duration_ms: 12.52672
+  type: 'test'
+  ...
+# Subtest: PO freezes conversion and cost without changing stock
+ok 347 - PO freezes conversion and cost without changing stock
+  ---
+  duration_ms: 6.979268
+  type: 'test'
+  ...
+# Subtest: receive batch rollback on overreceipt
+ok 348 - receive batch rollback on overreceipt
+  ---
+  duration_ms: 11.326674
+  type: 'test'
+  ...
+# Subtest: partial receiving updates base stock and preserves cost
+ok 349 - partial receiving updates base stock and preserves cost
+  ---
+  duration_ms: 13.272869
+  type: 'test'
+  ...
+# Subtest: concurrent goods receiving accepts one same-version command
+ok 350 - concurrent goods receiving accepts one same-version command
+  ---
+  duration_ms: 7.915755
+  type: 'test'
+  ...
+# Subtest: recipe validation and estimate from latest purchase cost
+ok 351 - recipe validation and estimate from latest purchase cost
+  ---
+  duration_ms: 10.734609
+  type: 'test'
+  ...
+# Subtest: missing exact selection recipe rolls back order acceptance and tickets
+ok 352 - missing exact selection recipe rolls back order acceptance and tickets
+  ---
+  duration_ms: 19.241938
+  type: 'test'
+  ...
+# Subtest: ticket snapshot frozen at acceptance; stock unchanged until cooking
+ok 353 - ticket snapshot frozen at acceptance; stock unchanged until cooking
+  ---
+  duration_ms: 15.538906
+  type: 'test'
+  ...
+# Subtest: concurrent cooking and replay consume frozen recipe once
+ok 354 - concurrent cooking and replay consume frozen recipe once
+  ---
+  duration_ms: 8.495132
+  type: 'test'
+  ...
+# Subtest: insufficient stock rejects start without consuming other ingredients
+ok 355 - insufficient stock rejects start without consuming other ingredients
+  ---
+  duration_ms: 10.620135
+  type: 'test'
+  ...
+# Subtest: audit failure during preparation rolls back stock, marker and status
+ok 356 - audit failure during preparation rolls back stock, marker and status
+  ---
+  duration_ms: 8.032751
+  type: 'test'
+  ...
+# Subtest: void after preparation never adds consumed materials back
+ok 357 - void after preparation never adds consumed materials back
+  ---
+  duration_ms: 10.162357
+  type: 'test'
+  ...
+# Subtest: queued cancellation consumes no stock
+ok 358 - queued cancellation consumes no stock
+  ---
+  duration_ms: 16.620673
+  type: 'test'
+  ...
+# Subtest: stock count and waste enforce optimistic balance and valid direction
+ok 359 - stock count and waste enforce optimistic balance and valid direction
+  ---
+  duration_ms: 13.463458
+  type: 'test'
+  ...
+# Subtest: stock ledger and recipe snapshots immutable
+ok 360 - stock ledger and recipe snapshots immutable
+  ---
+  duration_ms: 0.609021
+  type: 'test'
+  ...
+# Subtest: restart retains stock and purchase state; ledger totals reconcile
+ok 361 - restart retains stock and purchase state; ledger totals reconcile
+  ---
+  duration_ms: 15.467619
+  type: 'test'
+  ...
+# Subtest: another outlet cannot read or mutate enabled inventory
+ok 362 - another outlet cannot read or mutate enabled inventory
+  ---
+  duration_ms: 46.741168
+  type: 'test'
+  ...
+# Subtest: same quantity after intervening movements is not the same stock revision
+ok 363 - same quantity after intervening movements is not the same stock revision
+  ---
+  duration_ms: 9.292196
+  type: 'test'
+  ...
+# Subtest: latest recipe listing and unknown acquisition cost
+ok 364 - latest recipe listing and unknown acquisition cost
+  ---
+  duration_ms: 6.037604
+  type: 'test'
+  ...
+# Subtest: additional order uses a new frozen recipe without touching original snapshot
+ok 365 - additional order uses a new frozen recipe without touching original snapshot
+  ---
+  duration_ms: 19.819952
+  type: 'test'
+  ...
+# Subtest: stock deduction rolls back earlier ingredient if later ingredient unavailable
+ok 366 - stock deduction rolls back earlier ingredient if later ingredient unavailable
+  ---
+  duration_ms: 18.411081
+  type: 'test'
+  ...
+# Subtest: catalog publish requires refreshed recipe on new order
+ok 367 - catalog publish requires refreshed recipe on new order
+  ---
+  duration_ms: 12.770689
+  type: 'test'
+  ...
+# Subtest: idempotency payload mismatch and actor mismatch do not mutate stock
+ok 368 - idempotency payload mismatch and actor mismatch do not mutate stock
+  ---
+  duration_ms: 4.678287
+  type: 'test'
+  ...
+# (node:49067) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: configure routes and create initial tickets and print intents atomically
+ok 369 - configure routes and create initial tickets and print intents atomically
+  ---
+  duration_ms: 797.760303
+  type: 'test'
+  ...
+# Subtest: additional request creates only delta ticket for same station and recomputes totals
+ok 370 - additional request creates only delta ticket for same station and recomputes totals
+  ---
+  duration_ms: 12.153154
+  type: 'test'
+  ...
+# Subtest: addition replay returns original result without duplicate tickets
+ok 371 - addition replay returns original result without duplicate tickets
+  ---
+  duration_ms: 9.070983
+  type: 'test'
+  ...
+# Subtest: waiter sees additional request linked to original order and cannot cancel
+ok 372 - waiter sees additional request linked to original order and cannot cancel
+  ---
+  duration_ms: 5.112044
+  type: 'test'
+  ...
+# Subtest: wrong table, stale version, waiter mutation, and initial request reuse rejected
+ok 373 - wrong table, stale version, waiter mutation, and initial request reuse rejected
+  ---
+  duration_ms: 10.614727
+  type: 'test'
+  ...
+# Subtest: concurrent additions at same order version commit exactly once
+ok 374 - concurrent additions at same order version commit exactly once
+  ---
+  duration_ms: 9.707175
+  type: 'test'
+  ...
+# Subtest: cancelled additional request rejected
+ok 375 - cancelled additional request rejected
+  ---
+  duration_ms: 5.078161
+  type: 'test'
+  ...
+# Subtest: print insert failure rolls back addition order, tickets, and request
+ok 376 - print insert failure rolls back addition order, tickets, and request
+  ---
+  duration_ms: 14.957988
+  type: 'test'
+  ...
+# Subtest: print list requires kitchen device and denies waiter and cashier
+ok 377 - print list requires kitchen device and denies waiter and cashier
+  ---
+  duration_ms: 2.894819
+  type: 'test'
+  ...
+# Subtest: two workers claim same job only once
+ok 378 - two workers claim same job only once
+  ---
+  duration_ms: 8.905071
+  type: 'test'
+  ...
+# Subtest: ambiguous job cannot be automatically claimed or reset
+ok 379 - ambiguous job cannot be automatically claimed or reset
+  ---
+  duration_ms: 2.519381
+  type: 'test'
+  ...
+# Subtest: supervisor copy is explicitly marked and idempotent, does not create kitchen ticket
+ok 380 - supervisor copy is explicitly marked and idempotent, does not create kitchen ticket
+  ---
+  duration_ms: 10.566535
+  type: 'test'
+  ...
+# Subtest: acknowledgment is a reported outcome only and command payload is bound
+ok 381 - acknowledgment is a reported outcome only and command payload is bound
+  ---
+  duration_ms: 8.273626
+  type: 'test'
+  ...
+# Subtest: pause blocks new print command; claim survives server restart without resend
+ok 382 - pause blocks new print command; claim survives server restart without resend
+  ---
+  duration_ms: 22.646604
+  type: 'test'
+  ...
+# Subtest: void cancels pending jobs, marks claimed uncertain, creates one cancellation per ticket
+ok 383 - void cancels pending jobs, marks claimed uncertain, creates one cancellation per ticket
+  ---
+  duration_ms: 18.025739
+  type: 'test'
+  ...
+# Subtest: print job snapshot and command log cannot be edited or deleted
+ok 384 - print job snapshot and command log cannot be edited or deleted
+  ---
+  duration_ms: 0.656703
+  type: 'test'
+  ...
+# Subtest: initial dispatch fails atomically when print intent cannot be saved
+ok 385 - initial dispatch fails atomically when print intent cannot be saved
+  ---
+  duration_ms: 17.658392
+  type: 'test'
+  ...
+# Subtest: performance report restricted to manager and counts served tickets without counting copies
+ok 386 - performance report restricted to manager and counts served tickets without counting copies
+  ---
+  duration_ms: 10.026519
+  type: 'test'
+  ...
+# Subtest: stale catalog blocks addition before any financial or kitchen mutation
+ok 387 - stale catalog blocks addition before any financial or kitchen mutation
+  ---
+  duration_ms: 8.912042
+  type: 'test'
+  ...
+# Subtest: print endpoint scoped to outlet; foreign KDS cannot claim existing job
+ok 388 - print endpoint scoped to outlet; foreign KDS cannot claim existing job
+  ---
+  duration_ms: 163.764831
+  type: 'test'
+  ...
+# (node:49100) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: queue starts empty and requires authenticated operational device
+ok 389 - queue starts empty and requires authenticated operational device
+  ---
+  duration_ms: 854.542029
+  type: 'test'
+  ...
+# Subtest: route mapping initially empty; KDS cannot configure
+ok 390 - route mapping initially empty; KDS cannot configure
+  ---
+  duration_ms: 4.735324
+  type: 'test'
+  ...
+# Subtest: unknown category, duplicate route, invalid station rejected
+ok 391 - unknown category, duplicate route, invalid station rejected
+  ---
+  duration_ms: 9.03023
+  type: 'test'
+  ...
+# Subtest: configure stations with optimistic version
+ok 392 - configure stations with optimistic version
+  ---
+  duration_ms: 6.718649
+  type: 'test'
+  ...
+# Subtest: pending request does not generate tickets
+ok 393 - pending request does not generate tickets
+  ---
+  duration_ms: 6.526028
+  type: 'test'
+  ...
+# Subtest: accept generates exactly two routed tickets with no price data
+ok 394 - accept generates exactly two routed tickets with no price data
+  ---
+  duration_ms: 9.266077
+  type: 'test'
+  ...
+# Subtest: accept replay never duplicates tickets
+ok 395 - accept replay never duplicates tickets
+  ---
+  duration_ms: 4.981205
+  type: 'test'
+  ...
+# Subtest: route change does not reroute existing tickets
+ok 396 - route change does not reroute existing tickets
+  ---
+  duration_ms: 9.283303
+  type: 'test'
+  ...
+# Subtest: skip queued to ready rejected
+ok 397 - skip queued to ready rejected
+  ---
+  duration_ms: 5.542505
+  type: 'test'
+  ...
+# Subtest: cashier or waiter cannot start cooking
+ok 398 - cashier or waiter cannot start cooking
+  ---
+  duration_ms: 4.119902
+  type: 'test'
+  ...
+# Subtest: two kitchen devices race on same ticket; one succeeds
+ok 399 - two kitchen devices race on same ticket; one succeeds
+  ---
+  duration_ms: 18.003244
+  type: 'test'
+  ...
+# Subtest: idempotency key bound to payload and actor
+ok 400 - idempotency key bound to payload and actor
+  ---
+  duration_ms: 8.732209
+  type: 'test'
+  ...
+# Subtest: kitchen cannot mark served; waiter can
+ok 401 - kitchen cannot mark served; waiter can
+  ---
+  duration_ms: 6.170529
+  type: 'test'
+  ...
+# Subtest: served ticket prevents order void and preserves other ticket
+ok 402 - served ticket prevents order void and preserves other ticket
+  ---
+  duration_ms: 3.429368
+  type: 'test'
+  ...
+# Subtest: history provides ordered immutable status transitions
+ok 403 - history provides ordered immutable status transitions
+  ---
+  duration_ms: 6.636249
+  type: 'test'
+  ...
+# Subtest: unknown ticket and malformed input rejected
+ok 404 - unknown ticket and malformed input rejected
+  ---
+  duration_ms: 4.029636
+  type: 'test'
+  ...
+# Subtest: new order uses changed routing and GENERAL fallback
+ok 405 - new order uses changed routing and GENERAL fallback
+  ---
+  duration_ms: 12.606745
+  type: 'test'
+  ...
+# Subtest: void cancels all unserved tickets and stores reason
+ok 406 - void cancels all unserved tickets and stores reason
+  ---
+  duration_ms: 8.531256
+  type: 'test'
+  ...
+# Subtest: audit failure rolls back transition and history
+ok 407 - audit failure rolls back transition and history
+  ---
+  duration_ms: 7.693878
+  type: 'test'
+  ...
+# Subtest: failure dispatching second station rolls back entire acceptance
+ok 408 - failure dispatching second station rolls back entire acceptance
+  ---
+  duration_ms: 14.742968
+  type: 'test'
+  ...
+# Subtest: pause and stale epoch reject new transition
+ok 409 - pause and stale epoch reject new transition
+  ---
+  duration_ms: 9.418208
+  type: 'test'
+  ...
+# Subtest: restart preserves tickets and history
+ok 410 - restart preserves tickets and history
+  ---
+  duration_ms: 15.92437
+  type: 'test'
+  ...
+# Subtest: cross tenant denied and snapshot not mutable
+ok 411 - cross tenant denied and snapshot not mutable
+  ---
+  duration_ms: 2.052295
+  type: 'test'
+  ...
+# Subtest: other outlet KDS cannot see or mutate original tickets
+ok 412 - other outlet KDS cannot see or mutate original tickets
+  ---
+  duration_ms: 143.787595
+  type: 'test'
+  ...
+# Subtest: concurrent serve and void cannot both commit
+ok 413 - concurrent serve and void cannot both commit
+  ---
+  duration_ms: 18.278541
+  type: 'test'
+  ...
+# Subtest: fresh kitchen profile enrolls KDS and preserves seed on reopen
+ok 414 - fresh kitchen profile enrolls KDS and preserves seed on reopen
+  ---
+  duration_ms: 445.667047
+  type: 'test'
+  ...
+# Subtest: legacy lab has no kitchen endpoints
+ok 415 - legacy lab has no kitchen endpoints
+  ---
+  duration_ms: 5.465548
+  type: 'test'
+  ...
+# (node:49111) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: verified v8 snapshot migrates to v9 preserving full historical rows and revoking sessions, source remains unchanged
+ok 416 - verified v8 snapshot migrates to v9 preserving full historical rows and revoking sessions, source remains unchanged
+  ---
+  duration_ms: 980.688818
+  type: 'test'
+  ...
+# Subtest: checksum tampering and existing destination rejected before migration
+ok 417 - checksum tampering and existing destination rejected before migration
+  ---
+  duration_ms: 9.692432
+  type: 'test'
+  ...
+# Subtest: snapshot with unexpected v8 DDL rejected even when checksums are valid
+ok 418 - snapshot with unexpected v8 DDL rejected even when checksums are valid
+  ---
+  duration_ms: 33.32681
+  type: 'test'
+  ...
+# Subtest: v9 snapshot is valid for backup but not for v8 migration
+ok 419 - v9 snapshot is valid for backup but not for v8 migration
+  ---
+  duration_ms: 22.284871
+  type: 'test'
+  ...
+# Subtest: verified v9 copy upgrades to v10, preserves historical data and remains independent
+ok 420 - verified v9 copy upgrades to v10, preserves historical data and remains independent
+  ---
+  duration_ms: 87.769213
+  type: 'test'
+  ...
+# (node:49122) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: bridge actual HTTP readiness explicitly lab only
+ok 421 - bridge actual HTTP readiness explicitly lab only
+  ---
+  duration_ms: 319.956594
+  type: 'test'
+  ...
+# Subtest: bridge unauthorized catalog and me
+ok 422 - bridge unauthorized catalog and me
+  ---
+  duration_ms: 10.111347
+  type: 'test'
+  ...
+# Subtest: bridge incorrect device key denied
+ok 423 - bridge incorrect device key denied
+  ---
+  duration_ms: 52.708715
+  type: 'test'
+  ...
+# Subtest: bridge actual device login and role
+ok 424 - bridge actual device login and role
+  ---
+  duration_ms: 58.469755
+  type: 'test'
+  ...
+# Subtest: bridge cashier catalog, no private suppliers or customers
+ok 425 - bridge cashier catalog, no private suppliers or customers
+  ---
+  duration_ms: 3.383078
+  type: 'test'
+  ...
+# Subtest: bridge cross tenant request denied
+ok 426 - bridge cross tenant request denied
+  ---
+  duration_ms: 2.566983
+  type: 'test'
+  ...
+# Subtest: bridge cashier catalog write denied
+ok 427 - bridge cashier catalog write denied
+  ---
+  duration_ms: 9.305276
+  type: 'test'
+  ...
+# Subtest: bridge owner publication and stale version rejection
+ok 428 - bridge owner publication and stale version rejection
+  ---
+  duration_ms: 72.441481
+  type: 'test'
+  ...
+# Subtest: bridge actual HTTP catalog to SQLite POS, network stopped, pay and recover
+ok 429 - bridge actual HTTP catalog to SQLite POS, network stopped, pay and recover
+  ---
+  duration_ms: 47.026144
+  type: 'test'
+  ...
+# Subtest: bridge logout revokes token
+ok 430 - bridge logout revokes token
+  ---
+  duration_ms: 6.186549
+  type: 'test'
+  ...
+# Subtest: bridge no provision and no sync routes
+ok 431 - bridge no provision and no sync routes
+  ---
+  duration_ms: 3.91974
+  type: 'test'
+  ...
+# Subtest: bridge foreign Origin and Host rejected
+ok 432 - bridge foreign Origin and Host rejected
+  ---
+  duration_ms: 4.521951
+  type: 'test'
+  ...
+# Subtest: bridge credentials not returned in health or catalog
+ok 433 - bridge credentials not returned in health or catalog
+  ---
+  duration_ms: 4.97822
+  type: 'test'
+  ...
+# Subtest: mobile stage includes only required workspace packages
+ok 434 - mobile stage includes only required workspace packages
+  ---
+  duration_ms: 31.687175
+  type: 'test'
+  ...
+# Subtest: stage retry preserves installed lock and generated platform directory
+ok 435 - stage retry preserves installed lock and generated platform directory
+  ---
+  duration_ms: 30.886684
+  type: 'test'
+  ...
+# Subtest: stage refuses modified source file
+ok 436 - stage refuses modified source file
+  ---
+  duration_ms: 19.422702
+  type: 'test'
+  ...
+# Subtest: stage refuses source revision changes without overwrite
+ok 437 - stage refuses source revision changes without overwrite
+  ---
+  duration_ms: 50.053904
+  type: 'test'
+  ...
+# Subtest: stage refuses unmanaged destination
+ok 438 - stage refuses unmanaged destination
+  ---
+  duration_ms: 4.70659
+  type: 'test'
+  ...
+# Subtest: stage excludes secrets, database, build artifacts and installed packages
+ok 439 - stage excludes secrets, database, build artifacts and installed packages
+  ---
+  duration_ms: 38.227193
+  type: 'test'
+  ...
+# Subtest: missing or mismatched internal dependency rejected
+ok 440 - missing or mismatched internal dependency rejected
+  ---
+  duration_ms: 22.313454
+  type: 'test'
+  ...
+# Subtest: stage refuses symlink in source
+ok 441 - stage refuses symlink in source
+  ---
+  duration_ms: 15.046892
+  type: 'test'
+  ...
+# Subtest: stage refuses destination inside canonical mobile source
+ok 442 - stage refuses destination inside canonical mobile source
+  ---
+  duration_ms: 0.291962
+  type: 'test'
+  ...
+# Subtest: ADB accepts exactly one emulator
+ok 443 - ADB accepts exactly one emulator
+  ---
+  duration_ms: 0.385533
+  type: 'test'
+  ...
+# Subtest: ADB accepts exactly one USB device
+ok 444 - ADB accepts exactly one USB device
+  ---
+  duration_ms: 0.108965
+  type: 'test'
+  ...
+# Subtest: ADB rejects no device
+ok 445 - ADB rejects no device
+  ---
+  duration_ms: 0.097357
+  type: 'test'
+  ...
+# Subtest: ADB rejects unauthorized
+ok 446 - ADB rejects unauthorized
+  ---
+  duration_ms: 0.056896
+  type: 'test'
+  ...
+# Subtest: ADB rejects offline
+ok 447 - ADB rejects offline
+  ---
+  duration_ms: 0.106261
+  type: 'test'
+  ...
+# Subtest: ADB rejects multiple
+ok 448 - ADB rejects multiple
+  ---
+  duration_ms: 0.087382
+  type: 'test'
+  ...
+# Subtest: ADB rejects wrong target
+ok 449 - ADB rejects wrong target
+  ---
+  duration_ms: 0.048363
+  type: 'test'
+  ...
+# Subtest: ADB rejects physical instead of emulator
+ok 450 - ADB rejects physical instead of emulator
+  ---
+  duration_ms: 0.042134
+  type: 'test'
+  ...
+# Subtest: ADB rejects wireless
+ok 451 - ADB rejects wireless
+  ---
+  duration_ms: 0.042374
+  type: 'test'
+  ...
+# Subtest: ADB rejects bad mode
+ok 452 - ADB rejects bad mode
+  ---
+  duration_ms: 0.036475
+  type: 'test'
+  ...
+# Subtest: preflight accepts only explicit SQLite lab health
+ok 453 - preflight accepts only explicit SQLite lab health
+  ---
+  duration_ms: 0.230559
+  type: 'test'
+  ...
+# (node:49144) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:49144) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (node:49144) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/tavora_dev_09014/apps/mobile/src/unified-core.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/tavora_dev_09014/apps/mobile/package.json.
+# Subtest: native handshake validates actual unified runtime and rejects wrong service and remote origin
+ok 454 - native handshake validates actual unified runtime and rejects wrong service and remote origin
+  ---
+  duration_ms: 796.812523
+  type: 'test'
+  ...
+# Subtest: command allowlist and exact scoped identity; never reserves foreign or wrong role
+ok 455 - command allowlist and exact scoped identity; never reserves foreign or wrong role
+  ---
+  duration_ms: 0.624985
+  type: 'test'
+  ...
+# Subtest: native shift opening through durable transport
+ok 456 - native shift opening through durable transport
+  ---
+  duration_ms: 8.786722
+  type: 'test'
+  ...
+# Subtest: waiter creates request, cashier accepts using shared authority not local engine
+ok 457 - waiter creates request, cashier accepts using shared authority not local engine
+  ---
+  duration_ms: 18.29791
+  type: 'test'
+  ...
+# Subtest: kitchen and waiter serve through durable command protocol
+ok 458 - kitchen and waiter serve through durable command protocol
+  ---
+  duration_ms: 31.019285
+  type: 'test'
+  ...
+# Subtest: journal reservation failure prevents all network writes
+ok 459 - journal reservation failure prevents all network writes
+  ---
+  duration_ms: 0.338572
+  type: 'test'
+  ...
+# Subtest: response lost after actual commit, persisted SQLite record survives reopen and blocks new command
+ok 460 - response lost after actual commit, persisted SQLite record survives reopen and blocks new command
+  ---
+  duration_ms: 18.055423
+  type: 'test'
+  ...
+# Subtest: close shift matches backend sales, journal clear only after successful response
+ok 461 - close shift matches backend sales, journal clear only after successful response
+  ---
+  duration_ms: 6.740556
+  type: 'test'
+  ...
+# Subtest: session change before transmission retains pending without request; scope isolation across devices
+ok 462 - session change before transmission retains pending without request; scope isolation across devices
+  ---
+  duration_ms: 0.985111
+  type: 'test'
+  ...
+# Subtest: authenticated business rejection retains pending for manual reconciliation, not silent replacement
+ok 463 - authenticated business rejection retains pending for manual reconciliation, not silent replacement
+  ---
+  duration_ms: 3.011606
+  type: 'test'
+  ...
+# Subtest: malformed 200 response cannot clear original pending command
+ok 464 - malformed 200 response cannot clear original pending command
+  ---
+  duration_ms: 0.529822
+  type: 'test'
+  ...
+# Subtest: unknown and review do not release native pending command; manager fence does
+ok 465 - unknown and review do not release native pending command; manager fence does
+  ---
+  duration_ms: 18.784987
+  type: 'test'
+  ...
+# Subtest: late valid waiter delivery with fenced ID cannot create an order; fence immutable
+ok 466 - late valid waiter delivery with fenced ID cannot create an order; fence immutable
+  ---
+  duration_ms: 9.436174
+  type: 'test'
+  ...
+# Subtest: already committed command cannot be fenced; committed status requires exact original replay
+ok 467 - already committed command cannot be fenced; committed status requires exact original replay
+  ---
+  duration_ms: 13.07504
+  type: 'test'
+  ...
+# Subtest: fences guard shared, kitchen and shift namespaces, including other actions sharing an ID
+ok 468 - fences guard shared, kitchen and shift namespaces, including other actions sharing an ID
+  ---
+  duration_ms: 35.501134
+  type: 'test'
+  ...
+# Subtest: wrong identity, wrong path, cross-tenant and forged status cannot release command
+ok 469 - wrong identity, wrong path, cross-tenant and forged status cannot release command
+  ---
+  duration_ms: 13.433792
+  type: 'test'
+  ...
+# Subtest: manager approval versus delayed valid waiter write serializes: only commit or fence wins
+ok 470 - manager approval versus delayed valid waiter write serializes: only commit or fence wins
+  ---
+  duration_ms: 11.791367
+  type: 'test'
+  ...
+# Subtest: actual cash settlement and manager fence race: at most one ledger posting, no late write
+ok 471 - actual cash settlement and manager fence race: at most one ledger posting, no late write
+  ---
+  duration_ms: 55.195526
+  type: 'test'
+  ...
+# (node:49155) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: grant reserves quantities without stock movement; exact replay, conflict, invalid ingredient, over-allocation rollback
+ok 472 - grant reserves quantities without stock movement; exact replay, conflict, invalid ingredient, over-allocation rollback
+  ---
+  duration_ms: 899.283713
+  type: 'test'
+  ...
+# Subtest: concurrent allocations compete only for unreserved stock; exactly one succeeds
+ok 473 - concurrent allocations compete only for unreserved stock; exactly one succeeds
+  ---
+  duration_ms: 161.45445
+  type: 'test'
+  ...
+# Subtest: ordinary waste and direct negative stock movement cannot consume reserved stock
+ok 474 - ordinary waste and direct negative stock movement cannot consume reserved stock
+  ---
+  duration_ms: 18.667449
+  type: 'test'
+  ...
+# Subtest: local allocation includes open orders and modifiers, cancellation releases reservation, quota persists after restart
+ok 475 - local allocation includes open orders and modifiers, cancellation releases reservation, quota persists after restart
+  ---
+  duration_ms: 36.657513
+  type: 'test'
+  ...
+# Subtest: sync consumes allocation and stock atomically; replay not double charged; release remainder at verified seal
+ok 476 - sync consumes allocation and stock atomically; replay not double charged; release remainder at verified seal
+  ---
+  duration_ms: 42.131085
+  type: 'test'
+  ...
+# Subtest: bypassed local enforcement cannot exceed grant; no partial inventory or revenue
+ok 477 - bypassed local enforcement cannot exceed grant; no partial inventory or revenue
+  ---
+  duration_ms: 81.790608
+  type: 'test'
+  ...
+# (node:49166) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: unlock without grant fails
+ok 478 - unlock without grant fails
+  ---
+  duration_ms: 1.311585
+  type: 'test'
+  ...
+# Subtest: unsigned payload tamper rejected
+ok 479 - unsigned payload tamper rejected
+  ---
+  duration_ms: 0.740199
+  type: 'test'
+  ...
+# Subtest: grant cannot be used by other device
+ok 480 - grant cannot be used by other device
+  ---
+  duration_ms: 0.367847
+  type: 'test'
+  ...
+# Subtest: grant cannot include admin permission
+ok 481 - grant cannot include admin permission
+  ---
+  duration_ms: 0.931699
+  type: 'test'
+  ...
+# Subtest: grant maximum lifetime enforced
+ok 482 - grant maximum lifetime enforced
+  ---
+  duration_ms: 0.202997
+  type: 'test'
+  ...
+# Subtest: short PIN rejected
+ok 483 - short PIN rejected
+  ---
+  duration_ms: 0.516942
+  type: 'test'
+  ...
+# Subtest: install and offline unlock
+ok 484 - install and offline unlock
+  ---
+  duration_ms: 122.705993
+  type: 'test'
+  ...
+# Subtest: replay same signed grant cannot reset PIN
+ok 485 - replay same signed grant cannot reset PIN
+  ---
+  duration_ms: 48.121776
+  type: 'test'
+  ...
+# Subtest: five wrong attempts lock, persists after reopen
+ok 486 - five wrong attempts lock, persists after reopen
+  ---
+  duration_ms: 350.334674
+  type: 'test'
+  ...
+# Subtest: clock rollback detected
+ok 487 - clock rollback detected
+  ---
+  duration_ms: 0.828183
+  type: 'test'
+  ...
+# Subtest: renewal requires newer signed grant
+ok 488 - renewal requires newer signed grant
+  ---
+  duration_ms: 177.303482
+  type: 'test'
+  ...
+# Subtest: expired exact boundary denied
+ok 489 - expired exact boundary denied
+  ---
+  duration_ms: 0.874092
+  type: 'test'
+  ...
+# (node:49177) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: strict grant frozen at issuance, exact replay, immutable snapshot; no downgrade
+ok 490 - strict grant frozen at issuance, exact replay, immutable snapshot; no downgrade
+  ---
+  duration_ms: 905.003029
+  type: 'test'
+  ...
+# Subtest: historical recipe unchanged after recipe update; atomic revenue and COGS, exact replay
+ok 491 - historical recipe unchanged after recipe update; atomic revenue and COGS, exact replay
+  ---
+  duration_ms: 40.039155
+  type: 'test'
+  ...
+# Subtest: modifier and multi-item recipe quantities aggregated at frozen version
+ok 492 - modifier and multi-item recipe quantities aggregated at frozen version
+  ---
+  duration_ms: 16.358006
+  type: 'test'
+  ...
+# Subtest: insufficient stock on later event rolls back complete batch and keeps signed paid evidence
+ok 493 - insufficient stock on later event rolls back complete batch and keeps signed paid evidence
+  ---
+  duration_ms: 55.828074
+  type: 'test'
+  ...
+# Subtest: journal failure rolls back consumption, cost snapshot and sale; retry succeeds once
+ok 494 - journal failure rolls back consumption, cost snapshot and sale; retry succeeds once
+  ---
+  duration_ms: 24.064082
+  type: 'test'
+  ...
+# Subtest: stale recipes reject new grant; exact missing selection rejects paid event without inventory or revenue changes
+ok 495 - stale recipes reject new grant; exact missing selection rejects paid event without inventory or revenue changes
+  ---
+  duration_ms: 103.92041
+  type: 'test'
+  ...
+# Subtest: legacy revenue-only grant reports cost unknown, not fabricated zero; strict mode cannot be toggled
+ok 496 - legacy revenue-only grant reports cost unknown, not fabricated zero; strict mode cannot be toggled
+  ---
+  duration_ms: 99.933671
+  type: 'test'
+  ...
+# Subtest: concurrent dedicated terminals cannot consume the same insufficient stock
+ok 497 - concurrent dedicated terminals cannot consume the same insufficient stock
+  ---
+  duration_ms: 99.822737
+  type: 'test'
+  ...
+# Subtest: authenticated strict lane carries frozen selections; local Node engine rejects missing recipe before payment
+ok 498 - authenticated strict lane carries frozen selections; local Node engine rejects missing recipe before payment
+  ---
+  duration_ms: 106.677907
+  type: 'test'
+  ...
+# (node:49188) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: explicit owner approval, active CASH binding, immutable lane and key registration
+ok 499 - explicit owner approval, active CASH binding, immutable lane and key registration
+  ---
+  duration_ms: 1008.769952
+  type: 'test'
+  ...
+# Subtest: offline engine creates cash locally; lost acknowledgment and restart replay once into finance
+ok 500 - offline engine creates cash locally; lost acknowledgment and restart replay once into finance
+  ---
+  duration_ms: 28.700066
+  type: 'test'
+  ...
+# Subtest: scope, signature and price tampering rejected; no arbitrary untagged sale
+ok 501 - scope, signature and price tampering rejected; no arbitrary untagged sale
+  ---
+  duration_ms: 14.80753
+  type: 'test'
+  ...
+# Subtest: batch journal failure rolls back inbox, sequence and all previous postings
+ok 502 - batch journal failure rolls back inbox, sequence and all previous postings
+  ---
+  duration_ms: 29.547658
+  type: 'test'
+  ...
+# Subtest: historical catalog accepted after price changes; new catalog not authorized
+ok 503 - historical catalog accepted after price changes; new catalog not authorized
+  ---
+  duration_ms: 20.94221
+  type: 'test'
+  ...
+# Subtest: concurrent push yields one financial effect; sequence gap and duplicate sale conflict
+ok 504 - concurrent push yields one financial effect; sequence gap and duplicate sale conflict
+  ---
+  duration_ms: 20.403215
+  type: 'test'
+  ...
+# Subtest: manager exact remittance once; wrong amount and unauthorized review rejected
+ok 505 - manager exact remittance once; wrong amount and unauthorized review rejected
+  ---
+  duration_ms: 17.479392
+  type: 'test'
+  ...
+# OFFLINE_STRESS {"accepted":120,"localPending":1,"netSales":8400000,"offlineDrawer":9621150,"treasury":80850,"difference":0}
+# Subtest: partition stress: 115 additional local sales, batches and replay; grant cap fail closed
+ok 506 - partition stress: 115 additional local sales, batches and replay; grant cap fail closed
+  ---
+  duration_ms: 309.774743
+  type: 'test'
+  ...
+# Subtest: unremitted offline cash blocks device revocation; journal survives server restart
+ok 507 - unremitted offline cash blocks device revocation; journal survives server restart
+  ---
+  duration_ms: 27.515855
+  type: 'test'
+  ...
+# MIXED_LEDGER {"sharedDrawer":92400,"offlineDrawer":9621150,"salesRevenue":8480000,"treasury":80850,"difference":0}
+# Subtest: shared order coexists with offline cash, collision rejected, used terminal cannot enter offline lane
+ok 508 - shared order coexists with offline cash, collision rejected, used terminal cannot enter offline lane
+  ---
+  duration_ms: 42.334741
+  type: 'test'
+  ...
+# Subtest: amount ceiling independent of count; revoked terminal cannot upload even with valid signing key
+ok 509 - amount ceiling independent of count; revoked terminal cannot upload even with valid signing key
+  ---
+  duration_ms: 87.045714
+  type: 'test'
+  ...
+# Subtest: local grant is immutable, rejects unauthorized catalogue and reserves count and amount atomically
+ok 510 - local grant is immutable, rejects unauthorized catalogue and reserves count and amount atomically
+  ---
+  duration_ms: 92.228077
+  type: 'test'
+  ...
+# Subtest: seal requires server manifest match and valid signature; pending local records remain intact
+ok 511 - seal requires server manifest match and valid signature; pending local records remain intact
+  ---
+  duration_ms: 10.302365
+  type: 'test'
+  ...
+# Subtest: sync and freeze locally, exact seal replay, reject late signed sale, allow duplicate upload
+ok 512 - sync and freeze locally, exact seal replay, reject late signed sale, allow duplicate upload
+  ---
+  duration_ms: 75.89467
+  type: 'test'
+  ...
+# Subtest: retirement requires manager and full cash handover; immutable receipt and restart
+ok 513 - retirement requires manager and full cash handover; immutable receipt and restart
+  ---
+  duration_ms: 55.220916
+  type: 'test'
+  ...
+# Subtest: count quota independent of amount, immutable local order and event evidence
+ok 514 - count quota independent of amount, immutable local order and event evidence
+  ---
+  duration_ms: 87.964098
+  type: 'test'
+  ...
+# Subtest: signed empty manifest racing delayed upload admits exactly one outcome
+ok 515 - signed empty manifest racing delayed upload admits exactly one outcome
+  ---
+  duration_ms: 80.206011
+  type: 'test'
+  ...
+# Subtest: cancel unpaid order releases count and amount quota without deleting evidence, supports exact replay and restart
+ok 516 - cancel unpaid order releases count and amount quota without deleting evidence, supports exact replay and restart
+  ---
+  duration_ms: 96.1887
+  type: 'test'
+  ...
+# Subtest: concurrent cancellation and cash payment produces exactly one outcome, never reuses payment command ID
+ok 517 - concurrent cancellation and cash payment produces exactly one outcome, never reuses payment command ID
+  ---
+  duration_ms: 88.423382
+  type: 'test'
+  ...
+# Subtest: cancelled orders permit empty seal; invalid reason and unknown order are rejected
+ok 518 - cancelled orders permit empty seal; invalid reason and unknown order are rejected
+  ---
+  duration_ms: 100.821423
+  type: 'test'
+  ...
+# Subtest: signed exception preserves paid evidence, denies unauthorized review and allows only exact ingestion to clear seal gate
+ok 519 - signed exception preserves paid evidence, denies unauthorized review and allows only exact ingestion to clear seal gate
+  ---
+  duration_ms: 128.97993
+  type: 'test'
+  ...
+# Subtest: conflicting signed evidence never advances stream or posts journal, even after review
+ok 520 - conflicting signed evidence never advances stream or posts journal, even after review
+  ---
+  duration_ms: 121.610386
+  type: 'test'
+  ...
+# Subtest: actual over-limit paid sale can be reported without clearing pending or posting unauthorized revenue
+ok 521 - actual over-limit paid sale can be reported without clearing pending or posting unauthorized revenue
+  ---
+  duration_ms: 94.016705
+  type: 'test'
+  ...
+# (node:49199) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: single shift opt-in immutable; local open required, replay and open-order guard
+ok 522 - single shift opt-in immutable; local open required, replay and open-order guard
+  ---
+  duration_ms: 964.185622
+  type: 'test'
+  ...
+# Subtest: signed close requires matching sealed manifest; prevents per-sale remit and premature retire
+ok 523 - signed close requires matching sealed manifest; prevents per-sale remit and premature retire
+  ---
+  duration_ms: 29.781382
+  type: 'test'
+  ...
+# Subtest: manager verifies exact counted cash; shortage journal, concurrent approval and replay
+ok 524 - manager verifies exact counted cash; shortage journal, concurrent approval and replay
+  ---
+  duration_ms: 33.826131
+  type: 'test'
+  ...
+# Subtest: empty shift with zero handover must be approved; overage and zero cash shortage reconcile
+ok 525 - empty shift with zero handover must be approved; overage and zero cash shortage reconcile
+  ---
+  duration_ms: 348.792231
+  type: 'test'
+  ...
+# Subtest: journal failure rolls back handover; admin blocked until retirement
+ok 526 - journal failure rolls back handover; admin blocked until retirement
+  ---
+  duration_ms: 141.470444
+  type: 'test'
+  ...
+# (node:49210) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: ops deep links and assets are served, CSP present, no credential path
+ok 527 - ops deep links and assets are served, CSP present, no credential path
+  ---
+  duration_ms: 830.172299
+  type: 'test'
+  ...
+# Subtest: real device login capability and scope
+ok 528 - real device login capability and scope
+  ---
+  duration_ms: 6.79536
+  type: 'test'
+  ...
+# Subtest: waiter sends multi-line modifier order, stable replay and cashier accepts
+ok 529 - waiter sends multi-line modifier order, stable replay and cashier accepts
+  ---
+  duration_ms: 15.466958
+  type: 'test'
+  ...
+# Subtest: unserved checkout blocked, kitchen and service role enforcement
+ok 530 - unserved checkout blocked, kitchen and service role enforcement
+  ---
+  duration_ms: 7.986462
+  type: 'test'
+  ...
+# Subtest: cooking and serving are versioned, replay consumes stock only once
+ok 531 - cooking and serving are versioned, replay consumes stock only once
+  ---
+  duration_ms: 20.357686
+  type: 'test'
+  ...
+# Subtest: cash checkout and lost-response replay have single journal and release table
+ok 532 - cash checkout and lost-response replay have single journal and release table
+  ---
+  duration_ms: 20.030636
+  type: 'test'
+  ...
+# Subtest: receipt history scoped to settling actor and device; excludes member identity
+ok 533 - receipt history scoped to settling actor and device; excludes member identity
+  ---
+  duration_ms: 54.801296
+  type: 'test'
+  ...
+# Subtest: unified member voucher quote, stale quote rejection, atomic settlement and receipt
+ok 534 - unified member voucher quote, stale quote rejection, atomic settlement and receipt
+  ---
+  duration_ms: 36.770644
+  type: 'test'
+  ...
+# (node:49221) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Owner deep-link returns shell with CSP, no cache
+ok 535 - Owner deep-link returns shell with CSP, no cache
+  ---
+  duration_ms: 592.645975
+  type: 'test'
+  ...
+# Subtest: Bootstrap exposes only synthetic outlet metadata
+ok 536 - Bootstrap exposes only synthetic outlet metadata
+  ---
+  duration_ms: 4.535972
+  type: 'test'
+  ...
+# Subtest: Assets available and arbitrary filesystem paths denied
+ok 537 - Assets available and arbitrary filesystem paths denied
+  ---
+  duration_ms: 10.255099
+  type: 'test'
+  ...
+# Subtest: Reports require authenticated session
+ok 538 - Reports require authenticated session
+  ---
+  duration_ms: 5.978614
+  type: 'test'
+  ...
+# Subtest: Owner report and all read modules respond with expected shape
+ok 539 - Owner report and all read modules respond with expected shape
+  ---
+  duration_ms: 26.469492
+  type: 'test'
+  ...
+# Subtest: Owner catalog is scoped and available
+ok 540 - Owner catalog is scoped and available
+  ---
+  duration_ms: 2.150964
+  type: 'test'
+  ...
+# Subtest: Ingredient creation replay and default list
+ok 541 - Ingredient creation replay and default list
+  ---
+  duration_ms: 12.36838
+  type: 'test'
+  ...
+# Subtest: Finance cannot add ingredients or view kitchen admin report
+ok 542 - Finance cannot add ingredients or view kitchen admin report
+  ---
+  duration_ms: 3.122593
+  type: 'test'
+  ...
+# Subtest: Expense review independent identity and financial report update
+ok 543 - Expense review independent identity and financial report update
+  ---
+  duration_ms: 14.7807
+  type: 'test'
+  ...
+# Subtest: Wrong origin denied
+ok 544 - Wrong origin denied
+  ---
+  duration_ms: 1.241818
+  type: 'test'
+  ...
+# Subtest: Owner web origin allows same-origin API call
+ok 545 - Owner web origin allows same-origin API call
+  ---
+  duration_ms: 0.941594
+  type: 'test'
+  ...
+# Subtest: Logout revokes session
+ok 546 - Logout revokes session
+  ---
+  duration_ms: 3.070084
+  type: 'test'
+  ...
+# Subtest: Buyer can read scoped supplier list and make PO without catalog administrator permissions
+ok 547 - Buyer can read scoped supplier list and make PO without catalog administrator permissions
+  ---
+  duration_ms: 75.843437
+  type: 'test'
+  ...
+# Subtest: Action deep links serve same shell
+ok 548 - Action deep links serve same shell
+  ---
+  duration_ms: 8.77219
+  type: 'test'
+  ...
+# Subtest: Multi-line PO contract, duplicate ingredient and unit rejection
+ok 549 - Multi-line PO contract, duplicate ingredient and unit rejection
+  ---
+  duration_ms: 189.116476
+  type: 'test'
+  ...
+# Subtest: Recipe editor exact contract and version conflict
+ok 550 - Recipe editor exact contract and version conflict
+  ---
+  duration_ms: 6.106378
+  type: 'test'
+  ...
+# Subtest: Transfer dispatch and destination receipt preserve scoped balance
+ok 551 - Transfer dispatch and destination receipt preserve scoped balance
+  ---
+  duration_ms: 59.464115
+  type: 'test'
+  ...
+# Subtest: Count payload includes expected revisions, independent review
+ok 552 - Count payload includes expected revisions, independent review
+  ---
+  duration_ms: 8.953976
+  type: 'test'
+  ...
+# Subtest: Invoice and payment request workflow uses receipt, not PO id
+ok 553 - Invoice and payment request workflow uses receipt, not PO id
+  ---
+  duration_ms: 11.259713
+  type: 'test'
+  ...
+# Subtest: Menu editing retains historical catalog and rejects stale publication
+ok 554 - Menu editing retains historical catalog and rejects stale publication
+  ---
+  duration_ms: 5.748356
+  type: 'test'
+  ...
+# (node:49232) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: profile gated, auth and unserved order rejected
+ok 555 - profile gated, auth and unserved order rejected
+  ---
+  duration_ms: 1018.639858
+  type: 'test'
+  ...
+# Subtest: server recomputes amount and refuses arbitrary fields
+ok 556 - server recomputes amount and refuses arbitrary fields
+  ---
+  duration_ms: 7.121914
+  type: 'test'
+  ...
+# Subtest: concurrent intent creation and exact replay
+ok 557 - concurrent intent creation and exact replay
+  ---
+  duration_ms: 9.010361
+  type: 'test'
+  ...
+# Subtest: pending intent cannot be reconciled, paid in cash or amended
+ok 558 - pending intent cannot be reconciled, paid in cash or amended
+  ---
+  duration_ms: 12.986936
+  type: 'test'
+  ...
+# Subtest: webhook forgery, tenant/outlet mismatch and wrong currency rejected
+ok 559 - webhook forgery, tenant/outlet mismatch and wrong currency rejected
+  ---
+  duration_ms: 11.754501
+  type: 'test'
+  ...
+# Subtest: signed wrong amount retained for review, never captured
+ok 560 - signed wrong amount retained for review, never captured
+  ---
+  duration_ms: 6.830844
+  type: 'test'
+  ...
+# Subtest: local expiry does not unlock or reject late provider capture
+ok 561 - local expiry does not unlock or reject late provider capture
+  ---
+  duration_ms: 10.257457
+  type: 'test'
+  ...
+# Subtest: duplicate events and conflicting terminal event do not alter capture
+ok 562 - duplicate events and conflicting terminal event do not alter capture
+  ---
+  duration_ms: 7.233092
+  type: 'test'
+  ...
+# Subtest: authority paused blocks reconciliation but retains verified capture
+ok 563 - authority paused blocks reconciliation but retains verified capture
+  ---
+  duration_ms: 8.784899
+  type: 'test'
+  ...
+# Subtest: journal failure rolls back settlement but not verified capture
+ok 564 - journal failure rolls back settlement but not verified capture
+  ---
+  duration_ms: 10.10141
+  type: 'test'
+  ...
+# Subtest: concurrent reconciliation exactly once; separate clearing and no cash remittance
+ok 565 - concurrent reconciliation exactly once; separate clearing and no cash remittance
+  ---
+  duration_ms: 18.865218
+  type: 'test'
+  ...
+# Subtest: restart preserves terminal event and intent, wrong profile refused
+ok 566 - restart preserves terminal event and intent, wrong profile refused
+  ---
+  duration_ms: 17.983254
+  type: 'test'
+  ...
+# Subtest: signed cancellation permits cash fallback; later conflicting event flagged
+ok 567 - signed cancellation permits cash fallback; later conflicting event flagged
+  ---
+  duration_ms: 149.77664
+  type: 'test'
+  ...
+# Subtest: review queue available only to authorized finance and outlet scope
+ok 568 - review queue available only to authorized finance and outlet scope
+  ---
+  duration_ms: 13.629428
+  type: 'test'
+  ...
+# Subtest: digital receipt explicitly synthetic, not cash receipt
+ok 569 - digital receipt explicitly synthetic, not cash receipt
+  ---
+  duration_ms: 18.096806
+  type: 'test'
+  ...
+# Subtest: owner shell bootstraps payment profile without exposing signing secret
+ok 570 - owner shell bootstraps payment profile without exposing signing secret
+  ---
+  duration_ms: 53.261762
+  type: 'test'
+  ...
+# (node:49244) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: fixture A exact totals
+ok 571 - fixture A exact totals
+  ---
+  duration_ms: 2.256804
+  type: 'test'
+  ...
+# Subtest: half up 105 × 10%
+ok 572 - half up 105 × 10%
+  ---
+  duration_ms: 0.206011
+  type: 'test'
+  ...
+# Subtest: modifier and discount
+ok 573 - modifier and discount
+  ---
+  duration_ms: 0.167093
+  type: 'test'
+  ...
+# Subtest: zero payable valid
+ok 574 - zero payable valid
+  ---
+  duration_ms: 0.173062
+  type: 'test'
+  ...
+# Subtest: negative
+ok 575 - negative
+  ---
+  duration_ms: 0.525595
+  type: 'test'
+  ...
+# Subtest: fractional
+ok 576 - fractional
+  ---
+  duration_ms: 0.193783
+  type: 'test'
+  ...
+# Subtest: qty zero
+ok 577 - qty zero
+  ---
+  duration_ms: 0.202527
+  type: 'test'
+  ...
+# Subtest: discount too high
+ok 578 - discount too high
+  ---
+  duration_ms: 0.166161
+  type: 'test'
+  ...
+# Subtest: overflow
+ok 579 - overflow
+  ---
+  duration_ms: 0.406585
+  type: 'test'
+  ...
+# Subtest: bad rate
+ok 580 - bad rate
+  ---
+  duration_ms: 0.454177
+  type: 'test'
+  ...
+# Subtest: empty lines
+ok 581 - empty lines
+  ---
+  duration_ms: 0.292943
+  type: 'test'
+  ...
+# Subtest: cash and change ledger exact
+ok 582 - cash and change ledger exact
+  ---
+  duration_ms: 16.716107
+  type: 'test'
+  ...
+# Subtest: insufficient cash no effects
+ok 583 - insufficient cash no effects
+  ---
+  duration_ms: 12.08397
+  type: 'test'
+  ...
+# Subtest: same payment command returns same result
+ok 584 - same payment command returns same result
+  ---
+  duration_ms: 11.791798
+  type: 'test'
+  ...
+# Subtest: same key changed body rejected
+ok 585 - same key changed body rejected
+  ---
+  duration_ms: 18.192066
+  type: 'test'
+  ...
+# Subtest: second payment different key rejected
+ok 586 - second payment different key rejected
+  ---
+  duration_ms: 9.885284
+  type: 'test'
+  ...
+# Subtest: stale version rejected
+ok 587 - stale version rejected
+  ---
+  duration_ms: 9.216343
+  type: 'test'
+  ...
+# Subtest: order snapshot immutable across retry
+ok 588 - order snapshot immutable across retry
+  ---
+  duration_ms: 8.4156
+  type: 'test'
+  ...
+# Subtest: shared order denied in standalone
+ok 589 - shared order denied in standalone
+  ---
+  duration_ms: 9.939967
+  type: 'test'
+  ...
+# Subtest: rollback after outbox insert
+ok 590 - rollback after outbox insert
+  ---
+  duration_ms: 9.780906
+  type: 'test'
+  ...
+# Subtest: process exit before commit
+ok 591 - process exit before commit
+  ---
+  duration_ms: 60.46627
+  type: 'test'
+  ...
+# Subtest: process exit after commit
+ok 592 - process exit after commit
+  ---
+  duration_ms: 52.861591
+  type: 'test'
+  ...
+# Subtest: 1000 offline sales, real HTTP replay, no duplicates
+ok 593 - 1000 offline sales, real HTTP replay, no duplicates
+  ---
+  duration_ms: 4434.838752
+  type: 'test'
+  ...
+# Subtest: lost ACK after actual HTTP commit, retry
+ok 594 - lost ACK after actual HTTP commit, retry
+  ---
+  duration_ms: 40.551818
+  type: 'test'
+  ...
+# Subtest: offline transport error retains pending
+ok 595 - offline transport error retains pending
+  ---
+  duration_ms: 19.531566
+  type: 'test'
+  ...
+# Subtest: sequence gap does not advance
+ok 596 - sequence gap does not advance
+  ---
+  duration_ms: 23.637126
+  type: 'test'
+  ...
+# Subtest: tampered body hash rejected
+ok 597 - tampered body hash rejected
+  ---
+  duration_ms: 24.400931
+  type: 'test'
+  ...
+# Subtest: forged total even with recalculated hash rejected
+ok 598 - forged total even with recalculated hash rejected
+  ---
+  duration_ms: 23.736753
+  type: 'test'
+  ...
+# Subtest: wrong stream token denied
+ok 599 - wrong stream token denied
+  ---
+  duration_ms: 24.645848
+  type: 'test'
+  ...
+# Subtest: duplicate event ID changed payload conflicts
+ok 600 - duplicate event ID changed payload conflicts
+  ---
+  duration_ms: 21.400949
+  type: 'test'
+  ...
+# Subtest: collision across allowed streams quarantined, sender stops
+ok 601 - collision across allowed streams quarantined, sender stops
+  ---
+  duration_ms: 34.629886
+  type: 'test'
+  ...
+# Subtest: invalid ACK cannot clear outbox
+ok 602 - invalid ACK cannot clear outbox
+  ---
+  duration_ms: 9.825303
+  type: 'test'
+  ...
+# Subtest: two simultaneous HTTP cashiers only one pays shared bill
+ok 603 - two simultaneous HTTP cashiers only one pays shared bill
+  ---
+  duration_ms: 21.566405
+  type: 'test'
+  ...
+# Subtest: hub can sell with cloud absent, reconcile later
+ok 604 - hub can sell with cloud absent, reconcile later
+  ---
+  duration_ms: 32.971737
+  type: 'test'
+  ...
+# Subtest: database stream mismatch fails closed
+ok 605 - database stream mismatch fails closed
+  ---
+  duration_ms: 11.672948
+  type: 'test'
+  ...
+# Subtest: ESC/POS receipt fixture contains totals and init/cut
+ok 606 - ESC/POS receipt fixture contains totals and init/cut
+  ---
+  duration_ms: 0.527779
+  type: 'test'
+  ...
+# Subtest: TCP printer simulator receives exact bytes
+ok 607 - TCP printer simulator receives exact bytes
+  ---
+  duration_ms: 4.99122
+  type: 'test'
+  ...
+# Subtest: unreachable printer leaves paid sale intact
+ok 608 - unreachable printer leaves paid sale intact
+  ---
+  duration_ms: 11.617745
+  type: 'test'
+  ...
+# Subtest: database mode mismatch fails closed
+ok 609 - database mode mismatch fails closed
+  ---
+  duration_ms: 12.417955
+  type: 'test'
+  ...
+# (node:49278) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: POS shift starts empty
+ok 610 - POS shift starts empty
+  ---
+  duration_ms: 24.609898
+  type: 'test'
+  ...
+# Subtest: POS opening cash and active shift
+ok 611 - POS opening cash and active shift
+  ---
+  duration_ms: 18.499936
+  type: 'test'
+  ...
+# Subtest: POS zero opening accepted
+ok 612 - POS zero opening accepted
+  ---
+  duration_ms: 20.378758
+  type: 'test'
+  ...
+# Subtest: POS negative opening rejected
+ok 613 - POS negative opening rejected
+  ---
+  duration_ms: 25.970312
+  type: 'test'
+  ...
+# Subtest: POS duplicate shift blocked
+ok 614 - POS duplicate shift blocked
+  ---
+  duration_ms: 31.922726
+  type: 'test'
+  ...
+# Subtest: POS shift retry idempotent
+ok 615 - POS shift retry idempotent
+  ---
+  duration_ms: 30.119033
+  type: 'test'
+  ...
+# Subtest: POS draft requires shift
+ok 616 - POS draft requires shift
+  ---
+  duration_ms: 21.270157
+  type: 'test'
+  ...
+# Subtest: POS draft persists across reopen
+ok 617 - POS draft persists across reopen
+  ---
+  duration_ms: 28.692044
+  type: 'test'
+  ...
+# Subtest: POS stale draft rejected
+ok 618 - POS stale draft rejected
+  ---
+  duration_ms: 33.817988
+  type: 'test'
+  ...
+# Subtest: POS forged price rejected
+ok 619 - POS forged price rejected
+  ---
+  duration_ms: 34.688009
+  type: 'test'
+  ...
+# Subtest: POS forged catalog rejected
+ok 620 - POS forged catalog rejected
+  ---
+  duration_ms: 32.366302
+  type: 'test'
+  ...
+# Subtest: POS tax mismatch rejected
+ok 621 - POS tax mismatch rejected
+  ---
+  duration_ms: 33.80598
+  type: 'test'
+  ...
+# Subtest: POS old draft survives catalog update
+ok 622 - POS old draft survives catalog update
+  ---
+  duration_ms: 30.776998
+  type: 'test'
+  ...
+# Subtest: POS order type validation
+ok 623 - POS order type validation
+  ---
+  duration_ms: 28.042411
+  type: 'test'
+  ...
+# Subtest: POS submit draft atomically
+ok 624 - POS submit draft atomically
+  ---
+  duration_ms: 31.49914
+  type: 'test'
+  ...
+# Subtest: POS draft revision cannot be reused
+ok 625 - POS draft revision cannot be reused
+  ---
+  duration_ms: 29.35687
+  type: 'test'
+  ...
+# Subtest: POS hold recall
+ok 626 - POS hold recall
+  ---
+  duration_ms: 29.631104
+  type: 'test'
+  ...
+# Subtest: POS held payment rolls back
+ok 627 - POS held payment rolls back
+  ---
+  duration_ms: 33.256489
+  type: 'test'
+  ...
+# Subtest: POS direct legacy payment blocked
+ok 628 - POS direct legacy payment blocked
+  ---
+  duration_ms: 29.843886
+  type: 'test'
+  ...
+# Subtest: POS cash payment atomic and change
+ok 629 - POS cash payment atomic and change
+  ---
+  duration_ms: 23.457976
+  type: 'test'
+  ...
+# Subtest: POS payment replay does not increase drawer
+ok 630 - POS payment replay does not increase drawer
+  ---
+  duration_ms: 33.347506
+  type: 'test'
+  ...
+# Subtest: POS underpayment rejected
+ok 631 - POS underpayment rejected
+  ---
+  duration_ms: 34.52605
+  type: 'test'
+  ...
+# Subtest: POS concurrent payment only one succeeds
+ok 632 - POS concurrent payment only one succeeds
+  ---
+  duration_ms: 43.062783
+  type: 'test'
+  ...
+# Subtest: POS void requires reason
+ok 633 - POS void requires reason
+  ---
+  duration_ms: 29.501658
+  type: 'test'
+  ...
+# Subtest: POS void retained and cannot pay
+ok 634 - POS void retained and cannot pay
+  ---
+  duration_ms: 29.915214
+  type: 'test'
+  ...
+# Subtest: POS paid cannot void
+ok 635 - POS paid cannot void
+  ---
+  duration_ms: 30.11754
+  type: 'test'
+  ...
+# Subtest: POS cash moves reconcile
+ok 636 - POS cash moves reconcile
+  ---
+  duration_ms: 33.472335
+  type: 'test'
+  ...
+# Subtest: POS cash out above drawer rejected
+ok 637 - POS cash out above drawer rejected
+  ---
+  duration_ms: 46.750421
+  type: 'test'
+  ...
+# Subtest: POS cash movement replay no duplicate
+ok 638 - POS cash movement replay no duplicate
+  ---
+  duration_ms: 72.158423
+  type: 'test'
+  ...
+# Subtest: POS close blocks open order
+ok 639 - POS close blocks open order
+  ---
+  duration_ms: 83.334725
+  type: 'test'
+  ...
+# Subtest: POS close blocks nonempty draft
+ok 640 - POS close blocks nonempty draft
+  ---
+  duration_ms: 63.869789
+  type: 'test'
+  ...
+# Subtest: POS close records variance and retains audit
+ok 641 - POS close records variance and retains audit
+  ---
+  duration_ms: 53.033557
+  type: 'test'
+  ...
+# Subtest: POS close replay no duplicate
+ok 642 - POS close replay no duplicate
+  ---
+  duration_ms: 21.836303
+  type: 'test'
+  ...
+# Subtest: POS shift state persists after restart
+ok 643 - POS shift state persists after restart
+  ---
+  duration_ms: 29.053991
+  type: 'test'
+  ...
+# Subtest: POS new sale event compatible with legacy receiving engine
+ok 644 - POS new sale event compatible with legacy receiving engine
+  ---
+  duration_ms: 36.574328
+  type: 'test'
+  ...
+# Subtest: POS audit failure rolls back payment ledger and state
+ok 645 - POS audit failure rolls back payment ledger and state
+  ---
+  duration_ms: 37.012481
+  type: 'test'
+  ...
+# Subtest: POS submission failure retains draft and no order
+ok 646 - POS submission failure retains draft and no order
+  ---
+  duration_ms: 31.407091
+  type: 'test'
+  ...
+# Subtest: POS legacy rows preserved and excluded from managed shifts
+ok 647 - POS legacy rows preserved and excluded from managed shifts
+  ---
+  duration_ms: 25.719637
+  type: 'test'
+  ...
+# (node:49304) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: projection replays two cash captures and reconciles report
+ok 648 - projection replays two cash captures and reconciles report
+  ---
+  duration_ms: 22.691437
+  type: 'test'
+  ...
+# Subtest: projection denies unstaged input
+ok 649 - projection denies unstaged input
+  ---
+  duration_ms: 16.510587
+  type: 'test'
+  ...
+# Subtest: projection rejects validly signed forged result and rolls back
+ok 650 - projection rejects validly signed forged result and rolls back
+  ---
+  duration_ms: 15.868555
+  type: 'test'
+  ...
+# Subtest: projection rejects trusted baseline mismatch
+ok 651 - projection rejects trusted baseline mismatch
+  ---
+  duration_ms: 16.680699
+  type: 'test'
+  ...
+# Subtest: projection batch rolls back earlier successful replay
+ok 652 - projection batch rolls back earlier successful replay
+  ---
+  duration_ms: 27.131513
+  type: 'test'
+  ...
+# Subtest: projection refuses out-of-order staged events
+ok 653 - projection refuses out-of-order staged events
+  ---
+  duration_ms: 19.422502
+  type: 'test'
+  ...
+# Subtest: projection rejects signed future event
+ok 654 - projection rejects signed future event
+  ---
+  duration_ms: 8.301118
+  type: 'test'
+  ...
+# Subtest: projection rejects wrong event signature
+ok 655 - projection rejects wrong event signature
+  ---
+  duration_ms: 5.791741
+  type: 'test'
+  ...
+# Subtest: projection validates independent approval and discount
+ok 656 - projection validates independent approval and discount
+  ---
+  duration_ms: 10.234727
+  type: 'test'
+  ...
+# Subtest: projection missing approval remains quarantined
+ok 657 - projection missing approval remains quarantined
+  ---
+  duration_ms: 8.61727
+  type: 'test'
+  ...
+# Subtest: projection refuses tampered approval
+ok 658 - projection refuses tampered approval
+  ---
+  duration_ms: 9.205815
+  type: 'test'
+  ...
+# Subtest: projection refuses correctly signed approval for different outlet
+ok 659 - projection refuses correctly signed approval for different outlet
+  ---
+  duration_ms: 9.988239
+  type: 'test'
+  ...
+# Subtest: projection refuses expired approval at claimed event time
+ok 660 - projection refuses expired approval at claimed event time
+  ---
+  duration_ms: 10.376126
+  type: 'test'
+  ...
+# Subtest: projection rolls back approval consumption on result mismatch
+ok 661 - projection rolls back approval consumption on result mismatch
+  ---
+  duration_ms: 9.373188
+  type: 'test'
+  ...
+# Subtest: projection replays amend, item split and merge
+ok 662 - projection replays amend, item split and merge
+  ---
+  duration_ms: 14.496118
+  type: 'test'
+  ...
+# Subtest: projection replays refund with signed evidence
+ok 663 - projection replays refund with signed evidence
+  ---
+  duration_ms: 12.299105
+  type: 'test'
+  ...
+# Subtest: allocation conserves each component and exact nominal
+ok 664 - allocation conserves each component and exact nominal
+  ---
+  duration_ms: 0.62143
+  type: 'test'
+  ...
+# Subtest: allocation handles one-rupiah parts and zero tax
+ok 665 - allocation handles one-rupiah parts and zero tax
+  ---
+  duration_ms: 0.256278
+  type: 'test'
+  ...
+# Subtest: allocation refuses inconsistent nominal sum
+ok 666 - allocation refuses inconsistent nominal sum
+  ---
+  duration_ms: 0.199041
+  type: 'test'
+  ...
+# Subtest: allocation refuses negative and fractional parts
+ok 667 - allocation refuses negative and fractional parts
+  ---
+  duration_ms: 0.16571
+  type: 'test'
+  ...
+# Subtest: refund preview conserves cumulative component limits
+ok 668 - refund preview conserves cumulative component limits
+  ---
+  duration_ms: 0.230489
+  type: 'test'
+  ...
+# Subtest: refund preview rejects excessive prior and amount
+ok 669 - refund preview rejects excessive prior and amount
+  ---
+  duration_ms: 0.157638
+  type: 'test'
+  ...
+# Subtest: projection replays approved manual external tender without adding cash
+ok 670 - projection replays approved manual external tender without adding cash
+  ---
+  duration_ms: 11.781332
+  type: 'test'
+  ...
+# Subtest: projection refuses unrecognized baseline order
+ok 671 - projection refuses unrecognized baseline order
+  ---
+  duration_ms: 9.2879
+  type: 'test'
+  ...
+# Subtest: projection reinitialization refuses different scope
+ok 672 - projection reinitialization refuses different scope
+  ---
+  duration_ms: 7.217789
+  type: 'test'
+  ...
+# Subtest: projection refuses unexpected approval on cash capture
+ok 673 - projection refuses unexpected approval on cash capture
+  ---
+  duration_ms: 7.865999
+  type: 'test'
+  ...
+# Subtest: projection refuses mismatched approval command even when signature valid
+ok 674 - projection refuses mismatched approval command even when signature valid
+  ---
+  duration_ms: 9.665722
+  type: 'test'
+  ...
+# Subtest: allocation property sweep conserves all components
+ok 675 - allocation property sweep conserves all components
+  ---
+  duration_ms: 8.485265
+  type: 'test'
+  ...
+# Subtest: projection key substitution denied on reopen and before staging
+ok 676 - projection key substitution denied on reopen and before staging
+  ---
+  duration_ms: 5.254659
+  type: 'test'
+  ...
+# Subtest: projection approval key substitution denied
+ok 677 - projection approval key substitution denied
+  ---
+  duration_ms: 7.029704
+  type: 'test'
+  ...
+# Subtest: projection rejects baseline already containing source journal
+ok 678 - projection rejects baseline already containing source journal
+  ---
+  duration_ms: 7.827231
+  type: 'test'
+  ...
+# Subtest: projection concurrent replay posts once
+ok 679 - projection concurrent replay posts once
+  ---
+  duration_ms: 8.463063
+  type: 'test'
+  ...
+# Subtest: projection denies event before trusted shift opening
+ok 680 - projection denies event before trusted shift opening
+  ---
+  duration_ms: 6.893567
+  type: 'test'
+  ...
+# (node:49315) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: promotion profile and authorization
+ok 681 - promotion profile and authorization
+  ---
+  duration_ms: 1020.313713
+  type: 'test'
+  ...
+# Subtest: immutable rules, exact replay, code uniqueness, outlet scope
+ok 682 - immutable rules, exact replay, code uniqueness, outlet scope
+  ---
+  duration_ms: 13.953548
+  type: 'test'
+  ...
+# Subtest: prepare inventory and unserved order blocked
+ok 683 - prepare inventory and unserved order blocked
+  ---
+  duration_ms: 53.950592
+  type: 'test'
+  ...
+# Subtest: quote is read-only and full calculation recomputed
+ok 684 - quote is read-only and full calculation recomputed
+  ---
+  duration_ms: 10.49129
+  type: 'test'
+  ...
+# Subtest: invalid voucher, amount mismatch, stacking rejected
+ok 685 - invalid voucher, amount mismatch, stacking rejected
+  ---
+  duration_ms: 15.493779
+  type: 'test'
+  ...
+# Subtest: minimum, future, member eligibility and oversized fixed discount
+ok 686 - minimum, future, member eligibility and oversized fixed discount
+  ---
+  duration_ms: 18.398887
+  type: 'test'
+  ...
+# Subtest: voucher ledger write failure rolls back settlement and loyalty
+ok 687 - voucher ledger write failure rolls back settlement and loyalty
+  ---
+  duration_ms: 11.618826
+  type: 'test'
+  ...
+# Subtest: fixed payment earns net points and balances journal
+ok 688 - fixed payment earns net points and balances journal
+  ---
+  duration_ms: 7.559916
+  type: 'test'
+  ...
+# Subtest: disable blocks new redemption but exact committed replay survives
+ok 689 - disable blocks new redemption but exact committed replay survives
+  ---
+  duration_ms: 39.718974
+  type: 'test'
+  ...
+# Subtest: percentage discount and half-up rounding
+ok 690 - percentage discount and half-up rounding
+  ---
+  duration_ms: 22.175827
+  type: 'test'
+  ...
+# Subtest: member use restriction applies at payment
+ok 691 - member use restriction applies at payment
+  ---
+  duration_ms: 33.748548
+  type: 'test'
+  ...
+# Subtest: last voucher use contested across two tables, no over-redemption
+ok 692 - last voucher use contested across two tables, no over-redemption
+  ---
+  duration_ms: 45.639491
+  type: 'test'
+  ...
+# Subtest: expiry between quote and payment rejects without consumption
+ok 693 - expiry between quote and payment rejects without consumption
+  ---
+  duration_ms: 22.402238
+  type: 'test'
+  ...
+# Subtest: restart preserves redemption and rejects profile mismatch
+ok 694 - restart preserves redemption and rejects profile mismatch
+  ---
+  duration_ms: 19.836106
+  type: 'test'
+  ...
+# (node:49326) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: operator auth, plan metadata explicit simulator only, no unauthenticated provisioning
+ok 695 - operator auth, plan metadata explicit simulator only, no unauthenticated provisioning
+  ---
+  duration_ms: 50.105281
+  type: 'test'
+  ...
+# Subtest: atomic provisioning, duplicate replay, conflict, invalid input and separate tenant identity
+ok 696 - atomic provisioning, duplicate replay, conflict, invalid input and separate tenant identity
+  ---
+  duration_ms: 441.042282
+  type: 'test'
+  ...
+# Subtest: failure of subscription insert rolls back tenant, outlet, owner, audit and command
+ok 697 - failure of subscription insert rolls back tenant, outlet, owner, audit and command
+  ---
+  duration_ms: 44.827522
+  type: 'test'
+  ...
+# Subtest: tenant auth isolation and operator/merchant credentials cannot cross domains
+ok 698 - tenant auth isolation and operator/merchant credentials cannot cross domains
+  ---
+  duration_ms: 11.937138
+  type: 'test'
+  ...
+# Subtest: starter outlet quota and independent restaurant outlet quota
+ok 699 - starter outlet quota and independent restaurant outlet quota
+  ---
+  duration_ms: 11.431143
+  type: 'test'
+  ...
+# Subtest: concurrent user creation cannot exceed plan, includes owner
+ok 700 - concurrent user creation cannot exceed plan, includes owner
+  ---
+  duration_ms: 189.097482
+  type: 'test'
+  ...
+# Subtest: concurrent device enrollment enforces quota and returns secrets once
+ok 701 - concurrent device enrollment enforces quota and returns secrets once
+  ---
+  duration_ms: 8.846993
+  type: 'test'
+  ...
+# Subtest: downgrade below usage rejected without charging or changing subscription
+ok 702 - downgrade below usage rejected without charging or changing subscription
+  ---
+  duration_ms: 4.855745
+  type: 'test'
+  ...
+# Subtest: suspension restricts new resources but preserves existing sessions and data
+ok 703 - suspension restricts new resources but preserves existing sessions and data
+  ---
+  duration_ms: 70.892541
+  type: 'test'
+  ...
+# Subtest: renewal simulation, replay, reference uniqueness across tenants, plan upgrade
+ok 704 - renewal simulation, replay, reference uniqueness across tenants, plan upgrade
+  ---
+  duration_ms: 14.402412
+  type: 'test'
+  ...
+# Subtest: concurrent renewals with same expected version only post one billing record
+ok 705 - concurrent renewals with same expected version only post one billing record
+  ---
+  duration_ms: 4.201315
+  type: 'test'
+  ...
+# Subtest: billing or command journal failure rolls back subscription change
+ok 706 - billing or command journal failure rolls back subscription change
+  ---
+  duration_ms: 7.530912
+  type: 'test'
+  ...
+# Subtest: exact expiry boundary, renewed expired plan starts from current time; sessions can re-login
+ok 707 - exact expiry boundary, renewed expired plan starts from current time; sessions can re-login
+  ---
+  duration_ms: 122.69632
+  type: 'test'
+  ...
+# Subtest: immutable command and billing ledger; no real payment fields permitted
+ok 708 - immutable command and billing ledger; no real payment fields permitted
+  ---
+  duration_ms: 11.08621
+  type: 'test'
+  ...
+# Subtest: origin and host restrictions; secret and unsupported operational endpoints not served
+ok 709 - origin and host restrictions; secret and unsupported operational endpoints not served
+  ---
+  duration_ms: 8.637096
+  type: 'test'
+  ...
+# Subtest: restart preserves tenant, billing, credentials and session; mismatched operator file fails closed
+ok 710 - restart preserves tenant, billing, credentials and session; mismatched operator file fails closed
+  ---
+  duration_ms: 16.748936
+  type: 'test'
+  ...
+# (node:49337) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: authority initially unconfigured
+ok 711 - authority initially unconfigured
+  ---
+  duration_ms: 679.968377
+  type: 'test'
+  ...
+# Subtest: accept fails closed without authority
+ok 712 - accept fails closed without authority
+  ---
+  duration_ms: 16.740749
+  type: 'test'
+  ...
+# Subtest: unauthenticated and cashier authority configuration rejected
+ok 713 - unauthenticated and cashier authority configuration rejected
+  ---
+  duration_ms: 7.015207
+  type: 'test'
+  ...
+# Subtest: owner activates epoch once
+ok 714 - owner activates epoch once
+  ---
+  duration_ms: 5.650767
+  type: 'test'
+  ...
+# Subtest: waiter cannot accept or list shared orders
+ok 715 - waiter cannot accept or list shared orders
+  ---
+  duration_ms: 5.123211
+  type: 'test'
+  ...
+# Subtest: accept recalculates quote and creates one order
+ok 716 - accept recalculates quote and creates one order
+  ---
+  duration_ms: 14.691104
+  type: 'test'
+  ...
+# Subtest: waiter sees accepted order and cannot cancel or replay as pending
+ok 717 - waiter sees accepted order and cannot cancel or replay as pending
+  ---
+  duration_ms: 10.614587
+  type: 'test'
+  ...
+# Subtest: lost response recovery and command mutation rejection
+ok 718 - lost response recovery and command mutation rejection
+  ---
+  duration_ms: 9.313088
+  type: 'test'
+  ...
+# Subtest: different command cannot accept same request
+ok 719 - different command cannot accept same request
+  ---
+  duration_ms: 6.054609
+  type: 'test'
+  ...
+# Subtest: different request cannot occupy active table
+ok 720 - different request cannot occupy active table
+  ---
+  duration_ms: 6.424308
+  type: 'test'
+  ...
+# Subtest: two cashiers race for same free table
+ok 721 - two cashiers race for same free table
+  ---
+  duration_ms: 13.06227
+  type: 'test'
+  ...
+# Subtest: cancel versus accept race leaves exactly one outcome
+ok 722 - cancel versus accept race leaves exactly one outcome
+  ---
+  duration_ms: 10.511371
+  type: 'test'
+  ...
+# Subtest: cancelled request cannot be accepted
+ok 723 - cancelled request cannot be accepted
+  ---
+  duration_ms: 10.93439
+  type: 'test'
+  ...
+# Subtest: pause fences new commands, replay still returns prior result
+ok 724 - pause fences new commands, replay still returns prior result
+  ---
+  duration_ms: 11.850237
+  type: 'test'
+  ...
+# Subtest: resume increments epoch and rejects stale writes
+ok 725 - resume increments epoch and rejects stale writes
+  ---
+  duration_ms: 4.979583
+  type: 'test'
+  ...
+# Subtest: cashier cannot void, supervisor stale version denied
+ok 726 - cashier cannot void, supervisor stale version denied
+  ---
+  duration_ms: 4.345524
+  type: 'test'
+  ...
+# Subtest: void retains history, releases table, command replay safe
+ok 727 - void retains history, releases table, command replay safe
+  ---
+  duration_ms: 13.00333
+  type: 'test'
+  ...
+# Subtest: stale catalog request not silently repriced
+ok 728 - stale catalog request not silently repriced
+  ---
+  duration_ms: 4.711918
+  type: 'test'
+  ...
+# Subtest: audit failure rolls back order and command
+ok 729 - audit failure rolls back order and command
+  ---
+  duration_ms: 17.660204
+  type: 'test'
+  ...
+# Subtest: cross tenant denied
+ok 730 - cross tenant denied
+  ---
+  duration_ms: 2.015819
+  type: 'test'
+  ...
+# Subtest: authority and shared order persist on restart
+ok 731 - authority and shared order persist on restart
+  ---
+  duration_ms: 22.70055
+  type: 'test'
+  ...
+# Subtest: stopped authority gives no offline fallback; resume keeps orders
+ok 732 - stopped authority gives no offline fallback; resume keeps orders
+  ---
+  duration_ms: 6.495045
+  type: 'test'
+  ...
+# Subtest: cross outlet cashier cannot read or accept another outlet request
+ok 733 - cross outlet cashier cannot read or accept another outlet request
+  ---
+  duration_ms: 103.627591
+  type: 'test'
+  ...
+# Subtest: authority change audit failure leaves epoch unchanged
+ok 734 - authority change audit failure leaves epoch unchanged
+  ---
+  duration_ms: 3.761891
+  type: 'test'
+  ...
+# Subtest: forged request quote is rejected and creates no order
+ok 735 - forged request quote is rejected and creates no order
+  ---
+  duration_ms: 8.436753
+  type: 'test'
+  ...
+# Subtest: shared command journal immutable and no payment ledger exists
+ok 736 - shared command journal immutable and no payment ledger exists
+  ---
+  duration_ms: 0.627519
+  type: 'test'
+  ...
+# Subtest: revoked cashier denied even replay
+ok 737 - revoked cashier denied even replay
+  ---
+  duration_ms: 5.723879
+  type: 'test'
+  ...
+# Subtest: legacy lab does not expose shared mutation endpoints
+ok 738 - legacy lab does not expose shared mutation endpoints
+  ---
+  duration_ms: 2.648647
+  type: 'test'
+  ...
+# (node:49348) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: explicit activation only by manager; scoped read, immutable toggle and deep links
+ok 739 - explicit activation only by manager; scoped read, immutable toggle and deep links
+  ---
+  duration_ms: 901.704128
+  type: 'test'
+  ...
+# Subtest: payment requires open shift; invalid float and roles rejected; open replay and competing opens
+ok 740 - payment requires open shift; invalid float and roles rejected; open replay and competing opens
+  ---
+  duration_ms: 54.476909
+  type: 'test'
+  ...
+# Subtest: settlement and shift link rollback atomically on link failure; exact replay updates once
+ok 741 - settlement and shift link rollback atomically on link failure; exact replay updates once
+  ---
+  duration_ms: 31.337044
+  type: 'test'
+  ...
+# Subtest: shortage requires reason, locks payment, independent review can reject and recount
+ok 742 - shortage requires reason, locks payment, independent review can reject and recount
+  ---
+  duration_ms: 25.965559
+  type: 'test'
+  ...
+# Subtest: review approval is versioned, concurrent approval single-winner, no accounting adjustment
+ok 743 - review approval is versioned, concurrent approval single-winner, no accounting adjustment
+  ---
+  duration_ms: 12.896739
+  type: 'test'
+  ...
+# Subtest: remittance after closed shift transfers only recorded sales, no double revenue; next shift zero count
+ok 744 - remittance after closed shift transfers only recorded sales, no double revenue; next shift zero count
+  ---
+  duration_ms: 14.717904
+  type: 'test'
+  ...
+# Subtest: second device cannot read or close first terminal shift; same device other actor cannot pay
+ok 745 - second device cannot read or close first terminal shift; same device other actor cannot pay
+  ---
+  duration_ms: 160.373266
+  type: 'test'
+  ...
+# Subtest: close vs settlement race never permits stale cash count; restart preserves active shift
+ok 746 - close vs settlement race never permits stale cash count; restart preserves active shift
+  ---
+  duration_ms: 28.765855
+  type: 'test'
+  ...
+# Subtest: legacy v1 unified profile is refused before mutation
+ok 747 - legacy v1 unified profile is refused before mutation
+  ---
+  duration_ms: 4.626408
+  type: 'test'
+  ...
+# (node:49359) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: invalid registration key denied
+ok 748 - invalid registration key denied
+  ---
+  duration_ms: 366.918157
+  type: 'test'
+  ...
+# Subtest: non-device admin cannot register
+ok 749 - non-device admin cannot register
+  ---
+  duration_ms: 0.431303
+  type: 'test'
+  ...
+# Subtest: cross tenant session denied
+ok 750 - cross tenant session denied
+  ---
+  duration_ms: 4.721413
+  type: 'test'
+  ...
+# Subtest: register and repeat same public key
+ok 751 - register and repeat same public key
+  ---
+  duration_ms: 1.729807
+  type: 'test'
+  ...
+# Subtest: key substitution blocked
+ok 752 - key substitution blocked
+  ---
+  duration_ms: 0.695862
+  type: 'test'
+  ...
+# Subtest: empty/oversized batch denied
+ok 753 - empty/oversized batch denied
+  ---
+  duration_ms: 2.702978
+  type: 'test'
+  ...
+# Subtest: offline sale, bad hash and signature rejected
+ok 754 - offline sale, bad hash and signature rejected
+  ---
+  duration_ms: 8.980145
+  type: 'test'
+  ...
+# Subtest: signed forged total rejected
+ok 755 - signed forged total rejected
+  ---
+  duration_ms: 1.551287
+  type: 'test'
+  ...
+# Subtest: signed foreign stream and shared bill rejected
+ok 756 - signed foreign stream and shared bill rejected
+  ---
+  duration_ms: 1.826082
+  type: 'test'
+  ...
+# Subtest: future sequence gap does not insert
+ok 757 - future sequence gap does not insert
+  ---
+  duration_ms: 1.844079
+  type: 'test'
+  ...
+# Subtest: lost HTTP acknowledgment retains pending; retry is duplicate safe
+ok 758 - lost HTTP acknowledgment retains pending; retry is duplicate safe
+  ---
+  duration_ms: 35.199116
+  type: 'test'
+  ...
+# Subtest: pull incremental, mirror survives restart
+ok 759 - pull incremental, mirror survives restart
+  ---
+  duration_ms: 13.181521
+  type: 'test'
+  ...
+# Subtest: invalid pull cursor or page size denied
+ok 760 - invalid pull cursor or page size denied
+  ---
+  duration_ms: 1.109178
+  type: 'test'
+  ...
+# Subtest: other tenant cannot pull alpha data
+ok 761 - other tenant cannot pull alpha data
+  ---
+  duration_ms: 0.355137
+  type: 'test'
+  ...
+# Subtest: malformed ack leaves event pending and durable backoff survives restart
+ok 762 - malformed ack leaves event pending and durable backoff survives restart
+  ---
+  duration_ms: 22.615922
+  type: 'test'
+  ...
+# Subtest: retry delay caps at five minutes
+ok 763 - retry delay caps at five minutes
+  ---
+  duration_ms: 0.156146
+  type: 'test'
+  ...
+# STRESS {"newSales":10000,"retries":0,"localSales":10002,"cloudSales":10002,"localCash":1409381820,"cloudCash":1409381820,"pending":0}
+# Subtest: 10,000 offline sales through signed HTTP batch replay
+ok 764 - 10,000 offline sales through signed HTTP batch replay
+  ---
+  duration_ms: 15783.44607
+  type: 'test'
+  ...
+# Subtest: concurrent retries yield one sale effect
+ok 765 - concurrent retries yield one sale effect
+  ---
+  duration_ms: 17.015505
+  type: 'test'
+  ...
+# Subtest: event ID conflict blocks mutation
+ok 766 - event ID conflict blocks mutation
+  ---
+  duration_ms: 1.866754
+  type: 'test'
+  ...
+# Subtest: same tenant different terminal cannot read or replay original stream
+ok 767 - same tenant different terminal cannot read or replay original stream
+  ---
+  duration_ms: 60.845636
+  type: 'test'
+  ...
+# Subtest: batch with invalid signature rolls back preceding valid event
+ok 768 - batch with invalid signature rolls back preceding valid event
+  ---
+  duration_ms: 13.197355
+  type: 'test'
+  ...
+# Subtest: sale conflict persists local queue and prevents later events from sending
+ok 769 - sale conflict persists local queue and prevents later events from sending
+  ---
+  duration_ms: 24.321984
+  type: 'test'
+  ...
+# Subtest: revoked device cannot push or pull
+ok 770 - revoked device cannot push or pull
+  ---
+  duration_ms: 1.455702
+  type: 'test'
+  ...
+# (node:49370) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: tables catalog list
+ok 771 - tables catalog list
+  ---
+  duration_ms: 38.579571
+  type: 'test'
+  ...
+# Subtest: tables assign and replay
+ok 772 - tables assign and replay
+  ---
+  duration_ms: 32.733045
+  type: 'test'
+  ...
+# Subtest: tables mismatched replay
+ok 773 - tables mismatched replay
+  ---
+  duration_ms: 30.564691
+  type: 'test'
+  ...
+# Subtest: tables capacity
+ok 774 - tables capacity
+  ---
+  duration_ms: 30.108466
+  type: 'test'
+  ...
+# Subtest: tables zero guests
+ok 775 - tables zero guests
+  ---
+  duration_ms: 25.852968
+  type: 'test'
+  ...
+# Subtest: tables invalid table
+ok 776 - tables invalid table
+  ---
+  duration_ms: 26.921896
+  type: 'test'
+  ...
+# Subtest: tables takeaway denied
+ok 777 - tables takeaway denied
+  ---
+  duration_ms: 25.176885
+  type: 'test'
+  ...
+# Subtest: tables stale catalog
+ok 778 - tables stale catalog
+  ---
+  duration_ms: 32.646235
+  type: 'test'
+  ...
+# Subtest: tables stale order
+ok 779 - tables stale order
+  ---
+  duration_ms: 33.848749
+  type: 'test'
+  ...
+# Subtest: tables concurrent assignment
+ok 780 - tables concurrent assignment
+  ---
+  duration_ms: 29.05734
+  type: 'test'
+  ...
+# Subtest: tables move and history
+ok 781 - tables move and history
+  ---
+  duration_ms: 27.562384
+  type: 'test'
+  ...
+# Subtest: tables stale move
+ok 782 - tables stale move
+  ---
+  duration_ms: 25.620887
+  type: 'test'
+  ...
+# Subtest: tables occupied destination leaves source intact
+ok 783 - tables occupied destination leaves source intact
+  ---
+  duration_ms: 30.836367
+  type: 'test'
+  ...
+# Subtest: tables restart persists
+ok 784 - tables restart persists
+  ---
+  duration_ms: 27.792933
+  type: 'test'
+  ...
+# Subtest: tables void releases
+ok 785 - tables void releases
+  ---
+  duration_ms: 28.017974
+  type: 'test'
+  ...
+# Subtest: tables hold retains
+ok 786 - tables hold retains
+  ---
+  duration_ms: 26.17798
+  type: 'test'
+  ...
+# Subtest: tables payment releases
+ok 787 - tables payment releases
+  ---
+  duration_ms: 29.645505
+  type: 'test'
+  ...
+# Subtest: tables audit rollback preserves table
+ok 788 - tables audit rollback preserves table
+  ---
+  duration_ms: 43.746246
+  type: 'test'
+  ...
+# Subtest: tables removed catalog table remains visible
+ok 789 - tables removed catalog table remains visible
+  ---
+  duration_ms: 27.045833
+  type: 'test'
+  ...
+# Subtest: tables split attached order denied
+ok 790 - tables split attached order denied
+  ---
+  duration_ms: 26.221476
+  type: 'test'
+  ...
+# Subtest: tables merge attached order denied
+ok 791 - tables merge attached order denied
+  ---
+  duration_ms: 25.366718
+  type: 'test'
+  ...
+# Subtest: tables separate terminals are not shared authority
+ok 792 - tables separate terminals are not shared authority
+  ---
+  duration_ms: 24.790466
+  type: 'test'
+  ...
+# Subtest: tables stale assignment ABA rejected
+ok 793 - tables stale assignment ABA rejected
+  ---
+  duration_ms: 21.909874
+  type: 'test'
+  ...
+# Subtest: tables advanced partial payment retains assignment and full payment releases
+ok 794 - tables advanced partial payment retains assignment and full payment releases
+  ---
+  duration_ms: 26.580319
+  type: 'test'
+  ...
+# (node:49381) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: public bootstrap discloses only capabilities, not tenant identities or operator secrets
+ok 795 - public bootstrap discloses only capabilities, not tenant identities or operator secrets
+  ---
+  duration_ms: 33.832119
+  type: 'test'
+  ...
+# Subtest: deep links and assets served with restrictive CSP
+ok 796 - deep links and assets served with restrictive CSP
+  ---
+  duration_ms: 17.367332
+  type: 'test'
+  ...
+# Subtest: same-origin login works for independently provisioned merchants and scopes outlets
+ok 797 - same-origin login works for independently provisioned merchants and scopes outlets
+  ---
+  duration_ms: 263.027289
+  type: 'test'
+  ...
+# Subtest: foreign origin and browser operator access denied even with correct token
+ok 798 - foreign origin and browser operator access denied even with correct token
+  ---
+  duration_ms: 6.521886
+  type: 'test'
+  ...
+# Subtest: owner can provision another outlet and re-login with independent outlet scope
+ok 799 - owner can provision another outlet and re-login with independent outlet scope
+  ---
+  duration_ms: 180.245943
+  type: 'test'
+  ...
+# Subtest: same-origin mutation affects only active merchant ledger
+ok 800 - same-origin mutation affects only active merchant ledger
+  ---
+  duration_ms: 17.243945
+  type: 'test'
+  ...
+# Subtest: snapshot from live WAL DB verifies and restore creates independent copy with revoked sessions
+ok 801 - snapshot from live WAL DB verifies and restore creates independent copy with revoked sessions
+  ---
+  duration_ms: 100.985084
+  type: 'test'
+  ...
+# Subtest: existing destination never overwritten; tampered snapshot rejected
+ok 802 - existing destination never overwritten; tampered snapshot rejected
+  ---
+  duration_ms: 10.256891
+  type: 'test'
+  ...
+# Subtest: fresh merchant catalog can be configured without seed; stale version and invalid reference rejected
+ok 803 - fresh merchant catalog can be configured without seed; stale version and invalid reference rejected
+  ---
+  duration_ms: 26.475776
+  type: 'test'
+  ...
+# (node:49392) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: same operator provision creates operational profiles atomically and replay is identical
+ok 804 - same operator provision creates operational profiles atomically and replay is identical
+  ---
+  duration_ms: 471.953918
+  type: 'test'
+  ...
+# Subtest: operational profile failure rolls back tenant, subscription and command
+ok 805 - operational profile failure rolls back tenant, subscription and command
+  ---
+  duration_ms: 58.1338
+  type: 'test'
+  ...
+# Subtest: new outlet profile creation participates in quota and rollback
+ok 806 - new outlet profile creation participates in quota and rollback
+  ---
+  duration_ms: 96.623501
+  type: 'test'
+  ...
+# Subtest: configure restaurant via existing APIs, without direct seed or fixture writes to DB
+ok 807 - configure restaurant via existing APIs, without direct seed or fixture writes to DB
+  ---
+  duration_ms: 565.274767
+  type: 'test'
+  ...
+# Subtest: starter admission denied and cross-tenant operational access denied
+ok 808 - starter admission denied and cross-tenant operational access denied
+  ---
+  duration_ms: 107.829142
+  type: 'test'
+  ...
+# Subtest: suspension preserves in-flight orders and replay; rejects new waiter request and provisioning
+ok 809 - suspension preserves in-flight orders and replay; rejects new waiter request and provisioning
+  ---
+  duration_ms: 38.198113
+  type: 'test'
+  ...
+# Subtest: resume then expiry prevents new admission at exact boundary; owner can still read reports
+ok 810 - resume then expiry prevents new admission at exact boundary; owner can still read reports
+  ---
+  duration_ms: 94.481024
+  type: 'test'
+  ...
+# Subtest: restart preserves shared sales and SaaS state; digital and single-tenant UI endpoints absent
+ok 811 - restart preserves shared sales and SaaS state; digital and single-tenant UI endpoints absent
+  ---
+  duration_ms: 19.697317
+  type: 'test'
+  ...
+# Subtest: legacy control-plane database rejected without adding operational schema
+ok 812 - legacy control-plane database rejected without adding operational schema
+  ---
+  duration_ms: 19.349661
+  type: 'test'
+  ...
+# (node:49403) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: waiter unauthorized
+ok 813 - waiter unauthorized
+  ---
+  duration_ms: 433.223119
+  type: 'test'
+  ...
+# Subtest: waiter creates quoted request
+ok 814 - waiter creates quoted request
+  ---
+  duration_ms: 6.991736
+  type: 'test'
+  ...
+# Subtest: waiter same request replay
+ok 815 - waiter same request replay
+  ---
+  duration_ms: 10.434324
+  type: 'test'
+  ...
+# Subtest: waiter altered replay rejected
+ok 816 - waiter altered replay rejected
+  ---
+  duration_ms: 7.46999
+  type: 'test'
+  ...
+# Subtest: cashier read-only inbox
+ok 817 - cashier read-only inbox
+  ---
+  duration_ms: 7.959881
+  type: 'test'
+  ...
+# Subtest: owner without operational device denied
+ok 818 - owner without operational device denied
+  ---
+  duration_ms: 2.521996
+  type: 'test'
+  ...
+# Subtest: cross tenant denied
+ok 819 - cross tenant denied
+  ---
+  duration_ms: 2.376606
+  type: 'test'
+  ...
+# Subtest: capacity denied
+ok 820 - capacity denied
+  ---
+  duration_ms: 3.413844
+  type: 'test'
+  ...
+# Subtest: stale catalog denied
+ok 821 - stale catalog denied
+  ---
+  duration_ms: 2.642878
+  type: 'test'
+  ...
+# Subtest: invalid menu denied
+ok 822 - invalid menu denied
+  ---
+  duration_ms: 3.085949
+  type: 'test'
+  ...
+# Subtest: cashier cannot cancel
+ok 823 - cashier cannot cancel
+  ---
+  duration_ms: 2.294541
+  type: 'test'
+  ...
+# Subtest: waiter cancellation idempotent
+ok 824 - waiter cancellation idempotent
+  ---
+  duration_ms: 6.208923
+  type: 'test'
+  ...
+# Subtest: concurrent duplicate request stored once
+ok 825 - concurrent duplicate request stored once
+  ---
+  duration_ms: 7.736303
+  type: 'test'
+  ...
+# Subtest: request not financial sale
+ok 826 - request not financial sale
+  ---
+  duration_ms: 0.318912
+  type: 'test'
+  ...
+# Subtest: waiter from different outlet cannot read or cancel request
+ok 827 - waiter from different outlet cannot read or cancel request
+  ---
+  duration_ms: 104.520711
+  type: 'test'
+  ...
+# Subtest: waiter same outlet other user cannot cancel or replay another request
+ok 828 - waiter same outlet other user cannot cancel or replay another request
+  ---
+  duration_ms: 102.464085
+  type: 'test'
+  ...
+# Subtest: waiter requests persist after server restart
+ok 829 - waiter requests persist after server restart
+  ---
+  duration_ms: 17.746381
+  type: 'test'
+  ...
+1..829
+# tests 829
+# suites 0
+# pass 829
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 32245.981262

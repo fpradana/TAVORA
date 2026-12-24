@@ -1,0 +1,5 @@
+PASS clean setup empty indicators
+PASS menu invalid row, read-only preview and publication
+PASS ingredient preview and zero-stock atomic publication
+PASS downloadable local QR SVG
+PASS import mobile width

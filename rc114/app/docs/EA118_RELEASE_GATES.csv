@@ -1,0 +1,13 @@
+Gate,Status,Scope
+Versioned exclusive tax and service configuration,TESTED,Unified web owner only; synthetic tax-on-net-plus-service model
+Historical settlement and financial reconciliation,TESTED,Two synthetic transactions and balanced journal
+Charge publication active operation guard,TESTED,Open orders pending requests and offline grants
+Shared recipe compatibility,TESTED,Actual rate or image changes only; stale order guard unchanged
+Native frozen recipe migration,PARTIAL,Explicitly resave recipes for current catalog; native build not tested
+Capital-funded opening inventory,INHERITED,EA112 scope unchanged
+Full opening trial balance import,NOT_IMPLEMENTED,No historical cash debt or equity migration posting
+Other mutable operational settings,NOT_IMPLEMENTED,Read-only existing outlet configuration
+Windows physical and phone LAN,NOT_RUN,Physical acceptance
+Android APK and iOS,BLOCKED,Toolchain not rechecked
+Physical printer,NOT_RUN,No physical output test
+Independent UAT and production,NO_GO,Synthetic local pilot only

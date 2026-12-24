@@ -1,0 +1,23 @@
+TAVORA BETA 0.1 WEB - EARLY ACCESS 13
+Premium demo / data sintetis lokal
+
+1. Hentikan server lama (Ctrl+C), ekstrak ZIP ke folder baru.
+2. Buka PowerShell di folder tavora_dev_0924.
+3. Jalankan .\RUN_BETA_PREMIUM_DEMO.cmd (Node >=22.13 dan SQLite).
+4. Tunggu pesan TAVORA Beta Preview. Buka http://127.0.0.1:4310/beta
+   Customer: http://127.0.0.1:4310/customer
+   Ops: http://127.0.0.1:4310/ops
+   Back Office: http://127.0.0.1:4310/owner
+5. Pilih role demo. Mode ini tidak membutuhkan npm install.
+
+Premium demo memiliki 10 menu dan 68 penjualan selama 14 hari; data dibuat
+melalui API saat setup pertama, di demo-data/beta-premium-demo. Jangan salin
+atau timpa database EA10-EA12 untuk melihat seed baru. Database lama tetap
+bisa dibuka melalui jalur existing-data sesuai panduan backup terdahulu.
+Menu > Edit: pilih aset gambar lokal atau placeholder, lihat preview,
+lalu publikasikan. Perubahan membuat versi katalog baru, bukan edit histori.
+Tidak ada upload file eksternal pada EA13.
+
+Hanya data sintetis, loopback, dan komputer yang dikendalikan tester.
+Jangan expose LAN/internet. Jangan gunakan transaksi nyata.
+Windows/Node 26, native APK, printer fisik belum diuji ulang.

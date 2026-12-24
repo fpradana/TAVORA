@@ -1,0 +1,132 @@
+TAP version 13
+# (node:12468) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Owner deep-link returns shell with CSP, no cache
+ok 1 - Owner deep-link returns shell with CSP, no cache
+  ---
+  duration_ms: 601.256013
+  type: 'test'
+  ...
+# Subtest: Bootstrap exposes only synthetic outlet metadata
+ok 2 - Bootstrap exposes only synthetic outlet metadata
+  ---
+  duration_ms: 3.961763
+  type: 'test'
+  ...
+# Subtest: Assets available and arbitrary filesystem paths denied
+ok 3 - Assets available and arbitrary filesystem paths denied
+  ---
+  duration_ms: 11.287799
+  type: 'test'
+  ...
+# Subtest: Reports require authenticated session
+ok 4 - Reports require authenticated session
+  ---
+  duration_ms: 5.642007
+  type: 'test'
+  ...
+# Subtest: Owner report and all read modules respond with expected shape
+ok 5 - Owner report and all read modules respond with expected shape
+  ---
+  duration_ms: 28.48053
+  type: 'test'
+  ...
+# Subtest: Owner catalog is scoped and available
+ok 6 - Owner catalog is scoped and available
+  ---
+  duration_ms: 8.306354
+  type: 'test'
+  ...
+# Subtest: Ingredient creation replay and default list
+ok 7 - Ingredient creation replay and default list
+  ---
+  duration_ms: 12.234351
+  type: 'test'
+  ...
+# Subtest: Finance cannot add ingredients or view kitchen admin report
+ok 8 - Finance cannot add ingredients or view kitchen admin report
+  ---
+  duration_ms: 5.894788
+  type: 'test'
+  ...
+# Subtest: Expense review independent identity and financial report update
+ok 9 - Expense review independent identity and financial report update
+  ---
+  duration_ms: 18.529427
+  type: 'test'
+  ...
+# Subtest: Wrong origin denied
+ok 10 - Wrong origin denied
+  ---
+  duration_ms: 1.27372
+  type: 'test'
+  ...
+# Subtest: Owner web origin allows same-origin API call
+ok 11 - Owner web origin allows same-origin API call
+  ---
+  duration_ms: 0.830573
+  type: 'test'
+  ...
+# Subtest: Logout revokes session
+ok 12 - Logout revokes session
+  ---
+  duration_ms: 2.762214
+  type: 'test'
+  ...
+# Subtest: Buyer can read scoped supplier list and make PO without catalog administrator permissions
+ok 13 - Buyer can read scoped supplier list and make PO without catalog administrator permissions
+  ---
+  duration_ms: 66.362311
+  type: 'test'
+  ...
+# Subtest: Action deep links serve same shell
+ok 14 - Action deep links serve same shell
+  ---
+  duration_ms: 23.131677
+  type: 'test'
+  ...
+# Subtest: Multi-line PO contract, duplicate ingredient and unit rejection
+ok 15 - Multi-line PO contract, duplicate ingredient and unit rejection
+  ---
+  duration_ms: 197.85181
+  type: 'test'
+  ...
+# Subtest: Recipe editor exact contract and version conflict
+ok 16 - Recipe editor exact contract and version conflict
+  ---
+  duration_ms: 6.073006
+  type: 'test'
+  ...
+# Subtest: Transfer dispatch and destination receipt preserve scoped balance
+ok 17 - Transfer dispatch and destination receipt preserve scoped balance
+  ---
+  duration_ms: 57.634628
+  type: 'test'
+  ...
+# Subtest: Count payload includes expected revisions, independent review
+ok 18 - Count payload includes expected revisions, independent review
+  ---
+  duration_ms: 13.920007
+  type: 'test'
+  ...
+# Subtest: Invoice and payment request workflow uses receipt, not PO id
+ok 19 - Invoice and payment request workflow uses receipt, not PO id
+  ---
+  duration_ms: 12.136458
+  type: 'test'
+  ...
+# Subtest: Menu editing retains historical catalog and rejects stale publication
+ok 20 - Menu editing retains historical catalog and rejects stale publication
+  ---
+  duration_ms: 4.825936
+  type: 'test'
+  ...
+1..20
+# tests 20
+# suites 0
+# pass 20
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1343.37021

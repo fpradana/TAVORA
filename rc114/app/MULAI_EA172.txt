@@ -1,0 +1,8 @@
+TAVORA EA172 — Commercial visual consistency (synthetic pilot)
+1. Extract to a new folder; Node 22.x >=22.13. Run VERIFY_TAVORA.cmd.
+2. START_TAVORA.cmd (demo), or START_TAVORA.cmd --clean "C:\TavoraData\restaurant-ea172".
+3. Existing test data: stop server, verified cold backup, use --existing-data. Restore pre-upgrade snapshot for rollback; retain EA166.
+4. Back Office: journal/table headers and sort state improved. Wide tables can be focused and scrolled with arrow keys.
+5. Operations: consistent heading, panel, product and ticket styling; existing checkout and order flows unchanged.
+6. CSS cross-document motion opt-in on supporting browsers; no routing rewrite. Reduced motion supported. Actual document navigation must be verified on host browser.
+7. See docs/EA172_COMMERCIAL.md, docs/EA172_RELEASE_GATES.csv and docs/qa_ea172/RESULTS.md. Synthetic pilot only, not production.

@@ -1,0 +1,196 @@
+TAP version 13
+# Subtest: RC54 creates, edits, checks in and completes a reservation without POS or finance mutation
+ok 1 - RC54 creates, edits, checks in and completes a reservation without POS or finance mutation
+  ---
+  duration_ms: 1384.409596
+  type: 'test'
+  ...
+# Subtest: RC54 overlapping and concurrent bookings reject atomically; adjacent intervals and cancellation release availability
+ok 2 - RC54 overlapping and concurrent bookings reject atomically; adjacent intervals and cancellation release availability
+  ---
+  duration_ms: 1618.697949
+  type: 'test'
+  ...
+# Subtest: RC54 validates capacity, inactive table, required fields, optional contact and unassigned reservation
+ok 3 - RC54 validates capacity, inactive table, required fields, optional contact and unassigned reservation
+  ---
+  duration_ms: 915.067263
+  type: 'test'
+  ...
+# Subtest: RC54 rejects direct unauthorized reads and commands; no private data or mutations leak
+ok 4 - RC54 rejects direct unauthorized reads and commands; no private data or mutations leak
+  ---
+  duration_ms: 1934.893622
+  type: 'test'
+  ...
+# Subtest: RC54 idempotency, actor conflict, pause authority, immutable events and replay after restart
+ok 5 - RC54 idempotency, actor conflict, pause authority, immutable events and replay after restart
+  ---
+  duration_ms: 1175.683214
+  type: 'test'
+  ...
+# Subtest: RC54 existing profile additive schema and verified snapshot restore preserve reservations
+ok 6 - RC54 existing profile additive schema and verified snapshot restore preserve reservations
+  ---
+  duration_ms: 1135.980611
+  type: 'test'
+  ...
+# Subtest: RC54 adjacent bookings cannot check in simultaneously when the earlier guest is still arrived
+ok 7 - RC54 adjacent bookings cannot check in simultaneously when the earlier guest is still arrived
+  ---
+  duration_ms: 853.014448
+  type: 'test'
+  ...
+# Subtest: RC60 atomic production posts stock and cost, variance and waste; independent replay reconciles
+ok 8 - RC60 atomic production posts stock and cost, variance and waste; independent replay reconciles
+  ---
+  duration_ms: 1273.331456
+  type: 'test'
+  ...
+# Subtest: RC60 rejects duplicate batch, changed replay, stale recipe and immutable history
+ok 9 - RC60 rejects duplicate batch, changed replay, stale recipe and immutable history
+  ---
+  duration_ms: 995.474623
+  type: 'test'
+  ...
+# Subtest: RC60 insufficient second input rolls back first input and its journal; invalid fields fail closed
+ok 10 - RC60 insufficient second input rolls back first input and its journal; invalid fields fail closed
+  ---
+  duration_ms: 889.010835
+  type: 'test'
+  ...
+# Subtest: RC60 unauthorized roles and foreign tenant cannot read or mutate production; INV cannot edit recipe
+ok 11 - RC60 unauthorized roles and foreign tenant cannot read or mutate production; INV cannot edit recipe
+  ---
+  duration_ms: 1868.835044
+  type: 'test'
+  ...
+# Subtest: RC60 concurrent posting of same batch accepts once; restart and backup preserve ledger and replay
+ok 12 - RC60 concurrent posting of same batch accepts once; restart and backup preserve ledger and replay
+  ---
+  duration_ms: 879.516063
+  type: 'test'
+  ...
+# Subtest: RC60 closed accounting period blocks production atomically
+ok 13 - RC60 closed accounting period blocks production atomically
+  ---
+  duration_ms: 1152.79995
+  type: 'test'
+  ...
+# Subtest: RC60 produced output can be depleted with weighted carrying cost and independent diagnostics detects tampered batch
+ok 14 - RC60 produced output can be depleted with weighted carrying cost and independent diagnostics detects tampered batch
+  ---
+  duration_ms: 1531.438015
+  type: 'test'
+  ...
+# Subtest: RC66 unmapped SKU review, mapping retry, manager review approval; no POS or ledger mutation
+ok 15 - RC66 unmapped SKU review, mapping retry, manager review approval; no POS or ledger mutation
+  ---
+  duration_ms: 1109.938677
+  type: 'test'
+  ...
+# Subtest: RC66 signed callback rejects bad signature, expired timestamp, disabled channel and cross-scope signature
+ok 16 - RC66 signed callback rejects bad signature, expired timestamp, disabled channel and cross-scope signature
+  ---
+  duration_ms: 920.340419
+  type: 'test'
+  ...
+# Subtest: RC66 exact event replay, concurrent external duplicate, conflict and restart preserve a single review
+ok 17 - RC66 exact event replay, concurrent external duplicate, conflict and restart preserve a single review
+  ---
+  duration_ms: 894.581235
+  type: 'test'
+  ...
+# Subtest: RC66 authorization, foreign scope, mapping and stale review version reject without side effects
+ok 18 - RC66 authorization, foreign scope, mapping and stale review version reject without side effects
+  ---
+  duration_ms: 963.128474
+  type: 'test'
+  ...
+# Subtest: RC66 amount mismatch and invalid line payload fail closed; rejection and immutable audit survive backup restore
+ok 19 - RC66 amount mismatch and invalid line payload fail closed; rejection and immutable audit survive backup restore
+  ---
+  duration_ms: 988.009918
+  type: 'test'
+  ...
+# Subtest: RC66 missing simulator key disables callback and channel activation, secret not exposed by read
+ok 20 - RC66 missing simulator key disables callback and channel activation, secret not exposed by read
+  ---
+  duration_ms: 840.45358
+  type: 'test'
+  ...
+# Subtest: RC72 cashier admission dispatches kitchen once, local settlement and finance reconciliation; no provider paid claim
+ok 21 - RC72 cashier admission dispatches kitchen once, local settlement and finance reconciliation; no provider paid claim
+  ---
+  duration_ms: 885.973327
+  type: 'test'
+  ...
+# Subtest: RC72 concurrent admission, duplicate command, wrong scope and recovery status
+ok 22 - RC72 concurrent admission, duplicate command, wrong scope and recovery status
+  ---
+  duration_ms: 955.627174
+  type: 'test'
+  ...
+# Subtest: RC72 quote mismatch, stale mapping and authority reject; manager can reopen approved order
+ok 23 - RC72 quote mismatch, stale mapping and authority reject; manager can reopen approved order
+  ---
+  duration_ms: 946.266203
+  type: 'test'
+  ...
+# Subtest: RC72 staging blocks pending and reserved tables, no partial order or kitchen writes
+ok 24 - RC72 staging blocks pending and reserved tables, no partial order or kitchen writes
+  ---
+  duration_ms: 873.071444
+  type: 'test'
+  ...
+# Subtest: RC72 queued cancellation prevents stock/financial changes and re-admission
+ok 25 - RC72 queued cancellation prevents stock/financial changes and re-admission
+  ---
+  duration_ms: 1219.908202
+  type: 'test'
+  ...
+# Subtest: RC72 local approved refund is visible as reconciliation review, with immutable original settlement
+ok 26 - RC72 local approved refund is visible as reconciliation review, with immutable original settlement
+  ---
+  duration_ms: 1217.916266
+  type: 'test'
+  ...
+# Subtest: RC72 linked order rejects addition and table move, ordinary payment remains available
+ok 27 - RC72 linked order rejects addition and table move, ordinary payment remains available
+  ---
+  duration_ms: 1184.168129
+  type: 'test'
+  ...
+# Subtest: RC78 hold visible without private guest data, pending request blocks arrival, cancellation releases table
+ok 28 - RC78 hold visible without private guest data, pending request blocks arrival, cancellation releases table
+  ---
+  duration_ms: 1176.521064
+  type: 'test'
+  ...
+# Subtest: RC78 arrived seating requires explicit reservation and matching party, concurrent replay creates one bill, closure waits for settlement
+ok 29 - RC78 arrived seating requires explicit reservation and matching party, concurrent replay creates one bill, closure waits for settlement
+  ---
+  duration_ms: 1016.187237
+  type: 'test'
+  ...
+# Subtest: RC78 reserved destination prevents moving an existing open bill; future booking outside hold remains available
+ok 30 - RC78 reserved destination prevents moving an existing open bill; future booking outside hold remains available
+  ---
+  duration_ms: 974.179044
+  type: 'test'
+  ...
+# Subtest: RC78 production output used in actual menu recipe, estimated weighted cost matches kitchen consumption and replay
+ok 31 - RC78 production output used in actual menu recipe, estimated weighted cost matches kitchen consumption and replay
+  ---
+  duration_ms: 934.040543
+  type: 'test'
+  ...
+1..31
+# tests 31
+# suites 0
+# pass 31
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 35806.457557

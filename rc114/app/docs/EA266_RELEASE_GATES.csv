@@ -1,0 +1,12 @@
+Gate,Status,Scope
+Deployment path safety,TESTED_NODE,Linux fixtures; Windows junction acceptance NOT_RUN
+Interrupted metadata recovery,TESTED_NODE,Blocked without modifying .next; no automatic repair
+Support diagnostics,TESTED_NODE,Metadata only; no database integrity claim
+Independent web UAT,NOT_RUN,48 cases
+Baseline formal acceptance,NOT_RUN,186 cases
+Native device UAT,NOT_RUN,Separate native delta matrices
+Product-wide feature completeness,PARTIAL,Historical 67 requirements; no new complete audit
+Commercial design freeze,NOT_RUN,Independent visual review absent
+Android APK,BLOCKED,See current preflight evidence
+Physical Windows printer phone LAN iOS,NOT_RUN,Hardware and OS acceptance required
+Production,NO_GO,Synthetic private pilot only

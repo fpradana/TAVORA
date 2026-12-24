@@ -1,0 +1,6 @@
+PASS read-only default-profile preflight
+PASS actual default restaurant profile localhost startup and routes
+PASS default quick demo login unavailable
+PASS normal shutdown and lock removed
+PASS existing profile preflight after shutdown
+Linux Node CLI only; Windows cmd wrapper not executed. Synthetic data excluded from ZIP.

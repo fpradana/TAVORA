@@ -1,0 +1,23 @@
+{
+  "expo": {
+    "name": "TAVORA Dev",
+    "slug": "tavora-dev",
+    "version": "0.90.27",
+    "scheme": "tavora-dev",
+    "orientation": "default",
+    "plugins": [
+      "expo-router",
+      "expo-sqlite",
+      "expo-secure-store"
+    ],
+    "android": {
+      "package": "id.tavora.dev"
+    },
+    "ios": {
+      "bundleIdentifier": "id.tavora.dev",
+      "infoPlist": {
+        "NSLocalNetworkUsageDescription": "Koneksi simulator TAVORA untuk pengujian data sintetis."
+      }
+    }
+  }
+}

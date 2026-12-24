@@ -1,0 +1,6 @@
+TAVORA EA27 — Back Office Analytics
+Stop previous server, extract ZIP into new folder, open PowerShell there.
+.\RUN_BETA_LIVE_DEMO.cmd
+Open http://127.0.0.1:4310/owner and choose Owner (synthetic demo only).
+Dashboard: switch Nominal/Transaksi and select a day. Inventory: open Detail, filter movement direction. Finance: view provisional balance comparison.
+Existing local demo data and backup guidance remain in earlier documents. Do not copy a database while its server is running.

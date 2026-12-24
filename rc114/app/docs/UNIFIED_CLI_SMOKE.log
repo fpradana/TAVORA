@@ -1,0 +1,69 @@
+(node:13985) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAVORA Unified Lab: http://127.0.0.1:4310 (synthetic cash-only API)
+Local operator credential: demo-data/unified-lab/OPERATOR_LOCAL.json
+{"service":"tavora-unified-lab","mode":"SYNTHETIC_SQLITE_ONLY","payment":"CASH_ONLY","entitlement":"NEW_WAITER_ADMISSION_ONLY"}
+{
+  "plans": [
+    {
+      "code": "STARTER",
+      "version": 1,
+      "limits": {
+        "outlets": 1,
+        "users": 3,
+        "devices": 2,
+        "features": [
+          "POS"
+        ]
+      },
+      "trialDays": 14,
+      "renewalDays": 30,
+      "price": "NOT_CONFIGURED"
+    },
+    {
+      "code": "RESTAURANT",
+      "version": 1,
+      "limits": {
+        "outlets": 3,
+        "users": 20,
+        "devices": 12,
+        "features": [
+          "POS",
+          "TABLE",
+          "KITCHEN",
+          "INVENTORY",
+          "FINANCE",
+          "GROWTH"
+        ]
+      },
+      "trialDays": 14,
+      "renewalDays": 30,
+      "price": "NOT_CONFIGURED"
+    },
+    {
+      "code": "MULTI",
+      "version": 1,
+      "limits": {
+        "outlets": 10,
+        "users": 100,
+        "devices": 60,
+        "features": [
+          "POS",
+          "TABLE",
+          "KITCHEN",
+          "INVENTORY",
+          "FINANCE",
+          "GROWTH",
+          "MULTI_OUTLET"
+        ]
+      },
+      "trialDays": 14,
+      "renewalDays": 30,
+      "price": "NOT_CONFIGURED"
+    }
+  ]
+}
+{
+  "merchants": [],
+  "truncated": false
+}

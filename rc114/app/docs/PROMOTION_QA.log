@@ -1,0 +1,96 @@
+TAP version 13
+# (node:6169) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: promotion profile and authorization
+ok 1 - promotion profile and authorization
+  ---
+  duration_ms: 1373.590214
+  type: 'test'
+  ...
+# Subtest: immutable rules, exact replay, code uniqueness, outlet scope
+ok 2 - immutable rules, exact replay, code uniqueness, outlet scope
+  ---
+  duration_ms: 30.837528
+  type: 'test'
+  ...
+# Subtest: prepare inventory and unserved order blocked
+ok 3 - prepare inventory and unserved order blocked
+  ---
+  duration_ms: 84.281167
+  type: 'test'
+  ...
+# Subtest: quote is read-only and full calculation recomputed
+ok 4 - quote is read-only and full calculation recomputed
+  ---
+  duration_ms: 18.498012
+  type: 'test'
+  ...
+# Subtest: invalid voucher, amount mismatch, stacking rejected
+ok 5 - invalid voucher, amount mismatch, stacking rejected
+  ---
+  duration_ms: 18.719047
+  type: 'test'
+  ...
+# Subtest: minimum, future, member eligibility and oversized fixed discount
+ok 6 - minimum, future, member eligibility and oversized fixed discount
+  ---
+  duration_ms: 24.087943
+  type: 'test'
+  ...
+# Subtest: voucher ledger write failure rolls back settlement and loyalty
+ok 7 - voucher ledger write failure rolls back settlement and loyalty
+  ---
+  duration_ms: 18.360659
+  type: 'test'
+  ...
+# Subtest: fixed payment earns net points and balances journal
+ok 8 - fixed payment earns net points and balances journal
+  ---
+  duration_ms: 7.997468
+  type: 'test'
+  ...
+# Subtest: disable blocks new redemption but exact committed replay survives
+ok 9 - disable blocks new redemption but exact committed replay survives
+  ---
+  duration_ms: 25.1407
+  type: 'test'
+  ...
+# Subtest: percentage discount and half-up rounding
+ok 10 - percentage discount and half-up rounding
+  ---
+  duration_ms: 30.241066
+  type: 'test'
+  ...
+# Subtest: member use restriction applies at payment
+ok 11 - member use restriction applies at payment
+  ---
+  duration_ms: 65.008193
+  type: 'test'
+  ...
+# Subtest: last voucher use contested across two tables, no over-redemption
+ok 12 - last voucher use contested across two tables, no over-redemption
+  ---
+  duration_ms: 81.236396
+  type: 'test'
+  ...
+# Subtest: expiry between quote and payment rejects without consumption
+ok 13 - expiry between quote and payment rejects without consumption
+  ---
+  duration_ms: 62.011334
+  type: 'test'
+  ...
+# Subtest: restart preserves redemption and rejects profile mismatch
+ok 14 - restart preserves redemption and rejects profile mismatch
+  ---
+  duration_ms: 27.224393
+  type: 'test'
+  ...
+1..14
+# tests 14
+# suites 0
+# pass 14
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2115.573102

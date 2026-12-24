@@ -1,0 +1,14 @@
+Gate,Status,Scope
+Backup path safety,TESTED_NODE,Linux fixtures only
+Cold SQLite integrity diagnostic,TESTED_NODE,SQLite and foreign keys and active outlet metadata; not financial audit
+LAN read expiry,TESTED_NODE,Store transaction boundary
+Independent web UAT,NOT_RUN,58 cases
+Formal baseline acceptance,NOT_RUN,186 cases
+Android APK,BLOCKED,Toolchain preflight
+Native and physical devices,NOT_RUN,Windows phone printer iOS Android
+Commercial design freeze,NOT_RUN,Independent visual review pending
+Cold financial diagnostics,TESTED_NODE,Individual journal validation and existing report subledger checks for selected outlet; not independent accounting audit
+Combined cold health diagnostics,TESTED_NODE,Single stopped-server snapshot selected outlet
+Stock journal and offline allocation checks,TESTED_NODE,Targeted logical reconciliation not physical stock audit
+Supervisor health dashboard UI,NOT_IMPLEMENTED,CLI only
+Production,NO_GO,Synthetic private pilot only

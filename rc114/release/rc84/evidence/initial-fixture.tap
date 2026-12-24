@@ -1,0 +1,96 @@
+TAP version 13
+# (node:8396) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: RC84 approved expense allocation and abnormal waste reconcile stock, cash, clearing and expense
+not ok 1 - RC84 approved expense allocation and abnormal waste reconcile stock, cash, clearing and expense
+  ---
+  duration_ms: 742.566543
+  type: 'test'
+  location: '/mnt/data/rc84_work/TAVORA_BETA_0.1_RC78/qa/rc84-costing.test.mjs:23:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    {"code":"SELF_APPROVAL"}
+    
+    403 !== 200
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 200
+  actual: 403
+  operator: 'strictEqual'
+  stack: |-
+    Object.ok (file:///mnt/data/rc84_work/TAVORA_BETA_0.1_RC78/qa/rc84-costing.test.mjs:10:1095)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async paid (file:///mnt/data/rc84_work/TAVORA_BETA_0.1_RC78/qa/rc84-costing.test.mjs:20:248)
+    async file:///mnt/data/rc84_work/TAVORA_BETA_0.1_RC78/qa/rc84-costing.test.mjs:23:149
+    async fixture (file:///mnt/data/rc84_work/TAVORA_BETA_0.1_RC78/qa/rc84-costing.test.mjs:10:2306)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: RC84 normal waste absorbed, abnormal waste explicitly expensed; old material batch unchanged
+ok 2 - RC84 normal waste absorbed, abnormal waste explicitly expensed; old material batch unchanged
+  ---
+  duration_ms: 645.303179
+  type: 'test'
+  ...
+# Subtest: RC84 owner/manager authorization, invalid costs, pending/unknown expense and over-allocation roll back
+not ok 3 - RC84 owner/manager authorization, invalid costs, pending/unknown expense and over-allocation roll back
+  ---
+  duration_ms: 641.613725
+  type: 'test'
+  location: '/mnt/data/rc84_work/TAVORA_BETA_0.1_RC78/qa/rc84-costing.test.mjs:25:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    {"code":"SELF_APPROVAL"}
+    
+    403 !== 200
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 200
+  actual: 403
+  operator: 'strictEqual'
+  stack: |-
+    Object.ok (file:///mnt/data/rc84_work/TAVORA_BETA_0.1_RC78/qa/rc84-costing.test.mjs:10:1095)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async paid (file:///mnt/data/rc84_work/TAVORA_BETA_0.1_RC78/qa/rc84-costing.test.mjs:20:248)
+    async file:///mnt/data/rc84_work/TAVORA_BETA_0.1_RC78/qa/rc84-costing.test.mjs:25:156
+    async fixture (file:///mnt/data/rc84_work/TAVORA_BETA_0.1_RC78/qa/rc84-costing.test.mjs:10:2306)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: RC84 independent replay detects tampered costed batch and verifies backup restore
+not ok 4 - RC84 independent replay detects tampered costed batch and verifies backup restore
+  ---
+  duration_ms: 651.6524
+  type: 'test'
+  location: '/mnt/data/rc84_work/TAVORA_BETA_0.1_RC78/qa/rc84-costing.test.mjs:26:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    {"code":"SELF_APPROVAL"}
+    
+    403 !== 200
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 200
+  actual: 403
+  operator: 'strictEqual'
+  stack: |-
+    Object.ok (file:///mnt/data/rc84_work/TAVORA_BETA_0.1_RC78/qa/rc84-costing.test.mjs:10:1095)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async paid (file:///mnt/data/rc84_work/TAVORA_BETA_0.1_RC78/qa/rc84-costing.test.mjs:20:248)
+    async file:///mnt/data/rc84_work/TAVORA_BETA_0.1_RC78/qa/rc84-costing.test.mjs:26:135
+    async fixture (file:///mnt/data/rc84_work/TAVORA_BETA_0.1_RC78/qa/rc84-costing.test.mjs:10:2306)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 1
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2827.549504

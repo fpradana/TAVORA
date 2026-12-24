@@ -1,0 +1,77 @@
+TAP version 13
+# (node:6778) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: EA200 preflight blocks incompatible and unknown profiles without mutation
+ok 1 - EA200 preflight blocks incompatible and unknown profiles without mutation
+  ---
+  duration_ms: 17.483577
+  type: 'test'
+  ...
+# Subtest: EA200 manual login flag is explicit, and clean profile never offers quick demo login
+not ok 2 - EA200 manual login flag is explicit, and clean profile never offers quick demo login
+  ---
+  duration_ms: 323.162653
+  type: 'test'
+  location: '/mnt/data/ea206work/tavora_dev_0924/tests/ea200-pilot.test.mjs:3:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /manual-login/. Input:
+    
+    '<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TAVORA | Beta Preview</title><link rel="stylesheet" href="/beta-assets/style.css"></head><body><main><header><strong class="brand">tavora<span class="brand-dot">.</span></strong><span>Early Access 206 · Pilot lokal</span></header><section class="intro"><div class="intro-copy"><p class="eyebrow">TAVORA / RESTAURANT WORKSPACE</p><h1>Satu restoran.<br>Tiga cara bekerja.</h1><p>Coba alur restoran dari meja pelanggan hingga pencatatan penjualan, dalam satu lingkungan demo.</p><a class="hero-action" href="/customer">Mulai dari menu pelanggan ↗</a></div><div class="intro-visual" aria-hidden="true"><img src="/customer-assets/images/rice.webp" alt=""><img src="/customer-assets/images/tea.webp" alt=""></div></section><section class="pilot-notice" aria-label="Batas uji coba"><strong>Pilot sintetis</strong><span>Data demo saja · Pembayaran tunai simulasi · Staff di localhost · LAN pelanggan opsional pada jaringan privat tepercaya.</span></section><div class="workspace-heading"><div><p class="eyebrow">PILIH PERAN</p><h2>Ruang kerja restoran</h2></div><p>Gunakan tab terpisah untuk tiap peran.</p></div><section class="grid" aria-label="Pilih workspace"><article><span class="num">01 / CUSTOMER</span><h2>Menu pelanggan</h2><p>Lihat menu restoran. Jika layanan pemesanan diaktifkan, kirim pesanan langsung ke kasir.</p><a href="/customer" target="_blank" rel="noopener noreferrer">Buka menu pelanggan</a></article><article><span class="num">02 / MANAGEMENT</span><h2>Back office</h2><p>Menu, stok, pengaturan restoran, laporan, kontrol kas dan refund.</p><a href="/owner" target="_blank" rel="noopener noreferrer">Buka back office</a></article><article><span class="num">03 / OPERATIONS</span><h2>Operasional</h2><p>Waiter, kasir dan dapur. Buka tab terpisah untuk setiap peran dan masuk dengan akun perangkat yang sesuai.</p><a href="/ops" target="_blank" rel="noopener noreferrer">Buka operasional</a></article></section><section class="help roles"><h2>Skenario uji pertama — profil demo</h2><p>Untuk profil kosong, siapkan katalog, staf, perangkat, meja dan stok terlebih dahulu. Gunakan akun yang sesuai untuk setiap langkah. Buka workspace operasional dari tombol di atas dalam tab terpisah.</p><ol><li><strong>Owner:</strong> periksa menu, stok dan Profil outlet.</li><li><strong>Kasir (CASH):</strong> buka Shift kasir dan masukkan uang awal sintetis.</li><li><strong>Waiter (WAIT):</strong> buat pesanan untuk satu meja.</li><li><strong>Kasir:</strong> terima permintaan baru.</li><li><strong>Dapur (KIT):</strong> mulai memasak, lalu tandai siap.</li><li><strong>Waiter:</strong> tandai pesanan disajikan.</li><li><strong>Kasir:</strong> buka tagihan, bayar tunai, lalu buka detail struk dan pilih Cetak salinan (58/80 mm melalui dialog browser).</li><li><strong>Kasir dan manager:</strong> tutup shift dan selesaikan serah terima.</li></ol></section><section class="help"><h2>Persiapan perangkat & data</h2><p>Jika server tidak dapat dijalankan, gunakan <code>.\\CHECK_BETA_ENV.cmd</code> dari PowerShell untuk memeriksa Node.js, SQLite, port 4310, dan marker data tanpa mengubah database.</p><p><strong>Quick Demo Login (profil demo saja):</strong> Jalankan RUN_BETA_RESTAURANT_DEMO.cmd untuk profil restoran terpisah dengan 14 menu, 136 transaksi awal, dan pesanan aktif; pilih peran langsung dari halaman login. RUN_BETA_DEMO.cmd tersedia untuk demo dasar. Hanya untuk simulasi lokal di komputer yang kamu kendalikan. RUN_BETA_LOCAL.cmd tetap menggunakan kredensial manual. START_TAVORA.cmd menggunakan login manual secara default. Quick login hanya opt-in: START_TAVORA.cmd --quick-demo-login (demo localhost, bukan LAN atau existing-data).</p><ol><li>Buka berkas lokal <code>OPS_DEMO_LOCAL.json</code> pada direktori data yang ditampilkan terminal untuk Tenant ID, Outlet ID, dan akun demo.</li><li>Gunakan akun owner untuk back office dan akun WAIT, CASH, atau KIT untuk operasional.</li><li>Untuk uji offline native, gunakan berkas <code>OFFLINE_MOBILE_LOCAL.json</code> setelah APK QA tersedia. Browser operasional membutuhkan server lokal.</li></ol><p>Jangan membagikan berkas kredensial atau backup. Hentikan server secara normal sebelum membuat backup dengan BACKUP_TAVORA.cmd. Jangan menghapus database ketika masih ada transaksi atau draft tertunda.</p></section><section class="help"><h2>Checklist pilot EA206</h2><p>Ikuti docs/EA206_PILOT_GUIDE.md dan isi docs/EA206_UAT_MATRIX.csv. Gunakan CHECK_TAVORA.cmd untuk pemeriksaan host, VERIFY_TAVORA.cmd untuk integritas source, dan backup sebelum upgrade. Jangan masukkan data pelanggan sungguhan. Native mobile, printer fisik dan acceptance independen belum disetujui.</p></section><footer>EA206 · Closed synthetic pilot · Staff loopback only · Android APK belum tersedia</footer></main></body></html>\n'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    <!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TAVORA | Beta Preview</title><link rel="stylesheet" href="/beta-assets/style.css"></head><body><main><header><strong class="brand">tavora<span class="brand-dot">.</span></strong><span>Early Access 206 · Pilot lokal</span></header><section class="intro"><div class="intro-copy"><p class="eyebrow">TAVORA / RESTAURANT WORKSPACE</p><h1>Satu restoran.<br>Tiga cara bekerja.</h1><p>Coba alur restoran dari meja pelanggan hingga pencatatan penjualan, dalam satu lingkungan demo.</p><a class="hero-action" href="/customer">Mulai dari menu pelanggan ↗</a></div><div class="intro-visual" aria-hidden="true"><img src="/customer-assets/images/rice.webp" alt=""><img src="/customer-assets/images/tea.webp" alt=""></div></section><section class="pilot-notice" aria-label="Batas uji coba"><strong>Pilot sintetis</strong><span>Data demo saja · Pembayaran tunai simulasi · Staff di localhost · LAN pelanggan opsional pada jaringan privat tepercaya.</span></section><div class="workspace-heading"><div><p class="eyebrow">PILIH PERAN</p><h2>Ruang kerja restoran</h2></div><p>Gunakan tab terpisah untuk tiap peran.</p></div><section class="grid" aria-label="Pilih workspace"><article><span class="num">01 / CUSTOMER</span><h2>Menu pelanggan</h2><p>Lihat menu restoran. Jika layanan pemesanan diaktifkan, kirim pesanan langsung ke kasir.</p><a href="/customer" target="_blank" rel="noopener noreferrer">Buka menu pelanggan</a></article><article><span class="num">02 / MANAGEMENT</span><h2>Back office</h2><p>Menu, stok, pengaturan restoran, laporan, kontrol kas dan refund.</p><a href="/owner" target="_blank" rel="noopener noreferrer">Buka back office</a></article><article><span class="num">03 / OPERATIONS</span><h2>Operasional</h2><p>Waiter, kasir dan dapur. Buka tab terpisah untuk setiap peran dan masuk dengan akun perangkat yang sesuai.</p><a href="/ops" target="_blank" rel="noopener noreferrer">Buka operasional</a></article></section><section class="help roles"><h2>Skenario uji pertama — profil demo</h2><p>Untuk profil kosong, siapkan katalog, staf, perangkat, meja dan stok terlebih dahulu. Gunakan akun yang sesuai untuk setiap langkah. Buka workspace operasional dari tombol di atas dalam tab terpisah.</p><ol><li><strong>Owner:</strong> periksa menu, stok dan Profil outlet.</li><li><strong>Kasir (CASH):</strong> buka Shift kasir dan masukkan uang awal sintetis.</li><li><strong>Waiter (WAIT):</strong> buat pesanan untuk satu meja.</li><li><strong>Kasir:</strong> terima permintaan baru.</li><li><strong>Dapur (KIT):</strong> mulai memasak, lalu tandai siap.</li><li><strong>Waiter:</strong> tandai pesanan disajikan.</li><li><strong>Kasir:</strong> buka tagihan, bayar tunai, lalu buka detail struk dan pilih Cetak salinan (58/80 mm melalui dialog browser).</li><li><strong>Kasir dan manager:</strong> tutup shift dan selesaikan serah terima.</li></ol></section><section class="help"><h2>Persiapan perangkat & data</h2><p>Jika server tidak dapat dijalankan, gunakan <code>.\CHECK_BETA_ENV.cmd</code> dari PowerShell untuk memeriksa Node.js, SQLite, port 4310, dan marker data tanpa mengubah database.</p><p><strong>Quick Demo Login (profil demo saja):</strong> Jalankan RUN_BETA_RESTAURANT_DEMO.cmd untuk profil restoran terpisah dengan 14 menu, 136 transaksi awal, dan pesanan aktif; pilih peran langsung dari halaman login. RUN_BETA_DEMO.cmd tersedia untuk demo dasar. Hanya untuk simulasi lokal di komputer yang kamu kendalikan. RUN_BETA_LOCAL.cmd tetap menggunakan kredensial manual. START_TAVORA.cmd menggunakan login manual secara default. Quick login hanya opt-in: START_TAVORA.cmd --quick-demo-login (demo localhost, bukan LAN atau existing-data).</p><ol><li>Buka berkas lokal <code>OPS_DEMO_LOCAL.json</code> pada direktori data yang ditampilkan terminal untuk Tenant ID, Outlet ID, dan akun demo.</li><li>Gunakan akun owner untuk back office dan akun WAIT, CASH, atau KIT untuk operasional.</li><li>Untuk uji offline native, gunakan berkas <code>OFFLINE_MOBILE_LOCAL.json</code> setelah APK QA tersedia. Browser operasional membutuhkan server lokal.</li></ol><p>Jangan membagikan berkas kredensial atau backup. Hentikan server secara normal sebelum membuat backup dengan BACKUP_TAVORA.cmd. Jangan menghapus database ketika masih ada transaksi atau draft tertunda.</p></section><section class="help"><h2>Checklist pilot EA206</h2><p>Ikuti docs/EA206_PILOT_GUIDE.md dan isi docs/EA206_UAT_MATRIX.csv. Gunakan CHECK_TAVORA.cmd untuk pemeriksaan host, VERIFY_TAVORA.cmd untuk integritas source, dan backup sebelum upgrade. Jangan masukkan data pelanggan sungguhan. Native mobile, printer fisik dan acceptance independen belum disetujui.</p></section><footer>EA206 · Closed synthetic pilot · Staff loopback only · Android APK belum tersedia</footer></main></body></html>
+    
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///mnt/data/ea206work/tavora_dev_0924/tests/ea200-pilot.test.mjs:3:587)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# (node:6779) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: EA206 quick login requires explicit local demo selection, never existing-data or LAN
+ok 3 - EA206 quick login requires explicit local demo selection, never existing-data or LAN
+  ---
+  duration_ms: 2.369844
+  type: 'test'
+  ...
+# Subtest: EA206 existing-data refuses quick login and mismatched metadata before database mutation
+ok 4 - EA206 existing-data refuses quick login and mismatched metadata before database mutation
+  ---
+  duration_ms: 408.985917
+  type: 'test'
+  ...
+# Subtest: EA206 branded LAN entry escapes outlet name, retains table and offers safe accessible retry without exposing code
+ok 5 - EA206 branded LAN entry escapes outlet name, retains table and offers safe accessible retry without exposing code
+  ---
+  duration_ms: 1127.722708
+  type: 'test'
+  ...
+# (node:6781) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: private IPv4 policy rejects wildcard, public, loopback and link-local addresses
+ok 6 - private IPv4 policy rejects wildcard, public, loopback and link-local addresses
+  ---
+  duration_ms: 1.747562
+  type: 'test'
+  ...
+# Subtest: customer-only listener: pairing, exact routes, scope, order and session expiry
+ok 7 - customer-only listener: pairing, exact routes, scope, order and session expiry
+  ---
+  duration_ms: 1333.604787
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 6
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1731.411145

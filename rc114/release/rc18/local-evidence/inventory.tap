@@ -1,0 +1,180 @@
+TAP version 13
+# (node:13473) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: inventory read scoped to authorized non-device roles
+ok 1 - inventory read scoped to authorized non-device roles
+  ---
+  duration_ms: 954.283686
+  type: 'test'
+  ...
+# Subtest: ingredient base units, minimum and duplicate guard
+ok 2 - ingredient base units, minimum and duplicate guard
+  ---
+  duration_ms: 30.622737
+  type: 'test'
+  ...
+# Subtest: role separation: buyer cannot receive or count; inventory cannot create PO
+ok 3 - role separation: buyer cannot receive or count; inventory cannot create PO
+  ---
+  duration_ms: 10.329921
+  type: 'test'
+  ...
+# Subtest: purchase rejects unknown supplier, incompatible unit, duplicate ingredient, fractional or overflowing amounts
+ok 4 - purchase rejects unknown supplier, incompatible unit, duplicate ingredient, fractional or overflowing amounts
+  ---
+  duration_ms: 13.216998
+  type: 'test'
+  ...
+# Subtest: PO freezes conversion and cost without changing stock
+ok 5 - PO freezes conversion and cost without changing stock
+  ---
+  duration_ms: 7.332256
+  type: 'test'
+  ...
+# Subtest: receive batch rollback on overreceipt
+ok 6 - receive batch rollback on overreceipt
+  ---
+  duration_ms: 9.570635
+  type: 'test'
+  ...
+# Subtest: partial receiving updates base stock and preserves cost
+ok 7 - partial receiving updates base stock and preserves cost
+  ---
+  duration_ms: 12.335077
+  type: 'test'
+  ...
+# Subtest: concurrent goods receiving accepts one same-version command
+ok 8 - concurrent goods receiving accepts one same-version command
+  ---
+  duration_ms: 9.247787
+  type: 'test'
+  ...
+# Subtest: recipe validation and estimate from latest purchase cost
+ok 9 - recipe validation and estimate from latest purchase cost
+  ---
+  duration_ms: 13.51638
+  type: 'test'
+  ...
+# Subtest: missing exact selection recipe rolls back order acceptance and tickets
+ok 10 - missing exact selection recipe rolls back order acceptance and tickets
+  ---
+  duration_ms: 17.727144
+  type: 'test'
+  ...
+# Subtest: ticket snapshot frozen at acceptance; stock unchanged until cooking
+ok 11 - ticket snapshot frozen at acceptance; stock unchanged until cooking
+  ---
+  duration_ms: 11.282809
+  type: 'test'
+  ...
+# Subtest: concurrent cooking and replay consume frozen recipe once
+ok 12 - concurrent cooking and replay consume frozen recipe once
+  ---
+  duration_ms: 13.178921
+  type: 'test'
+  ...
+# Subtest: insufficient stock rejects start without consuming other ingredients
+ok 13 - insufficient stock rejects start without consuming other ingredients
+  ---
+  duration_ms: 12.197098
+  type: 'test'
+  ...
+# Subtest: audit failure during preparation rolls back stock, marker and status
+ok 14 - audit failure during preparation rolls back stock, marker and status
+  ---
+  duration_ms: 9.601261
+  type: 'test'
+  ...
+# Subtest: void after preparation never adds consumed materials back
+ok 15 - void after preparation never adds consumed materials back
+  ---
+  duration_ms: 7.486129
+  type: 'test'
+  ...
+# Subtest: queued cancellation consumes no stock
+ok 16 - queued cancellation consumes no stock
+  ---
+  duration_ms: 12.220414
+  type: 'test'
+  ...
+# Subtest: stock count and waste enforce optimistic balance and valid direction
+ok 17 - stock count and waste enforce optimistic balance and valid direction
+  ---
+  duration_ms: 19.47329
+  type: 'test'
+  ...
+# Subtest: stock ledger and recipe snapshots immutable
+ok 18 - stock ledger and recipe snapshots immutable
+  ---
+  duration_ms: 0.59632
+  type: 'test'
+  ...
+# Subtest: restart retains stock and purchase state; ledger totals reconcile
+ok 19 - restart retains stock and purchase state; ledger totals reconcile
+  ---
+  duration_ms: 15.098538
+  type: 'test'
+  ...
+# Subtest: another outlet cannot read or mutate enabled inventory
+ok 20 - another outlet cannot read or mutate enabled inventory
+  ---
+  duration_ms: 66.889374
+  type: 'test'
+  ...
+# Subtest: same quantity after intervening movements is not the same stock revision
+ok 21 - same quantity after intervening movements is not the same stock revision
+  ---
+  duration_ms: 21.740888
+  type: 'test'
+  ...
+# Subtest: latest recipe listing and unknown acquisition cost
+ok 22 - latest recipe listing and unknown acquisition cost
+  ---
+  duration_ms: 9.903398
+  type: 'test'
+  ...
+# Subtest: additional order uses a new frozen recipe without touching original snapshot
+ok 23 - additional order uses a new frozen recipe without touching original snapshot
+  ---
+  duration_ms: 27.243338
+  type: 'test'
+  ...
+# Subtest: stock deduction rolls back earlier ingredient if later ingredient unavailable
+ok 24 - stock deduction rolls back earlier ingredient if later ingredient unavailable
+  ---
+  duration_ms: 16.18037
+  type: 'test'
+  ...
+# Subtest: catalog publish requires refreshed recipe on new order
+ok 25 - catalog publish requires refreshed recipe on new order
+  ---
+  duration_ms: 16.825815
+  type: 'test'
+  ...
+# Subtest: idempotency payload mismatch and actor mismatch do not mutate stock
+ok 26 - idempotency payload mismatch and actor mismatch do not mutate stock
+  ---
+  duration_ms: 7.058453
+  type: 'test'
+  ...
+# Subtest: EA33 image-only publications preserve pending orders and frozen recipe versions across multiple revisions
+ok 27 - EA33 image-only publications preserve pending orders and frozen recipe versions across multiple revisions
+  ---
+  duration_ms: 52.449029
+  type: 'test'
+  ...
+# Subtest: EA33 price change and later revert cannot restore old request or recipe compatibility
+ok 28 - EA33 price change and later revert cannot restore old request or recipe compatibility
+  ---
+  duration_ms: 31.468625
+  type: 'test'
+  ...
+1..28
+# tests 28
+# suites 0
+# pass 28
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1647.781802

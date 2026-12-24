@@ -1,0 +1,32 @@
+{
+  "name": "@tavora/api",
+  "version": "0.85.0",
+  "private": true,
+  "scripts": {
+    "dev": "tsx --tsconfig tsconfig.json src/main.ts",
+    "typecheck": "tsc --noEmit",
+    "db:generate": "prisma generate",
+    "db:migrate": "prisma migrate deploy"
+  },
+  "dependencies": {
+    "@nestjs/common": "^11.0.0",
+    "@nestjs/core": "^11.0.0",
+    "@nestjs/platform-express": "^11.0.0",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2",
+    "@prisma/client": "~7.9.0",
+    "@prisma/adapter-pg": "~7.9.0",
+    "pg": "^8.16.0",
+    "dotenv": "^16.6.0",
+    "@tavora/auth-core": "0.0.7",
+    "@tavora/sync-core": "0.0.8",
+    "@tavora/catalog-core": "0.0.9"
+  },
+  "devDependencies": {
+    "prisma": "~7.9.0",
+    "tsx": "^4.20.0",
+    "@types/node": "^22.0.0",
+    "@types/pg": "^8.15.0"
+  },
+  "type": "module"
+}

@@ -1,0 +1,10 @@
+import {start,post} from './server.mjs';
+import {mkdirSync} from 'node:fs';
+mkdirSync('demo-data',{recursive:true});
+const host=process.env.POC_LAN==='1'?'0.0.0.0':'127.0.0.1';
+const role=process.argv[2]??'both';if(!['both','hub','cloud'].includes(role))throw Error('Usage: run.mjs [both|hub|cloud]');
+const cloud=role!=='hub'?await start({path:'demo-data/cloud.sqlite',mode:'CLOUD',port:4401,host}):null;
+const hub=role!=='cloud'?await start({path:'demo-data/hub.sqlite',mode:'HUB',port:4400,host}):null;
+console.log(`DEMO ONLY — ${role}. Hub :4400, cloud simulator :4401. LAN opt-in POC_LAN=1; no real data.`);
+let busy=false;let pending=Promise.resolve();const timer=hub?setInterval(()=>{if(busy)return;busy=true;pending=hub.engine.sync(e=>post('http://127.0.0.1:4401','/sync/push',e)).catch(e=>console.warn('Hub sync pending:',e.message)).finally(()=>{busy=false;});},2000):null;
+process.on('SIGINT',async()=>{if(timer)clearInterval(timer);await pending;if(hub)await hub.close();if(cloud)await cloud.close();process.exit(0);});

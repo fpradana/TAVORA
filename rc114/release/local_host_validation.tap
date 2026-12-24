@@ -1,0 +1,42 @@
+TAP version 13
+# (node:9749) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: RC1-HOST-01 exact source manifest and all listed bytes
+ok 1 - RC1-HOST-01 exact source manifest and all listed bytes
+  ---
+  duration_ms: 411.589586
+  type: 'test'
+  ...
+# Subtest: RC1-HOST-02 fresh synthetic profile preflight, no writes
+ok 2 - RC1-HOST-02 fresh synthetic profile preflight, no writes
+  ---
+  duration_ms: 10.775518
+  type: 'test'
+  ...
+# Subtest: RC1-HOST-03 manual-login local HTTP startup, workspace shells and cold integrity
+ok 3 - RC1-HOST-03 manual-login local HTTP startup, workspace shells and cold integrity
+  ---
+  duration_ms: 13788.218112
+  type: 'test'
+  ...
+# Subtest: RC1-HOST-04 existing demo restart retains metadata and permits owner login
+ok 4 - RC1-HOST-04 existing demo restart retains metadata and permits owner login
+  ---
+  duration_ms: 11878.430414
+  type: 'test'
+  ...
+# Subtest: RC1-HOST-05 incompatible quick-login combinations fail before startup
+ok 5 - RC1-HOST-05 incompatible quick-login combinations fail before startup
+  ---
+  duration_ms: 0.877333
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 26272.075845

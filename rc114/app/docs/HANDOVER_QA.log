@@ -1,0 +1,66 @@
+TAP version 13
+# (node:28881) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: strict mode opt-in, role and preconditions
+ok 1 - strict mode opt-in, role and preconditions
+  ---
+  duration_ms: 872.703513
+  type: 'test'
+  ...
+# Subtest: closed shortage, reject legacy remit and overpayments; request is not posting
+ok 2 - closed shortage, reject legacy remit and overpayments; request is not posting
+  ---
+  duration_ms: 60.382383
+  type: 'test'
+  ...
+# Subtest: partial handover concurrency, replay and drawer reconciliation
+ok 3 - partial handover concurrency, replay and drawer reconciliation
+  ---
+  duration_ms: 11.406766
+  type: 'test'
+  ...
+# Subtest: rejection does not post; final shortage correction atomic rollback and replay
+ok 4 - rejection does not post; final shortage correction atomic rollback and replay
+  ---
+  duration_ms: 21.462036
+  type: 'test'
+  ...
+# Subtest: overage credited only at final; cap partial at drawer amount
+ok 5 - overage credited only at final; cap partial at drawer amount
+  ---
+  duration_ms: 41.149968
+  type: 'test'
+  ...
+# Subtest: float shortage blocked; zero cash shift needs zero finalization
+ok 6 - float shortage blocked; zero cash shift needs zero finalization
+  ---
+  duration_ms: 16.193087
+  type: 'test'
+  ...
+# Subtest: all sales cash missing: zero remittance with full variance posting
+ok 7 - all sales cash missing: zero remittance with full variance posting
+  ---
+  duration_ms: 33.549772
+  type: 'test'
+  ...
+# Subtest: scope, immutable history, restart
+ok 8 - scope, immutable history, restart
+  ---
+  duration_ms: 21.10059
+  type: 'test'
+  ...
+# Subtest: v2 database rejected before mutation
+ok 9 - v2 database rejected before mutation
+  ---
+  duration_ms: 4.231771
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1198.888676

@@ -1,0 +1,10 @@
+Gate,Status,Scope
+Capital-funded opening inventory,TESTED,One batch before activity; maker/checker and balanced journal
+Opening stock from supplier debt or full opening trial balance,NOT_IMPLEMENTED,Accounting migration design required
+Centralized receipt defaults,TESTED,Web cashier defaults; local override retained
+Mutable tax and service charge,DEFERRED,Catalog and order snapshot compatibility
+Full setup wizard,PARTIAL,Guided workflow only
+Windows physical and phone LAN,NOT_RUN,Physical acceptance
+Android APK and iOS,BLOCKED,Native toolchain not rechecked
+Physical printer,NOT_RUN,Print preview only
+Independent UAT and production,NO_GO,Synthetic pilot only

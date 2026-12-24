@@ -1,0 +1,8 @@
+TAVORA EA32 — Live Order Tracking & Beta Consolidation
+Hentikan server lama (Ctrl+C). Ekstrak ke folder baru. Jalankan di PowerShell:
+.\RUN_BETA_RESTAURANT_DEMO.cmd
+Buka http://127.0.0.1:4310/beta. Gunakan Quick Demo Login untuk simulasi lokal sintetis.
+Customer: kirim pesanan, terima melalui kasir, proses dapur dan bayar. Status pesanan terkonfirmasi diperiksa otomatis setiap 10 detik saat tab terlihat. Status belum terkonfirmasi tetap memerlukan recovery manual.
+Kasir/KDS: pencarian tetap fokus saat pembaruan otomatis.
+PENTING: perubahan foto melalui publikasi katalog menaikkan versi katalog. Resep versi lama dapat ditolak oleh RECIPE_CATALOG_STALE. Jangan gunakan workflow foto untuk penjualan sungguhan. Pada simulasi, gunakan katalog demo yang belum diubah, atau publikasi ulang resep yang tepat melalui API inventory yang terotorisasi. Tidak ada bypass aturan stok.
+Lihat docs/EA32_LIVE_TRACKING.md dan log QA_EA32_*.log. Android, printer fisik, Windows dan AI masih belum terverifikasi.

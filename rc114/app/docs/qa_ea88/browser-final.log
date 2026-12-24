@@ -1,0 +1,6 @@
+PASS setup guide navigation
+PASS setup status, LAN links and QR matrix rendering
+PASS normalized image upload and persisted menu preference
+PASS field validation, live preview and persisted branding
+PASS branding mobile width
+PASS customer branding and responsive rendering

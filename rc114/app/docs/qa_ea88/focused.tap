@@ -1,0 +1,102 @@
+TAP version 13
+# (node:26683) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: private IPv4 policy rejects wildcard, public, loopback and link-local addresses
+ok 1 - private IPv4 policy rejects wildcard, public, loopback and link-local addresses
+  ---
+  duration_ms: 1.945741
+  type: 'test'
+  ...
+# Subtest: customer-only listener: pairing, exact routes, scope, order and session expiry
+ok 2 - customer-only listener: pairing, exact routes, scope, order and session expiry
+  ---
+  duration_ms: 2107.66346
+  type: 'test'
+  ...
+# (node:26684) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: branding: authenticated scoped writes, validation, version conflicts, replay, audit, unchanged catalog, restart and backup
+ok 3 - branding: authenticated scoped writes, validation, version conflicts, replay, audit, unchanged catalog, restart and backup
+  ---
+  duration_ms: 2339.048838
+  type: 'test'
+  ...
+# (node:26685) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: menu preferences, logo publication, scope, replay, audit and LAN table links
+ok 4 - menu preferences, logo publication, scope, replay, audit and LAN table links
+  ---
+  duration_ms: 2359.667315
+  type: 'test'
+  ...
+# Subtest: distribution verifier accepts exact source and ignores generated demo data
+ok 5 - distribution verifier accepts exact source and ignores generated demo data
+  ---
+  duration_ms: 11.424678
+  type: 'test'
+  ...
+# Subtest: changed, missing and extra source are distinguished
+ok 6 - changed, missing and extra source are distinguished
+  ---
+  duration_ms: 4.502242
+  type: 'test'
+  ...
+# Subtest: wrong release, empty manifest, and untracked private files fail closed
+ok 7 - wrong release, empty manifest, and untracked private files fail closed
+  ---
+  duration_ms: 3.974369
+  type: 'test'
+  ...
+# Subtest: symlink sources cannot be silently included
+ok 8 - symlink sources cannot be silently included
+  ---
+  duration_ms: 1.642372
+  type: 'test'
+  ...
+# Subtest: QR generator validates private origin and table identifier; produces square deterministic matrix
+ok 9 - QR generator validates private origin and table identifier; produces square deterministic matrix
+  ---
+  duration_ms: 36.7841
+  type: 'test'
+  ...
+# (node:26738) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: verified v8 snapshot migrates to v9 preserving full historical rows and revoking sessions, source remains unchanged
+ok 10 - verified v8 snapshot migrates to v9 preserving full historical rows and revoking sessions, source remains unchanged
+  ---
+  duration_ms: 1451.990684
+  type: 'test'
+  ...
+# Subtest: checksum tampering and existing destination rejected before migration
+ok 11 - checksum tampering and existing destination rejected before migration
+  ---
+  duration_ms: 73.468525
+  type: 'test'
+  ...
+# Subtest: snapshot with unexpected v8 DDL rejected even when checksums are valid
+ok 12 - snapshot with unexpected v8 DDL rejected even when checksums are valid
+  ---
+  duration_ms: 252.087339
+  type: 'test'
+  ...
+# Subtest: v9 snapshot is valid for backup but not for v8 migration
+ok 13 - v9 snapshot is valid for backup but not for v8 migration
+  ---
+  duration_ms: 128.05454
+  type: 'test'
+  ...
+# Subtest: verified v9 copy upgrades to v10, preserves historical data and remains independent
+ok 14 - verified v9 copy upgrades to v10, preserves historical data and remains independent
+  ---
+  duration_ms: 265.589384
+  type: 'test'
+  ...
+1..14
+# tests 14
+# suites 0
+# pass 14
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5066.103762

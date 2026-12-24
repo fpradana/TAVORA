@@ -1,0 +1,124 @@
+TAP version 13
+# (node:33278) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:33278) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (node:33278) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/tavora_dev_0908/apps/mobile/src/unified-core.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/tavora_dev_0908/apps/mobile/package.json.
+# Subtest: native handshake validates actual unified runtime and rejects wrong service and remote origin
+ok 1 - native handshake validates actual unified runtime and rejects wrong service and remote origin
+  ---
+  duration_ms: 810.666118
+  type: 'test'
+  ...
+# Subtest: command allowlist and exact scoped identity; never reserves foreign or wrong role
+ok 2 - command allowlist and exact scoped identity; never reserves foreign or wrong role
+  ---
+  duration_ms: 0.990418
+  type: 'test'
+  ...
+# Subtest: native shift opening through durable transport
+ok 3 - native shift opening through durable transport
+  ---
+  duration_ms: 11.754896
+  type: 'test'
+  ...
+# Subtest: waiter creates request, cashier accepts using shared authority not local engine
+ok 4 - waiter creates request, cashier accepts using shared authority not local engine
+  ---
+  duration_ms: 16.455954
+  type: 'test'
+  ...
+# Subtest: kitchen and waiter serve through durable command protocol
+ok 5 - kitchen and waiter serve through durable command protocol
+  ---
+  duration_ms: 23.341537
+  type: 'test'
+  ...
+# Subtest: journal reservation failure prevents all network writes
+ok 6 - journal reservation failure prevents all network writes
+  ---
+  duration_ms: 0.336859
+  type: 'test'
+  ...
+# Subtest: response lost after actual commit, persisted SQLite record survives reopen and blocks new command
+ok 7 - response lost after actual commit, persisted SQLite record survives reopen and blocks new command
+  ---
+  duration_ms: 18.160763
+  type: 'test'
+  ...
+# Subtest: close shift matches backend sales, journal clear only after successful response
+ok 8 - close shift matches backend sales, journal clear only after successful response
+  ---
+  duration_ms: 7.170117
+  type: 'test'
+  ...
+# Subtest: session change before transmission retains pending without request; scope isolation across devices
+ok 9 - session change before transmission retains pending without request; scope isolation across devices
+  ---
+  duration_ms: 1.113504
+  type: 'test'
+  ...
+# Subtest: authenticated business rejection retains pending for manual reconciliation, not silent replacement
+ok 10 - authenticated business rejection retains pending for manual reconciliation, not silent replacement
+  ---
+  duration_ms: 2.525238
+  type: 'test'
+  ...
+# Subtest: malformed 200 response cannot clear original pending command
+ok 11 - malformed 200 response cannot clear original pending command
+  ---
+  duration_ms: 0.461908
+  type: 'test'
+  ...
+# Subtest: unknown and review do not release native pending command; manager fence does
+ok 12 - unknown and review do not release native pending command; manager fence does
+  ---
+  duration_ms: 15.977341
+  type: 'test'
+  ...
+# Subtest: late valid waiter delivery with fenced ID cannot create an order; fence immutable
+ok 13 - late valid waiter delivery with fenced ID cannot create an order; fence immutable
+  ---
+  duration_ms: 6.40788
+  type: 'test'
+  ...
+# Subtest: already committed command cannot be fenced; committed status requires exact original replay
+ok 14 - already committed command cannot be fenced; committed status requires exact original replay
+  ---
+  duration_ms: 11.144192
+  type: 'test'
+  ...
+# Subtest: fences guard shared, kitchen and shift namespaces, including other actions sharing an ID
+ok 15 - fences guard shared, kitchen and shift namespaces, including other actions sharing an ID
+  ---
+  duration_ms: 26.479087
+  type: 'test'
+  ...
+# Subtest: wrong identity, wrong path, cross-tenant and forged status cannot release command
+ok 16 - wrong identity, wrong path, cross-tenant and forged status cannot release command
+  ---
+  duration_ms: 10.722735
+  type: 'test'
+  ...
+# Subtest: manager approval versus delayed valid waiter write serializes: only commit or fence wins
+ok 17 - manager approval versus delayed valid waiter write serializes: only commit or fence wins
+  ---
+  duration_ms: 8.059378
+  type: 'test'
+  ...
+# Subtest: actual cash settlement and manager fence race: at most one ledger posting, no late write
+ok 18 - actual cash settlement and manager fence race: at most one ledger posting, no late write
+  ---
+  duration_ms: 45.520346
+  type: 'test'
+  ...
+1..18
+# tests 18
+# suites 0
+# pass 18
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1313.538033

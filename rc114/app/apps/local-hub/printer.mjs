@@ -1,0 +1,3 @@
+import net from 'node:net';
+// Transport only: accepted bytes do not establish that paper was printed. No automatic retries.
+export async function sendPrint({host,port=9100,bytes,timeout=3000}){return new Promise(resolve=>{let connected=false,done=false;const socket=net.createConnection({host,port});const finish=(status)=>{if(done)return;done=true;socket.destroy();resolve({status});};socket.setTimeout(timeout);socket.on('connect',()=>{connected=true;socket.end(bytes);});socket.on('error',()=>finish(connected?'UNCERTAIN':'FAILED'));socket.on('timeout',()=>finish(connected?'UNCERTAIN':'FAILED'));socket.on('close',hadError=>finish(hadError||!connected?(connected?'UNCERTAIN':'FAILED'):'TRANSPORT_SENT'));});}

@@ -1,0 +1,8 @@
+PASS dashboard period context from server data
+PASS stock watch filter and mobile width
+PASS owner rail persistence across route load
+PASS payment drawer, Escape and focus restoration
+PASS export feedback reflects filtered rows
+PASS ops compact rail and mobile disclosure
+PASS customer persisted cart feedback and expiry
+SUMMARY 7 PASS 0 FAIL

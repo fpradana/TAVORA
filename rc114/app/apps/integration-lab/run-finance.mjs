@@ -1,0 +1,4 @@
+import {fileURLToPath} from 'node:url';
+import {prepareLab,createLabServer} from './server.mjs';
+const dir=fileURLToPath(new URL('../../demo-data/finance-lab/',import.meta.url));
+let lab,server;try{lab=await prepareLab(dir,{kitchenDemo:true,inventoryDemo:true,inventoryCompletion:true,financeDemo:true});server=createLabServer(lab,{sharedMode:true});await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(4306,'127.0.0.1',resolve);});console.log('TAVORA finance synthetic lab: http://127.0.0.1:4306');console.log('Credentials stored locally in demo-data/finance-lab/LOCAL_CREDENTIALS.json; never share.');for(const signal of ['SIGINT','SIGTERM'])process.once(signal,()=>server.close(()=>{lab.db.close();process.exit(0);}));}catch(e){console.error('Finance lab startup failed:',e.code??e.name);server?.close();lab?.db.close();process.exitCode=1;}

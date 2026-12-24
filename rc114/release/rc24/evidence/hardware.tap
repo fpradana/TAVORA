@@ -1,0 +1,114 @@
+TAP version 13
+# (node:14797) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: ESC/POS kitchen formatting includes quantities and variant/modifier IDs, no prices or cut by default
+ok 1 - ESC/POS kitchen formatting includes quantities and variant/modifier IDs, no prices or cut by default
+  ---
+  duration_ms: 828.057874
+  type: 'test'
+  ...
+# Subtest: copy and cancellation distinct labels with optional cut
+ok 2 - copy and cancellation distinct labels with optional cut
+  ---
+  duration_ms: 0.786346
+  type: 'test'
+  ...
+# Subtest: additional orders distinct from original
+ok 3 - additional orders distinct from original
+  ---
+  duration_ms: 0.170758
+  type: 'test'
+  ...
+# Subtest: untrusted menu text cannot inject ESC/POS control codes or new lines
+ok 4 - untrusted menu text cannot inject ESC/POS control codes or new lines
+  ---
+  duration_ms: 0.500755
+  type: 'test'
+  ...
+# Subtest: invalid qty, oversized text, option fields and layout rejected
+ok 5 - invalid qty, oversized text, option fields and layout rejected
+  ---
+  duration_ms: 0.449298
+  type: 'test'
+  ...
+# Subtest: receipt renderer reconciles cash, discount, service and tax
+ok 6 - receipt renderer reconciles cash, discount, service and tax
+  ---
+  duration_ms: 0.548026
+  type: 'test'
+  ...
+# Subtest: explicit printer target policy, no public IP, DNS, IPv6 or LAN default
+ok 7 - explicit printer target policy, no public IP, DNS, IPv6 or LAN default
+  ---
+  duration_ms: 0.758163
+  type: 'test'
+  ...
+# Subtest: actual TCP simulator receives exact bytes and returns transport outcome
+ok 8 - actual TCP simulator receives exact bytes and returns transport outcome
+  ---
+  duration_ms: 8.461597
+  type: 'test'
+  ...
+# Subtest: refused connection and unclosed socket produce UNKNOWN
+ok 9 - refused connection and unclosed socket produce UNKNOWN
+  ---
+  duration_ms: 103.788758
+  type: 'test'
+  ...
+# Subtest: actual HTTP claim, TCP send, resolution and repeated poll do not print twice
+ok 10 - actual HTTP claim, TCP send, resolution and repeated poll do not print twice
+  ---
+  duration_ms: 59.732882
+  type: 'test'
+  ...
+# Subtest: station routing ignores unknown station without claiming or sending
+ok 11 - station routing ignores unknown station without claiming or sending
+  ---
+  duration_ms: 29.194297
+  type: 'test'
+  ...
+# Subtest: claim response lost: actual server commits but worker never sends; supervisor recovery is UNKNOWN
+ok 12 - claim response lost: actual server commits but worker never sends; supervisor recovery is UNKNOWN
+  ---
+  duration_ms: 29.569053
+  type: 'test'
+  ...
+# Subtest: authorized copy with concurrent workers prints exactly one copy
+ok 13 - authorized copy with concurrent workers prints exactly one copy
+  ---
+  duration_ms: 32.06833
+  type: 'test'
+  ...
+# Subtest: lost resolution response retries same command, never TCP send again
+ok 14 - lost resolution response retries same command, never TCP send again
+  ---
+  duration_ms: 27.622619
+  type: 'test'
+  ...
+# Subtest: transport failure resolved UNKNOWN and never auto-retried
+ok 15 - transport failure resolved UNKNOWN and never auto-retried
+  ---
+  duration_ms: 23.563212
+  type: 'test'
+  ...
+# Subtest: stale epoch does not send or claim
+ok 16 - stale epoch does not send or claim
+  ---
+  duration_ms: 12.353967
+  type: 'test'
+  ...
+# Subtest: cancellation after claim but before recheck suppresses send and prints separate cancel intent
+ok 17 - cancellation after claim but before recheck suppresses send and prints separate cancel intent
+  ---
+  duration_ms: 46.953354
+  type: 'test'
+  ...
+1..17
+# tests 17
+# suites 0
+# pass 17
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1482.115938

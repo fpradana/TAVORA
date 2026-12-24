@@ -1,0 +1,196 @@
+TAP version 13
+# (node:8956) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: single launcher provisions both lanes, complete shared cash flow, preserves ledger on restart and protects credentials
+ok 1 - single launcher provisions both lanes, complete shared cash flow, preserves ledger on restart and protects credentials
+  ---
+  duration_ms: 2032.149985
+  type: 'test'
+  ...
+# Subtest: incomplete setup and nonempty foreign directory fail closed without deleting data
+ok 2 - incomplete setup and nonempty foreign directory fail closed without deleting data
+  ---
+  duration_ms: 0.986107
+  type: 'test'
+  ...
+# (node:8957) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: ops deep links and assets are served, CSP present, no credential path
+ok 3 - ops deep links and assets are served, CSP present, no credential path
+  ---
+  duration_ms: 1250.683731
+  type: 'test'
+  ...
+# Subtest: real device login capability and scope
+ok 4 - real device login capability and scope
+  ---
+  duration_ms: 19.19094
+  type: 'test'
+  ...
+# Subtest: waiter sends multi-line modifier order, stable replay and cashier accepts
+ok 5 - waiter sends multi-line modifier order, stable replay and cashier accepts
+  ---
+  duration_ms: 38.019093
+  type: 'test'
+  ...
+# Subtest: unserved checkout blocked, kitchen and service role enforcement
+ok 6 - unserved checkout blocked, kitchen and service role enforcement
+  ---
+  duration_ms: 36.151773
+  type: 'test'
+  ...
+# Subtest: cooking and serving are versioned, replay consumes stock only once
+ok 7 - cooking and serving are versioned, replay consumes stock only once
+  ---
+  duration_ms: 25.825992
+  type: 'test'
+  ...
+# Subtest: cash checkout and lost-response replay have single journal and release table
+ok 8 - cash checkout and lost-response replay have single journal and release table
+  ---
+  duration_ms: 39.28387
+  type: 'test'
+  ...
+# Subtest: receipt history scoped to settling actor and device; excludes member identity
+ok 9 - receipt history scoped to settling actor and device; excludes member identity
+  ---
+  duration_ms: 57.640967
+  type: 'test'
+  ...
+# Subtest: unified member voucher quote, stale quote rejection, atomic settlement and receipt
+ok 10 - unified member voucher quote, stale quote rejection, atomic settlement and receipt
+  ---
+  duration_ms: 39.5232
+  type: 'test'
+  ...
+# (node:8958) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Owner deep-link returns shell with CSP, no cache
+ok 11 - Owner deep-link returns shell with CSP, no cache
+  ---
+  duration_ms: 1114.650896
+  type: 'test'
+  ...
+# Subtest: Bootstrap exposes only synthetic outlet metadata
+ok 12 - Bootstrap exposes only synthetic outlet metadata
+  ---
+  duration_ms: 8.008832
+  type: 'test'
+  ...
+# Subtest: Assets available and arbitrary filesystem paths denied
+ok 13 - Assets available and arbitrary filesystem paths denied
+  ---
+  duration_ms: 21.652846
+  type: 'test'
+  ...
+# Subtest: Reports require authenticated session
+ok 14 - Reports require authenticated session
+  ---
+  duration_ms: 7.692467
+  type: 'test'
+  ...
+# Subtest: Owner report and all read modules respond with expected shape
+ok 15 - Owner report and all read modules respond with expected shape
+  ---
+  duration_ms: 53.41372
+  type: 'test'
+  ...
+# Subtest: Owner catalog is scoped and available
+ok 16 - Owner catalog is scoped and available
+  ---
+  duration_ms: 2.291334
+  type: 'test'
+  ...
+# Subtest: Ingredient creation replay and default list
+ok 17 - Ingredient creation replay and default list
+  ---
+  duration_ms: 21.986734
+  type: 'test'
+  ...
+# Subtest: Finance cannot add ingredients or view kitchen admin report
+ok 18 - Finance cannot add ingredients or view kitchen admin report
+  ---
+  duration_ms: 4.771143
+  type: 'test'
+  ...
+# Subtest: Expense review independent identity and financial report update
+ok 19 - Expense review independent identity and financial report update
+  ---
+  duration_ms: 15.654408
+  type: 'test'
+  ...
+# Subtest: Wrong origin denied
+ok 20 - Wrong origin denied
+  ---
+  duration_ms: 2.773852
+  type: 'test'
+  ...
+# Subtest: Owner web origin allows same-origin API call
+ok 21 - Owner web origin allows same-origin API call
+  ---
+  duration_ms: 4.110266
+  type: 'test'
+  ...
+# Subtest: Logout revokes session
+ok 22 - Logout revokes session
+  ---
+  duration_ms: 5.170043
+  type: 'test'
+  ...
+# Subtest: Buyer can read scoped supplier list and make PO without catalog administrator permissions
+ok 23 - Buyer can read scoped supplier list and make PO without catalog administrator permissions
+  ---
+  duration_ms: 100.633357
+  type: 'test'
+  ...
+# Subtest: Action deep links serve same shell
+ok 24 - Action deep links serve same shell
+  ---
+  duration_ms: 10.738698
+  type: 'test'
+  ...
+# Subtest: Multi-line PO contract, duplicate ingredient and unit rejection
+ok 25 - Multi-line PO contract, duplicate ingredient and unit rejection
+  ---
+  duration_ms: 193.275218
+  type: 'test'
+  ...
+# Subtest: Recipe editor exact contract and version conflict
+ok 26 - Recipe editor exact contract and version conflict
+  ---
+  duration_ms: 15.386175
+  type: 'test'
+  ...
+# Subtest: Transfer dispatch and destination receipt preserve scoped balance
+ok 27 - Transfer dispatch and destination receipt preserve scoped balance
+  ---
+  duration_ms: 63.527507
+  type: 'test'
+  ...
+# Subtest: Count payload includes expected revisions, independent review
+ok 28 - Count payload includes expected revisions, independent review
+  ---
+  duration_ms: 8.02074
+  type: 'test'
+  ...
+# Subtest: Invoice and payment request workflow uses receipt, not PO id
+ok 29 - Invoice and payment request workflow uses receipt, not PO id
+  ---
+  duration_ms: 15.412033
+  type: 'test'
+  ...
+# Subtest: Menu editing retains historical catalog and rejects stale publication
+ok 30 - Menu editing retains historical catalog and rejects stale publication
+  ---
+  duration_ms: 5.175693
+  type: 'test'
+  ...
+1..30
+# tests 30
+# suites 0
+# pass 30
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2202.034377

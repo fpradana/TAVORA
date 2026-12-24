@@ -1,0 +1,12 @@
+test_blocked (__main__.TestReport.test_blocked) ... ok
+test_complete (__main__.TestReport.test_complete) ... ok
+test_duplicate (__main__.TestReport.test_duplicate) ... ok
+test_failed (__main__.TestReport.test_failed) ... ok
+test_invalid (__main__.TestReport.test_invalid) ... ok
+test_missing (__main__.TestReport.test_missing) ... ok
+test_unexpected (__main__.TestReport.test_unexpected) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.001s
+
+OK

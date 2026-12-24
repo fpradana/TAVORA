@@ -1,0 +1,47 @@
+{
+  "version": "0.40",
+  "executed": 534,
+  "passed": 534,
+  "failed": 0,
+  "skipped": 0,
+  "suites": {
+    "regression": 508,
+    "inventory_http_sqlite": 26
+  },
+  "stress_legacy_cash_only": {
+    "newSales": 10000,
+    "retries": 0,
+    "localSales": 10002,
+    "cloudSales": 10002,
+    "localCash": 1409381820,
+    "cloudCash": 1409381820,
+    "pending": 0
+  },
+  "static": {
+    "domain_strict": "PASS",
+    "ts_tsx_syntax_relative_imports": 48
+  },
+  "prd_acceptance": {
+    "total": 186,
+    "executed": 0,
+    "passed": 0
+  },
+  "blocked": [
+    "npm registry EAI_AGAIN",
+    "ADB/Android SDK unavailable",
+    "full framework install/build",
+    "native/Windows runtime",
+    "PostgreSQL RLS",
+    "physical LAN/TLS and cross-host authority handoff",
+    "shared financial settlement",
+    "186 PRD acceptance cases NOT_RUN",
+    "native KDS/waiter UI",
+    "physical printer delivery, transport, worker recovery",
+    "partial item cancellation, re-fire",
+    "station ACL, pagination, configurable SLA",
+    "legacy kitchen schema migration",
+    "inventory production API/native/backoffice",
+    "stock transfer, valuation, direct POS consumption, procurement approval/returns"
+  ],
+  "demo_http_replay": "PASS_IDENTICAL_OUTPUT"
+}

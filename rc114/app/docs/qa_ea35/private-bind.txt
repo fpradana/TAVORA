@@ -1,0 +1,5 @@
+Linux Node 22.16, actual RFC1918 interface on this container, same-host fetch:
+PASS actual RFC1918 bind and staff unreachable via same private IP
+PASS coordinated shutdown
+Not a second physical device or Windows firewall test.
+PASS UUID fallback with randomUUID absent (1,000 unique valid samples; VM, not browser)

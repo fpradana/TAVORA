@@ -1,0 +1,5 @@
+TAVORA EA248 — Native customization, held drafts & receipt preview / synthetic pilot
+1. Extract into a new folder. VERIFY_TAVORA.cmd, CHECK_TAVORA.cmd, START_TAVORA.cmd for web pilot.
+2. Native: CHECK_ANDROID_READINESS.cmd --registry. Read docs/EA218_NATIVE_RECOVERY.md; do not build while prerequisites are blocked.
+3. Read docs/EA248_NATIVE_DRAFT_RECEIPT.md, docs/EA248_NATIVE_DELTA_UAT.csv and docs/qa_ea248/RESULTS.md. Runtime 0.90.27 retained; no APK supplied. Paper preview is not printer integration.
+4. Keep EA242 and a verified pre-upgrade backup. No independent UAT or production acceptance.

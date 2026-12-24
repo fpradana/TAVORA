@@ -1,0 +1,3 @@
+case_id,evidence,scope,formal_status,remaining
+QA-TAB-004-01,"reservations.tap: lifecycle, overlap and concurrent booking",local HTTP/SQLite strict no override,NOT_RUN,Browser UI and independent acceptance; no configured override
+QA-TAB-004-02,reservations.tap: role/tenant denial and actor scoped replay,local HTTP/SQLite,NOT_RUN,Final Windows and direct browser acceptance

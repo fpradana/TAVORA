@@ -1,0 +1,108 @@
+TAP version 13
+# (node:14741) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: operator auth, plan metadata explicit simulator only, no unauthenticated provisioning
+ok 1 - operator auth, plan metadata explicit simulator only, no unauthenticated provisioning
+  ---
+  duration_ms: 44.069144
+  type: 'test'
+  ...
+# Subtest: atomic provisioning, duplicate replay, conflict, invalid input and separate tenant identity
+ok 2 - atomic provisioning, duplicate replay, conflict, invalid input and separate tenant identity
+  ---
+  duration_ms: 525.840665
+  type: 'test'
+  ...
+# Subtest: failure of subscription insert rolls back tenant, outlet, owner, audit and command
+ok 3 - failure of subscription insert rolls back tenant, outlet, owner, audit and command
+  ---
+  duration_ms: 65.945483
+  type: 'test'
+  ...
+# Subtest: tenant auth isolation and operator/merchant credentials cannot cross domains
+ok 4 - tenant auth isolation and operator/merchant credentials cannot cross domains
+  ---
+  duration_ms: 11.984319
+  type: 'test'
+  ...
+# Subtest: starter outlet quota and independent restaurant outlet quota
+ok 5 - starter outlet quota and independent restaurant outlet quota
+  ---
+  duration_ms: 12.587218
+  type: 'test'
+  ...
+# Subtest: concurrent user creation cannot exceed plan, includes owner
+ok 6 - concurrent user creation cannot exceed plan, includes owner
+  ---
+  duration_ms: 208.887704
+  type: 'test'
+  ...
+# Subtest: concurrent device enrollment enforces quota and returns secrets once
+ok 7 - concurrent device enrollment enforces quota and returns secrets once
+  ---
+  duration_ms: 14.744695
+  type: 'test'
+  ...
+# Subtest: downgrade below usage rejected without charging or changing subscription
+ok 8 - downgrade below usage rejected without charging or changing subscription
+  ---
+  duration_ms: 5.071326
+  type: 'test'
+  ...
+# Subtest: suspension restricts new resources but preserves existing sessions and data
+ok 9 - suspension restricts new resources but preserves existing sessions and data
+  ---
+  duration_ms: 79.718899
+  type: 'test'
+  ...
+# Subtest: renewal simulation, replay, reference uniqueness across tenants, plan upgrade
+ok 10 - renewal simulation, replay, reference uniqueness across tenants, plan upgrade
+  ---
+  duration_ms: 18.742999
+  type: 'test'
+  ...
+# Subtest: concurrent renewals with same expected version only post one billing record
+ok 11 - concurrent renewals with same expected version only post one billing record
+  ---
+  duration_ms: 6.660923
+  type: 'test'
+  ...
+# Subtest: billing or command journal failure rolls back subscription change
+ok 12 - billing or command journal failure rolls back subscription change
+  ---
+  duration_ms: 18.386917
+  type: 'test'
+  ...
+# Subtest: exact expiry boundary, renewed expired plan starts from current time; sessions can re-login
+ok 13 - exact expiry boundary, renewed expired plan starts from current time; sessions can re-login
+  ---
+  duration_ms: 131.371602
+  type: 'test'
+  ...
+# Subtest: immutable command and billing ledger; no real payment fields permitted
+ok 14 - immutable command and billing ledger; no real payment fields permitted
+  ---
+  duration_ms: 9.024321
+  type: 'test'
+  ...
+# Subtest: origin and host restrictions; secret and unsupported operational endpoints not served
+ok 15 - origin and host restrictions; secret and unsupported operational endpoints not served
+  ---
+  duration_ms: 11.64677
+  type: 'test'
+  ...
+# Subtest: restart preserves tenant, billing, credentials and session; mismatched operator file fails closed
+ok 16 - restart preserves tenant, billing, credentials and session; mismatched operator file fails closed
+  ---
+  duration_ms: 20.775503
+  type: 'test'
+  ...
+1..16
+# tests 16
+# suites 0
+# pass 16
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1338.288874

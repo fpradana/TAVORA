@@ -1,0 +1,72 @@
+{
+  "report": {
+    "scope": "INCOMPLETE_LAB_NOT_PNL",
+    "accounts": [
+      {
+        "account": "CASH",
+        "type": "ASSET",
+        "debitNet": 65000
+      },
+      {
+        "account": "INVENTORY",
+        "type": "ASSET",
+        "debitNet": 40000
+      },
+      {
+        "account": "TRANSFER_CLEARING",
+        "type": "ASSET",
+        "debitNet": 0
+      },
+      {
+        "account": "GRNI",
+        "type": "LIABILITY",
+        "debitNet": 0
+      },
+      {
+        "account": "AP",
+        "type": "LIABILITY",
+        "debitNet": -15000
+      },
+      {
+        "account": "CAPITAL",
+        "type": "EQUITY",
+        "debitNet": -100000
+      },
+      {
+        "account": "OPERATING_EXPENSE",
+        "type": "EXPENSE",
+        "debitNet": 10000
+      },
+      {
+        "account": "COOKING_COST",
+        "type": "EXPENSE",
+        "debitNet": 0
+      },
+      {
+        "account": "STOCK_LOSS",
+        "type": "EXPENSE",
+        "debitNet": 0
+      },
+      {
+        "account": "RETURN_VARIANCE",
+        "type": "EXPENSE",
+        "debitNet": 0
+      }
+    ],
+    "treasuryCash": 65000,
+    "cashFlow": {
+      "funding": 100000,
+      "expensePayments": 10000,
+      "supplierPayments": 25000,
+      "net": 65000
+    },
+    "inventory": 40000,
+    "grni": 0,
+    "payable": 15000,
+    "recordedCosts": 10000,
+    "trialBalanceDifference": 0,
+    "closedThrough": null
+  },
+  "inventoryValue": 40000,
+  "invoiceOutstanding": 15000
+}

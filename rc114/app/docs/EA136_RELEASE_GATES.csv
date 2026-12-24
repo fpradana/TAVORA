@@ -1,0 +1,14 @@
+Gate,Status,Scope
+Bank account master,TESTED,Owner creates IDR accounts with masked last four and zero opening balance
+Cash-bank transfer,TESTED,Independent review and immutable journals; external recording only
+Duplicate evidence reference,TESTED,Pending and approved references block reuse
+Bank and treasury reconciliation,TESTED,General ledger and bank-book crosscheck plus manual statement observation
+Backup restore,TESTED,Local synthetic bank book persisted; prior sessions revoked
+Bank statement matching,NOT_IMPLEMENTED,Manual balance observation only
+Bank opening balance,NOT_IMPLEMENTED,No opening BANK or full trial balance import
+Supporting evidence upload,NOT_IMPLEMENTED,Text reference only
+Bank API and bank-to-bank transfer,NOT_IMPLEMENTED,No real money movement
+Windows and phone LAN,NOT_RUN,Physical acceptance
+Android APK and iOS,BLOCKED,Inherited toolchain gate not rechecked
+Physical printer,NOT_RUN,No physical output test
+Independent UAT and production,NO_GO,Synthetic pilot only

@@ -1,0 +1,85 @@
+{
+  "purchaseTotal": 68000,
+  "recipeEstimates": [
+    {
+      "selection": {
+        "itemId": "rice",
+        "optionIds": [
+          "egg"
+        ],
+        "variantId": null
+      },
+      "estimatedCost": 5000
+    },
+    {
+      "selection": {
+        "itemId": "tea",
+        "optionIds": [],
+        "variantId": null
+      },
+      "estimatedCost": 1000
+    }
+  ],
+  "orderId": "aa6571c2-7f4f-4727-b981-d024daed557d",
+  "stock": [
+    {
+      "id": "egg",
+      "name": "Telur",
+      "base": "each",
+      "minimum": 2,
+      "qty": 10,
+      "revision": 2,
+      "low": false
+    },
+    {
+      "id": "rice",
+      "name": "Beras",
+      "base": "g",
+      "minimum": 300,
+      "qty": 1700,
+      "revision": 2,
+      "low": false
+    },
+    {
+      "id": "water",
+      "name": "Air",
+      "base": "ml",
+      "minimum": 100,
+      "qty": 750,
+      "revision": 2,
+      "low": false
+    }
+  ],
+  "movements": [
+    {
+      "ingredient_id": "egg",
+      "kind": "CONSUME",
+      "delta": -2
+    },
+    {
+      "ingredient_id": "rice",
+      "kind": "CONSUME",
+      "delta": -300
+    },
+    {
+      "ingredient_id": "water",
+      "kind": "CONSUME",
+      "delta": -250
+    },
+    {
+      "ingredient_id": "water",
+      "kind": "RECEIVE",
+      "delta": 1000
+    },
+    {
+      "ingredient_id": "egg",
+      "kind": "RECEIVE",
+      "delta": 12
+    },
+    {
+      "ingredient_id": "rice",
+      "kind": "RECEIVE",
+      "delta": 2000
+    }
+  ]
+}

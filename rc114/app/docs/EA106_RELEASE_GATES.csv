@@ -1,0 +1,13 @@
+ID,Gate,Status,Evidence or blocker
+EA106-01,EA100 clean provisioning and self-order,REGRESSION,Existing test suites
+EA106-02,Guided stock setup,TESTED,Read-only workspace and links; actual purchase flow unchanged
+EA106-03,Historical opening balance and valuation migration,NOT_IMPLEMENTED,Requires separate accounting design and maker-checker
+EA106-04,Receipt presentation preferences,TESTED,Local scoped presentation; no server settings or physical print claim
+EA106-05,Operational setup checks,TESTED,Role and device existence; not full readiness
+EA106-06,Full onboarding wizard,PARTIAL,Guided setup and links
+EA106-07,Mutable operational policy,NOT_IMPLEMENTED,Existing configuration read-only
+EA106-08,Android APK,BLOCKED,Previous toolchain gate not resolved
+EA106-09,Windows physical and mobile LAN,NOT_RUN,Tester hardware
+EA106-10,Printer and iOS,NOT_RUN,Physical devices and native build
+EA106-11,Independent UAT and full feature parity,NOT_RUN,Targeted regression only
+EA106-12,Production security,NO_GO,HTTP LAN synthetic only

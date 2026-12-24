@@ -1,0 +1,156 @@
+TAP version 13
+# (node:14583) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: tables catalog list
+ok 1 - tables catalog list
+  ---
+  duration_ms: 45.680436
+  type: 'test'
+  ...
+# Subtest: tables assign and replay
+ok 2 - tables assign and replay
+  ---
+  duration_ms: 55.666582
+  type: 'test'
+  ...
+# Subtest: tables mismatched replay
+ok 3 - tables mismatched replay
+  ---
+  duration_ms: 42.112076
+  type: 'test'
+  ...
+# Subtest: tables capacity
+ok 4 - tables capacity
+  ---
+  duration_ms: 29.205635
+  type: 'test'
+  ...
+# Subtest: tables zero guests
+ok 5 - tables zero guests
+  ---
+  duration_ms: 26.815372
+  type: 'test'
+  ...
+# Subtest: tables invalid table
+ok 6 - tables invalid table
+  ---
+  duration_ms: 27.331158
+  type: 'test'
+  ...
+# Subtest: tables takeaway denied
+ok 7 - tables takeaway denied
+  ---
+  duration_ms: 29.483759
+  type: 'test'
+  ...
+# Subtest: tables stale catalog
+ok 8 - tables stale catalog
+  ---
+  duration_ms: 28.920836
+  type: 'test'
+  ...
+# Subtest: tables stale order
+ok 9 - tables stale order
+  ---
+  duration_ms: 26.952218
+  type: 'test'
+  ...
+# Subtest: tables concurrent assignment
+ok 10 - tables concurrent assignment
+  ---
+  duration_ms: 36.881189
+  type: 'test'
+  ...
+# Subtest: tables move and history
+ok 11 - tables move and history
+  ---
+  duration_ms: 79.873075
+  type: 'test'
+  ...
+# Subtest: tables stale move
+ok 12 - tables stale move
+  ---
+  duration_ms: 96.488888
+  type: 'test'
+  ...
+# Subtest: tables occupied destination leaves source intact
+ok 13 - tables occupied destination leaves source intact
+  ---
+  duration_ms: 71.520767
+  type: 'test'
+  ...
+# Subtest: tables restart persists
+ok 14 - tables restart persists
+  ---
+  duration_ms: 33.788596
+  type: 'test'
+  ...
+# Subtest: tables void releases
+ok 15 - tables void releases
+  ---
+  duration_ms: 85.465332
+  type: 'test'
+  ...
+# Subtest: tables hold retains
+ok 16 - tables hold retains
+  ---
+  duration_ms: 32.569307
+  type: 'test'
+  ...
+# Subtest: tables payment releases
+ok 17 - tables payment releases
+  ---
+  duration_ms: 37.391263
+  type: 'test'
+  ...
+# Subtest: tables audit rollback preserves table
+ok 18 - tables audit rollback preserves table
+  ---
+  duration_ms: 36.528837
+  type: 'test'
+  ...
+# Subtest: tables removed catalog table remains visible
+ok 19 - tables removed catalog table remains visible
+  ---
+  duration_ms: 46.446771
+  type: 'test'
+  ...
+# Subtest: tables split attached order denied
+ok 20 - tables split attached order denied
+  ---
+  duration_ms: 41.314722
+  type: 'test'
+  ...
+# Subtest: tables merge attached order denied
+ok 21 - tables merge attached order denied
+  ---
+  duration_ms: 36.09892
+  type: 'test'
+  ...
+# Subtest: tables separate terminals are not shared authority
+ok 22 - tables separate terminals are not shared authority
+  ---
+  duration_ms: 39.754356
+  type: 'test'
+  ...
+# Subtest: tables stale assignment ABA rejected
+ok 23 - tables stale assignment ABA rejected
+  ---
+  duration_ms: 29.071969
+  type: 'test'
+  ...
+# Subtest: tables advanced partial payment retains assignment and full payment releases
+ok 24 - tables advanced partial payment retains assignment and full payment releases
+  ---
+  duration_ms: 28.874165
+  type: 'test'
+  ...
+1..24
+# tests 24
+# suites 0
+# pass 24
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1229.832403

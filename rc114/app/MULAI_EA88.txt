@@ -1,0 +1,47 @@
+TAVORA EARLY ACCESS 88 | LOCAL CLOSED PILOT
+Full source, synthetic data only. Bukan production, APK, atau POS untuk uang asli.
+
+1. Ekstrak ZIP ke folder BARU, jangan menimpa folder lama. Install Node.js 22.x
+   (minimal 22.13). Tidak perlu npm install untuk web demo.
+2. Jalankan VERIFY_TAVORA.cmd pada folder hasil ekstrak sebelum menjalankan
+   demo. MATCH = isi source cocok dengan manifest SHA-256 dalam ZIP; ini bukan
+   tanda tangan digital. Jika MISMATCH, jangan start dari paket yang rusak.
+3. Jalankan CHECK_TAVORA.cmd, lalu START_TAVORA.cmd. Buka URL READY pada browser.
+   Pilih Customer Menu, Back Office, atau Operations. Gunakan data sintetis.
+4. Untuk data EA82 yang sudah ada: stop server lama secara normal dan backup
+   seluruh folder data. Jalankan versi baru dengan --existing-data "PATH_DATA".
+   Jangan arahkan ke database production atau menimpa data lama.
+5. Untuk LAN: .\START_TAVORA.cmd --lan 192.168.1.10 (ganti dengan IPv4 privat
+   komputer). Staff tetap di localhost. HTTP tanpa TLS, hanya Wi-Fi privat
+   tepercaya; jangan buka port ke internet. Kode join tampil di terminal.
+6. Uji alur dalam docs/EA40_TESTER_GUIDE.md; isi docs/EA40_TESTER_MATRIX.csv
+   dan kirim hanya hasil, kode error aman, dan screenshot yang disamarkan.
+7. Android: CHECK_ANDROID_READINESS.cmd [--registry] hanya preflight dua
+   profil QA. Ini bukan installer, APK, atau bukti device acceptance.
+   Lihat docs/EA38_ANDROID_READINESS.md untuk langkah selanjutnya.
+8. Hentikan server dengan Ctrl+C. Jangan hapus database, lock atau command
+   tertunda ketika hasil pembayaran belum pasti.
+
+Untuk developer: RUN_BETA_RELEASE_QA.cmd menjalankan Node regression; browser,
+Windows fisik, Android, printer dan AI inference tetap gate terpisah.
+
+Perubahan workspace: lihat docs/EA76_RELEASE_READINESS.md dan docs/EA82_BRANDING_AND_SETUP.md.
+
+Profil outlet: Back Office > Administrasi > Profil outlet (owner/manager).
+Backup dingin (server harus berhenti):
+  .\BACKUP_TAVORA.cmd snapshot "PATH_DATA" "FOLDER_BACKUP_BARU"
+  .\BACKUP_TAVORA.cmd verify "FOLDER_BACKUP_BARU"
+  .\BACKUP_TAVORA.cmd restore "FOLDER_BACKUP_BARU" "FOLDER_DATA_BARU"
+  .\BACKUP_TAVORA.cmd diagnose "PATH_DATA"
+Gunakan folder tujuan baru dengan parent yang sudah ada. Jangan menjalankan
+clone dan sumber secara paralel. Backup berisi kredensial demo dan data privat.
+Restore mencabut sesi staf dan LAN; state perangkat offline perlu validasi ulang.
+Gunakan hanya data sintetis, bukan uang atau data produksi.
+
+Branding menu: Back Office > Administrasi > Branding menu. Pilih palet,
+monogram dan tagline, lalu simpan. Muat ulang Customer Menu. Persiapan
+restoran tersedia di Profil outlet (panduan manual, bukan wizard otomatis).
+Isi juga docs/EA82_TESTER_MATRIX.csv saat uji fisik.
+
+EA88: Logo & tampilan awal tersedia pada Branding menu; upload membutuhkan Python/Pillow. Simpan untuk publikasi.
+Profil outlet berisi pemeriksaan data dasar dan QR meja berdasarkan alamat LAN pelanggan. Lihat docs/EA88_MENU_SETUP.md.

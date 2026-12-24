@@ -1,0 +1,5 @@
+account,debit,credit
+CASH,60000,0
+INVENTORY,40000,0
+AP,0,30000
+CAPITAL,0,70000

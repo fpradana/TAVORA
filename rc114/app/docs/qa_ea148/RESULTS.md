@@ -1,0 +1,7 @@
+# EA148 QA results
+
+Linux Node 22.16.0 full synthetic regression 1,111/1,111 PASS (165 critical, 4 media, 942 extended; 100 test files). Three new focused cases are included in the total; eight inherited bank tests also passed separately. New cases cover two-account posting, fee/interest separation, stale destination, self-approval, insufficient balance, atomic rollback, exact replay, historical UTC boundaries and missing statement entries. Full suite completed before final localization and launcher label changes; no backend changes afterward. Browser rerun following localization passed all seven checkpoints.
+
+Synthetic scenario: treasury cash 40,000 and bank 60,000 after deposit; interbank transfer of 20,000 leaves combined bank unchanged; fee 1,000 and interest 500 yield combined bank 59,500, cash 40,000, total assets 99,500, operating result -1,000, result including interest -500, balance sheet difference zero. Second account statement snapshot matches three movements and closing 19,500. Negative case detects a missing book entry and rejects inconsistent statement arithmetic. No real money.
+
+Chromium HTTP bridge to actual synthetic backend with injected assets: interbank form validation/submission, approval, fee and interest approvals, period matching, reporting, mobile viewport. Not direct browser network or physical device. No Windows, physical printer, Android APK, iOS or independent UAT test in this batch. Supporting file upload and full clearing/period close remain unimplemented.

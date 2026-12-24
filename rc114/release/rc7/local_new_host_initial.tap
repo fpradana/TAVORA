@@ -1,0 +1,55 @@
+TAP version 13
+# (node:10316) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: RC7-01 stopped diagnostics read-only; active health and snapshot blocked, lock retained
+ok 1 - RC7-01 stopped diagnostics read-only; active health and snapshot blocked, lock retained
+  ---
+  duration_ms: 12604.31287
+  type: 'test'
+  ...
+# Subtest: RC7-02 backup copied to a new profile; restore keeps menu, invalidates old staff token, tamper refused
+ok 2 - RC7-02 backup copied to a new profile; restore keeps menu, invalidates old staff token, tamper refused
+  ---
+  duration_ms: 1250.602501
+  type: 'test'
+  ...
+# Subtest: RC7-03 clean and interrupted metadata cannot overwrite existing profile
+ok 3 - RC7-03 clean and interrupted metadata cannot overwrite existing profile
+  ---
+  duration_ms: 892.483272
+  type: 'test'
+  ...
+# Subtest: RC7-04 support report is metadata-only; protected data paths denied
+ok 4 - RC7-04 support report is metadata-only; protected data paths denied
+  ---
+  duration_ms: 891.09553
+  type: 'test'
+  ...
+# RC7_METRIC {"requests":192,"concurrency":16,"p50_ms":11,"p95_ms":22,"max_ms":29,"scope":"embedded synthetic localhost; not production capacity"}
+# Subtest: RC7-05 bounded mixed public read probe; no mutations or latency SLA
+ok 5 - RC7-05 bounded mixed public read probe; no mutations or latency SLA
+  ---
+  duration_ms: 1194.245276
+  type: 'test'
+  ...
+# Subtest: RC7-06 existing-data upgrade rehearsal from copied profile retains menu; original hash unchanged
+ok 6 - RC7-06 existing-data upgrade rehearsal from copied profile retains menu; original hash unchanged
+  ---
+  duration_ms: 1046.363719
+  type: 'test'
+  ...
+# Subtest: RC7-07 untouched independent UAT template cannot authorize release
+ok 7 - RC7-07 untouched independent UAT template cannot authorize release
+  ---
+  duration_ms: 2.579349
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 18098.766503

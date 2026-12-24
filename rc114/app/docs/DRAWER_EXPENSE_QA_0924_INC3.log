@@ -1,0 +1,36 @@
+TAP version 13
+# (node:4960) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: strict shift, role and evidence validation; pending has no financial effect
+ok 1 - strict shift, role and evidence validation; pending has no financial effect
+  ---
+  duration_ms: 855.139959
+  type: 'test'
+  ...
+# Subtest: journal rollback and independent approval exactly once
+ok 2 - journal rollback and independent approval exactly once
+  ---
+  duration_ms: 26.608197
+  type: 'test'
+  ...
+# Subtest: cannot spend opening float; competing approvals and rejection
+ok 3 - cannot spend opening float; competing approvals and rejection
+  ---
+  duration_ms: 22.852695
+  type: 'test'
+  ...
+# Subtest: handover reconciles after drawer expense and restart; treasury expenses unchanged
+ok 4 - handover reconciles after drawer expense and restart; treasury expenses unchanged
+  ---
+  duration_ms: 37.759705
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1078.309584

@@ -1,0 +1,270 @@
+TAP version 13
+# (node:7612) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: empty catalog valid, no hardcoded demo items and cash available
+ok 1 - empty catalog valid, no hardcoded demo items and cash available
+  ---
+  duration_ms: 458.450557
+  type: 'test'
+  ...
+# Subtest: full catalog valid
+ok 2 - full catalog valid
+  ---
+  duration_ms: 1.336896
+  type: 'test'
+  ...
+# Subtest: normalizes SKU and trims name
+ok 3 - normalizes SKU and trims name
+  ---
+  duration_ms: 0.397214
+  type: 'test'
+  ...
+# Subtest: duplicate ID rejected
+ok 4 - duplicate ID rejected
+  ---
+  duration_ms: 0.683606
+  type: 'test'
+  ...
+# Subtest: case insensitive duplicate SKU rejected
+ok 5 - case insensitive duplicate SKU rejected
+  ---
+  duration_ms: 0.72085
+  type: 'test'
+  ...
+# Subtest: category cycle rejected
+ok 6 - category cycle rejected
+  ---
+  duration_ms: 0.283577
+  type: 'test'
+  ...
+# Subtest: missing category rejected
+ok 7 - missing category rejected
+  ---
+  duration_ms: 0.419948
+  type: 'test'
+  ...
+# Subtest: active child cannot reference inactive category
+ok 8 - active child cannot reference inactive category
+  ---
+  duration_ms: 0.737365
+  type: 'test'
+  ...
+# Subtest: missing variant parent rejected
+ok 9 - missing variant parent rejected
+  ---
+  duration_ms: 0.784734
+  type: 'test'
+  ...
+# Subtest: missing modifier group rejected
+ok 10 - missing modifier group rejected
+  ---
+  duration_ms: 0.634143
+  type: 'test'
+  ...
+# Subtest: modifier range invalid
+ok 11 - modifier range invalid
+  ---
+  duration_ms: 0.208086
+  type: 'test'
+  ...
+# Subtest: modifier minimum must be satisfiable
+ok 12 - modifier minimum must be satisfiable
+  ---
+  duration_ms: 0.474157
+  type: 'test'
+  ...
+# Subtest: invalid table capacity and area rejected
+ok 13 - invalid table capacity and area rejected
+  ---
+  duration_ms: 0.450502
+  type: 'test'
+  ...
+# Subtest: invalid monetary values rejected
+ok 14 - invalid monetary values rejected
+  ---
+  duration_ms: 0.459977
+  type: 'test'
+  ...
+# Subtest: tax and service boundaries enforced
+ok 15 - tax and service boundaries enforced
+  ---
+  duration_ms: 0.496269
+  type: 'test'
+  ...
+# Subtest: cash payment method required
+ok 16 - cash payment method required
+  ---
+  duration_ms: 0.335353
+  type: 'test'
+  ...
+# Subtest: missing required text rejected
+ok 17 - missing required text rejected
+  ---
+  duration_ms: 0.229427
+  type: 'test'
+  ...
+# Subtest: variant and modifier quote
+ok 18 - variant and modifier quote
+  ---
+  duration_ms: 0.38072
+  type: 'test'
+  ...
+# Subtest: required modifier cannot be skipped
+ok 19 - required modifier cannot be skipped
+  ---
+  duration_ms: 0.206034
+  type: 'test'
+  ...
+# Subtest: duplicate modifier selection rejected
+ok 20 - duplicate modifier selection rejected
+  ---
+  duration_ms: 0.189829
+  type: 'test'
+  ...
+# Subtest: foreign variant and option rejected
+ok 21 - foreign variant and option rejected
+  ---
+  duration_ms: 0.193545
+  type: 'test'
+  ...
+# Subtest: inactive menu and zero quantity rejected
+ok 22 - inactive menu and zero quantity rejected
+  ---
+  duration_ms: 0.199604
+  type: 'test'
+  ...
+# Subtest: CSV quotes and CRLF
+ok 23 - CSV quotes and CRLF
+  ---
+  duration_ms: 0.551731
+  type: 'test'
+  ...
+# Subtest: malformed CSV header, quote and number rejected
+ok 24 - malformed CSV header, quote and number rejected
+  ---
+  duration_ms: 0.245601
+  type: 'test'
+  ...
+# Subtest: customer and supplier omitted from operational projection
+ok 25 - customer and supplier omitted from operational projection
+  ---
+  duration_ms: 0.293151
+  type: 'test'
+  ...
+# Subtest: owner sees empty initial catalog then publishes v1
+ok 26 - owner sees empty initial catalog then publishes v1
+  ---
+  duration_ms: 1.891712
+  type: 'test'
+  ...
+# Subtest: cashier can read own outlet but private master omitted
+ok 27 - cashier can read own outlet but private master omitted
+  ---
+  duration_ms: 2.503502
+  type: 'test'
+  ...
+# Subtest: cashier cannot write catalog
+ok 28 - cashier cannot write catalog
+  ---
+  duration_ms: 0.526524
+  type: 'test'
+  ...
+# Subtest: manager cannot access other outlet
+ok 29 - manager cannot access other outlet
+  ---
+  duration_ms: 0.538502
+  type: 'test'
+  ...
+# Subtest: other tenant cannot read or write catalog
+ok 30 - other tenant cannot read or write catalog
+  ---
+  duration_ms: 0.556558
+  type: 'test'
+  ...
+# Subtest: owner can publish independent second outlet price
+ok 31 - owner can publish independent second outlet price
+  ---
+  duration_ms: 0.835689
+  type: 'test'
+  ...
+# Subtest: manager may publish own outlet, old version preserved
+ok 32 - manager may publish own outlet, old version preserved
+  ---
+  duration_ms: 0.49622
+  type: 'test'
+  ...
+# Subtest: stale expected version rejected
+ok 33 - stale expected version rejected
+  ---
+  duration_ms: 0.350696
+  type: 'test'
+  ...
+# Subtest: concurrent publishes only one succeeds
+ok 34 - concurrent publishes only one succeeds
+  ---
+  duration_ms: 0.826295
+  type: 'test'
+  ...
+# Subtest: invalid publish atomic, no new version
+ok 35 - invalid publish atomic, no new version
+  ---
+  duration_ms: 1.078746
+  type: 'test'
+  ...
+# Subtest: CSV batch invalid reference rolls back all
+ok 36 - CSV batch invalid reference rolls back all
+  ---
+  duration_ms: 0.824622
+  type: 'test'
+  ...
+# Subtest: CSV upsert preserves modifiers and publishes atomically
+ok 37 - CSV upsert preserves modifiers and publishes atomically
+  ---
+  duration_ms: 0.441399
+  type: 'test'
+  ...
+# Subtest: catalog audit published for successful versions only
+ok 38 - catalog audit published for successful versions only
+  ---
+  duration_ms: 0.185934
+  type: 'test'
+  ...
+# Subtest: cache empty then persists after close and reopen; private records excluded
+ok 39 - cache empty then persists after close and reopen; private records excluded
+  ---
+  duration_ms: 3.571692
+  type: 'test'
+  ...
+# Subtest: cache downgrade and same-version substitution rejected
+ok 40 - cache downgrade and same-version substitution rejected
+  ---
+  duration_ms: 0.542879
+  type: 'test'
+  ...
+# Subtest: catalog snapshot historical quote accepted by signed receiver
+ok 41 - catalog snapshot historical quote accepted by signed receiver
+  ---
+  duration_ms: 6.580929
+  type: 'test'
+  ...
+# Subtest: forged catalog-tagged price rejected despite correct totals/signature
+ok 42 - forged catalog-tagged price rejected despite correct totals/signature
+  ---
+  duration_ms: 2.76719
+  type: 'test'
+  ...
+# Subtest: revocation blocks catalog access
+ok 43 - revocation blocks catalog access
+  ---
+  duration_ms: 0.651358
+  type: 'test'
+  ...
+1..43
+# tests 43
+# suites 0
+# pass 43
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 610.732121

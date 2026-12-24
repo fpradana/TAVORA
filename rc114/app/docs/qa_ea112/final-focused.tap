@@ -1,0 +1,80 @@
+TAP version 13
+# Subtest: receipt defaults and safe local preferences normalize correctly
+ok 1 - receipt defaults and safe local preferences normalize correctly
+  ---
+  duration_ms: 2.279401
+  type: 'test'
+  ...
+# Subtest: unsafe or malformed receipt preferences fall back without HTML or control characters
+ok 2 - unsafe or malformed receipt preferences fall back without HTML or control characters
+  ---
+  duration_ms: 2.247603
+  type: 'test'
+  ...
+# Subtest: receipt preference keys are isolated across tenant, outlet, user and device
+ok 3 - receipt preference keys are isolated across tenant, outlet, user and device
+  ---
+  duration_ms: 0.286319
+  type: 'test'
+  ...
+# (node:2901) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: opening inventory: immutable maker/checker, atomic valuation and balanced capital posting; replay and subsequent batch blocked
+ok 4 - opening inventory: immutable maker/checker, atomic valuation and balanced capital posting; replay and subsequent batch blocked
+  ---
+  duration_ms: 652.94481
+  type: 'test'
+  ...
+# Subtest: receipt defaults: authorized write, cash device read, replay, conflict and unsafe text rejection
+ok 5 - receipt defaults: authorized write, cash device read, replay, conflict and unsafe text rejection
+  ---
+  duration_ms: 898.297122
+  type: 'test'
+  ...
+# Subtest: opening capital stock supports actual first sale, consumption and COGS
+ok 6 - opening capital stock supports actual first sale, consumption and COGS
+  ---
+  duration_ms: 688.349854
+  type: 'test'
+  ...
+# (node:2902) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: verified v8 snapshot migrates to v9 preserving full historical rows and revoking sessions, source remains unchanged
+ok 7 - verified v8 snapshot migrates to v9 preserving full historical rows and revoking sessions, source remains unchanged
+  ---
+  duration_ms: 1013.687118
+  type: 'test'
+  ...
+# Subtest: checksum tampering and existing destination rejected before migration
+ok 8 - checksum tampering and existing destination rejected before migration
+  ---
+  duration_ms: 17.65606
+  type: 'test'
+  ...
+# Subtest: snapshot with unexpected v8 DDL rejected even when checksums are valid
+ok 9 - snapshot with unexpected v8 DDL rejected even when checksums are valid
+  ---
+  duration_ms: 27.0377
+  type: 'test'
+  ...
+# Subtest: v9 snapshot is valid for backup but not for v8 migration
+ok 10 - v9 snapshot is valid for backup but not for v8 migration
+  ---
+  duration_ms: 24.687032
+  type: 'test'
+  ...
+# Subtest: verified v9 copy upgrades to v10, preserves historical data and remains independent
+ok 11 - verified v9 copy upgrades to v10, preserves historical data and remains independent
+  ---
+  duration_ms: 78.389763
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2393.176676

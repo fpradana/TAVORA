@@ -1,0 +1,5 @@
+TAVORA EA230 — Native operational worklists / synthetic web pilot candidate
+1. Extract into a new folder. VERIFY_TAVORA.cmd, CHECK_TAVORA.cmd, START_TAVORA.cmd for web pilot.
+2. Native: CHECK_ANDROID_READINESS.cmd --registry. Read docs/EA218_NATIVE_RECOVERY.md; do not build while prerequisites are blocked.
+3. Read docs/EA230_NATIVE_WORKLISTS.md, docs/EA230_NATIVE_DELTA_UAT.csv, docs/qa_ea230/RESULTS.md. Native version 0.90.27 retained; no APK supplied.
+4. Keep EA224 and a verified pre-upgrade backup. No independent UAT or production acceptance.

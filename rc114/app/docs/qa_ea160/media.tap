@@ -1,0 +1,55 @@
+TAP version 13
+# (node:22445) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: image studio auth, safe raster upload, original preservation, local cutout, publication and restart
+ok 1 - image studio auth, safe raster upload, original preservation, local cutout, publication and restart
+  ---
+  duration_ms: 6334.603014
+  type: 'test'
+  ...
+# Subtest: EA22: scoped library, engine diagnosis, framing validation and reuse of original
+ok 2 - EA22: scoped library, engine diagnosis, framing validation and reuse of original
+  ---
+  duration_ms: 7494.412069
+  type: 'test'
+  ...
+# Subtest: EA23: identical results reuse storage, different variants remain immutable, quota allows reuse
+ok 3 - EA23: identical results reuse storage, different variants remain immutable, quota allows reuse
+  ---
+  duration_ms: 11788.223945
+  type: 'test'
+  ...
+# (node:22446) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: EA33 actual photo upload after customer submission, recipe preservation and full cash workflow
+not ok 4 - EA33 actual photo upload after customer submission, recipe preservation and full cash workflow
+  ---
+  duration_ms: 926.339318
+  type: 'test'
+  location: '/mnt/data/ea160work/tavora_dev_0924/tests/ea33-catalog-photo-order.test.mjs:2:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+    
+      assert(customerHtml.includes('id="cart-title">Pesananmu'))
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///mnt/data/ea160work/tavora_dev_0924/tests/ea33-catalog-photo-order.test.mjs:2:1071)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 3
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 25734.428025

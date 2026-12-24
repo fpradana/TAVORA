@@ -1,0 +1,88 @@
+TAP version 13
+# (node:12384) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:12384) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (node:12384) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/rc15_work/TAVORA_BETA_0.1_RC15/app/apps/mobile/src/workspace-poll.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/rc15_work/TAVORA_BETA_0.1_RC15/app/apps/mobile/package.json.
+# Subtest: poll starts immediately, updates snapshot and schedules exactly one subsequent read
+ok 1 - poll starts immediately, updates snapshot and schedules exactly one subsequent read
+  ---
+  duration_ms: 2.063841
+  type: 'test'
+  ...
+# Subtest: manual refresh replaces timer, in-flight requests cannot overlap
+ok 2 - manual refresh replaces timer, in-flight requests cannot overlap
+  ---
+  duration_ms: 0.476228
+  type: 'test'
+  ...
+# Subtest: late read discarded on blur and restart waits for old request to settle
+ok 3 - late read discarded on blur and restart waits for old request to settle
+  ---
+  duration_ms: 0.508597
+  type: 'test'
+  ...
+# Subtest: backgrounded in-flight error does not update hidden screen or schedule work
+ok 4 - backgrounded in-flight error does not update hidden screen or schedule work
+  ---
+  duration_ms: 0.420955
+  type: 'test'
+  ...
+# Subtest: network outage retains last snapshot but locks actions, backs off, and recovers
+ok 5 - network outage retains last snapshot but locks actions, backs off, and recovers
+  ---
+  duration_ms: 7.290792
+  type: 'test'
+  ...
+# Subtest: authorization failure clears cached snapshot and stops polling until explicit refresh
+ok 6 - authorization failure clears cached snapshot and stops polling until explicit refresh
+  ---
+  duration_ms: 0.529939
+  type: 'test'
+  ...
+# Subtest: journal read failure fails closed even before network read
+ok 7 - journal read failure fails closed even before network read
+  ---
+  duration_ms: 0.315065
+  type: 'test'
+  ...
+# Subtest: mutations reject stale revision, serialize double taps and refresh automatically
+ok 8 - mutations reject stale revision, serialize double taps and refresh automatically
+  ---
+  duration_ms: 0.604131
+  type: 'test'
+  ...
+# Subtest: ambiguous mutation remains pending; auto-refresh never resends mutation
+ok 9 - ambiguous mutation remains pending; auto-refresh never resends mutation
+  ---
+  duration_ms: 2.002059
+  type: 'test'
+  ...
+# Subtest: mutation finishing after background and refocus refreshes once, no old notice
+ok 10 - mutation finishing after background and refocus refreshes once, no old notice
+  ---
+  duration_ms: 1.287632
+  type: 'test'
+  ...
+# Subtest: manual-only payment workspace has no periodic timer and refreshes after mutation
+ok 11 - manual-only payment workspace has no periodic timer and refreshes after mutation
+  ---
+  duration_ms: 3.863135
+  type: 'test'
+  ...
+# Subtest: actual HTTP/SQLite shared workflow: polling sees waiter request, new kitchen ticket, ready and served, without duplicate writes
+ok 12 - actual HTTP/SQLite shared workflow: polling sees waiter request, new kitchen ticket, ready and served, without duplicate writes
+  ---
+  duration_ms: 1403.873235
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1941.635789

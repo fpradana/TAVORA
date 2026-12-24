@@ -1,0 +1,12 @@
+PASS     node: 22.16.0
+PASS     npm: Command completed
+BLOCKED  registry_dns: EAI_AGAIN
+NOT_RUN  registry_ping: DNS unavailable
+BLOCKED  docker: ENOENT
+BLOCKED  docker_engine: ENOENT
+PASS     java: Command completed
+BLOCKED  adb: ENOENT
+BLOCKED  android_sdk: SDK directory not configured
+BLOCKED  lockfile: Lockfile not generated
+BLOCKED  dependencies: Expo dependency presence only
+Report: docs/ENV_DIAGNOSTICS.json (no env values, command output or credentials).

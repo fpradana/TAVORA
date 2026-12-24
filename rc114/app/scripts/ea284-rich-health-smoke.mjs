@@ -1,0 +1,4 @@
+import {startBeta} from './beta-local.mjs';
+import {inspectColdHealth} from './ea76-beta-backup.mjs';
+import {mkdtempSync,rmSync,readFileSync} from 'node:fs';import {tmpdir} from 'node:os';import {join} from 'node:path';import {createHash} from 'node:crypto';import assert from 'node:assert/strict';
+const d=mkdtempSync(join(tmpdir(),'ea284-rich-'));let rt;try{rt=await startBeta(d,{port:0,richDemo:true,commercialDemo:true,premiumDemo:true,liveDemo:true,restaurantDemo:true});await rt.close();rt=null;const digest=()=>createHash('sha256').update(readFileSync(join(d,'control.sqlite'))).digest('hex');const before=digest(),result=await inspectColdHealth(d);assert.equal(result.status,'VERIFIED',JSON.stringify(result));assert.equal(digest(),before);console.log(JSON.stringify({status:'PASS',...result,mainDatabaseHashUnchanged:true},null,2));}finally{await rt?.close();rmSync(d,{recursive:true,force:true});}

@@ -1,0 +1,73 @@
+TAP version 13
+# (node:30305) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: RC60 atomic production posts stock and cost, variance and waste; independent replay reconciles
+ok 1 - RC60 atomic production posts stock and cost, variance and waste; independent replay reconciles
+  ---
+  duration_ms: 1122.787958
+  type: 'test'
+  ...
+# Subtest: RC60 rejects duplicate batch, changed replay, stale recipe and immutable history
+ok 2 - RC60 rejects duplicate batch, changed replay, stale recipe and immutable history
+  ---
+  duration_ms: 629.74799
+  type: 'test'
+  ...
+# Subtest: RC60 insufficient second input rolls back first input and its journal; invalid fields fail closed
+ok 3 - RC60 insufficient second input rolls back first input and its journal; invalid fields fail closed
+  ---
+  duration_ms: 653.652559
+  type: 'test'
+  ...
+# Subtest: RC60 unauthorized roles and foreign tenant cannot read or mutate production; INV cannot edit recipe
+ok 4 - RC60 unauthorized roles and foreign tenant cannot read or mutate production; INV cannot edit recipe
+  ---
+  duration_ms: 1213.143144
+  type: 'test'
+  ...
+# Subtest: RC60 concurrent posting of same batch accepts once; restart and backup preserve ledger and replay
+ok 5 - RC60 concurrent posting of same batch accepts once; restart and backup preserve ledger and replay
+  ---
+  duration_ms: 713.662987
+  type: 'test'
+  ...
+# Subtest: RC60 closed accounting period blocks production atomically
+not ok 6 - RC60 closed accounting period blocks production atomically
+  ---
+  duration_ms: 711.529983
+  type: 'test'
+  location: '/mnt/data/rc60_work/TAVORA_BETA_0.1_RC60/qa/rc60-production.test.mjs:24:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    {"code":"UNAUTHENTICATED"}
+    
+    401 !== 200
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 200
+  actual: 401
+  operator: 'strictEqual'
+  stack: |-
+    Object.ok (file:///mnt/data/rc60_work/TAVORA_BETA_0.1_RC60/qa/rc60-production.test.mjs:10:1079)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async file:///mnt/data/rc60_work/TAVORA_BETA_0.1_RC60/qa/rc60-production.test.mjs:24:127
+    async fixture (file:///mnt/data/rc60_work/TAVORA_BETA_0.1_RC60/qa/rc60-production.test.mjs:10:2290)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: RC60 produced output can be depleted with weighted carrying cost and independent diagnostics detects tampered batch
+ok 7 - RC60 produced output can be depleted with weighted carrying cost and independent diagnostics detects tampered batch
+  ---
+  duration_ms: 755.839374
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 6
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6044.723295

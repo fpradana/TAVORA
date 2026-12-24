@@ -1,0 +1,6 @@
+TAVORA EA290 — Supervisor health workspace / synthetic closed pilot
+1. Extract fresh directory; VERIFY_TAVORA.cmd must show MATCH.
+2. Use disposable synthetic copy and verified backup. CHECK_TAVORA.cmd then START_TAVORA.cmd.
+3. Stop server normally. Run BACKUP_TAVORA.cmd health-check DATA_DIRECTORY and redirect JSON to a separate ordinary report directory, outside DATA_DIRECTORY.
+4. Restart, sign in as Owner/Manager, open Ringkasan > Kesehatan operasional and select JSON. Not a live or authenticated report. Do not repair automatically.
+5. See docs/EA290_HEALTH_WORKSPACE.md and docs/EA290_UAT_MATRIX.csv. No production use.

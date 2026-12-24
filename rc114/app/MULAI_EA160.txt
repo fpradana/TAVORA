@@ -1,0 +1,9 @@
+TAVORA EA160 — Core POS workflow refinement (synthetic pilot)
+1. Extract to a new folder; Node 22.x >=22.13. Run VERIFY_TAVORA.cmd.
+2. START_TAVORA.cmd (demo), or START_TAVORA.cmd --clean "C:\TavoraData\restaurant-ea160".
+3. Existing test data: stop server, verified cold backup, use --existing-data. Rollback via pre-upgrade snapshot; preserve EA154.
+4. Kasir > Permintaan baru: search table/item/reference and filter source; Reset permintaan clears only inbox filters.
+5. Dapur > Filter station persists while polling, even when station disappears from current tickets. Reset filter clears it.
+6. Menu pelanggan clean profile: actual outlet, catalog-dependent hero, explicit read-only mode; existing carts/tracking retained.
+7. Back Office search: type a menu name; Enter opens exactly one matching authorized menu. Escape clears search.
+8. See docs/EA160_CORE_POS.md, docs/EA160_RELEASE_GATES.csv, docs/qa_ea160/RESULTS.md. No real data or production.

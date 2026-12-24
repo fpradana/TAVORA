@@ -1,0 +1,12 @@
+Gate,Status,Scope
+Host preflight and profile protection,TESTED,Node Linux fixtures and launcher; no physical Windows sign-off
+Existing data manual login,TESTED,Explicit existing-data behavior
+Node automated regression,PASS,See qa_ea200 summary
+Management browser,TESTED,Seven HTTP bridge checkpoints
+Baseline requirement review,PARTIAL,67 IDs with targeted evidence delta; not comprehensive acceptance
+Independent UAT,NOT_RUN,41 pilot scenarios and 186 baseline formal cases not signed
+Design freeze,NOT_RUN,No visual freeze or user acceptance
+Android APK,BLOCKED,Lockfile SDK and JDK17; inspect only
+iOS,NOT_RUN,No device or build
+Windows physical LAN phone printer,NOT_RUN,Physical host and peripherals required
+Production,NO_GO,Synthetic data only; private HTTP and local secrets

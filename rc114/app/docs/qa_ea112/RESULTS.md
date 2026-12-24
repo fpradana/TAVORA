@@ -1,0 +1,6 @@
+# EA112 QA
+Node 22.16.0 Linux, synthetic data only. Full runner PASS critical 144/144, media 4/4, extended 942/942 (1090/1090), before addition of one new first-sale test and final eligibility guard (waiter requests, shifts, closes, transfers). No failures or skips in that run. Final focused run 11/11 (3 EA112 tests, 3 existing receipt preference tests, 5 historical migration tests), including updated guard and new first sale test. Do not sum overlapping runs. Full runner not rerun after last guard; launcher label changed after focused tests.
+
+Opening tests: invalid duplicate/value/qty/unknown ingredient rejection, self-approval forbidden, injected second-stock-write failure atomic rollback of both inventory and journals, replay, blocked second approval, balanced debit/credit 51000, posted status, first actual sale 25000, 2000g to 1900g, carrying value 40000 to 38000, COGS journal 2000. Receipt defaults tests cover auth, cashier read, unsafe input, version conflict, replay and audit.
+
+Browser HTTP bridge to actual synthetic backend, 4/4 workflow checkpoints (two opening, two receipt) before final guard expansion. Screenshots actual Chromium DOM rendering. No direct browser networking or hardware claim. QA logs supplied; no full QA parity audit or production sign-off.

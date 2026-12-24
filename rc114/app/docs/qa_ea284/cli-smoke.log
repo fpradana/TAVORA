@@ -1,0 +1,35 @@
+(node:5446) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+{
+  "activeServer": {
+    "exit": 1,
+    "status": "BLOCKED",
+    "lockPreserved": true
+  },
+  "stoppedServer": {
+    "exit": 0,
+    "status": "VERIFIED",
+    "checks": {
+      "sqlite": {
+        "status": "VERIFIED",
+        "code": "SQLITE_AND_SCOPE_OK"
+      },
+      "finance": {
+        "status": "VERIFIED",
+        "code": "JOURNAL_AND_SUBLEDGER_CHECKS_OK",
+        "journalEntries": 0
+      },
+      "inventory": {
+        "status": "VERIFIED",
+        "code": "STOCK_AND_RESERVATIONS_OK",
+        "ingredients": 0,
+        "movements": 0,
+        "stockJournals": 0,
+        "allocations": 0,
+        "offlineCostEvents": 0
+      }
+    },
+    "mainDatabaseHashUnchanged": true
+  },
+  "status": "PASS"
+}

@@ -1,0 +1,42 @@
+{
+  "group": "rc54-browser",
+  "independent_uat": "NOT_RUN",
+  "results": [
+    {
+      "id": "GROUP-START",
+      "status": "BLOCKED",
+      "detail": "Blocked at navigate beta",
+      "evidence": ""
+    },
+    {
+      "id": "HOST-STOP",
+      "status": "PASS",
+      "detail": "Graceful isolated shutdown",
+      "evidence": ""
+    },
+    {
+      "id": "RES-UI-01-create",
+      "status": "BLOCKED",
+      "detail": "Scenario not reached",
+      "evidence": ""
+    },
+    {
+      "id": "RES-UI-02-overlap",
+      "status": "BLOCKED",
+      "detail": "Scenario not reached",
+      "evidence": ""
+    },
+    {
+      "id": "RES-UI-03-cancel",
+      "status": "BLOCKED",
+      "detail": "Scenario not reached",
+      "evidence": ""
+    },
+    {
+      "id": "RES-UI-04-role-denied",
+      "status": "BLOCKED",
+      "detail": "Scenario not reached",
+      "evidence": ""
+    }
+  ]
+}

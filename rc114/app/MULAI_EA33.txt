@@ -1,0 +1,10 @@
+TAVORA EA33 - Catalog Integrity
+Local synthetic beta only. Stop previous server before running.
+PowerShell: .\RUN_BETA_RESTAURANT_DEMO.cmd
+Customer: http://127.0.0.1:4310/customer
+Operations: http://127.0.0.1:4310/ops
+Back Office: http://127.0.0.1:4310/owner/catalog
+Optional image setup: .\SETUP_IMAGE_STUDIO.cmd
+QA: .\RUN_CATALOG_INTEGRITY_QA.cmd (Python/Pillow required for photo upload test).
+Back up database and follow existing update guidance. No schema migration in EA33.
+See docs/EA33_CATALOG_INTEGRITY.md for exact scope and limitations.

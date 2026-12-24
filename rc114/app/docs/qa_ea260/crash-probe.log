@@ -1,0 +1,4 @@
+(node:30186) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS abrupt process exit before COMMIT: payment, cash ledger, command and outbox rolled back
+PASS abrupt exit after COMMIT: one payment, original outbox ID and exact replay preserved

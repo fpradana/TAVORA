@@ -1,0 +1,25 @@
+{
+  "scope": "Desk review of baseline requirements and related source/lab evidence; no product acceptance executed",
+  "requirements": {
+    "PARTIAL": 63,
+    "MISSING": 4
+  },
+  "priority_breakdown": {
+    "P0": {
+      "PARTIAL": 42
+    },
+    "P1": {
+      "MISSING": 1,
+      "PARTIAL": 13
+    },
+    "P2": {
+      "PARTIAL": 8,
+      "MISSING": 3
+    }
+  },
+  "acceptance": {
+    "total": 186,
+    "not_run": 186,
+    "passed": 0
+  }
+}

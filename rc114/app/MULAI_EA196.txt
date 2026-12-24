@@ -1,0 +1,7 @@
+TAVORA EA196 — Management work queue & data navigation (synthetic pilot)
+1. Extract into a new folder. Node 22.x >=22.13. Run VERIFY_TAVORA.cmd before starting.
+2. START_TAVORA.cmd (demo) or START_TAVORA.cmd --clean "C:\TavoraData\restaurant-ea196".
+3. Existing test data: stop server, verify cold backup, use --existing-data. Retain EA190 and pre-upgrade snapshot for rollback.
+4. Back Office: Pusat approval supports type, maker and empty-group filters. Counts cover loaded rows, not all DB or guaranteed approvability.
+5. Standalone searchable tables with >25 loaded rows offer all/25/50/100 rows per page. CSV exports all filtered loaded rows, not only current page. Stock retains header sorting through filters; catalog remembers view per account and outlet locally.
+6. See docs/EA196_WORK_QUEUE.md, docs/EA196_RELEASE_GATES.csv and docs/qa_ea196/RESULTS.md. Synthetic pilot only, not production.

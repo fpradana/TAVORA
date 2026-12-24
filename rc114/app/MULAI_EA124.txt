@@ -1,0 +1,11 @@
+TAVORA EA124 — Capital-only opening balance pilot (synthetic)
+1. Extract ZIP to a new directory. Node.js 22.x >=22.13 required.
+2. Run VERIFY_TAVORA.cmd; START_TAVORA.cmd for full synthetic demo.
+3. To test cutover use START_TAVORA.cmd --clean "C:\TavoraData\restaurant-cutover-test".
+4. Register ingredients and create a distinct manager account in Back Office.
+5. Back Office > Stok bahan > Persiapan stok > Migrasi kas dan persediaan awal.
+6. Paste the two CSV inputs and source document reference. See docs/ea124-templates/. Preview then submit. Another owner/manager approves after checking source evidence. Check Laporan keuangan and Jurnal.
+7. Only capital-funded treasury cash and owned inventory are supported, before all activity. Do not use for bank balances, debts, retained earnings, or full historical migration.
+8. For upgrade retain a verified cold backup and previous source. Use --existing-data as documented in MULAI_EA100.txt. Never experiment on a live database.
+9. See docs/EA124_FINANCIAL_CUTOVER.md, docs/EA124_RELEASE_GATES.csv and docs/qa_ea124/RESULTS.md.
+Native APK, independent UAT and production acceptance remain open.

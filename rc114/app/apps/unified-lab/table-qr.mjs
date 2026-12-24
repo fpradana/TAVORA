@@ -1,0 +1,4 @@
+import QRCode from '../../packages/vendor/ea88-qr/QRCode/index.js';
+import {isIPv4} from 'node:net';
+export function privateCustomerOrigin(value){if(typeof value!=='string'||value.length>80||!/^http:\/\/\d{1,3}(?:\.\d{1,3}){3}:\d{1,5}\/?$/.test(value))return null;let u;try{u=new URL(value);}catch{return null;}if(!isIPv4(u.hostname))return null;const [a,b]=u.hostname.split('.').map(Number);if(!(a===10||a===192&&b===168||a===172&&b>=16&&b<=31)||!u.port)return null;return u.origin;}
+export function tableQr(origin,id){if(!/^[A-Za-z0-9_-]{1,80}$/.test(id))throw Error('INVALID_TABLE_ID');const url=origin+'/customer?table='+encodeURIComponent(id);const qr=new QRCode(-1,0);qr.addData(url);qr.make();return {url,modules:Array.from({length:qr.getModuleCount()},(_,y)=>Array.from({length:qr.getModuleCount()},(_,x)=>qr.isDark(y,x)?'1':'0').join(''))};}

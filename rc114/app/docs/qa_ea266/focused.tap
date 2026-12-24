@@ -1,0 +1,54 @@
+TAP version 13
+# (node:33389) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: preflight and direct launch reject redirected ancestor before creating data
+ok 1 - preflight and direct launch reject redirected ancestor before creating data
+  ---
+  duration_ms: 5.142383
+  type: 'test'
+  ...
+# Subtest: dangling directory symlink is blocked, not treated as new profile
+ok 2 - dangling directory symlink is blocked, not treated as new profile
+  ---
+  duration_ms: 1.191754
+  type: 'test'
+  ...
+# Subtest: hardlinked SQLite and sidecar cannot be opened by launcher
+ok 3 - hardlinked SQLite and sidecar cannot be opened by launcher
+  ---
+  duration_ms: 2.093641
+  type: 'test'
+  ...
+# Subtest: interrupted metadata staging file is preserved and blocks launch
+ok 4 - interrupted metadata staging file is preserved and blocks launch
+  ---
+  duration_ms: 1.14188
+  type: 'test'
+  ...
+# Subtest: support report excludes paths and contents and does not claim acceptance
+ok 5 - support report excludes paths and contents and does not claim acceptance
+  ---
+  duration_ms: 1.53934
+  type: 'test'
+  ...
+# Subtest: real synthetic clean profile remains launchable, lock and profile correctly reported
+ok 6 - real synthetic clean profile remains launchable, lock and profile correctly reported
+  ---
+  duration_ms: 404.414278
+  type: 'test'
+  ...
+# Subtest: noncanonical owned names and redirected SQLite sidecars are blocked
+ok 7 - noncanonical owned names and redirected SQLite sidecars are blocked
+  ---
+  duration_ms: 6.15313
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 696.760102

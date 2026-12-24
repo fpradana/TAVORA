@@ -1,0 +1,18 @@
+{
+  "release": "RC114",
+  "mode": "full",
+  "status": "PRECHECK_BLOCKED",
+  "package_files": 3215,
+  "package_manifest_sha256": "a4e90492669e8fe117680ac66313ce9f0928d84e27c0416d047495f542665eaa",
+  "source_manifest_sha256": "f8e9833f97cce16b25e18443fa12c4366dd109593a058bdf211949095f85721d",
+  "commercial_gate": "HOLD",
+  "formal_acceptance": "NOT_RUN",
+  "independent_uat": "NOT_RUN",
+  "release_authorized": false,
+  "preflight_sha256": "e52f7f2f5e90ece46fa5918fb5fe5ec23100fa3f50a40b5a44a8ca1d26a05242",
+  "blocked_prerequisites": [
+    "chromium",
+    "firefox",
+    "webkit"
+  ]
+}

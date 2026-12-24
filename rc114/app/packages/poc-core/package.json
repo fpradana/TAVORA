@@ -1,0 +1,32 @@
+{
+  "name": "@tavora/poc-core",
+  "version": "0.0.6",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./core": {
+      "types": "./core.d.ts",
+      "default": "./core.js"
+    },
+    "./pos": {
+      "types": "./pos.d.ts",
+      "default": "./pos.js"
+    },
+    "./advanced": {
+      "types": "./advanced.d.ts",
+      "default": "./advanced.js"
+    },
+    "./finance-report": {
+      "types": "./finance-report.d.ts",
+      "default": "./finance-report.js"
+    },
+    "./tables": {
+      "types": "./tables.d.ts",
+      "default": "./tables.js"
+    },
+    "./offline-workspace": {
+      "types": "./offline-workspace.d.ts",
+      "default": "./offline-workspace.js"
+    }
+  }
+}

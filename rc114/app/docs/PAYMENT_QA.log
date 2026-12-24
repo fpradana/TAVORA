@@ -1,0 +1,108 @@
+TAP version 13
+# (node:10208) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: profile gated, auth and unserved order rejected
+ok 1 - profile gated, auth and unserved order rejected
+  ---
+  duration_ms: 1006.388401
+  type: 'test'
+  ...
+# Subtest: server recomputes amount and refuses arbitrary fields
+ok 2 - server recomputes amount and refuses arbitrary fields
+  ---
+  duration_ms: 6.036592
+  type: 'test'
+  ...
+# Subtest: concurrent intent creation and exact replay
+ok 3 - concurrent intent creation and exact replay
+  ---
+  duration_ms: 10.381535
+  type: 'test'
+  ...
+# Subtest: pending intent cannot be reconciled, paid in cash or amended
+ok 4 - pending intent cannot be reconciled, paid in cash or amended
+  ---
+  duration_ms: 11.062526
+  type: 'test'
+  ...
+# Subtest: webhook forgery, tenant/outlet mismatch and wrong currency rejected
+ok 5 - webhook forgery, tenant/outlet mismatch and wrong currency rejected
+  ---
+  duration_ms: 11.829005
+  type: 'test'
+  ...
+# Subtest: signed wrong amount retained for review, never captured
+ok 6 - signed wrong amount retained for review, never captured
+  ---
+  duration_ms: 5.546741
+  type: 'test'
+  ...
+# Subtest: local expiry does not unlock or reject late provider capture
+ok 7 - local expiry does not unlock or reject late provider capture
+  ---
+  duration_ms: 6.505672
+  type: 'test'
+  ...
+# Subtest: duplicate events and conflicting terminal event do not alter capture
+ok 8 - duplicate events and conflicting terminal event do not alter capture
+  ---
+  duration_ms: 6.130745
+  type: 'test'
+  ...
+# Subtest: authority paused blocks reconciliation but retains verified capture
+ok 9 - authority paused blocks reconciliation but retains verified capture
+  ---
+  duration_ms: 7.64826
+  type: 'test'
+  ...
+# Subtest: journal failure rolls back settlement but not verified capture
+ok 10 - journal failure rolls back settlement but not verified capture
+  ---
+  duration_ms: 8.664618
+  type: 'test'
+  ...
+# Subtest: concurrent reconciliation exactly once; separate clearing and no cash remittance
+ok 11 - concurrent reconciliation exactly once; separate clearing and no cash remittance
+  ---
+  duration_ms: 11.658762
+  type: 'test'
+  ...
+# Subtest: restart preserves terminal event and intent, wrong profile refused
+ok 12 - restart preserves terminal event and intent, wrong profile refused
+  ---
+  duration_ms: 16.281832
+  type: 'test'
+  ...
+# Subtest: signed cancellation permits cash fallback; later conflicting event flagged
+ok 13 - signed cancellation permits cash fallback; later conflicting event flagged
+  ---
+  duration_ms: 26.424426
+  type: 'test'
+  ...
+# Subtest: review queue available only to authorized finance and outlet scope
+ok 14 - review queue available only to authorized finance and outlet scope
+  ---
+  duration_ms: 2.810662
+  type: 'test'
+  ...
+# Subtest: digital receipt explicitly synthetic, not cash receipt
+ok 15 - digital receipt explicitly synthetic, not cash receipt
+  ---
+  duration_ms: 1.967617
+  type: 'test'
+  ...
+# Subtest: owner shell bootstraps payment profile without exposing signing secret
+ok 16 - owner shell bootstraps payment profile without exposing signing secret
+  ---
+  duration_ms: 5.013564
+  type: 'test'
+  ...
+1..16
+# tests 16
+# suites 0
+# pass 16
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1368.902478

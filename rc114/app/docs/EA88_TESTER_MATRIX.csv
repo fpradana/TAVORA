@@ -1,0 +1,11 @@
+ID,Scenario,Expected,Physical status
+EA88-01,Upload valid PNG JPEG or WebP and save,Logo appears after customer reload,NOT_RUN
+EA88-02,Upload invalid raster,Validation error; previous logo unchanged,NOT_RUN
+EA88-03,Remove logo,Monogram returns,NOT_RUN
+EA88-04,Set default list view,Fresh browser opens list; customer can choose grid,NOT_RUN
+EA88-05,Check setup indicators,Actual active data counts and working links,NOT_RUN
+EA88-06,Generate QR per table,Phone scanner decodes private LAN URL,NOT_RUN
+EA88-07,Pair from QR,Correct table preselected and access code required,NOT_RUN
+EA88-08,Existing cart opens different table link,Prior table and cart retained,NOT_RUN
+EA88-09,Backup and restore preferences,Published logo and preferences preserved,NOT_RUN
+EA88-10,Attempt staff API from customer LAN,Denied,NOT_RUN

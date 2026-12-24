@@ -1,0 +1,7 @@
+PASS bank opening preview no mutation
+PASS independent opening approval
+PASS supplier payment validation and submit
+PASS supplier payment approval and unchanged cash
+PASS statement matching and unmatched row
+PASS reporting segregates bank payments
+PASS mobile viewport

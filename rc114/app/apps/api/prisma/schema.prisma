@@ -1,0 +1,52 @@
+generator client {
+ provider = "prisma-client"
+ output = "../generated/prisma"
+}
+datasource db {
+ provider = "postgresql"
+}
+model Tenant {
+ tenant_id String @id @db.Uuid
+ name String
+ currency String
+ timezone String
+ status String
+ outlets Outlet[]
+ devices Device[]
+ @@map("tenants")
+}
+model Outlet {
+ tenant_id String @db.Uuid
+ id String @db.Uuid
+ version BigInt @default(1)
+ created_at DateTime @default(now()) @db.Timestamptz
+ code String
+ name String
+ timezone String
+ mode String
+ cutoff_minutes BigInt
+ stock_policy String
+ active Boolean
+ tenant Tenant @relation(fields:[tenant_id],references:[tenant_id])
+ devices Device[]
+ @@id([tenant_id,id])
+ @@unique([tenant_id,code])
+ @@map("outlets")
+}
+model Device {
+ tenant_id String @db.Uuid
+ outlet_id String @db.Uuid
+ id String @db.Uuid
+ version BigInt @default(1)
+ created_at DateTime @default(now()) @db.Timestamptz
+ name String
+ kind String
+ status String
+ public_key String
+ receipt_prefix String
+ tenant Tenant @relation(fields:[tenant_id],references:[tenant_id])
+ outlet Outlet @relation(fields:[tenant_id,outlet_id],references:[tenant_id,id])
+ @@id([tenant_id,outlet_id,id])
+ @@unique([tenant_id,outlet_id,receipt_prefix])
+ @@map("devices")
+}

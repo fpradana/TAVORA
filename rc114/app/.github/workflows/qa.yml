@@ -1,0 +1,30 @@
+name: Foundation QA
+on: [push, pull_request]
+jobs:
+  core:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm test
+  framework:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-audit --no-fund
+      - run: npx --no-install expo install --check
+        working-directory: apps/mobile
+      - run: npm run db:generate
+        env:
+          DATABASE_URL: postgresql://unused:unused@127.0.0.1:55432/unused
+      - run: npm run typecheck
+      - run: npm run build -w @tavora/backoffice
+      - run: npx --no-install expo export --platform android --output-dir .expo/qa-export-android
+        working-directory: apps/mobile
+      - run: npx --no-install expo export --platform ios --output-dir .expo/qa-export-ios
+        working-directory: apps/mobile

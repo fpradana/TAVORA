@@ -1,0 +1,240 @@
+TAP version 13
+# (node:14860) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Hardening valid manager grant consumed atomically; command replay safe
+ok 1 - Hardening valid manager grant consumed atomically; command replay safe
+  ---
+  duration_ms: 505.058056
+  type: 'test'
+  ...
+# Subtest: Hardening cashier cannot approve
+ok 2 - Hardening cashier cannot approve
+  ---
+  duration_ms: 1.098586
+  type: 'test'
+  ...
+# Subtest: Hardening self approval denied
+ok 3 - Hardening self approval denied
+  ---
+  duration_ms: 0.726064
+  type: 'test'
+  ...
+# Subtest: Hardening missing device denied
+ok 4 - Hardening missing device denied
+  ---
+  duration_ms: 0.561376
+  type: 'test'
+  ...
+# Subtest: Hardening invalid TTL rejected
+ok 5 - Hardening invalid TTL rejected
+  ---
+  duration_ms: 0.253562
+  type: 'test'
+  ...
+# Subtest: Hardening unknown action denied
+ok 6 - Hardening unknown action denied
+  ---
+  duration_ms: 0.246662
+  type: 'test'
+  ...
+# Subtest: Hardening zero amount denied
+ok 7 - Hardening zero amount denied
+  ---
+  duration_ms: 0.37826
+  type: 'test'
+  ...
+# Subtest: Hardening altered body denied
+ok 8 - Hardening altered body denied
+  ---
+  duration_ms: 34.462577
+  type: 'test'
+  ...
+# Subtest: Hardening wrong key denied
+ok 9 - Hardening wrong key denied
+  ---
+  duration_ms: 34.305765
+  type: 'test'
+  ...
+# Subtest: Hardening wrong cashier denied
+ok 10 - Hardening wrong cashier denied
+  ---
+  duration_ms: 37.084249
+  type: 'test'
+  ...
+# Subtest: Hardening wrong outlet denied
+ok 11 - Hardening wrong outlet denied
+  ---
+  duration_ms: 40.176861
+  type: 'test'
+  ...
+# Subtest: Hardening expiry exact boundary denied
+ok 12 - Hardening expiry exact boundary denied
+  ---
+  duration_ms: 38.364655
+  type: 'test'
+  ...
+# Subtest: Hardening future-issued grant denied
+ok 13 - Hardening future-issued grant denied
+  ---
+  duration_ms: 40.045779
+  type: 'test'
+  ...
+# Subtest: Hardening amount substitution denied
+ok 14 - Hardening amount substitution denied
+  ---
+  duration_ms: 38.946682
+  type: 'test'
+  ...
+# Subtest: Hardening command substitution denied
+ok 15 - Hardening command substitution denied
+  ---
+  duration_ms: 43.5747
+  type: 'test'
+  ...
+# Subtest: Hardening reason substitution denied
+ok 16 - Hardening reason substitution denied
+  ---
+  duration_ms: 38.387609
+  type: 'test'
+  ...
+# Subtest: Hardening audit rollback restores unused approval
+ok 17 - Hardening audit rollback restores unused approval
+  ---
+  duration_ms: 42.520971
+  type: 'test'
+  ...
+# Subtest: Hardening grant expiry between import and use
+ok 18 - Hardening grant expiry between import and use
+  ---
+  duration_ms: 29.035748
+  type: 'test'
+  ...
+# Subtest: Hardening grant consumption immutable
+ok 19 - Hardening grant consumption immutable
+  ---
+  duration_ms: 30.456392
+  type: 'test'
+  ...
+# Subtest: Hardening revoked approver session denied issuance
+ok 20 - Hardening revoked approver session denied issuance
+  ---
+  duration_ms: 192.085972
+  type: 'test'
+  ...
+# Subtest: Hardening rounding conservation exhaustive small inputs
+ok 21 - Hardening rounding conservation exhaustive small inputs
+  ---
+  duration_ms: 7.400999
+  type: 'test'
+  ...
+# Subtest: Hardening largest remainder stable tie
+ok 22 - Hardening largest remainder stable tie
+  ---
+  duration_ms: 0.162705
+  type: 'test'
+  ...
+# Subtest: Hardening invalid allocation bounds
+ok 23 - Hardening invalid allocation bounds
+  ---
+  duration_ms: 0.299782
+  type: 'test'
+  ...
+# Subtest: Hardening unified legacy cash flow
+ok 24 - Hardening unified legacy cash flow
+  ---
+  duration_ms: 41.471924
+  type: 'test'
+  ...
+# Subtest: Hardening unified advanced cash and refund
+ok 25 - Hardening unified advanced cash and refund
+  ---
+  duration_ms: 47.443463
+  type: 'test'
+  ...
+# Subtest: Hardening external tender not in drawer
+ok 26 - Hardening external tender not in drawer
+  ---
+  duration_ms: 43.255773
+  type: 'test'
+  ...
+# Subtest: Hardening closed variance matches stored shift
+ok 27 - Hardening closed variance matches stored shift
+  ---
+  duration_ms: 28.228602
+  type: 'test'
+  ...
+# Subtest: Hardening signed journal quarantines and replays without marking local sync
+ok 28 - Hardening signed journal quarantines and replays without marking local sync
+  ---
+  duration_ms: 30.632816
+  type: 'test'
+  ...
+# Subtest: Hardening gap blocked
+ok 29 - Hardening gap blocked
+  ---
+  duration_ms: 26.401307
+  type: 'test'
+  ...
+# Subtest: Hardening tampered signature rollback entire batch
+ok 30 - Hardening tampered signature rollback entire batch
+  ---
+  duration_ms: 28.796949
+  type: 'test'
+  ...
+# Subtest: Hardening signed conflicting event rejected
+ok 31 - Hardening signed conflicting event rejected
+  ---
+  duration_ms: 32.179088
+  type: 'test'
+  ...
+# Subtest: Hardening bounded incremental export
+ok 32 - Hardening bounded incremental export
+  ---
+  duration_ms: 30.137309
+  type: 'test'
+  ...
+# Subtest: Hardening signed refund binds original payment
+ok 33 - Hardening signed refund binds original payment
+  ---
+  duration_ms: 32.210951
+  type: 'test'
+  ...
+# Subtest: Hardening signed external grant binds payment reference
+ok 34 - Hardening signed external grant binds payment reference
+  ---
+  duration_ms: 53.554417
+  type: 'test'
+  ...
+# Subtest: Hardening direct second approval consumption denied
+ok 35 - Hardening direct second approval consumption denied
+  ---
+  duration_ms: 31.163972
+  type: 'test'
+  ...
+# Subtest: Hardening report combines two sale paths within same shift
+ok 36 - Hardening report combines two sale paths within same shift
+  ---
+  duration_ms: 31.121749
+  type: 'test'
+  ...
+# Subtest: Hardening valid signed but divergent journal event quarantined conflict
+ok 37 - Hardening valid signed but divergent journal event quarantined conflict
+  ---
+  duration_ms: 30.093353
+  type: 'test'
+  ...
+# Subtest: Hardening report shift list default populated
+ok 38 - Hardening report shift list default populated
+  ---
+  duration_ms: 22.998626
+  type: 'test'
+  ...
+1..38
+# tests 38
+# suites 0
+# pass 38
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1797.090081

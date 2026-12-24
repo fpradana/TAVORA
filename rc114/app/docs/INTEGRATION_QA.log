@@ -1,0 +1,108 @@
+TAP version 13
+# (node:13773) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: signed lifecycle bootstrap creates receiver order from independent catalog then advanced replay succeeds
+ok 1 - signed lifecycle bootstrap creates receiver order from independent catalog then advanced replay succeeds
+  ---
+  duration_ms: 17.998892
+  type: 'test'
+  ...
+# Subtest: lifecycle lost ACK replay does not duplicate shift/order
+ok 2 - lifecycle lost ACK replay does not duplicate shift/order
+  ---
+  duration_ms: 6.070748
+  type: 'test'
+  ...
+# Subtest: lifecycle gap rejected
+ok 3 - lifecycle gap rejected
+  ---
+  duration_ms: 4.445238
+  type: 'test'
+  ...
+# Subtest: lifecycle signature rejected
+ok 4 - lifecycle signature rejected
+  ---
+  duration_ms: 4.003418
+  type: 'test'
+  ...
+# Subtest: lifecycle forged total rolls back entire batch
+ok 5 - lifecycle forged total rolls back entire batch
+  ---
+  duration_ms: 7.68307
+  type: 'test'
+  ...
+# Subtest: lifecycle foreign scope rejected even with valid signature
+ok 6 - lifecycle foreign scope rejected even with valid signature
+  ---
+  duration_ms: 4.202822
+  type: 'test'
+  ...
+# Subtest: lifecycle unknown trusted catalog rejected
+ok 7 - lifecycle unknown trusted catalog rejected
+  ---
+  duration_ms: 4.326973
+  type: 'test'
+  ...
+# Subtest: lifecycle forged future timestamp rejected
+ok 8 - lifecycle forged future timestamp rejected
+  ---
+  duration_ms: 3.781492
+  type: 'test'
+  ...
+# Subtest: lifecycle source key substitution rejected
+ok 9 - lifecycle source key substitution rejected
+  ---
+  duration_ms: 4.027473
+  type: 'test'
+  ...
+# Subtest: lifecycle event journal immutable
+ok 10 - lifecycle event journal immutable
+  ---
+  duration_ms: 4.592755
+  type: 'test'
+  ...
+# Subtest: lifecycle source journal failure rolls back order submission
+ok 11 - lifecycle source journal failure rolls back order submission
+  ---
+  duration_ms: 2.562529
+  type: 'test'
+  ...
+# Subtest: workspace versions resolve and router peers explicit
+ok 12 - workspace versions resolve and router peers explicit
+  ---
+  duration_ms: 1.093749
+  type: 'test'
+  ...
+# Subtest: bootstrap-only source blocks unsupported cash movement and state changes
+ok 13 - bootstrap-only source blocks unsupported cash movement and state changes
+  ---
+  duration_ms: 3.334414
+  type: 'test'
+  ...
+# Subtest: lifecycle signed selection with extraneous price rejected
+ok 14 - lifecycle signed selection with extraneous price rejected
+  ---
+  duration_ms: 4.655968
+  type: 'test'
+  ...
+# Subtest: lifecycle replay conflict cannot replace original
+ok 15 - lifecycle replay conflict cannot replace original
+  ---
+  duration_ms: 5.764528
+  type: 'test'
+  ...
+# Subtest: concurrent lifecycle replay posts once
+ok 16 - concurrent lifecycle replay posts once
+  ---
+  duration_ms: 5.767983
+  type: 'test'
+  ...
+1..16
+# tests 16
+# suites 0
+# pass 16
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 163.538787

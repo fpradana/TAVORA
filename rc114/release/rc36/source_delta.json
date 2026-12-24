@@ -1,0 +1,17 @@
+{
+  "added": [
+    "apps/integration-lab/business-date.mjs"
+  ],
+  "removed": [],
+  "modified": [
+    "apps/integration-lab/finance.mjs",
+    "apps/integration-lab/server.mjs",
+    "apps/owner-lab/app.js",
+    "apps/unified-lab/backup.mjs",
+    "apps/unified-lab/server.mjs",
+    "scripts/beta-existing-scope.mjs",
+    "scripts/ops-demo-setup.mjs"
+  ],
+  "historical_manifest_sha256": "a98919bc87c2d249647dc6469fc56a7076152ef6bb7894d6edaf160afbafa91b",
+  "new_manifest_sha256": "c5e2e8311cb6b60d2996b0e03340fa0e784206520b8e329a1017794b2d91cae6"
+}

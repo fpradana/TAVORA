@@ -1,0 +1,10 @@
+id,profile,procedure,expected,status,evidence
+N44,shared,"Sign in as cashier, waiter, kitchen and supervisor separately",Only appropriate home links appear; existing route guards reject other roles,NOT_RUN,
+N45,shared,Choose mandatory modifier and attempt to exceed maximum,Maximum disables only unselected options in that group; deselect and choose another,NOT_RUN,
+N46,shared,"Select a variant, change modifier and quantity, compare subtotal",Preview matches existing catalog selection; invalid choices cannot add; final order still validates,NOT_RUN,
+N47,shared,Change catalog while editing a selection,Stale existing draft remains protected; no invalid or duplicate request,NOT_RUN,
+N48,offline,"Hold two carts, search by name and reference, recall one",Only chosen draft recalled; full held count unchanged by filtering; no allocation or sale from search,NOT_RUN,
+N49,offline,Attempt recall while active cart has items; restart and recall after clearing,Existing revision and active cart guards remain; held drafts survive restart,NOT_RUN,
+N50,shared,"Open validated receipt, switch 58/80 mm and rotate with large font","Preview remains read-only, COPY and amounts remain present; share uses original text",NOT_RUN,
+N51,shared,Lose access while viewing receipt,Receipt becomes unavailable; no additional payment or share of stale data initiated from disabled control,NOT_RUN,
+N52,shared,Validate actual receipt printer integration on hardware,"Requires separate printer implementation and proof of layout, encoding, connectivity and nonduplicate print",NOT_RUN,

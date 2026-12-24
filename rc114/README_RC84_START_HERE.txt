@@ -1,0 +1,2 @@
+TAVORA BETA 0.1 RC84 — Costed production posting
+Use START_TAVORA_RC84.cmd or RUN_RC84_VALIDATION.cmd. Previous manifests describe historical snapshots. Default validation: targeted API/SQLite plus package/source checks. --full runs all registered regression suites; --browser exercises inherited RC78 UI scenarios only. New RC84 costing UI acceptance remains manual. Node 22.13+ (22.x) or Node 26.x web runtime; Python 3 for runner and Playwright for optional browser. For synthetic evaluation only. See release/rc84/PRODUCTION_COSTING.md. Commercial gate HOLD.

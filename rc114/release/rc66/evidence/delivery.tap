@@ -1,0 +1,48 @@
+TAP version 13
+# (node:32880) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: RC66 unmapped SKU review, mapping retry, manager review approval; no POS or ledger mutation
+ok 1 - RC66 unmapped SKU review, mapping retry, manager review approval; no POS or ledger mutation
+  ---
+  duration_ms: 894.627698
+  type: 'test'
+  ...
+# Subtest: RC66 signed callback rejects bad signature, expired timestamp, disabled channel and cross-scope signature
+ok 2 - RC66 signed callback rejects bad signature, expired timestamp, disabled channel and cross-scope signature
+  ---
+  duration_ms: 629.821692
+  type: 'test'
+  ...
+# Subtest: RC66 exact event replay, concurrent external duplicate, conflict and restart preserve a single review
+ok 3 - RC66 exact event replay, concurrent external duplicate, conflict and restart preserve a single review
+  ---
+  duration_ms: 678.535811
+  type: 'test'
+  ...
+# Subtest: RC66 authorization, foreign scope, mapping and stale review version reject without side effects
+ok 4 - RC66 authorization, foreign scope, mapping and stale review version reject without side effects
+  ---
+  duration_ms: 685.265592
+  type: 'test'
+  ...
+# Subtest: RC66 amount mismatch and invalid line payload fail closed; rejection and immutable audit survive backup restore
+ok 5 - RC66 amount mismatch and invalid line payload fail closed; rejection and immutable audit survive backup restore
+  ---
+  duration_ms: 779.559284
+  type: 'test'
+  ...
+# Subtest: RC66 missing simulator key disables callback and channel activation, secret not exposed by read
+ok 6 - RC66 missing simulator key disables callback and channel activation, secret not exposed by read
+  ---
+  duration_ms: 629.092665
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4455.775745

@@ -1,0 +1,112 @@
+TAP version 13
+# (node:8489) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: RC60 atomic production posts stock and cost, variance and waste; independent replay reconciles
+ok 1 - RC60 atomic production posts stock and cost, variance and waste; independent replay reconciles
+  ---
+  duration_ms: 729.480165
+  type: 'test'
+  ...
+# Subtest: RC60 rejects duplicate batch, changed replay, stale recipe and immutable history
+ok 2 - RC60 rejects duplicate batch, changed replay, stale recipe and immutable history
+  ---
+  duration_ms: 559.551033
+  type: 'test'
+  ...
+# Subtest: RC60 insufficient second input rolls back first input and its journal; invalid fields fail closed
+ok 3 - RC60 insufficient second input rolls back first input and its journal; invalid fields fail closed
+  ---
+  duration_ms: 618.276754
+  type: 'test'
+  ...
+# Subtest: RC60 unauthorized roles and foreign tenant cannot read or mutate production; INV cannot edit recipe
+ok 4 - RC60 unauthorized roles and foreign tenant cannot read or mutate production; INV cannot edit recipe
+  ---
+  duration_ms: 1229.441516
+  type: 'test'
+  ...
+# Subtest: RC60 concurrent posting of same batch accepts once; restart and backup preserve ledger and replay
+ok 5 - RC60 concurrent posting of same batch accepts once; restart and backup preserve ledger and replay
+  ---
+  duration_ms: 799.01901
+  type: 'test'
+  ...
+# Subtest: RC60 closed accounting period blocks production atomically
+ok 6 - RC60 closed accounting period blocks production atomically
+  ---
+  duration_ms: 696.628696
+  type: 'test'
+  ...
+# Subtest: RC60 produced output can be depleted with weighted carrying cost and independent diagnostics detects tampered batch
+ok 7 - RC60 produced output can be depleted with weighted carrying cost and independent diagnostics detects tampered batch
+  ---
+  duration_ms: 988.769392
+  type: 'test'
+  ...
+# (node:8500) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: RC78 hold visible without private guest data, pending request blocks arrival, cancellation releases table
+ok 8 - RC78 hold visible without private guest data, pending request blocks arrival, cancellation releases table
+  ---
+  duration_ms: 754.507875
+  type: 'test'
+  ...
+# Subtest: RC78 arrived seating requires explicit reservation and matching party, concurrent replay creates one bill, closure waits for settlement
+ok 9 - RC78 arrived seating requires explicit reservation and matching party, concurrent replay creates one bill, closure waits for settlement
+  ---
+  duration_ms: 703.21958
+  type: 'test'
+  ...
+# Subtest: RC78 reserved destination prevents moving an existing open bill; future booking outside hold remains available
+ok 10 - RC78 reserved destination prevents moving an existing open bill; future booking outside hold remains available
+  ---
+  duration_ms: 615.646377
+  type: 'test'
+  ...
+# Subtest: RC78 production output used in actual menu recipe, estimated weighted cost matches kitchen consumption and replay
+ok 11 - RC78 production output used in actual menu recipe, estimated weighted cost matches kitchen consumption and replay
+  ---
+  duration_ms: 585.0157
+  type: 'test'
+  ...
+# (node:8511) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: RC84 approved expense allocation and abnormal waste reconcile stock, cash, clearing and expense
+ok 12 - RC84 approved expense allocation and abnormal waste reconcile stock, cash, clearing and expense
+  ---
+  duration_ms: 753.138631
+  type: 'test'
+  ...
+# Subtest: RC84 normal waste absorbed, abnormal waste explicitly expensed; old material batch unchanged
+ok 13 - RC84 normal waste absorbed, abnormal waste explicitly expensed; old material batch unchanged
+  ---
+  duration_ms: 573.196004
+  type: 'test'
+  ...
+# Subtest: RC84 owner/manager authorization, invalid costs, pending/unknown expense and over-allocation roll back
+ok 14 - RC84 owner/manager authorization, invalid costs, pending/unknown expense and over-allocation roll back
+  ---
+  duration_ms: 681.761816
+  type: 'test'
+  ...
+# Subtest: RC84 independent replay detects tampered costed batch and verifies backup restore
+ok 15 - RC84 independent replay detects tampered costed batch and verifies backup restore
+  ---
+  duration_ms: 718.882675
+  type: 'test'
+  ...
+# Subtest: RC84 cross-period expense is ineligible even when both months are open
+ok 16 - RC84 cross-period expense is ineligible even when both months are open
+  ---
+  duration_ms: 706.536774
+  type: 'test'
+  ...
+1..16
+# tests 16
+# suites 0
+# pass 16
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 12096.258812

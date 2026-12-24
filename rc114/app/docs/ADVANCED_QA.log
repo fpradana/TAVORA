@@ -1,0 +1,312 @@
+TAP version 13
+# (node:9827) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Advanced partial cash
+ok 1 - Advanced partial cash
+  ---
+  duration_ms: 24.338077
+  type: 'test'
+  ...
+# Subtest: Advanced second cash settles
+ok 2 - Advanced second cash settles
+  ---
+  duration_ms: 20.948874
+  type: 'test'
+  ...
+# Subtest: Advanced partial survives restart
+ok 3 - Advanced partial survives restart
+  ---
+  duration_ms: 20.87888
+  type: 'test'
+  ...
+# Subtest: Advanced same command replay
+ok 4 - Advanced same command replay
+  ---
+  duration_ms: 17.3597
+  type: 'test'
+  ...
+# Subtest: Advanced changed replay rejected
+ok 5 - Advanced changed replay rejected
+  ---
+  duration_ms: 16.733294
+  type: 'test'
+  ...
+# Subtest: Advanced stale version denied
+ok 6 - Advanced stale version denied
+  ---
+  duration_ms: 17.742969
+  type: 'test'
+  ...
+# Subtest: Advanced concurrent requests
+ok 7 - Advanced concurrent requests
+  ---
+  duration_ms: 16.420045
+  type: 'test'
+  ...
+# Subtest: Advanced overpayment allocation denied
+ok 8 - Advanced overpayment allocation denied
+  ---
+  duration_ms: 14.358293
+  type: 'test'
+  ...
+# Subtest: Advanced insufficient cash denied
+ok 9 - Advanced insufficient cash denied
+  ---
+  duration_ms: 14.8125
+  type: 'test'
+  ...
+# Subtest: Advanced zero tender denied
+ok 10 - Advanced zero tender denied
+  ---
+  duration_ms: 15.316742
+  type: 'test'
+  ...
+# Subtest: Advanced fraction rejected
+ok 11 - Advanced fraction rejected
+  ---
+  duration_ms: 17.155686
+  type: 'test'
+  ...
+# Subtest: Advanced negative tender rejected
+ok 12 - Advanced negative tender rejected
+  ---
+  duration_ms: 14.336401
+  type: 'test'
+  ...
+# Subtest: Advanced unknown method
+ok 13 - Advanced unknown method
+  ---
+  duration_ms: 13.283071
+  type: 'test'
+  ...
+# Subtest: Advanced legacy checkout blocked
+ok 14 - Advanced legacy checkout blocked
+  ---
+  duration_ms: 15.468566
+  type: 'test'
+  ...
+# Subtest: Advanced void after partial blocked
+ok 15 - Advanced void after partial blocked
+  ---
+  duration_ms: 16.16578
+  type: 'test'
+  ...
+# Subtest: Advanced close with partial blocked
+ok 16 - Advanced close with partial blocked
+  ---
+  duration_ms: 14.784871
+  type: 'test'
+  ...
+# Subtest: Advanced hold after partial blocked
+ok 17 - Advanced hold after partial blocked
+  ---
+  duration_ms: 14.775626
+  type: 'test'
+  ...
+# Subtest: Advanced held not payable
+ok 18 - Advanced held not payable
+  ---
+  duration_ms: 14.039333
+  type: 'test'
+  ...
+# Subtest: Advanced edit quantity with quote
+ok 19 - Advanced edit quantity with quote
+  ---
+  duration_ms: 14.378253
+  type: 'test'
+  ...
+# Subtest: Advanced edit after payment denied
+ok 20 - Advanced edit after payment denied
+  ---
+  duration_ms: 15.046244
+  type: 'test'
+  ...
+# Subtest: Advanced edit after catalog update denied
+ok 21 - Advanced edit after catalog update denied
+  ---
+  duration_ms: 13.844026
+  type: 'test'
+  ...
+# Subtest: Advanced discount default denied
+ok 22 - Advanced discount default denied
+  ---
+  duration_ms: 13.828043
+  type: 'test'
+  ...
+# Subtest: Advanced item split preserves totals
+ok 23 - Advanced item split preserves totals
+  ---
+  duration_ms: 14.782336
+  type: 'test'
+  ...
+# Subtest: Advanced empty split blocked
+ok 24 - Advanced empty split blocked
+  ---
+  duration_ms: 24.941345
+  type: 'test'
+  ...
+# Subtest: Advanced oversplit blocked
+ok 25 - Advanced oversplit blocked
+  ---
+  duration_ms: 15.939387
+  type: 'test'
+  ...
+# Subtest: Advanced split replay no new child
+ok 26 - Advanced split replay no new child
+  ---
+  duration_ms: 15.781616
+  type: 'test'
+  ...
+# Subtest: Advanced merge restores exact amount
+ok 27 - Advanced merge restores exact amount
+  ---
+  duration_ms: 16.986708
+  type: 'test'
+  ...
+# Subtest: Advanced self merge blocked
+ok 28 - Advanced self merge blocked
+  ---
+  duration_ms: 15.257565
+  type: 'test'
+  ...
+# Subtest: Advanced external default denied
+ok 29 - Advanced external default denied
+  ---
+  duration_ms: 16.023821
+  type: 'test'
+  ...
+# Subtest: Advanced event separate from legacy outbox
+ok 30 - Advanced event separate from legacy outbox
+  ---
+  duration_ms: 16.603564
+  type: 'test'
+  ...
+# Subtest: Advanced audit rollback atomic
+ok 31 - Advanced audit rollback atomic
+  ---
+  duration_ms: 17.046576
+  type: 'test'
+  ...
+# Subtest: Advanced ledger immutable
+ok 32 - Advanced ledger immutable
+  ---
+  duration_ms: 16.779107
+  type: 'test'
+  ...
+# Subtest: Advanced refund requires approval
+ok 33 - Advanced refund requires approval
+  ---
+  duration_ms: 14.719023
+  type: 'test'
+  ...
+# Subtest: Advanced legacy remains readable
+ok 34 - Advanced legacy remains readable
+  ---
+  duration_ms: 15.1452
+  type: 'test'
+  ...
+# Subtest: Advanced approved discount computes totals
+ok 35 - Advanced approved discount computes totals
+  ---
+  duration_ms: 13.54067
+  type: 'test'
+  ...
+# Subtest: Advanced discount exceeding gross rejected
+ok 36 - Advanced discount exceeding gross rejected
+  ---
+  duration_ms: 13.243112
+  type: 'test'
+  ...
+# Subtest: Advanced synthetic mixed tender keeps external out of drawer
+ok 37 - Advanced synthetic mixed tender keeps external out of drawer
+  ---
+  duration_ms: 16.502346
+  type: 'test'
+  ...
+# Subtest: Advanced partial refund and replay
+ok 38 - Advanced partial refund and replay
+  ---
+  duration_ms: 14.617493
+  type: 'test'
+  ...
+# Subtest: Advanced full cash refund and shift close
+ok 39 - Advanced full cash refund and shift close
+  ---
+  duration_ms: 16.750881
+  type: 'test'
+  ...
+# Subtest: Advanced over refund denied
+ok 40 - Advanced over refund denied
+  ---
+  duration_ms: 15.173341
+  type: 'test'
+  ...
+# Subtest: Advanced refund after cash out denied
+ok 41 - Advanced refund after cash out denied
+  ---
+  duration_ms: 14.739033
+  type: 'test'
+  ...
+# Subtest: Advanced split rounding difference rejected
+ok 42 - Advanced split rounding difference rejected
+  ---
+  duration_ms: 13.138499
+  type: 'test'
+  ...
+# Subtest: Advanced zero-total discount blocked until complimentary workflow
+ok 43 - Advanced zero-total discount blocked until complimentary workflow
+  ---
+  duration_ms: 12.861541
+  type: 'test'
+  ...
+# Subtest: Advanced event cannot be overwritten or deleted
+ok 44 - Advanced event cannot be overwritten or deleted
+  ---
+  duration_ms: 13.359654
+  type: 'test'
+  ...
+# Subtest: Advanced draft submit replay after restart returns original
+ok 45 - Advanced draft submit replay after restart returns original
+  ---
+  duration_ms: 14.495475
+  type: 'test'
+  ...
+# Subtest: Advanced cash movement retry after shift close does not duplicate
+ok 46 - Advanced cash movement retry after shift close does not duplicate
+  ---
+  duration_ms: 16.188424
+  type: 'test'
+  ...
+# Subtest: Advanced refund in next shift reconciles independently
+ok 47 - Advanced refund in next shift reconciles independently
+  ---
+  duration_ms: 18.141476
+  type: 'test'
+  ...
+# Subtest: Advanced optional selection properties generate valid JSON event
+ok 48 - Advanced optional selection properties generate valid JSON event
+  ---
+  duration_ms: 43.86473
+  type: 'test'
+  ...
+# Subtest: Advanced duplicate manual external reference rejected atomically
+ok 49 - Advanced duplicate manual external reference rejected atomically
+  ---
+  duration_ms: 16.693604
+  type: 'test'
+  ...
+# Subtest: Advanced full old checkout and partial race does not double charge
+ok 50 - Advanced full old checkout and partial race does not double charge
+  ---
+  duration_ms: 14.957221
+  type: 'test'
+  ...
+1..50
+# tests 50
+# suites 0
+# pass 50
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 915.605853

@@ -1,0 +1,96 @@
+TAP version 13
+# (node:3883) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: growth profile and opt-in required, no contact input
+ok 1 - growth profile and opt-in required, no contact input
+  ---
+  duration_ms: 785.934081
+  type: 'test'
+  ...
+# Subtest: enroll unique code, exact replay, altered command rejected
+ok 2 - enroll unique code, exact replay, altered command rejected
+  ---
+  duration_ms: 18.939622
+  type: 'test'
+  ...
+# Subtest: role and outlet isolation, cashier exact lookup only
+ok 3 - role and outlet isolation, cashier exact lookup only
+  ---
+  duration_ms: 18.663113
+  type: 'test'
+  ...
+# Subtest: prepare inventory, order before payment awards no points
+ok 4 - prepare inventory, order before payment awards no points
+  ---
+  duration_ms: 51.844108
+  type: 'test'
+  ...
+# Subtest: unknown member and invalid ID cannot settle
+ok 5 - unknown member and invalid ID cannot settle
+  ---
+  duration_ms: 12.077015
+  type: 'test'
+  ...
+# Subtest: loyalty write failure rolls back payment and journal
+ok 6 - loyalty write failure rolls back payment and journal
+  ---
+  duration_ms: 8.985352
+  type: 'test'
+  ...
+# Subtest: settlement earns seven points from net, not tender or tax
+ok 7 - settlement earns seven points from net, not tender or tax
+  ---
+  duration_ms: 11.273355
+  type: 'test'
+  ...
+# Subtest: replay cannot double points or change member
+ok 8 - replay cannot double points or change member
+  ---
+  duration_ms: 6.41201
+  type: 'test'
+  ...
+# Subtest: anonymous checkout remains supported
+ok 9 - anonymous checkout remains supported
+  ---
+  duration_ms: 25.499549
+  type: 'test'
+  ...
+# Subtest: concurrent checkout awards once
+ok 10 - concurrent checkout awards once
+  ---
+  duration_ms: 36.887533
+  type: 'test'
+  ...
+# Subtest: deactivate protects member, retains historical pseudonymous data
+ok 11 - deactivate protects member, retains historical pseudonymous data
+  ---
+  duration_ms: 50.542152
+  type: 'test'
+  ...
+# Subtest: settlement/deactivation race serializes, no after-deactivation award
+ok 12 - settlement/deactivation race serializes, no after-deactivation award
+  ---
+  duration_ms: 27.711901
+  type: 'test'
+  ...
+# Subtest: loyalty history immutable, restart preserves history and command
+ok 13 - loyalty history immutable, restart preserves history and command
+  ---
+  duration_ms: 16.798342
+  type: 'test'
+  ...
+# Subtest: growth profile mismatch rejected
+ok 14 - growth profile mismatch rejected
+  ---
+  duration_ms: 1.740733
+  type: 'test'
+  ...
+1..14
+# tests 14
+# suites 0
+# pass 14
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1221.69158

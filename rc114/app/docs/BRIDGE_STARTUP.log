@@ -1,0 +1,3 @@
+PASS: actual CLI server on 127.0.0.1:4300
+PASS: explicit SQLite lab readiness
+PASS: NestJS/PostgreSQL smoke refused lab (exit 1)

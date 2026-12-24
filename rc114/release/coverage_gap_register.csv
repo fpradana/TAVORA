@@ -1,0 +1,13 @@
+﻿area,coverage,remaining
+all UI actions,PARTIAL,"Read-only route and control audit; not every click, modal or form state executed"
+all role combinations,PARTIAL,"Selected HTTP and UI matrix, not full Cartesian role x permission x route"
+visual regression,PARTIAL,Same-run repeatability only; no approved golden screenshots
+accessibility,PARTIAL,Landmark and keyboard checks only; no WCAG compliance claim
+load/endurance,PARTIAL,Bounded 80+60 read requests and replay; no long duration or production capacity SLA
+penetration testing,PARTIAL,Local authorization and security header checks only; not an independent penetration test
+crash/offline,PARTIAL,Controlled restart plus existing crash and offline regression rechecks; not physical WAN/LAN failure
+installation/upgrade,PARTIAL,Existing-data schema migration recheck; no clean physical Windows installer/upgrade acceptance
+native Android/iOS,NOT_RUN,Native build and physical device acceptance
+printer/LAN,NOT_RUN,"Physical printer, separate devices, network interruption"
+independent UAT,NOT_RUN,66 user-driven scenarios
+formal acceptance,NOT_RUN,186 formal cases require exact evidence and acceptance decision

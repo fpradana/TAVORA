@@ -1,0 +1,9 @@
+id,profile,procedure,expected,status,evidence
+N18,shared,Search cashier by table and menu terms with different case,Only matching loaded requests and bills show while totals retain loaded scope,NOT_RUN,
+N19,shared,Filter waiter tables by area after selecting a table,Selected table and durable draft remain intact,NOT_RUN,
+N20,shared,Search waiter by SKU and category then reset,Only active matching menu items show and draft remains intact,NOT_RUN,
+N21,shared,Filter kitchen by station and state then poll an empty station,Station remains selected and no unrelated tickets show,NOT_RUN,
+N22,shared,Open serving worklist and search mixed-status tickets,Only READY tickets are visible and existing action checks apply,NOT_RUN,
+N23,offline,Inspect pending queue with conflict and non-conflict events,Counts and oldest sequence agree with local queue and filtering never changes events,NOT_RUN,
+N24,offline,Select pending report target and attempt invalid sequence input,Only current exact positive integer sequence can be reported with online access,NOT_RUN,
+N25,both,Rotate device and test long filter labels and keyboard,No clipped actionable controls or hidden critical status,NOT_RUN,

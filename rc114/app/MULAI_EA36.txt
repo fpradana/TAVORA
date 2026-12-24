@@ -1,0 +1,37 @@
+TAVORA BETA 0.1 WEB - EA36 | WINDOWS LAUNCH & RECOVERY
+KHUSUS DATA SINTETIS. Tidak untuk produksi, uang asli atau internet.
+
+1. Hentikan TAVORA lama dengan Ctrl+C. Ekstrak ZIP ke folder pengguna baru.
+   Jangan ekstrak ke Program Files, atau menimpa folder versi lama.
+2. Node.js 22.x minimal 22.13 diperlukan; baseline QA 22.16.0.
+   Web demo tidak membutuhkan npm install. Python/Pillow hanya untuk Image Studio.
+3. Klik dua kali START_TAVORA.cmd atau dari PowerShell:
+   .\START_TAVORA.cmd
+   Setelah READY, browser Windows dicoba dibuka otomatis ke /beta.
+   Jika tidak terbuka, buka http://127.0.0.1:4310/beta sendiri.
+4. Login demo sesuai role. Tutup dengan Ctrl+C; tunggu konfirmasi shutdown.
+   Jalankan launcher yang sama lagi untuk melanjutkan database yang sama.
+5. Untuk diagnosis tanpa membuat/mengubah database:
+   .\CHECK_TAVORA.cmd
+6. Untuk update dari database EA34/EA35, backup dan verify terlebih dahulu.
+   Jangan jalankan dua server. Gunakan direktori data lama yang sebenarnya:
+   .\CHECK_TAVORA.cmd --existing-data "D:\TAVORA lama\demo-data\beta-restaurant-demo"
+   .\START_TAVORA.cmd --existing-data "D:\TAVORA lama\demo-data\beta-restaurant-demo"
+   Path contoh saja. Folder yang tidak ada akan diblokir, bukan dibuat ulang.
+7. LAN opsional, hanya Wi-Fi privat yang dikuasai, HTTP tidak terenkripsi:
+   .\CHECK_TAVORA.cmd --lan 192.168.1.10
+   .\START_TAVORA.cmd --lan 192.168.1.10
+   Ganti IP dengan IPv4 adapter milik komputer (ipconfig). Staf tetap localhost.
+   Buka URL customer pada HP di jaringan yang sama dan masukkan kode akses.
+   Jangan matikan firewall; ikuti MULAI_EA35.txt untuk aturan Private/subnet.
+8. Jalankan WINDOWS_SMOKE_TEST.txt sebelum distribusi ke tester.
+   .\RUN_BETA_RELEASE_QA.cmd --critical
+
+START_TAVORA mengaktifkan quick demo login; gunakan di komputer terkontrol.
+Tidak ada install otomatis, elevasi admin, reset, penghapusan lock, atau perubahan firewall.
+Jika RUNNING.lock ditemukan, jangan hapus otomatis; periksa proses lama dan backup.
+Jika port terpakai, jangan menghentikan proses sembarang. Jika folder/data tidak
+lengkap, pertahankan data dan laporkan kode error. Preflight bukan pemeriksaan
+integritas SQLite, dan pemeriksaan port tidak menggantikan bind aktual.
+Windows .cmd dan browser auto-open belum dijalankan pada host Windows.
+LAN, printer, Android APK, pembayaran riil, dan produksi adalah gate terpisah.

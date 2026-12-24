@@ -1,0 +1,17 @@
+PASS customer mixed photo, artwork, placeholder and responsive layout
+PASS sorting by price and name composes with category
+PASS original photo in detail and cart
+PASS edit quantity and cancel without changing cart
+PASS mobile edit modifier preserves cart and selection
+PASS customer capacity feedback and correction
+PASS failed photo switches to category placeholder
+Traceback (most recent call last):
+  File "/tmp/ea32/tavora_dev_0924/tests/ea32-customer-browser-qa.py", line 42, in <module>
+    accepted=call('shared','accept','CASH',{'requestId':oid,'epoch':1});page.get_by_role('heading',name='Pesanan diterima',exact=True).wait_for(timeout=16000);assert page.locator('.order-progress [aria-current=step]').inner_text()=='Diterima kasir';page.screenshot(path=str(OUT/'order_accepted_mobile.png'));print('PASS automatic read-only status after real cashier accept',flush=True)
+  File "/tmp/ea32/tavora_dev_0924/tests/ea32-customer-browser-qa.py", line 41, in call
+    def call(mod,path,role,data=None):return ok('/api/v1/'+mod+'/'+c['tenantId']+'/'+path,'POST' if data is not None else 'GET',tokens[role],{**data,'commandId':str(uuid.uuid4())} if data is not None else None)
+                                             ~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ea32/tavora_dev_0924/tests/ea32-customer-browser-qa.py", line 39, in ok
+    h={'Content-Type':'application/json',**({'Authorization':'Bearer '+token} if token else {})};r=bridge(path,method,h,json.dumps(data) if data is not None else None);assert r['status']==200,r;return json.loads(r['body'])
+                                                                                                                                                                               ^^^^^^^^^^^^^^^^
+AssertionError: {'status': 409, 'body': '{"code":"RECIPE_CATALOG_STALE"}'}

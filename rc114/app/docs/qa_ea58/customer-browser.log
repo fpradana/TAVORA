@@ -1,0 +1,15 @@
+PASS EA54 view switch, session preference and mobile width
+PASS EA44 keyboard focus and reset
+PASS customer mixed photo, artwork, placeholder and responsive layout
+PASS sorting by price and name composes with category
+PASS original photo in detail and cart
+PASS edit quantity and cancel without changing cart
+PASS mobile edit modifier preserves cart and selection
+PASS customer capacity feedback and correction
+PASS failed photo switches to category placeholder
+PASS automatic status after real cashier accept with image-only publication
+PASS original recipe versions unchanged without republish
+PASS status outage retains last confirmed receipt
+PASS actual settlement appears automatically, no duplicate POST
+PASS header goes to tracked order instead of empty cart
+SUMMARY: all assertions passed

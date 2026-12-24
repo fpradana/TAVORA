@@ -1,0 +1,46 @@
+TAP version 13
+# Subtest: invoice totals reflect posted payment state; input stays unchanged
+ok 1 - invoice totals reflect posted payment state; input stays unchanged
+  ---
+  duration_ms: 1.800484
+  type: 'test'
+  ...
+# Subtest: empty invoice list is zero and not a ledger balance
+ok 2 - empty invoice list is zero and not a ledger balance
+  ---
+  duration_ms: 0.204147
+  type: 'test'
+  ...
+# Subtest: inconsistent amount, duplicate identity and overpayment rejected
+ok 3 - inconsistent amount, duplicate identity and overpayment rejected
+  ---
+  duration_ms: 0.730041
+  type: 'test'
+  ...
+# Subtest: aggregate overflow and out-of-contract maximum fail closed
+ok 4 - aggregate overflow and out-of-contract maximum fail closed
+  ---
+  duration_ms: 0.425521
+  type: 'test'
+  ...
+# Subtest: receipt candidates deduplicate and omit already invoiced and non-receive rows
+ok 5 - receipt candidates deduplicate and omit already invoiced and non-receive rows
+  ---
+  duration_ms: 0.252861
+  type: 'test'
+  ...
+# Subtest: opening source and invoice metadata remain intact
+ok 6 - opening source and invoice metadata remain intact
+  ---
+  duration_ms: 0.277829
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 88.432862

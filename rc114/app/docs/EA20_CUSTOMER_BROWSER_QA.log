@@ -1,0 +1,4 @@
+PASS six cards, four decoded 3D illustrations, two decoded placeholders, mobile no overflow
+PASS desktop, category and search, broken photo fallback; mobile dialog, Escape and failed storage preserve cart
+PASS mobile checkout sheet open, close, Escape and form state preservation
+PASS cart, guest validation, lost response and idempotent retry

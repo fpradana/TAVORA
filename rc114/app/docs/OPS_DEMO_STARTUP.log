@@ -1,0 +1,5 @@
+(node:19362) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAVORA Unified Lab: http://127.0.0.1:4310 (synthetic cash-only API + owner workspace)
+Owner workspace: http://127.0.0.1:4310/owner
+Local operator credential: demo-data/unified-lab/OPERATOR_LOCAL.json

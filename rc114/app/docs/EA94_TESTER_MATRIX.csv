@@ -1,0 +1,12 @@
+ID,Scenario,Expected,Physical status
+EA94-01,Start empty profile,Owner only and no menu/stock/table/device/history,NOT_RUN
+EA94-02,Restart clean profile,No demo seed and no quick login,NOT_RUN
+EA94-03,Create category and import menu CSV,Preview read only then one version publication,NOT_RUN
+EA94-04,Invalid or duplicate menu row,No publication,NOT_RUN
+EA94-05,Concurrent catalog change,Stale version rejected,NOT_RUN
+EA94-06,Import ingredient CSV,Atomic batch zero opening stock,NOT_RUN
+EA94-07,Duplicate ingredient in batch,All rows rejected,NOT_RUN
+EA94-08,Create staff and device manually,Correct role and scoped access,NOT_RUN
+EA94-09,Download and print QR SVG,Physical phone scans correct URL,NOT_RUN
+EA94-10,Cold backup and restore,Empty or populated clean data preserved and quick login disabled,NOT_RUN
+EA94-11,Create recipes and receive stock then sale,Single valid settlement and correct ledger,NOT_RUN

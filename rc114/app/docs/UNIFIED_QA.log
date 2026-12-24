@@ -1,0 +1,66 @@
+TAP version 13
+# (node:13392) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: same operator provision creates operational profiles atomically and replay is identical
+ok 1 - same operator provision creates operational profiles atomically and replay is identical
+  ---
+  duration_ms: 837.514271
+  type: 'test'
+  ...
+# Subtest: operational profile failure rolls back tenant, subscription and command
+ok 2 - operational profile failure rolls back tenant, subscription and command
+  ---
+  duration_ms: 78.354846
+  type: 'test'
+  ...
+# Subtest: new outlet profile creation participates in quota and rollback
+ok 3 - new outlet profile creation participates in quota and rollback
+  ---
+  duration_ms: 97.741556
+  type: 'test'
+  ...
+# Subtest: configure restaurant via existing APIs, without direct seed or fixture writes to DB
+ok 4 - configure restaurant via existing APIs, without direct seed or fixture writes to DB
+  ---
+  duration_ms: 662.533601
+  type: 'test'
+  ...
+# Subtest: starter admission denied and cross-tenant operational access denied
+ok 5 - starter admission denied and cross-tenant operational access denied
+  ---
+  duration_ms: 199.144972
+  type: 'test'
+  ...
+# Subtest: suspension preserves in-flight orders and replay; rejects new waiter request and provisioning
+ok 6 - suspension preserves in-flight orders and replay; rejects new waiter request and provisioning
+  ---
+  duration_ms: 51.277373
+  type: 'test'
+  ...
+# Subtest: resume then expiry prevents new admission at exact boundary; owner can still read reports
+ok 7 - resume then expiry prevents new admission at exact boundary; owner can still read reports
+  ---
+  duration_ms: 148.207353
+  type: 'test'
+  ...
+# Subtest: restart preserves shared sales and SaaS state; digital and single-tenant UI endpoints absent
+ok 8 - restart preserves shared sales and SaaS state; digital and single-tenant UI endpoints absent
+  ---
+  duration_ms: 35.250551
+  type: 'test'
+  ...
+# Subtest: legacy control-plane database rejected without adding operational schema
+ok 9 - legacy control-plane database rejected without adding operational schema
+  ---
+  duration_ms: 33.87462
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2406.29086

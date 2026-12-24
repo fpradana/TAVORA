@@ -1,0 +1,6 @@
+PASS live catalog gallery, search, table view
+PASS catalog phone layout
+PASS procurement status and filter
+PASS journal line detail, balanced totals, period and focus
+PASS live cashier tablet split layout
+SUMMARY 5 PASS 0 FAIL

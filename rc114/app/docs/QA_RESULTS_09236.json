@@ -1,0 +1,14 @@
+{
+  "milestone":"0.92.3 increment 6",
+  "status":"PARTIAL",
+  "offlineAdapter":{"pass":25,"fail":0,"newScenarios":6,"expandedExistingScenarios":1},
+  "focused":{"pass":171,"fail":0},
+  "full":{"pass":976,"fail":0,"exitCode":0,"tapSummaryComplete":true},
+  "coreTypecheck":"PASS",
+  "sourceSyntax":"PASS",
+  "frameworkTypecheck":"NOT_RUN",
+  "androidBuild":"NOT_RUN",
+  "deviceHoldRecallAcceptance":{"executed":0,"total":14},
+  "formalAcceptance":{"executed":0,"total":186},
+  "production":"NO_GO"
+}

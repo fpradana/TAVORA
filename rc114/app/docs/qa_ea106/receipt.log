@@ -1,0 +1,4 @@
+PASS live receipt preview and save
+PASS scoped preference persistence and mandatory notices
+PASS unsafe preferences rejected and saved value preserved
+PASS reset, immutable receipt snapshot, mobile layout

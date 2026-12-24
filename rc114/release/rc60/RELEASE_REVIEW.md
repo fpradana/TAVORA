@@ -1,0 +1,5 @@
+# RC55–RC60 — Production batch development
+
+RC55 requirement audit + immutable production recipe/batch schema; RC56 atomic raw-material movements; RC57 planned/actual output, waste and variance; RC58 moving-average costing and independent inventory diagnostics; RC59 owner/inventory workspace; RC60 regression and distribution.
+
+Seven new production tests passed on Linux Node 22.16, plus all 1,234 existing registered tests. The first five production tests passed. An expanded first run had 6 PASS, 1 FAIL because a 31-day clock advance expired the fixture's login; corrected the fixture to straddle month-end in two minutes and reran all seven. Full regression had no failures, skips or cancellations. Browser probe BLOCKED; graceful shutdown PASS. New source has not been tested on Windows/Node 26. Do not combine historical FIX1 Windows results as current acceptance. Formal and independent acceptance are NOT_RUN. Remaining implementation areas include delivery provider integration and historical business date migration. Commercial gate HOLD.

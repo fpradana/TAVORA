@@ -1,0 +1,12 @@
+TAVORA EA10 — COMMERCIAL DEMO (LOKAL, DATA SINTETIS)
+1. Hentikan server versi sebelumnya (Ctrl+C).
+2. Ekstrak ZIP ke folder baru.
+3. Buka PowerShell di folder tavora_dev_0924.
+4. Jalankan .\RUN_BETA_COMMERCIAL_DEMO.cmd
+5. Buka http://127.0.0.1:4310/owner dan pilih Owner.
+   Operations: http://127.0.0.1:4310/ops
+   Customer: http://127.0.0.1:4310/customer
+   Beta home: http://127.0.0.1:4310/beta
+Data baru tersimpan di demo-data/beta-commercial-demo, terpisah dari EA09.
+Jangan hapus atau timpa database tester. Jangan buka akses LAN/internet.
+Detail: docs/EA10_COMMERCIAL_WORKSPACE.md

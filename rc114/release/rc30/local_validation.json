@@ -1,0 +1,22 @@
+{
+  "source_manifest_sha256": "a98919bc87c2d249647dc6469fc56a7076152ef6bb7894d6edaf160afbafa91b",
+  "log": "rc30-exact-gaps.tap",
+  "sha256": "8aca10d7c379b020fcfa8f996728bd12989296bf453a4451768fda664aec1c78",
+  "titles": [
+    "QA-INV-003-02 direct recipe mutation denied by role without ledger or recipe changes",
+    "QA-X-038 actual kitchen consumption of 3 portions uses exact 375 g once",
+    "QA-X-036 server rejects stale revisions, replays READY once and preserves terminal void",
+    "QA-X-022 DIAGNOSTIC current calendar reporting does not honor configured 04:00 business cutoff"
+  ],
+  "tests": 4,
+  "functional_pass": 3,
+  "diagnostic_reproduced": 1,
+  "new_related_rows": 2,
+  "related_total": 177,
+  "without_positive_reference": 9,
+  "formal_acceptance": "NOT_RUN",
+  "independent_uat": "NOT_RUN",
+  "commercial_gate": "HOLD",
+  "runtime": "v22.16.0",
+  "platform": "Linux"
+}

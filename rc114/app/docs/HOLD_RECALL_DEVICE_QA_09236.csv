@@ -1,0 +1,15 @@
+id,scenario,expected,status
+HR01,Hold nonempty active cart offline,Held entry shown and active cart empty,NOT_RUN
+HR02,Hold two different named carts,Each has separate ID and total,NOT_RUN
+HR03,Force stop and reopen while offline,Both held carts restored,NOT_RUN
+HR04,Recall with nonempty active cart,Blocked without losing active or held cart,NOT_RUN
+HR05,Recall empty active cart,Items restored exactly and held entry removed,NOT_RUN
+HR06,Cancel discard confirmation,Held entry retained,NOT_RUN
+HR07,Confirm discard,Only selected held entry removed,NOT_RUN
+HR08,Hold 20 carts then try 21st,Limit blocked and active cart retained,NOT_RUN
+HR09,Close shift with only held carts,Blocked,NOT_RUN
+HR10,Recall and submit after stock exhausted,Order rejected and draft preserved,NOT_RUN
+HR11,Double tap recall then pay,No duplicate order or cash event,NOT_RUN
+HR12,Lock PIN and reopen same stream,Held data accessible only under valid access,NOT_RUN
+HR13,Sync paid order after recall,Exactly one financial event,NOT_RUN
+HR14,Close shift after all carts resolved,Existing close guards apply and close succeeds,NOT_RUN

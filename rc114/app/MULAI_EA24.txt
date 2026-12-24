@@ -1,0 +1,11 @@
+TAVORA BETA 0.1 WEB — EA24 Workspace Design
+
+1. Hentikan server sebelumnya dengan Ctrl+C. Ekstrak ZIP ke folder baru.
+2. Buka PowerShell pada folder tavora_dev_0924, jalankan .\RUN_BETA_LIVE_DEMO.cmd.
+3. Buka http://127.0.0.1:4310/beta dan pilih workspace. Quick Demo Login untuk simulasi lokal.
+4. Customer Menu: uji foto asli, cutout, placeholder, detail produk dan keranjang.
+5. Ops: pilih kasir/waiter, buat pesanan; buka/tutup pemilih meja visual, pilih meja, isi tamu, pilih menu dan modifier, periksa subtotal, kirim ke antrean. Pada desktop, panel pesanan menempel saat katalog digulir.
+6. KDS: periksa kontras ringkasan, waktu tiket dan status. Back Office: buka Katalog, gunakan galeri dan tabel.
+7. Image Studio opsional: .\SETUP_IMAGE_STUDIO.cmd jika belum terpasang pada folder ini. .\SETUP_IMAGE_AI.cmd untuk AI opsional; inferensi Rembg belum terverifikasi.
+
+Simulasi lokal sintetis, bukan transaksi produksi. Untuk memakai data lama, ikuti panduan backup/update saat server berhenti. Jangan menimpa database. Windows, APK dan printer fisik belum diuji pada EA24.

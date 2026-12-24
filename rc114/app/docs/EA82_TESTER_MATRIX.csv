@@ -1,0 +1,11 @@
+ID,Area,Scenario,Expected,Environment,Status
+EA82-01,Branding,Owner chooses palette and saves monogram and tagline,Customer reload reflects settings,Windows browser,NOT_RUN
+EA82-02,Branding,Manager and owner edit same version,Second write rejected as stale,Windows browser,NOT_RUN
+EA82-03,Branding,Waiter attempts admin route,Access denied,Windows browser,NOT_RUN
+EA82-04,Branding,Try all four curated palettes,Menu remains readable and usable,Phone browser,NOT_RUN
+EA82-05,Branding,Enter invalid monogram or tagline,Field error shown,Windows browser,NOT_RUN
+EA82-06,Onboarding,Follow five setup links,Correct authorized destinations open,Windows browser,NOT_RUN
+EA82-07,Upgrade,Open synthetic EA76 data in EA82 after backup,Existing catalog and transaction data retained,Windows host,NOT_RUN
+EA82-08,Recovery,Cold backup and restore after branding saved,Custom branding persists in restored data,Windows host,NOT_RUN
+EA82-09,LAN,Pair phone and open menu,Public branding visible and admin inaccessible,Physical phone LAN,NOT_RUN
+EA82-10,Transaction,Order through branded customer menu and settle once,One settlement and correct receipt,Windows plus phone,NOT_RUN

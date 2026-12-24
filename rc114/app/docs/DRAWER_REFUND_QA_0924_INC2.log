@@ -1,0 +1,137 @@
+TAP version 13
+# (node:3665) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: integer allocation is monotonic, bounded, balanced and exact at full refund
+ok 1 - integer allocation is monotonic, bounded, balanced and exact at full refund
+  ---
+  duration_ms: 17.065287
+  type: 'test'
+  ...
+# Subtest: invalid amounts rejected
+ok 2 - invalid amounts rejected
+  ---
+  duration_ms: 1.506432
+  type: 'test'
+  ...
+# Subtest: HTTP/SQLite cash refund lifecycle
+    # Subtest: cashier access denied and unremitted sale blocked
+    ok 1 - cashier access denied and unremitted sale blocked
+      ---
+      duration_ms: 11.007874
+      type: 'test'
+      ...
+    # Subtest: exact scoped refund sale read and permissions
+    ok 2 - exact scoped refund sale read and permissions
+      ---
+      duration_ms: 5.929339
+      type: 'test'
+      ...
+    # Subtest: invalid, stale, overlimit and missing orders
+    ok 3 - invalid, stale, overlimit and missing orders
+      ---
+      duration_ms: 13.583648
+      type: 'test'
+      ...
+    # Subtest: maker-checker, rejection and concurrent pending request
+    ok 4 - maker-checker, rejection and concurrent pending request
+      ---
+      duration_ms: 17.848717
+      type: 'test'
+      ...
+    # Subtest: journal failure rolls back approval
+    ok 5 - journal failure rolls back approval
+      ---
+      duration_ms: 6.56675
+      type: 'test'
+      ...
+    # Subtest: concurrent approval, partial reversal and reconciliation
+    ok 6 - concurrent approval, partial reversal and reconciliation
+      ---
+      duration_ms: 11.919399
+      type: 'test'
+      ...
+    # Subtest: full cumulative reversal, replay, immutable original and unchanged stock
+    ok 7 - full cumulative reversal, replay, immutable original and unchanged stock
+      ---
+      duration_ms: 13.476907
+      type: 'test'
+      ...
+    # Subtest: restart preserves state
+    ok 8 - restart preserves state
+      ---
+      duration_ms: 14.371225
+      type: 'test'
+      ...
+    1..8
+ok 3 - HTTP/SQLite cash refund lifecycle
+  ---
+  duration_ms: 1470.42234
+  type: 'test'
+  ...
+# (node:3666) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: strict active shift and original shift binding
+ok 4 - strict active shift and original shift binding
+  ---
+  duration_ms: 1242.99662
+  type: 'test'
+  ...
+# Subtest: pending blocks close; independent approval, replay and rollback
+ok 5 - pending blocks close; independent approval, replay and rollback
+  ---
+  duration_ms: 51.128563
+  type: 'test'
+  ...
+# Subtest: refund cannot spend opening float; rejection unlocks closing
+ok 6 - refund cannot spend opening float; rejection unlocks closing
+  ---
+  duration_ms: 16.266953
+  type: 'test'
+  ...
+# Subtest: net handover then remaining treasury refund reconcile across sources
+ok 7 - net handover then remaining treasury refund reconcile across sources
+  ---
+  duration_ms: 49.647654
+  type: 'test'
+  ...
+# (node:3668) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: strict profile required; supervisor only; fund and open shift
+ok 8 - strict profile required; supervisor only; fund and open shift
+  ---
+  duration_ms: 1134.549304
+  type: 'test'
+  ...
+# Subtest: cash-in posts transfer, exact replay, stale version and changed payload rejected
+ok 9 - cash-in posts transfer, exact replay, stale version and changed payload rejected
+  ---
+  duration_ms: 14.335941
+  type: 'test'
+  ...
+# Subtest: cash-out cannot consume excluded float; concurrent version only one succeeds
+ok 10 - cash-out cannot consume excluded float; concurrent version only one succeeds
+  ---
+  duration_ms: 18.393188
+  type: 'test'
+  ...
+# Subtest: failed command storage rolls back journal and shift revision
+ok 11 - failed command storage rolls back journal and shift revision
+  ---
+  duration_ms: 19.404843
+  type: 'test'
+  ...
+# Subtest: sale and net drawer handover reconcile; closed shift rejects transfer; restart preserves history
+ok 12 - sale and net drawer handover reconcile; closed shift rejects transfer; restart preserves history
+  ---
+  duration_ms: 87.361259
+  type: 'test'
+  ...
+1..12
+# tests 20
+# suites 0
+# pass 20
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1620.856271

@@ -1,0 +1,8 @@
+import {integer,requireRule as rule} from './core.js';
+import {allocate} from './finance-report.js';
+// Exact integer allocation across NET / SERVICE / TAX; gross and discount are not
+// independently apportioned here. This is a monetary preview, not a new order or refund.
+export function allocateComponents(components,parts){const keys=['net','service','tax'];rule(components&&Array.isArray(parts)&&parts.length>0&&parts.length<=100,'INVALID_ALLOCATION');const original=keys.map(k=>Number(integer(components[k])));const total=original.reduce((a,b)=>a+b,0);integer(total);rule(total>0,'INVALID_ALLOCATION');const amounts=parts.map(p=>Number(integer(p)));rule(amounts.every(p=>p>0)&&amounts.reduce((a,b)=>a+b,0)===total,'INVALID_ALLOCATION');let remaining=original.slice();return amounts.map((amount,i)=>{const allocated=i===amounts.length-1?remaining.slice():allocate(amount,remaining);remaining=remaining.map((v,j)=>v-allocated[j]);return {net:allocated[0],service:allocated[1],tax:allocated[2],total:amount};});}
+// Refund preview from original components and already committed component allocation.
+// Caller must supply trusted, persisted prior allocations; no ledger mutation here.
+export function refundComponents(original,previous,amount){const keys=['net','service','tax'];const left=Object.fromEntries(keys.map(k=>{const max=Number(integer(original[k])),used=Number(integer(previous[k]));rule(used<=max,'REFUND_COMPONENT_EXCEEDED');return [k,max-used];}));const total=left.net+left.service+left.tax;integer(total);integer(amount);rule(amount>0&&amount<=total,'INVALID_REFUND_AMOUNT');return allocateComponents(left,amount===total?[amount]:[amount,total-amount])[0];}

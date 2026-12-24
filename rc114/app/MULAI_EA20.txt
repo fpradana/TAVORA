@@ -1,0 +1,10 @@
+TAVORA BETA 0.1 WEB — EARLY ACCESS 20
+1. Stop previous server (Ctrl+C).
+2. Extract to a new folder. Open PowerShell in tavora_dev_0924.
+3. Run .\RUN_BETA_LIVE_DEMO.cmd
+4. Open http://127.0.0.1:4310/beta
+   Customer: http://127.0.0.1:4310/customer
+   Ops: http://127.0.0.1:4310/ops (quick demo login, choose cashier or waiter, create order)
+   Back Office: http://127.0.0.1:4310/owner (choose Owner, open Laporan keuangan)
+5. Demo is localhost and synthetic only. Use existing backup/update guide if retaining old data.
+   Node.js >=22.13 with node:sqlite capability required. No npm install for web preview.

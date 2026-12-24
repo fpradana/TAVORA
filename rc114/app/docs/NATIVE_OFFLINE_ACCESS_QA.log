@@ -1,0 +1,142 @@
+TAP version 13
+# (node:54159) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:54159) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (node:54159) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/tavora_dev_09016/apps/mobile/src/offline-access-core.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/tavora_dev_09016/apps/mobile/package.json.
+# Subtest: online activation requires successful online check twice and persists no PIN or bearer; local restart works
+ok 1 - online activation requires successful online check twice and persists no PIN or bearer; local restart works
+  ---
+  duration_ms: 110.79259
+  type: 'test'
+  ...
+# Subtest: failed online check never provisions permit; weak PIN and noncash scope rejected
+ok 2 - failed online check never provisions permit; weak PIN and noncash scope rejected
+  ---
+  duration_ms: 0.33671
+  type: 'test'
+  ...
+# Subtest: five invalid attempts persist across restarts; correct PIN cannot bypass lock; new online activation resets
+ok 3 - five invalid attempts persist across restarts; correct PIN cannot bypass lock; new online activation resets
+  ---
+  duration_ms: 548.497018
+  type: 'test'
+  ...
+# Subtest: expiry is capped at eight hours and at original online session; expiry observation persists across clock rollback
+ok 4 - expiry is capped at eight hours and at original online session; expiry observation persists across clock rollback
+  ---
+  duration_ms: 127.032387
+  type: 'test'
+  ...
+# Subtest: checkpoint persists time before transaction; backwards clock denies restart
+ok 5 - checkpoint persists time before transaction; backwards clock denies restart
+  ---
+  duration_ms: 145.300468
+  type: 'test'
+  ...
+# Subtest: missing/malformed permit and missing local database/key are fail closed
+ok 6 - missing/malformed permit and missing local database/key are fail closed
+  ---
+  duration_ms: 141.499123
+  type: 'test'
+  ...
+# Subtest: failure to persist an attempt prevents PIN verification and grants no local access
+ok 7 - failure to persist an attempt prevents PIN verification and grants no local access
+  ---
+  duration_ms: 52.961758
+  type: 'test'
+  ...
+# Subtest: concurrent invalidation while local binding verified never unlocks and clears permit
+ok 8 - concurrent invalidation while local binding verified never unlocks and clears permit
+  ---
+  duration_ms: 148.376974
+  type: 'test'
+  ...
+# Subtest: SQLite rolls back if secure checkpoint fails before commit; no financial mutation persists
+ok 9 - SQLite rolls back if secure checkpoint fails before commit; no financial mutation persists
+  ---
+  duration_ms: 126.972802
+  type: 'test'
+  ...
+# Subtest: existing-only offline workspace cannot register or install new lane if database missing
+ok 10 - existing-only offline workspace cannot register or install new lane if database missing
+  ---
+  duration_ms: 2.419923
+  type: 'test'
+  ...
+# (node:54160) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: native-shaped SQLite adapter installs strict signed lane and immutable catalog
+ok 11 - native-shaped SQLite adapter installs strict signed lane and immutable catalog
+  ---
+  duration_ms: 1256.391449
+  type: 'test'
+  ...
+# Subtest: offline sale, cancellation restores quota and stock, local payment persists without HTTP
+ok 12 - offline sale, cancellation restores quota and stock, local payment persists without HTTP
+  ---
+  duration_ms: 11.043929
+  type: 'test'
+  ...
+# Subtest: reopen SQLite without network using same authenticated scope and key, close freezes sales
+ok 13 - reopen SQLite without network using same authenticated scope and key, close freezes sales
+  ---
+  duration_ms: 7.359381
+  type: 'test'
+  ...
+# Subtest: response loss after actual commit, exact replay, seal and financial handover
+ok 14 - response loss after actual commit, exact replay, seal and financial handover
+  ---
+  duration_ms: 46.595229
+  type: 'test'
+  ...
+# Subtest: expired session denies local read and write; secure key mismatch fails closed
+ok 15 - expired session denies local read and write; secure key mismatch fails closed
+  ---
+  duration_ms: 5.280394
+  type: 'test'
+  ...
+# Subtest: lost SQLite with retained key never opens fresh lane
+ok 16 - lost SQLite with retained key never opens fresh lane
+  ---
+  duration_ms: 35.959158
+  type: 'test'
+  ...
+# Subtest: portable signing envelope exactly matches Node Ed25519 implementation
+ok 17 - portable signing envelope exactly matches Node Ed25519 implementation
+  ---
+  duration_ms: 0.923868
+  type: 'test'
+  ...
+# Subtest: dedicated demo setup provisions independent terminal with stock allocation and no private key
+ok 18 - dedicated demo setup provisions independent terminal with stock allocation and no private key
+  ---
+  duration_ms: 178.484159
+  type: 'test'
+  ...
+# Subtest: scope change in SQLite transaction rolls back rather than committing
+ok 19 - scope change in SQLite transaction rolls back rather than committing
+  ---
+  duration_ms: 13.599117
+  type: 'test'
+  ...
+# (node:54160) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (node:54160) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/tavora_dev_09016/apps/mobile/src/offline-access-core.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/tavora_dev_09016/apps/mobile/package.json.
+# Subtest: offline PIN restart opens existing lane, records local sale, never sends bearer, then online replay settles exactly once
+ok 20 - offline PIN restart opens existing lane, records local sale, never sends bearer, then online replay settles exactly once
+  ---
+  duration_ms: 473.431133
+  type: 'test'
+  ...
+1..20
+# tests 20
+# suites 0
+# pass 20
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2249.164453

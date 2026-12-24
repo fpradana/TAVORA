@@ -1,0 +1,3 @@
+TAVORA BETA 0.1 RC78 — Reservation seating + production recipe integration
+Use START_TAVORA_RC78.cmd or RUN_RC78_VALIDATION.cmd only. Previous manifests describe historical snapshots, not the current app.
+Default validation: targeted API/SQLite + package/source checks. --full runs all registered regression files; --browser additionally exercises three new UI cases. Node 22.13+ (22.x) or Node 26.x web runtime, Python 3 for launcher and Playwright for browser. The current app has changed since FIX1, so earlier Windows passes are historical. For synthetic evaluation only. See release/rc78/RESERVATION_POS_AND_PRODUCTION.md. Commercial gate HOLD.

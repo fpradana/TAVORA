@@ -1,0 +1,64 @@
+TAP version 13
+# (node:64423) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:64423) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (node:64423) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/tavora_dev_09020/apps/mobile/src/unified-commerce.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/tavora_dev_09020/apps/mobile/package.json.
+# Subtest: selection uses real catalog price; separate modifiers and merged quantities
+ok 1 - selection uses real catalog price; separate modifiers and merged quantities
+  ---
+  duration_ms: 719.15039
+  type: 'test'
+  ...
+# Subtest: required variant and modifier rules; invalid or duplicate options rejected
+ok 2 - required variant and modifier rules; invalid or duplicate options rejected
+  ---
+  duration_ms: 0.895825
+  type: 'test'
+  ...
+# Subtest: cart capacity and stale/unavailable catalog rejected
+ok 3 - cart capacity and stale/unavailable catalog rejected
+  ---
+  duration_ms: 0.411302
+  type: 'test'
+  ...
+# Subtest: voucher quote validates identities and arithmetic; member must match
+ok 4 - voucher quote validates identities and arithmetic; member must match
+  ---
+  duration_ms: 1.410564
+  type: 'test'
+  ...
+# Subtest: payment requires current quote: codes, order, version, epoch and refresh generation
+ok 5 - payment requires current quote: codes, order, version, epoch and refresh generation
+  ---
+  duration_ms: 0.561179
+  type: 'test'
+  ...
+# Subtest: actual HTTP modifier order and served kitchen ticket
+ok 6 - actual HTTP modifier order and served kitchen ticket
+  ---
+  duration_ms: 38.322943
+  type: 'test'
+  ...
+# Subtest: actual member and voucher read-only quote via native query helper
+ok 7 - actual member and voucher read-only quote via native query helper
+  ---
+  duration_ms: 11.631796
+  type: 'test'
+  ...
+# Subtest: actual discounted settlement response loss retains exact command, replay once with points
+ok 8 - actual discounted settlement response loss retains exact command, replay once with points
+  ---
+  duration_ms: 13.632243
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 984.043676

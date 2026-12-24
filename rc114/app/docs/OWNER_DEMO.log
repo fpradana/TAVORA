@@ -1,0 +1,115 @@
+{
+  "sale": {
+    "amount": 80850,
+    "change": 19150,
+    "totals": {
+      "subtotal": 70000,
+      "discount": 0,
+      "net": 70000,
+      "service": 3500,
+      "tax": 7350,
+      "total": 80850
+    }
+  },
+  "report": {
+    "scope": "SHARED_CASH_LAB_PARTIAL_OPERATING_RESULT",
+    "salesRevenue": 70000,
+    "drawer": 0,
+    "taxPayable": 7350,
+    "servicePayable": 3500,
+    "recordedOperatingResult": 66000,
+    "balanceSheet": {
+      "assets": 211850,
+      "liabilities": 45850,
+      "equityIncludingRecordedResult": 166000,
+      "difference": 0
+    },
+    "accounts": [
+      {
+        "account": "CASH",
+        "type": "ASSET",
+        "debitNet": 155850
+      },
+      {
+        "account": "INVENTORY",
+        "type": "ASSET",
+        "debitNet": 56000
+      },
+      {
+        "account": "TRANSFER_CLEARING",
+        "type": "ASSET",
+        "debitNet": 0
+      },
+      {
+        "account": "GRNI",
+        "type": "LIABILITY",
+        "debitNet": 0
+      },
+      {
+        "account": "AP",
+        "type": "LIABILITY",
+        "debitNet": -35000
+      },
+      {
+        "account": "CAPITAL",
+        "type": "EQUITY",
+        "debitNet": -100000
+      },
+      {
+        "account": "OPERATING_EXPENSE",
+        "type": "EXPENSE",
+        "debitNet": 0
+      },
+      {
+        "account": "COOKING_COST",
+        "type": "EXPENSE",
+        "debitNet": 4000
+      },
+      {
+        "account": "STOCK_LOSS",
+        "type": "EXPENSE",
+        "debitNet": 0
+      },
+      {
+        "account": "RETURN_VARIANCE",
+        "type": "EXPENSE",
+        "debitNet": 0
+      },
+      {
+        "account": "DRAWER",
+        "type": "ASSET",
+        "debitNet": 0
+      },
+      {
+        "account": "SALES",
+        "type": "REVENUE",
+        "debitNet": -70000
+      },
+      {
+        "account": "TAX_PAYABLE",
+        "type": "LIABILITY",
+        "debitNet": -7350
+      },
+      {
+        "account": "SERVICE_PAYABLE",
+        "type": "LIABILITY",
+        "debitNet": -3500
+      }
+    ],
+    "treasuryCash": 155850,
+    "cashFlow": {
+      "funding": 100000,
+      "expensePayments": 0,
+      "supplierPayments": 25000,
+      "net": 155850,
+      "drawerRemittances": 80850
+    },
+    "inventory": 56000,
+    "grni": 0,
+    "payable": 35000,
+    "recordedCosts": 4000,
+    "trialBalanceDifference": 0,
+    "closedThrough": null
+  },
+  "openSharedOrders": 0
+}

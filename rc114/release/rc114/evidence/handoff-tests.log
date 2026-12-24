@@ -1,0 +1,19 @@
+test_blocked_browser (__main__.Handoff.test_blocked_browser) ... ok
+test_browser_flag (__main__.Handoff.test_browser_flag) ... ok
+test_diagnostic_not_pass_certificate (__main__.Handoff.test_diagnostic_not_pass_certificate) ... ok
+test_exit_mismatch (__main__.Handoff.test_exit_mismatch) ... ok
+test_false_package_pass (__main__.Handoff.test_false_package_pass) ... ok
+test_full_requires_all_browsers (__main__.Handoff.test_full_requires_all_browsers) ... ok
+test_linked_parent (__main__.Handoff.test_linked_parent) ... ok
+test_missing_parent (__main__.Handoff.test_missing_parent) ... ok
+test_mode_mismatch (__main__.Handoff.test_mode_mismatch) ... ok
+test_no_output_in_package (__main__.Handoff.test_no_output_in_package) ... ok
+test_no_overwrite (__main__.Handoff.test_no_overwrite) ... ok
+test_package_gate (__main__.Handoff.test_package_gate) ... ok
+test_precheck_blocks_before_staging (__main__.Handoff.test_precheck_blocks_before_staging) ... ok
+test_tampered_log (__main__.Handoff.test_tampered_log) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.097s
+
+OK

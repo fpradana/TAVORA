@@ -1,0 +1,16 @@
+ID,Gate,Status,Evidence or blocker
+EA100-01,Clean profile default read-only,TESTED,EA94 and EA100 regression
+EA100-02,Dedicated customer service provisioning,TESTED,EA100 focused suite
+EA100-03,Isolated LAN self-order with idempotency,TESTED,EA100 focused suite plus Linux private-interface smoke
+EA100-04,First sale with recipe and stock,TESTED,Synthetic E2E HTTP
+EA100-05,Restore and session invalidation,TESTED,EA100 focused suite
+EA100-06,Provisioning interruption and device revocation,TESTED,EA100 focused suite
+EA100-07,Printable QR table label,TESTED,Browser bridge plus independent SVG render and decode
+EA100-08,Setup checklist and CSV flow,TESTED,Browser bridge; full provisioning wizard PARTIAL
+EA100-09,Opening stock and operational policy wizard,PARTIAL,Existing authorized PO receipt only
+EA100-10,Receipt branding customization,NOT_IMPLEMENTED,Existing printable receipt retained unchanged
+EA100-11,Android APK,BLOCKED,Lockfile SDK JDK17; inspect only
+EA100-12,Windows physical and mobile LAN,NOT_RUN,Needs tester hardware
+EA100-13,Physical printer and iOS,NOT_RUN,Needs supported devices and native build
+EA100-14,Complete feature parity and independent UAT,NOT_RUN,Targeted regression is not full UAT
+EA100-15,Production security,NO_GO,HTTP LAN synthetic only and local secrets; no production acceptance

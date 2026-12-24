@@ -1,0 +1,15 @@
+{
+  "milestone": "0.92.4 increment 3",
+  "runtimeVersion": "0.0.9027",
+  "status": "PARTIAL",
+  "fullRegression": {"tests":989,"pass":989,"fail":0,"exitCode":0,"log":"QA_FULL_0924_INC3.log"},
+  "financeRegression": {"tests":110,"pass":110,"fail":0,"exitCode":0,"log":"DRAWER_EXPENSE_REGRESSION_0924_INC3.log"},
+  "webHttpRegression": {"tests":37,"pass":37,"fail":0,"exitCode":0,"log":"DRAWER_EXPENSE_WEB_0924_INC3.log"},
+  "newScenarios": {"tests":4,"pass":4,"fail":0,"log":"DRAWER_EXPENSE_QA_0924_INC3.log","includedInFinanceAndFull":true},
+  "coreTypecheck": {"exitCode":0,"log":"DRAWER_EXPENSE_TYPECHECK_0924_INC3.log"},
+  "interactiveBrowser":"NOT_RUN",
+  "nativeBuild":"NOT_RUN",
+  "physicalDevice":"NOT_RUN",
+  "formalAcceptance":{"total":186,"executed":0},
+  "production":"NO_GO"
+}

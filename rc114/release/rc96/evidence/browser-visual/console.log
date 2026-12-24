@@ -1,0 +1,8 @@
+GROUP-START: BLOCKED | Blocked at navigate beta
+HOST-STOP: PASS | Graceful isolated shutdown
+V01-landing: BLOCKED | Group did not reach scenario
+V02-customer: BLOCKED | Group did not reach scenario
+V03-owner-catalog: BLOCKED | Group did not reach scenario
+V04-cashier: BLOCKED | Group did not reach scenario
+V05-kitchen: BLOCKED | Group did not reach scenario
+V06-reduced-motion: BLOCKED | Group did not reach scenario

@@ -1,0 +1,5 @@
+PASS finance values and mobile
+PASS focus mode toggle, draft preservation and mobile exit
+PASS cashier quantity, line totals, tablet, mobile and actual submission
+PASS waiter repeat simple items, 99 limit, modifier separation, area filter and selection preservation
+SUMMARY 4 PASS 0 FAIL

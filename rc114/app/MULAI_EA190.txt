@@ -1,0 +1,7 @@
+TAVORA EA190 — Management workspace & detail experience (synthetic pilot)
+1. Extract into a new folder. Node 22.x >=22.13. Run VERIFY_TAVORA.cmd before starting.
+2. START_TAVORA.cmd (demo) or START_TAVORA.cmd --clean "C:\TavoraData\restaurant-ea190".
+3. Existing test data: stop server, verify cold backup, use --existing-data. Retain EA184 and pre-upgrade snapshot for rollback.
+4. Back Office: press / outside editable controls to search menu, including group names. Detail pages have a link to parent section.
+5. Journal, stock, settlement and expense drawers share keyboard-safe opening/dismissal and reduced motion. Shared form errors offer links to invalid fields.
+6. See docs/EA190_MANAGEMENT_EXPERIENCE.md and docs/qa_ea190/RESULTS.md. Synthetic pilot only, not production.

@@ -1,0 +1,29 @@
+﻿requirement_id,feature,evidence_level,current_review,remaining_gate,formal_acceptance
+CAT-001,Active menu list,Web and native source,Native default fetch; active menu buttons,Actual native UI and large catalog performance,NOT_RUN
+CAT-004,Variants / modifiers,Web tested; native helper tested,Native selection and required group validation; modifier HTTP integration; variant fixture,Actual variant HTTP and native device acceptance; editor parity,NOT_RUN
+CAT-005,Historical price,Backend lab + native source,Catalog-version cart guard; server revalidation,Actual native stale catalog interaction,NOT_RUN
+POS-001,Cashier workspace,Web HTTP bridge; native source,"Shared lists, accept, add and checkout","Native layout, actual role sessions, polling",NOT_RUN
+POS-002,Order detail,Web HTTP bridge; native source,"Deep link, breakdown and version binding",Native deep link and recovery acceptance,NOT_RUN
+POS-003,Hold / recall,Partial legacy local,Shared draft is in-memory only,Durable native draft / hold / recall,NOT_RUN
+POS-004,Discount,Web lab and new native protocol,Member voucher read-only quote; expectedTotal on payment,Device UI; discretionary discount approval,NOT_RUN
+POS-005,Split bill,Legacy local only,No unified shared split,Shared split and allocation,NOT_RUN
+POS-006,Merge bill,Legacy local only,No unified shared merge,Shared merge and allocation,NOT_RUN
+POS-007,Void,Web supervisor source / lab,Native unpaid offline cancel only,Shared native supervisor void; partial item cancellation,NOT_RUN
+PAY-001,Cash checkout,Web HTTP bridge and new native protocol,"Actual discounted HTTP settlement, replay, one receipt","Native device payment, actual physical cash; shared offline forbidden",NOT_RUN
+PAY-002,Mixed / partial,Legacy local only,Not in unified native,Shared partial/mixed ledger + UI,NOT_RUN
+PAY-003,Receipt,Web detail; native history source,"Native receipts list, no actual printing","Native detail, physical print/reprint",NOT_RUN
+PAY-004,Refund,Legacy local only,No shared reversal,Shared refund and native authorization,NOT_RUN
+PAY-005,Digital payment,Separate simulator,No unified provider,"Verified provider, payout and device acceptance",NOT_RUN
+SHIFT-001,Open shift,Lab tested / source,Shared and offline source,Actual device operation,NOT_RUN
+SHIFT-002,Cash movement,Partial legacy,No shared/native unified cash-in/out,Financial cash movement workflow,NOT_RUN
+SHIFT-003,Close shift,Lab tested / source,Offline single grant and shared closing,Actual device and handover acceptance,NOT_RUN
+SHIFT-004,Shift history,Web source / native limited,Existing shift list,Complete native history and reconciliation,NOT_RUN
+SYN-001,Sync status,Lab protocol,Native durable shared journal and dedicated outbox,Actual Expo SQLite and cold-start,NOT_RUN
+SYN-002,Reconciliation,Lab protocol,Recovery fence and offline evidence,Manager native review / permanent correction,NOT_RUN
+KDS-001,Kitchen board,Web bridge / native source,Manual refresh native,Actual device and polling,NOT_RUN
+KDS-002,Kitchen ticket,Lab / native source,Serve transitions,Partial void/waste and actual KDS,NOT_RUN
+CRM-001,Member directory,"Web lab, native lookup",Read-only active member check,Native enroll/edit/privacy lifecycle,NOT_RUN
+CRM-002,Voucher / loyalty,Web lab + new native protocol,Discounted payment and earned points,"Device QA, redemption of points, refunds/reversal; offline not supported",NOT_RUN
+PRT-001,Printer settings,TCP simulator,No physical native settings,Physical printer QA,NOT_RUN
+PRT-002,Print queue,Backend lab,"Kitchen intents, no native physical receipt worker","Hardware, replay and uncertain print handling",NOT_RUN
+AUTH-002,Sign in and unlock,Native protocol from previous release,Signed lease and PIN source; current regression,"Actual native SecureStore, restart/expiry",NOT_RUN

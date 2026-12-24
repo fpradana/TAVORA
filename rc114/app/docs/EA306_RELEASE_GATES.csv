@@ -1,0 +1,28 @@
+Gate,Status,Scope
+Backup path safety,TESTED_NODE,Linux fixtures only
+Cold SQLite integrity diagnostic,TESTED_NODE,SQLite and foreign keys and active outlet metadata; not financial audit
+LAN read expiry,TESTED_NODE,Store transaction boundary
+Independent web UAT,NOT_RUN,66 cases; 60 required for proposed localhost-only scope
+Formal baseline acceptance,NOT_RUN,186 cases
+Android APK,BLOCKED,Toolchain preflight
+Native and physical devices,NOT_RUN,Windows phone printer iOS Android
+Commercial design freeze,NOT_RUN,Independent visual review pending
+Cold financial diagnostics,TESTED_NODE,Individual journal validation and existing report subledger checks for selected outlet; not independent accounting audit
+Combined cold health diagnostics,TESTED_NODE,Single stopped-server snapshot selected outlet
+Stock journal and offline allocation checks,TESTED_NODE,Targeted logical reconciliation not physical stock audit
+Supervisor health dashboard UI,TESTED_BRIDGE,Local historical report import; not live or authenticated
+Procurement document reconciliation,TESTED_NODE,Targeted PO receipt return transfer and count checks
+Browser direct navigation,NOT_RUN,Environment blocks Chromium navigation; injected rendering only
+Production,NO_GO,Synthetic private pilot only
+Invoice worklist projection,TESTED_NODE,Loaded data only; no AP ledger replacement
+Feature freeze,FROZEN_CANDIDATE,Development scope frozen; independent commercial review and user scope approval pending
+Independent evaluation scope,NOT_RUN,Synthetic closed web only; no real money or public deployment
+Invoice and procurement browser rendering,TESTED_BRIDGE,Seven targeted UI scenarios; direct browser navigation and independent acceptance not run
+Local pilot launcher,IMPLEMENTED_STATIC,Windows wrapper not executed on Windows
+Landing onboarding,TESTED_BRIDGE,HTTP assets and Chromium static render; direct navigation unavailable
+Local scope review,TESTED_NODE,Structural review only; no release authorization
+Launch credential scope validation,TESTED_NODE,Malformed and mismatch rejected before startup; no data mutation
+Synthetic shift to handover restore,TESTED_HTTP,Disposable Linux API workflow; not independent browser acceptance
+Restaurant profile cold backup,TESTED_NODE,Exact menu and 136 settlements restored on Linux
+Host smoke launcher,IMPLEMENTED_STATIC,Windows cmd not executed
+EA306 UAT,NOT_RUN,0 of 66 independent results; 60 required for proposed localhost scope

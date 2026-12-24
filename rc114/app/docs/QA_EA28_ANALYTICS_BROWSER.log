@@ -1,0 +1,7 @@
+PASS dashboard metric toggle, selected day and actual counts
+PASS 30-day history and weekly comparisons equal API totals
+PASS dashboard mobile width
+PASS movement filter, direction and focus restoration
+PASS balance comparison actual report values
+PASS finance mobile width
+SUMMARY 6 PASS 0 FAIL

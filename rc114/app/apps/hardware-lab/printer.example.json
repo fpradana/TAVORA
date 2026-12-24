@@ -1,0 +1,1 @@
+{"epoch":1,"stations":{"GENERAL":{"host":"127.0.0.1","port":49100,"columns":32,"cut":false},"HOT":{"host":"127.0.0.1","port":49100,"columns":42,"cut":false},"BAR":{"host":"127.0.0.1","port":49100,"columns":32,"cut":false}}}

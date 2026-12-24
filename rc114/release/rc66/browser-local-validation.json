@@ -1,0 +1,36 @@
+{
+  "group": "rc66-browser",
+  "independent_uat": "NOT_RUN",
+  "results": [
+    {
+      "id": "GROUP-START",
+      "status": "BLOCKED",
+      "detail": "Blocked at navigate beta",
+      "evidence": ""
+    },
+    {
+      "id": "HOST-STOP",
+      "status": "PASS",
+      "detail": "Graceful isolated shutdown",
+      "evidence": ""
+    },
+    {
+      "id": "DEL-UI-01-channel-mapping",
+      "status": "BLOCKED",
+      "detail": "Scenario not reached",
+      "evidence": ""
+    },
+    {
+      "id": "DEL-UI-02-review-reject",
+      "status": "BLOCKED",
+      "detail": "Scenario not reached",
+      "evidence": ""
+    },
+    {
+      "id": "DEL-UI-03-denied",
+      "status": "BLOCKED",
+      "detail": "Scenario not reached",
+      "evidence": ""
+    }
+  ]
+}

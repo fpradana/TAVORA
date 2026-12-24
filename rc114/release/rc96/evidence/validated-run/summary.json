@@ -1,0 +1,99 @@
+{
+  "release": "RC96",
+  "state": "PASS",
+  "node": "v22.16.0",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "mode": "full",
+  "browser_requested": false,
+  "package_manifest_sha256": "77aefab4313ffd0efb26d4d70e50d944f75056b45292a0ee4ce0de6f58bf9913",
+  "source_manifest_sha256": "f8e9833f97cce16b25e18443fa12c4366dd109593a058bdf211949095f85721d",
+  "results": [
+    {
+      "group": "PACKAGE",
+      "status": "PASS",
+      "exit": 0,
+      "seconds": 0.4,
+      "log": "PACKAGE.log",
+      "sha256": "02f80763e315fbae50d705197b2c3824fe0bef64c25f25392c94f160e209f348"
+    },
+    {
+      "group": "COPY",
+      "status": "PASS",
+      "exit": 0,
+      "seconds": 0.6,
+      "log": "COPY.log",
+      "sha256": "02f80763e315fbae50d705197b2c3824fe0bef64c25f25392c94f160e209f348"
+    },
+    {
+      "group": "SOURCE",
+      "status": "PASS",
+      "exit": 0,
+      "seconds": 0.4,
+      "log": "SOURCE.log",
+      "sha256": "3ead7a3c987f8b49b2577634fddbc997e0820d2b1398d415c368283e69101017"
+    },
+    {
+      "group": "EXTENDED",
+      "status": "PASS",
+      "tests": 57,
+      "pass": 57,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "exit": 0,
+      "seconds": 39.16,
+      "log": "EXTENDED.tap",
+      "sha256": "904525460ef0ff8a3ae9a97c355e96d398b3856689a2abed92ec85c87362ae75"
+    },
+    {
+      "group": "HOST",
+      "status": "PASS",
+      "tests": 3,
+      "pass": 3,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "exit": 0,
+      "seconds": 2.81,
+      "log": "HOST.tap",
+      "sha256": "1985879f6871e2c1c0b4efa88c82a2274c1770f5a55b939b5722fb127f3a29ff"
+    },
+    {
+      "group": "REPORT-VALIDATOR",
+      "status": "PASS",
+      "exit": 0,
+      "seconds": 0.8,
+      "log": "REPORT-VALIDATOR.log",
+      "sha256": "f34a7daba41bb5cc276a27b3da9839b0ba2df12bd4356400d76c0bc3657c4fcd"
+    },
+    {
+      "group": "FULL",
+      "status": "PASS",
+      "tests": 1234,
+      "pass": 1234,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "exit": 0,
+      "seconds": 111.21,
+      "log": "FULL.tap",
+      "sha256": "9ca315baa3572b7297ee6ca11f07da54c57c5fcc957be0fbada01009b9b022f7"
+    },
+    {
+      "group": "SOURCE-AFTER",
+      "status": "PASS",
+      "exit": 0,
+      "seconds": 0.4,
+      "log": "SOURCE-AFTER.log",
+      "sha256": "3ead7a3c987f8b49b2577634fddbc997e0820d2b1398d415c368283e69101017"
+    }
+  ],
+  "individual_tests_pass": 1294,
+  "formal_acceptance": "NOT_RUN",
+  "independent_uat": "NOT_RUN",
+  "commercial_gate": "HOLD",
+  "scope": "LOCAL_SYNTHETIC_ONLY; no migration, real delivery, or physical hardware certification"
+}

@@ -1,0 +1,11 @@
+TAVORA BETA 0.1 WEB — EA26 Professional POS Focus
+
+1. Hentikan server lama dengan Ctrl+C, ekstrak ZIP ke folder baru.
+2. Buka PowerShell di folder tavora_dev_0924 dan jalankan .\RUN_BETA_LIVE_DEMO.cmd.
+3. Buka http://127.0.0.1:4310/ops dan pilih Kasir atau Waiter pada Quick Demo Login.
+4. Buka Buat pesanan, lalu klik Mode fokus. Sidebar disembunyikan tanpa memuat ulang atau mengubah keranjang. Ringkas pemilih meja agar daftar item lebih mudah dilihat. Katalog dan rincian pesanan dapat digulir secara terpisah di tablet/desktop.
+5. Klik Keluar mode fokus untuk mengembalikan sidebar. Mode fokus juga tersedia pada detail pembayaran kasir; mode tidak disimpan setelah navigasi/refresh. Ini mode layar aplikasi, bukan fullscreen browser/OS.
+6. Customer Menu dan Back Office tetap dapat diakses melalui /customer dan /owner.
+7. Image Studio opsional: .\SETUP_IMAGE_STUDIO.cmd. AI opsional: .\SETUP_IMAGE_AI.cmd (inferensi belum teruji).
+
+Simulasi lokal sintetis saja. Ikuti panduan backup/update sebelum memakai database lama. Jangan menimpa data lama. Windows, APK, printer fisik dan full regression belum diuji ulang.

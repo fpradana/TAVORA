@@ -1,0 +1,69 @@
+﻿surface,route,source,verification
+Expo source,/pos/financial-report/[id],apps/mobile/app/(cashier)/pos/financial-report/[id].tsx,STATIC_ONLY
+Expo source,/pos/financial-report,apps/mobile/app/(cashier)/pos/financial-report.tsx,STATIC_ONLY
+Expo source,/pos/history,apps/mobile/app/(cashier)/pos/history.tsx,STATIC_ONLY
+Expo source,/pos,apps/mobile/app/(cashier)/pos/index.tsx,STATIC_ONLY
+Expo source,/pos/orders/[id]/checkout,apps/mobile/app/(cashier)/pos/orders/[id]/checkout.tsx,STATIC_ONLY
+Expo source,/pos/orders/[id]/manage,apps/mobile/app/(cashier)/pos/orders/[id]/manage.tsx,STATIC_ONLY
+Expo source,/pos/orders/[id]/payments,apps/mobile/app/(cashier)/pos/orders/[id]/payments.tsx,STATIC_ONLY
+Expo source,/pos/orders/[id]/table,apps/mobile/app/(cashier)/pos/orders/[id]/table.tsx,STATIC_ONLY
+Expo source,/pos/orders/[id],apps/mobile/app/(cashier)/pos/orders/[id].tsx,STATIC_ONLY
+Expo source,/pos/shift,apps/mobile/app/(cashier)/pos/shift.tsx,STATIC_ONLY
+Expo source,/pos/tables,apps/mobile/app/(cashier)/pos/tables/index.tsx,STATIC_ONLY
+Expo source,/pos/waiter-requests,apps/mobile/app/(cashier)/pos/waiter-requests.tsx,STATIC_ONLY
+Expo source,/sync,apps/mobile/app/(cashier)/sync.tsx,STATIC_ONLY
+Expo source,/owner,apps/mobile/app/(management)/owner.tsx,STATIC_ONLY
+Expo source,/kitchen/history,apps/mobile/app/(operations)/kitchen/history.tsx,STATIC_ONLY
+Expo source,/kitchen,apps/mobile/app/(operations)/kitchen.tsx,STATIC_ONLY
+Expo source,/waiter/service,apps/mobile/app/(operations)/waiter/service.tsx,STATIC_ONLY
+Expo source,/waiter,apps/mobile/app/(operations)/waiter.tsx,STATIC_ONLY
+Expo source,/,apps/mobile/app/index.tsx,STATIC_ONLY
+Expo source,/login,apps/mobile/app/login.tsx,STATIC_ONLY
+Expo source,/offline/access,apps/mobile/app/offline/access.tsx,STATIC_ONLY
+Expo source,/offline,apps/mobile/app/offline/index.tsx,STATIC_ONLY
+Expo source,/offline/sales,apps/mobile/app/offline/sales.tsx,STATIC_ONLY
+Expo source,/offline/shift,apps/mobile/app/offline/shift.tsx,STATIC_ONLY
+Expo source,/offline/sync,apps/mobile/app/offline/sync.tsx,STATIC_ONLY
+Expo source,/offline/unlock,apps/mobile/app/offline/unlock.tsx,STATIC_ONLY
+Expo source,/unified/cashier,apps/mobile/app/unified/cashier.tsx,STATIC_ONLY
+Expo source,/unified,apps/mobile/app/unified/index.tsx,STATIC_ONLY
+Expo source,/unified/kitchen,apps/mobile/app/unified/kitchen.tsx,STATIC_ONLY
+Expo source,/unified/order/[id],apps/mobile/app/unified/order/[id].tsx,STATIC_ONLY
+Expo source,/unified/receipt/[id],apps/mobile/app/unified/receipt/[id].tsx,STATIC_ONLY
+Expo source,/unified/receipts,apps/mobile/app/unified/receipts.tsx,STATIC_ONLY
+Expo source,/unified/recovery,apps/mobile/app/unified/recovery.tsx,STATIC_ONLY
+Expo source,/unified/service,apps/mobile/app/unified/service.tsx,STATIC_ONLY
+Expo source,/unified/shifts,apps/mobile/app/unified/shifts.tsx,STATIC_ONLY
+Expo source,/unified/supervisor,apps/mobile/app/unified/supervisor.tsx,STATIC_ONLY
+Expo source,/unified/waiter,apps/mobile/app/unified/waiter.tsx,STATIC_ONLY
+Next source,/admin,apps/backoffice/app/admin/page.tsx,STATIC_ONLY
+Next source,/catalog/[[section]],apps/backoffice/app/catalog/[[...section]]/page.tsx,STATIC_ONLY
+Next source,/,apps/backoffice/app/page.tsx,STATIC_ONLY
+Next source,/system,apps/backoffice/app/system/page.tsx,STATIC_ONLY
+Owner lab nav,/owner,apps/owner-lab/app.js,DECLARED_NAV_ONLY; F; Dashboard
+Owner lab nav,/owner/kitchen,apps/owner-lab/app.js,DECLARED_NAV_ONLY; A; Performa dapur
+Owner lab nav,/owner/catalog,apps/owner-lab/app.js,DECLARED_NAV_ONLY; A; Katalog
+Owner lab nav,/owner/stock,apps/owner-lab/app.js,DECLARED_NAV_ONLY; I; Stok bahan
+Owner lab nav,/owner/recipes,apps/owner-lab/app.js,DECLARED_NAV_ONLY; I; Resep & biaya
+Owner lab nav,/owner/purchases,apps/owner-lab/app.js,DECLARED_NAV_ONLY; I; Pembelian
+Owner lab nav,/owner/transfers,apps/owner-lab/app.js,DECLARED_NAV_ONLY; I; Transfer stok
+Owner lab nav,/owner/counts,apps/owner-lab/app.js,DECLARED_NAV_ONLY; I; Stock opname
+Owner lab nav,/owner/finance,apps/owner-lab/app.js,DECLARED_NAV_ONLY; F; Laporan keuangan
+Owner lab nav,/owner/sales,apps/owner-lab/app.js,DECLARED_NAV_ONLY; F; Pembayaran pelanggan
+Owner lab nav,/owner/refunds,apps/owner-lab/app.js,DECLARED_NAV_ONLY; F; Refund pelanggan
+Owner lab nav,/owner/offline-sales,apps/owner-lab/app.js,DECLARED_NAV_ONLY; F; Penjualan offline
+Owner lab nav,/owner/offline-shifts,apps/owner-lab/app.js,DECLARED_NAV_ONLY; F; Shift offline
+Owner lab nav,/owner/offline-exceptions,apps/owner-lab/app.js,DECLARED_NAV_ONLY; F; Review offline
+Owner lab nav,/owner/shifts,apps/owner-lab/app.js,DECLARED_NAV_ONLY; A; Kontrol shift
+Owner lab nav,/owner/handovers,apps/owner-lab/app.js,DECLARED_NAV_ONLY; F; Serah terima shift
+Owner lab nav,/owner/payment-intents,apps/owner-lab/app.js,DECLARED_NAV_ONLY; F; Payment simulator
+Owner lab nav,/owner/payment-reviews,apps/owner-lab/app.js,DECLARED_NAV_ONLY; F; Review pembayaran
+Owner lab nav,/owner/expenses,apps/owner-lab/app.js,DECLARED_NAV_ONLY; F; Pengeluaran
+Owner lab nav,/owner/invoices,apps/owner-lab/app.js,DECLARED_NAV_ONLY; F; Utang supplier
+Owner lab nav,/owner/approvals,apps/owner-lab/app.js,DECLARED_NAV_ONLY; A; Pusat approval
+Owner lab nav,/owner/journal,apps/owner-lab/app.js,DECLARED_NAV_ONLY; F; Jurnal
+Owner lab nav,/owner/members,apps/owner-lab/app.js,DECLARED_NAV_ONLY; A; Membership
+Owner lab nav,/owner/vouchers,apps/owner-lab/app.js,DECLARED_NAV_ONLY; A; Voucher
+Owner lab nav,/owner/users,apps/owner-lab/app.js,DECLARED_NAV_ONLY; A; Pengguna
+Owner lab nav,/owner/devices,apps/owner-lab/app.js,DECLARED_NAV_ONLY; A; Perangkat
+Owner lab nav,/owner/audit,apps/owner-lab/app.js,DECLARED_NAV_ONLY; F; Audit trail

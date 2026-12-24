@@ -1,0 +1,2 @@
+LOCKFILE_MISSING: run bootstrap explicitly
+build exit: 1

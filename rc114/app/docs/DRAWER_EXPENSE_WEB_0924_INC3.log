@@ -1,0 +1,238 @@
+TAP version 13
+# (node:5142) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: ops deep links and assets are served, CSP present, no credential path
+ok 1 - ops deep links and assets are served, CSP present, no credential path
+  ---
+  duration_ms: 858.745665
+  type: 'test'
+  ...
+# Subtest: real device login capability and scope
+ok 2 - real device login capability and scope
+  ---
+  duration_ms: 9.933183
+  type: 'test'
+  ...
+# Subtest: waiter sends multi-line modifier order, stable replay and cashier accepts
+ok 3 - waiter sends multi-line modifier order, stable replay and cashier accepts
+  ---
+  duration_ms: 13.341791
+  type: 'test'
+  ...
+# Subtest: unserved checkout blocked, kitchen and service role enforcement
+ok 4 - unserved checkout blocked, kitchen and service role enforcement
+  ---
+  duration_ms: 6.456111
+  type: 'test'
+  ...
+# Subtest: cooking and serving are versioned, replay consumes stock only once
+ok 5 - cooking and serving are versioned, replay consumes stock only once
+  ---
+  duration_ms: 14.103264
+  type: 'test'
+  ...
+# Subtest: cash checkout and lost-response replay have single journal and release table
+ok 6 - cash checkout and lost-response replay have single journal and release table
+  ---
+  duration_ms: 25.246246
+  type: 'test'
+  ...
+# Subtest: receipt history scoped to settling actor and device; excludes member identity
+ok 7 - receipt history scoped to settling actor and device; excludes member identity
+  ---
+  duration_ms: 47.736076
+  type: 'test'
+  ...
+# Subtest: unified member voucher quote, stale quote rejection, atomic settlement and receipt
+ok 8 - unified member voucher quote, stale quote rejection, atomic settlement and receipt
+  ---
+  duration_ms: 35.272383
+  type: 'test'
+  ...
+# (node:5143) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Owner deep-link returns shell with CSP, no cache
+ok 9 - Owner deep-link returns shell with CSP, no cache
+  ---
+  duration_ms: 710.7569
+  type: 'test'
+  ...
+# Subtest: Bootstrap exposes only synthetic outlet metadata
+ok 10 - Bootstrap exposes only synthetic outlet metadata
+  ---
+  duration_ms: 2.410273
+  type: 'test'
+  ...
+# Subtest: Assets available and arbitrary filesystem paths denied
+ok 11 - Assets available and arbitrary filesystem paths denied
+  ---
+  duration_ms: 7.25725
+  type: 'test'
+  ...
+# Subtest: Reports require authenticated session
+ok 12 - Reports require authenticated session
+  ---
+  duration_ms: 2.511205
+  type: 'test'
+  ...
+# Subtest: Owner report and all read modules respond with expected shape
+ok 13 - Owner report and all read modules respond with expected shape
+  ---
+  duration_ms: 17.136481
+  type: 'test'
+  ...
+# Subtest: Owner catalog is scoped and available
+ok 14 - Owner catalog is scoped and available
+  ---
+  duration_ms: 1.527102
+  type: 'test'
+  ...
+# Subtest: Ingredient creation replay and default list
+ok 15 - Ingredient creation replay and default list
+  ---
+  duration_ms: 11.053552
+  type: 'test'
+  ...
+# Subtest: Finance cannot add ingredients or view kitchen admin report
+ok 16 - Finance cannot add ingredients or view kitchen admin report
+  ---
+  duration_ms: 11.920053
+  type: 'test'
+  ...
+# Subtest: Expense review independent identity and financial report update
+ok 17 - Expense review independent identity and financial report update
+  ---
+  duration_ms: 18.414818
+  type: 'test'
+  ...
+# Subtest: Wrong origin denied
+ok 18 - Wrong origin denied
+  ---
+  duration_ms: 1.111115
+  type: 'test'
+  ...
+# Subtest: Owner web origin allows same-origin API call
+ok 19 - Owner web origin allows same-origin API call
+  ---
+  duration_ms: 0.782279
+  type: 'test'
+  ...
+# Subtest: Logout revokes session
+ok 20 - Logout revokes session
+  ---
+  duration_ms: 2.920222
+  type: 'test'
+  ...
+# Subtest: Buyer can read scoped supplier list and make PO without catalog administrator permissions
+ok 21 - Buyer can read scoped supplier list and make PO without catalog administrator permissions
+  ---
+  duration_ms: 56.448329
+  type: 'test'
+  ...
+# Subtest: Action deep links serve same shell
+ok 22 - Action deep links serve same shell
+  ---
+  duration_ms: 10.491274
+  type: 'test'
+  ...
+# Subtest: Multi-line PO contract, duplicate ingredient and unit rejection
+ok 23 - Multi-line PO contract, duplicate ingredient and unit rejection
+  ---
+  duration_ms: 143.604917
+  type: 'test'
+  ...
+# Subtest: Recipe editor exact contract and version conflict
+ok 24 - Recipe editor exact contract and version conflict
+  ---
+  duration_ms: 5.554672
+  type: 'test'
+  ...
+# Subtest: Transfer dispatch and destination receipt preserve scoped balance
+ok 25 - Transfer dispatch and destination receipt preserve scoped balance
+  ---
+  duration_ms: 90.574235
+  type: 'test'
+  ...
+# Subtest: Count payload includes expected revisions, independent review
+ok 26 - Count payload includes expected revisions, independent review
+  ---
+  duration_ms: 6.785117
+  type: 'test'
+  ...
+# Subtest: Invoice and payment request workflow uses receipt, not PO id
+ok 27 - Invoice and payment request workflow uses receipt, not PO id
+  ---
+  duration_ms: 10.706839
+  type: 'test'
+  ...
+# Subtest: Menu editing retains historical catalog and rejects stale publication
+ok 28 - Menu editing retains historical catalog and rejects stale publication
+  ---
+  duration_ms: 4.391259
+  type: 'test'
+  ...
+# (node:5144) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: public bootstrap discloses only capabilities, not tenant identities or operator secrets
+ok 29 - public bootstrap discloses only capabilities, not tenant identities or operator secrets
+  ---
+  duration_ms: 28.076271
+  type: 'test'
+  ...
+# Subtest: deep links and assets served with restrictive CSP
+ok 30 - deep links and assets served with restrictive CSP
+  ---
+  duration_ms: 17.645079
+  type: 'test'
+  ...
+# Subtest: same-origin login works for independently provisioned merchants and scopes outlets
+ok 31 - same-origin login works for independently provisioned merchants and scopes outlets
+  ---
+  duration_ms: 352.964379
+  type: 'test'
+  ...
+# Subtest: foreign origin and browser operator access denied even with correct token
+ok 32 - foreign origin and browser operator access denied even with correct token
+  ---
+  duration_ms: 4.823501
+  type: 'test'
+  ...
+# Subtest: owner can provision another outlet and re-login with independent outlet scope
+ok 33 - owner can provision another outlet and re-login with independent outlet scope
+  ---
+  duration_ms: 128.662863
+  type: 'test'
+  ...
+# Subtest: same-origin mutation affects only active merchant ledger
+ok 34 - same-origin mutation affects only active merchant ledger
+  ---
+  duration_ms: 23.400955
+  type: 'test'
+  ...
+# Subtest: snapshot from live WAL DB verifies and restore creates independent copy with revoked sessions
+ok 35 - snapshot from live WAL DB verifies and restore creates independent copy with revoked sessions
+  ---
+  duration_ms: 116.916496
+  type: 'test'
+  ...
+# Subtest: existing destination never overwritten; tampered snapshot rejected
+ok 36 - existing destination never overwritten; tampered snapshot rejected
+  ---
+  duration_ms: 14.532059
+  type: 'test'
+  ...
+# Subtest: fresh merchant catalog can be configured without seed; stale version and invalid reference rejected
+ok 37 - fresh merchant catalog can be configured without seed; stale version and invalid reference rejected
+  ---
+  duration_ms: 22.758661
+  type: 'test'
+  ...
+1..37
+# tests 37
+# suites 0
+# pass 37
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1310.383854

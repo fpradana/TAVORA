@@ -1,0 +1,12 @@
+PASS EA42 media filter, coverage and table parity
+PASS catalog combined filters, price sorting, reset and mobile
+PASS grouped navigation persistence, search and empty state
+PASS table reset restores filters and sort
+PASS KDS ticket search, empty results, reset and mobile
+PASS cashier bill search survives polling
+PASS waiter service search and reset
+PASS EA43 cashier SKU search
+PASS cashier capacity feedback and focus mode preservation
+PASS waiter inline capacity feedback
+PASS EA43 receipt search and reset
+SUMMARY: all assertions passed

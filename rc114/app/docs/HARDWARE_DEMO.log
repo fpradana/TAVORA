@@ -1,0 +1,4 @@
+{"status":"REPORTED_SENT","jobId":"2985e9b3-f7f4-4632-8873-0524995a5476","bytes":169}
+{"status":"NO_ROUTED_PENDING_JOB","truncated":false}
+TCP simulator listening: 127.0.0.1:49100
+{"mode":"TCP_SIMULATOR","bytes":169,"sha256":"d77fa504cddeceb18f67d208f2e2774fbb08e9ef1f442135ce56ad48865974b7"}

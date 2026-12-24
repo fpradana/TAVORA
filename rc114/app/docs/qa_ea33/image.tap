@@ -1,0 +1,15 @@
+TAP version 13
+# (node:1651) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: image studio auth, safe raster upload, original preservation, local cutout, publication and restart
+ok 1 - image studio auth, safe raster upload, original preservation, local cutout, publication and restart
+  ---
+  duration_ms: 13486.010189
+  type: 'test'
+  ...
+# Subtest: EA22: scoped library, engine diagnosis, framing validation and reuse of original
+ok 2 - EA22: scoped library, engine diagnosis, framing validation and reuse of original
+  ---
+  duration_ms: 14070.224581
+  type: 'test'
+  ...

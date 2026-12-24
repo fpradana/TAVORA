@@ -1,0 +1,33 @@
+{
+  "version": "0.10.2",
+  "executed": 310,
+  "passed": 310,
+  "failed": 0,
+  "skipped": 0,
+  "suites": {
+    "regression": 272,
+    "financial_hardening": 38
+  },
+  "stress_legacy_cash_only": {
+    "newSales": 10000,
+    "retries": 0,
+    "localSales": 10002,
+    "cloudSales": 10002,
+    "localCash": 1409381820,
+    "cloudCash": 1409381820,
+    "pending": 0
+  },
+  "static": {
+    "domain_strict": "PASS",
+    "ts_tsx_syntax_relative_imports": 41
+  },
+  "not_run": [
+    "full framework build",
+    "native Android/iOS",
+    "PostgreSQL RLS",
+    "physical hardware",
+    "186 product acceptance cases",
+    "authoritative advanced event sync",
+    "native approval"
+  ]
+}

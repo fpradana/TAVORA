@@ -1,0 +1,11 @@
+requirement_id,screen,priority,implementation_status,evidence,product_acceptance
+AUTH-001,Device enrollment,P0,PARTIAL_SOURCE_AND_LAB,"Review AUTH_API.md, AUTH_SECURITY.md and QA_STATUS.md; exact native/DB/approval behavior not yet established",NOT_RUN
+AUTH-002,Sign in and unlock,P0,PARTIAL_SOURCE_AND_LAB,"Review AUTH_API.md, AUTH_SECURITY.md and QA_STATUS.md; exact native/DB/approval behavior not yet established",NOT_RUN
+AUTH-003,Session and lock,P0,PARTIAL_SOURCE_AND_LAB,"Review AUTH_API.md, AUTH_SECURITY.md and QA_STATUS.md; exact native/DB/approval behavior not yet established",NOT_RUN
+ORG-001,Business settings,P0,PARTIAL_SOURCE_AND_LAB,"Review AUTH_API.md, AUTH_SECURITY.md and QA_STATUS.md; exact native/DB/approval behavior not yet established",NOT_RUN
+ORG-002,Outlet list,P0,PARTIAL_SOURCE_AND_LAB,"Review AUTH_API.md, AUTH_SECURITY.md and QA_STATUS.md; exact native/DB/approval behavior not yet established",NOT_RUN
+ORG-003,Outlet editor,P0,PARTIAL_SOURCE_AND_LAB,"Review AUTH_API.md, AUTH_SECURITY.md and QA_STATUS.md; exact native/DB/approval behavior not yet established",NOT_RUN
+ORG-004,Users and permissions,P0,PARTIAL_SOURCE_AND_LAB,"Review AUTH_API.md, AUTH_SECURITY.md and QA_STATUS.md; exact native/DB/approval behavior not yet established",NOT_RUN
+ORG-005,Role editor,P0,PARTIAL_SOURCE_AND_LAB,"Review AUTH_API.md, AUTH_SECURITY.md and QA_STATUS.md; exact native/DB/approval behavior not yet established",NOT_RUN
+ORG-006,Device management,P0,PARTIAL_SOURCE_AND_LAB,"Review AUTH_API.md, AUTH_SECURITY.md and QA_STATUS.md; exact native/DB/approval behavior not yet established",NOT_RUN
+AUD-001,Audit log,P0,PARTIAL_SOURCE_AND_LAB,"Review AUTH_API.md, AUTH_SECURITY.md and QA_STATUS.md; exact native/DB/approval behavior not yet established",NOT_RUN

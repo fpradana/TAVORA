@@ -1,0 +1,12 @@
+Gate,Status,Scope
+Checkout layout and tender,TESTED_PARTIAL,Actual synthetic settlement and responsive checkout
+Optional promotion controls,TESTED_PARTIAL,Validation status visible when collapsed and unverified payment disabled
+Visual ordering,TESTED,Area filter preserves table and repeat simple items within qty limit; actual cashier submit
+Kitchen and service,TESTED_PARTIAL,Kitchen age summary and existing station polling; service summary code shared but not separately browser-tested
+Back Office,TESTED_PARTIAL,Keyboard navigation and inherited finance values; not full redesign
+Reduced motion,TESTED_PARTIAL,Checkout animation disabled under browser emulation
+Performance benchmark,NOT_RUN,Async decoding only
+Physical Windows phone LAN printer,NOT_RUN,Physical acceptance
+Native Android/iOS,BLOCKED_INHERITED,Toolchain not rechecked
+Independent UAT,NOT_RUN,Synthetic pilot only
+Production,NO_GO,Separate release acceptance

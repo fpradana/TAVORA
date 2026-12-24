@@ -1,0 +1,6 @@
+PASS real occupied floor and available table metric
+PASS real KDS lanes, live counts and mobile width
+PASS real ready-to-serve ticket
+PASS expense drawer and filter/focus preservation
+PASS credit note download request and feedback without exception
+SUMMARY 5 PASS 0 FAIL

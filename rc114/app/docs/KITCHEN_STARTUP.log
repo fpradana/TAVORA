@@ -1,0 +1,5 @@
+(node:20443) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAVORA kitchen synthetic lab: http://127.0.0.1:4303
+Credentials stored locally in demo-data/kitchen-lab/LOCAL_CREDENTIALS.json; never share.
+Use docs/KITCHEN_DEV_030.md to activate authority, configure stations, and submit/accept requests.

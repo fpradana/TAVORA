@@ -1,0 +1,8 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {summarize} from '../scripts/ea38-android-readiness.mjs';
+const names=['Node','npm','stage','lock','SDK root','SDK 37 & APK tools','JDK 17','SDK platform-tools / ADB'];
+const report=profile=>({profile,acceptance:'NOT_RUN',status:'PREFLIGHT_PASS_NOT_BUILD',checks:names.map(name=>({name,status:'PASS'}))});
+const both=()=>({offline:report('offline'),shared:report('shared')});
+test('two passing profiles never assert an APK or device pass',()=>{const r=summarize(both(),'REACHABLE_NOT_RESOLVED');assert.equal(r.status,'PREFLIGHT_PASS_NOT_BUILD');assert.equal(r.apk,'NOT_BUILT');assert.equal(r.device,'NOT_RUN');assert.equal(r.production,'NO_GO');});
+test('one missing lock blocks the combined gate with actionable advice',()=>{const b=both();b.shared.checks.find(c=>c.name==='lock').status='BLOCKED';b.shared.checks.find(c=>c.name==='lock').detail='LOCKFILE_MISSING';const r=summarize(b,'NOT_RUN');assert.equal(r.status,'BLOCKED');assert.equal(r.blockers[0].profile,'shared');assert.match(r.blockers[0].hint,/bootstrap/);});
+test('missing, duplicate, mislabeled and inconsistent profile checks fail closed',()=>{for(const change of [b=>delete b.shared,b=>b.shared.checks.pop(),b=>b.shared.checks.push(b.shared.checks[0]),b=>b.shared.profile='offline',b=>b.shared.acceptance='PASS']){const b=both();change(b);assert.equal(summarize(b,'NOT_RUN').status,'BLOCKED');}});
+test('registry failure stays distinct from dependency resolution',()=>{assert.equal(summarize(both(),'BLOCKED').status,'BLOCKED');assert.equal(summarize(both(),'NOT_RUN').registry,'NOT_RUN');});

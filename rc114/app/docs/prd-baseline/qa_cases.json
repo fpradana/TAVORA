@@ -1,0 +1,2203 @@
+[
+  {
+    "id": "QA-AUTH-001-01",
+    "req": [
+      "AUTH-001"
+    ],
+    "kind": "functional",
+    "precondition": "Authorized role; seeded scoped data; relevant mode enabled",
+    "action": "Execute Device enrollment workflow with valid inputs and inspect persisted state",
+    "expected": "Unknown or revoked device denied; successful enrollment downloads signed configuration",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-AUTH-001-02",
+    "req": [
+      "AUTH-001"
+    ],
+    "kind": "authorization",
+    "precondition": "Unauthenticated or role without capability; foreign outlet/entity identifier",
+    "action": "Call protected route and corresponding command/query directly, bypass UI",
+    "expected": "Reject or return no unauthorized data; no state/ledger change; sanitized response",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-AUTH-002-01",
+    "req": [
+      "AUTH-002"
+    ],
+    "kind": "functional",
+    "precondition": "Authorized role; seeded scoped data; relevant mode enabled",
+    "action": "Execute Sign in and unlock workflow with valid inputs and inspect persisted state",
+    "expected": "Correct PIN offline unlocks; expired policy blocks new session",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-AUTH-002-02",
+    "req": [
+      "AUTH-002"
+    ],
+    "kind": "authorization",
+    "precondition": "Unauthenticated or role without capability; foreign outlet/entity identifier",
+    "action": "Call protected route and corresponding command/query directly, bypass UI",
+    "expected": "Reject or return no unauthorized data; no state/ledger change; sanitized response",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-AUTH-003-01",
+    "req": [
+      "AUTH-003"
+    ],
+    "kind": "functional",
+    "precondition": "Authorized role; seeded scoped data; relevant mode enabled",
+    "action": "Execute Session and lock workflow with valid inputs and inspect persisted state",
+    "expected": "No access after lock; queued sales survive logout",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-AUTH-003-02",
+    "req": [
+      "AUTH-003"
+    ],
+    "kind": "authorization",
+    "precondition": "Unauthenticated or role without capability; foreign outlet/entity identifier",
+    "action": "Call protected route and corresponding command/query directly, bypass UI",
+    "expected": "Reject or return no unauthorized data; no state/ledger change; sanitized response",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-ORG-001-01",
+    "req": [
+      "ORG-001"
+    ],
+    "kind": "functional",
+    "precondition": "Authorized role; seeded scoped data; relevant mode enabled",
+    "action": "Execute Business settings workflow with valid inputs and inspect persisted state",
+    "expected": "Invalid timezone rejected; audit configuration changes",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-ORG-001-02",
+    "req": [
+      "ORG-001"
+    ],
+    "kind": "authorization",
+    "precondition": "Unauthenticated or role without capability; foreign outlet/entity identifier",
+    "action": "Call protected route and corresponding command/query directly, bypass UI",
+    "expected": "Reject or return no unauthorized data; no state/ledger change; sanitized response",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-ORG-002-01",
+    "req": [
+      "ORG-002"
+    ],
+    "kind": "functional",
+    "precondition": "Authorized role; seeded scoped data; relevant mode enabled",
+    "action": "Execute Outlet list workflow with valid inputs and inspect persisted state",
+    "expected": "New outlet visible without manual search",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-ORG-002-02",
+    "req": [
+      "ORG-002"
+    ],
+    "kind": "authorization",
+    "precondition": "Unauthenticated or role without capability; foreign outlet/entity identifier",
+    "action": "Call protected route and corresponding command/query directly, bypass UI",
+    "expected": "Reject or return no unauthorized data; no state/ledger change; sanitized response",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-ORG-003-01",
+    "req": [
+      "ORG-003"
+    ],
+    "kind": "functional",
+    "precondition": "Authorized role; seeded scoped data; relevant mode enabled",
+    "action": "Execute Outlet editor workflow with valid inputs and inspect persisted state",
+    "expected": "Duplicate code blocked; archived outlet retains history",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-ORG-003-02",
+    "req": [
+      "ORG-003"
+    ],
+    "kind": "authorization",
+    "precondition": "Unauthenticated or role without capability; foreign outlet/entity identifier",
+    "action": "Call protected route and corresponding command/query directly, bypass UI",
+    "expected": "Reject or return no unauthorized data; no state/ledger change; sanitized response",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-ORG-004-01",
+    "req": [
+      "ORG-004"
+    ],
+    "kind": "functional",
+    "precondition": "Authorized role; seeded scoped data; relevant mode enabled",
+    "action": "Execute Users and permissions workflow with valid inputs and inspect persisted state",
+    "expected": "Revoked user blocked online; offline revocation bound by policy expiry",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-ORG-004-02",
+    "req": [
+      "ORG-004"
+    ],
+    "kind": "authorization",
+    "precondition": "Unauthenticated or role without capability; foreign outlet/entity identifier",
+    "action": "Call protected route and corresponding command/query directly, bypass UI",
+    "expected": "Reject or return no unauthorized data; no state/ledger change; sanitized response",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-ORG-005-01",
+    "req": [
+      "ORG-005"
+    ],
+    "kind": "functional",
+    "precondition": "Authorized role; seeded scoped data; relevant mode enabled",
+    "action": "Execute Role editor workflow with valid inputs and inspect persisted state",
+    "expected": "Forbidden role grant rejected API-side",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-ORG-005-02",
+    "req": [
+      "ORG-005"
+    ],
+    "kind": "authorization",
+    "precondition": "Unauthenticated or role without capability; foreign outlet/entity identifier",
+    "action": "Call protected route and corresponding command/query directly, bypass UI",
+    "expected": "Reject or return no unauthorized data; no state/ledger change; sanitized response",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-ORG-006-01",
+    "req": [
+      "ORG-006"
+    ],
+    "kind": "functional",
+    "precondition": "Authorized role; seeded scoped data; relevant mode enabled",
+    "action": "Execute Device management workflow with valid inputs and inspect persisted state",
+    "expected": "Revoked device cannot sync new unauthorized commands",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-ORG-006-02",
+    "req": [
+      "ORG-006"
+    ],
+    "kind": "authorization",
+    "precondition": "Unauthenticated or role without capability; foreign outlet/entity identifier",
+    "action": "Call protected route and corresponding command/query directly, bypass UI",
+    "expected": "Reject or return no unauthorized data; no state/ledger change; sanitized response",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-CAT-001-01",
+    "req": [
+      "CAT-001"
+    ],
+    "kind": "functional",
+    "precondition": "Authorized role; seeded scoped data; relevant mode enabled",
+    "action": "Execute Menu list workflow with valid inputs and inspect persisted state",
+    "expected": "Default shows current menu; empty state actionable",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-CAT-001-02",
+    "req": [
+      "CAT-001"
+    ],
+    "kind": "authorization",
+    "precondition": "Unauthenticated or role without capability; foreign outlet/entity identifier",
+    "action": "Call protected route and corresponding command/query directly, bypass UI",
+    "expected": "Reject or return no unauthorized data; no state/ledger change; sanitized response",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-CAT-002-01",
+    "req": [
+      "CAT-002"
+    ],
+    "kind": "functional",
+    "precondition": "Authorized role; seeded scoped data; relevant mode enabled",
+    "action": "Execute Menu editor workflow with valid inputs and inspect persisted state",
+    "expected": "Price changes do not alter existing orders",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-CAT-002-02",
+    "req": [
+      "CAT-002"
+    ],
+    "kind": "authorization",
+    "precondition": "Unauthenticated or role without capability; foreign outlet/entity identifier",
+    "action": "Call protected route and corresponding command/query directly, bypass UI",
+    "expected": "Reject or return no unauthorized data; no state/ledger change; sanitized response",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-CAT-003-01",
+    "req": [
+      "CAT-003"
+    ],
+    "kind": "functional",
+    "precondition": "Authorized role; seeded scoped data; relevant mode enabled",
+    "action": "Execute Category editor workflow with valid inputs and inspect persisted state",
+    "expected": "Cycle rejected; sorting deterministic",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-CAT-003-02",
+    "req": [
+      "CAT-003"
+    ],
+    "kind": "authorization",
+    "precondition": "Unauthenticated or role without capability; foreign outlet/entity identifier",
+    "action": "Call protected route and corresponding command/query directly, bypass UI",
+    "expected": "Reject or return no unauthorized data; no state/ledger change; sanitized response",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-CAT-004-01",
+    "req": [
+      "CAT-004"
+    ],
+    "kind": "functional",
+    "precondition": "Authorized role; seeded scoped data; relevant mode enabled",
+    "action": "Execute Variants and modifiers workflow with valid inputs and inspect persisted state",
+    "expected": "Required choice and max enforced offline and server-side",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-CAT-004-02",
+    "req": [
+      "CAT-004"
+    ],
+    "kind": "authorization",
+    "precondition": "Unauthenticated or role without capability; foreign outlet/entity identifier",
+    "action": "Call protected route and corresponding command/query directly, bypass UI",
+    "expected": "Reject or return no unauthorized data; no state/ledger change; sanitized response",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-CAT-005-01",
+    "req": [
+      "CAT-005"
+    ],
+    "kind": "functional",
+    "precondition": "Authorized role; seeded scoped data; relevant mode enabled",
+    "action": "Execute Price and availability workflow with valid inputs and inspect persisted state",
+    "expected": "New order uses active revision; old item snapshot retained",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-CAT-005-02",
+    "req": [
+      "CAT-005"
+    ],
+    "kind": "authorization",
+    "precondition": "Unauthenticated or role without capability; foreign outlet/entity identifier",
+    "action": "Call protected route and corresponding command/query directly, bypass UI",
+    "expected": "Reject or return no unauthorized data; no state/ledger change; sanitized response",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-CAT-006-01",
+    "req": [
+      "CAT-006"
+    ],
+    "kind": "functional",
+    "precondition": "Authorized role; seeded scoped data; relevant mode enabled",
+    "action": "Execute Tax and service profiles workflow with valid inputs and inspect persisted state",
+    "expected": "Calculation reproducible under same profile",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-CAT-006-02",
+    "req": [
+      "CAT-006"
+    ],
+    "kind": "authorization",
+    "precondition": "Unauthenticated or role without capability; foreign outlet/entity identifier",
+    "action": "Call protected route and corresponding command/query directly, bypass UI",
+    "expected": "Reject or return no unauthorized data; no state/ledger change; sanitized response",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-CAT-007-01",
+    "req": [
+      "CAT-007"
+    ],
+    "kind": "functional",
+    "precondition": "Authorized role; seeded scoped data; relevant mode enabled",
+    "action": "Execute Import catalog workflow with valid inputs and inspect persisted state",
+    "expected": "Invalid rows reported; duplicate submission does not duplicate items",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-CAT-007-02",
+    "req": [
+      "CAT-007"
+    ],
+    "kind": "authorization",
+    "precondition": "Unauthenticated or role without capability; foreign outlet/entity identifier",
+    "action": "Call protected route and corresponding command/query directly, bypass UI",
+    "expected": "Reject or return no unauthorized data; no state/ledger change; sanitized response",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-POS-001-01",
+    "req": [
+      "POS-001"
+    ],
+    "kind": "functional",
+    "precondition": "Authorized role; seeded scoped data; relevant mode enabled",
+    "action": "Execute Cashier workspace workflow with valid inputs and inspect persisted state",
+    "expected": "Items immediately available; cart persists on restart",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-POS-001-02",
+    "req": [
+      "POS-001"
+    ],
+    "kind": "authorization",
+    "precondition": "Unauthenticated or role without capability; foreign outlet/entity identifier",
+    "action": "Call protected route and corresponding command/query directly, bypass UI",
+    "expected": "Reject or return no unauthorized data; no state/ledger change; sanitized response",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-POS-002-01",
+    "req": [
+      "POS-002"
+    ],
+    "kind": "functional",
+    "precondition": "Authorized role; seeded scoped data; relevant mode enabled",
+    "action": "Execute Order details workflow with valid inputs and inspect persisted state",
+    "expected": "Stale revision denied; route restores durable order",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-POS-002-02",
+    "req": [
+      "POS-002"
+    ],
+    "kind": "authorization",
+    "precondition": "Unauthenticated or role without capability; foreign outlet/entity identifier",
+    "action": "Call protected route and corresponding command/query directly, bypass UI",
+    "expected": "Reject or return no unauthorized data; no state/ledger change; sanitized response",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-POS-003-01",
+    "req": [
+      "POS-003"
+    ],
+    "kind": "functional",
+    "precondition": "Authorized role; seeded scoped data; relevant mode enabled",
+    "action": "Execute Order list and hold workflow with valid inputs and inspect persisted state",
+    "expected": "Held order appears after app kill; foreign owned order restricted",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-POS-003-02",
+    "req": [
+      "POS-003"
+    ],
+    "kind": "authorization",
+    "precondition": "Unauthenticated or role without capability; foreign outlet/entity identifier",
+    "action": "Call protected route and corresponding command/query directly, bypass UI",
+    "expected": "Reject or return no unauthorized data; no state/ledger change; sanitized response",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-POS-004-01",
+    "req": [
+      "POS-004"
+    ],
+    "kind": "functional",
+    "precondition": "Authorized role; seeded scoped data; relevant mode enabled",
+    "action": "Execute Discount workflow with valid inputs and inspect persisted state",
+    "expected": "Over-limit blocked or approved by another authorized user",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-POS-004-02",
+    "req": [
+      "POS-004"
+    ],
+    "kind": "authorization",
+    "precondition": "Unauthenticated or role without capability; foreign outlet/entity identifier",
+    "action": "Call protected route and corresponding command/query directly, bypass UI",
+    "expected": "Reject or return no unauthorized data; no state/ledger change; sanitized response",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-POS-005-01",
+    "req": [
+      "POS-005"
+    ],
+    "kind": "functional",
+    "precondition": "Authorized role; seeded scoped data; relevant mode enabled",
+    "action": "Execute Split bill workflow with valid inputs and inspect persisted state",
+    "expected": "Totals of children equal parent; stale operation rejected",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-POS-005-02",
+    "req": [
+      "POS-005"
+    ],
+    "kind": "authorization",
+    "precondition": "Unauthenticated or role without capability; foreign outlet/entity identifier",
+    "action": "Call protected route and corresponding command/query directly, bypass UI",
+    "expected": "Reject or return no unauthorized data; no state/ledger change; sanitized response",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-POS-006-01",
+    "req": [
+      "POS-006"
+    ],
+    "kind": "functional",
+    "precondition": "Authorized role; seeded scoped data; relevant mode enabled",
+    "action": "Execute Merge bill workflow with valid inputs and inspect persisted state",
+    "expected": "Source closed as merged; target references originals",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-POS-006-02",
+    "req": [
+      "POS-006"
+    ],
+    "kind": "authorization",
+    "precondition": "Unauthenticated or role without capability; foreign outlet/entity identifier",
+    "action": "Call protected route and corresponding command/query directly, bypass UI",
+    "expected": "Reject or return no unauthorized data; no state/ledger change; sanitized response",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-POS-007-01",
+    "req": [
+      "POS-007"
+    ],
+    "kind": "functional",
+    "precondition": "Authorized role; seeded scoped data; relevant mode enabled",
+    "action": "Execute Cancel or void item workflow with valid inputs and inspect persisted state",
+    "expected": "Kitchen cancellation event survives retry",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-POS-007-02",
+    "req": [
+      "POS-007"
+    ],
+    "kind": "authorization",
+    "precondition": "Unauthenticated or role without capability; foreign outlet/entity identifier",
+    "action": "Call protected route and corresponding command/query directly, bypass UI",
+    "expected": "Reject or return no unauthorized data; no state/ledger change; sanitized response",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-TAB-001-01",
+    "req": [
+      "TAB-001"
+    ],
+    "kind": "functional",
+    "precondition": "Authorized role; seeded scoped data; relevant mode enabled",
+    "action": "Execute Table map workflow with valid inputs and inspect persisted state",
+    "expected": "Occupied table visible; status has text not color only",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-TAB-001-02",
+    "req": [
+      "TAB-001"
+    ],
+    "kind": "authorization",
+    "precondition": "Unauthenticated or role without capability; foreign outlet/entity identifier",
+    "action": "Call protected route and corresponding command/query directly, bypass UI",
+    "expected": "Reject or return no unauthorized data; no state/ledger change; sanitized response",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-TAB-002-01",
+    "req": [
+      "TAB-002"
+    ],
+    "kind": "functional",
+    "precondition": "Authorized role; seeded scoped data; relevant mode enabled",
+    "action": "Execute Table configuration workflow with valid inputs and inspect persisted state",
+    "expected": "Duplicate rejected; draft layout can preview",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-TAB-002-02",
+    "req": [
+      "TAB-002"
+    ],
+    "kind": "authorization",
+    "precondition": "Unauthenticated or role without capability; foreign outlet/entity identifier",
+    "action": "Call protected route and corresponding command/query directly, bypass UI",
+    "expected": "Reject or return no unauthorized data; no state/ledger change; sanitized response",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-TAB-003-01",
+    "req": [
+      "TAB-003"
+    ],
+    "kind": "functional",
+    "precondition": "Authorized role; seeded scoped data; relevant mode enabled",
+    "action": "Execute Assign or move table workflow with valid inputs and inspect persisted state",
+    "expected": "Two simultaneous assignments yield one success",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-TAB-003-02",
+    "req": [
+      "TAB-003"
+    ],
+    "kind": "authorization",
+    "precondition": "Unauthenticated or role without capability; foreign outlet/entity identifier",
+    "action": "Call protected route and corresponding command/query directly, bypass UI",
+    "expected": "Reject or return no unauthorized data; no state/ledger change; sanitized response",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-TAB-004-01",
+    "req": [
+      "TAB-004"
+    ],
+    "kind": "functional",
+    "precondition": "Authorized role; seeded scoped data; relevant mode enabled",
+    "action": "Execute Reservations workflow with valid inputs and inspect persisted state",
+    "expected": "Overlapping booking flagged, manager override if configured",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-TAB-004-02",
+    "req": [
+      "TAB-004"
+    ],
+    "kind": "authorization",
+    "precondition": "Unauthenticated or role without capability; foreign outlet/entity identifier",
+    "action": "Call protected route and corresponding command/query directly, bypass UI",
+    "expected": "Reject or return no unauthorized data; no state/ledger change; sanitized response",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-PAY-001-01",
+    "req": [
+      "PAY-001"
+    ],
+    "kind": "functional",
+    "precondition": "Authorized role; seeded scoped data; relevant mode enabled",
+    "action": "Execute Checkout workflow with valid inputs and inspect persisted state",
+    "expected": "Atomic payment/ledger/outbox; double tap same key gives one effect",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-PAY-001-02",
+    "req": [
+      "PAY-001"
+    ],
+    "kind": "authorization",
+    "precondition": "Unauthenticated or role without capability; foreign outlet/entity identifier",
+    "action": "Call protected route and corresponding command/query directly, bypass UI",
+    "expected": "Reject or return no unauthorized data; no state/ledger change; sanitized response",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-PAY-002-01",
+    "req": [
+      "PAY-002"
+    ],
+    "kind": "functional",
+    "precondition": "Authorized role; seeded scoped data; relevant mode enabled",
+    "action": "Execute Partial and mixed payments workflow with valid inputs and inspect persisted state",
+    "expected": "Remaining due shown; pending not paid",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-PAY-002-02",
+    "req": [
+      "PAY-002"
+    ],
+    "kind": "authorization",
+    "precondition": "Unauthenticated or role without capability; foreign outlet/entity identifier",
+    "action": "Call protected route and corresponding command/query directly, bypass UI",
+    "expected": "Reject or return no unauthorized data; no state/ledger change; sanitized response",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-PAY-003-01",
+    "req": [
+      "PAY-003"
+    ],
+    "kind": "functional",
+    "precondition": "Authorized role; seeded scoped data; relevant mode enabled",
+    "action": "Execute Transaction receipt workflow with valid inputs and inspect persisted state",
+    "expected": "Printer failure not payment failure; duplicate callback no new receipt",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-PAY-003-02",
+    "req": [
+      "PAY-003"
+    ],
+    "kind": "authorization",
+    "precondition": "Unauthenticated or role without capability; foreign outlet/entity identifier",
+    "action": "Call protected route and corresponding command/query directly, bypass UI",
+    "expected": "Reject or return no unauthorized data; no state/ledger change; sanitized response",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-PAY-004-01",
+    "req": [
+      "PAY-004"
+    ],
+    "kind": "functional",
+    "precondition": "Authorized role; seeded scoped data; relevant mode enabled",
+    "action": "Execute Refund workflow with valid inputs and inspect persisted state",
+    "expected": "Partial repeated refund cannot exceed original; other refunds restricted",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-PAY-004-02",
+    "req": [
+      "PAY-004"
+    ],
+    "kind": "authorization",
+    "precondition": "Unauthenticated or role without capability; foreign outlet/entity identifier",
+    "action": "Call protected route and corresponding command/query directly, bypass UI",
+    "expected": "Reject or return no unauthorized data; no state/ledger change; sanitized response",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-PAY-005-01",
+    "req": [
+      "PAY-005"
+    ],
+    "kind": "functional",
+    "precondition": "Authorized role; seeded scoped data; relevant mode enabled",
+    "action": "Execute Electronic payment workflow with valid inputs and inspect persisted state",
+    "expected": "Wrong amount pending/review; duplicate callbacks single effect",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-PAY-005-02",
+    "req": [
+      "PAY-005"
+    ],
+    "kind": "authorization",
+    "precondition": "Unauthenticated or role without capability; foreign outlet/entity identifier",
+    "action": "Call protected route and corresponding command/query directly, bypass UI",
+    "expected": "Reject or return no unauthorized data; no state/ledger change; sanitized response",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-PAY-006-01",
+    "req": [
+      "PAY-006"
+    ],
+    "kind": "functional",
+    "precondition": "Authorized role; seeded scoped data; relevant mode enabled",
+    "action": "Execute Payment reconciliation workflow with valid inputs and inspect persisted state",
+    "expected": "Unmatched payments queued for review",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-PAY-006-02",
+    "req": [
+      "PAY-006"
+    ],
+    "kind": "authorization",
+    "precondition": "Unauthenticated or role without capability; foreign outlet/entity identifier",
+    "action": "Call protected route and corresponding command/query directly, bypass UI",
+    "expected": "Reject or return no unauthorized data; no state/ledger change; sanitized response",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-SHIFT-001-01",
+    "req": [
+      "SHIFT-001"
+    ],
+    "kind": "functional",
+    "precondition": "Authorized role; seeded scoped data; relevant mode enabled",
+    "action": "Execute Open shift workflow with valid inputs and inspect persisted state",
+    "expected": "Second active shift rejected; opening ledger recorded",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-SHIFT-001-02",
+    "req": [
+      "SHIFT-001"
+    ],
+    "kind": "authorization",
+    "precondition": "Unauthenticated or role without capability; foreign outlet/entity identifier",
+    "action": "Call protected route and corresponding command/query directly, bypass UI",
+    "expected": "Reject or return no unauthorized data; no state/ledger change; sanitized response",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-SHIFT-002-01",
+    "req": [
+      "SHIFT-002"
+    ],
+    "kind": "functional",
+    "precondition": "Authorized role; seeded scoped data; relevant mode enabled",
+    "action": "Execute Cash movement workflow with valid inputs and inspect persisted state",
+    "expected": "Cash out changes expected cash not sales",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-SHIFT-002-02",
+    "req": [
+      "SHIFT-002"
+    ],
+    "kind": "authorization",
+    "precondition": "Unauthenticated or role without capability; foreign outlet/entity identifier",
+    "action": "Call protected route and corresponding command/query directly, bypass UI",
+    "expected": "Reject or return no unauthorized data; no state/ledger change; sanitized response",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-SHIFT-003-01",
+    "req": [
+      "SHIFT-003"
+    ],
+    "kind": "functional",
+    "precondition": "Authorized role; seeded scoped data; relevant mode enabled",
+    "action": "Execute Close shift workflow with valid inputs and inspect persisted state",
+    "expected": "Expected/count variance exact; unsynced marked provisional",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-SHIFT-003-02",
+    "req": [
+      "SHIFT-003"
+    ],
+    "kind": "authorization",
+    "precondition": "Unauthenticated or role without capability; foreign outlet/entity identifier",
+    "action": "Call protected route and corresponding command/query directly, bypass UI",
+    "expected": "Reject or return no unauthorized data; no state/ledger change; sanitized response",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-SHIFT-004-01",
+    "req": [
+      "SHIFT-004"
+    ],
+    "kind": "functional",
+    "precondition": "Authorized role; seeded scoped data; relevant mode enabled",
+    "action": "Execute Shift history workflow with valid inputs and inspect persisted state",
+    "expected": "Ledger totals reconcile; unresolved shifts highlighted",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-SHIFT-004-02",
+    "req": [
+      "SHIFT-004"
+    ],
+    "kind": "authorization",
+    "precondition": "Unauthenticated or role without capability; foreign outlet/entity identifier",
+    "action": "Call protected route and corresponding command/query directly, bypass UI",
+    "expected": "Reject or return no unauthorized data; no state/ledger change; sanitized response",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-PRT-001-01",
+    "req": [
+      "PRT-001"
+    ],
+    "kind": "functional",
+    "precondition": "Authorized role; seeded scoped data; relevant mode enabled",
+    "action": "Execute Printer settings workflow with valid inputs and inspect persisted state",
+    "expected": "Test status real; failed connection actionable",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-PRT-001-02",
+    "req": [
+      "PRT-001"
+    ],
+    "kind": "authorization",
+    "precondition": "Unauthenticated or role without capability; foreign outlet/entity identifier",
+    "action": "Call protected route and corresponding command/query directly, bypass UI",
+    "expected": "Reject or return no unauthorized data; no state/ledger change; sanitized response",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-PRT-002-01",
+    "req": [
+      "PRT-002"
+    ],
+    "kind": "functional",
+    "precondition": "Authorized role; seeded scoped data; relevant mode enabled",
+    "action": "Execute Print queue workflow with valid inputs and inspect persisted state",
+    "expected": "Disconnect after send marked uncertain; reprint flagged",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-PRT-002-02",
+    "req": [
+      "PRT-002"
+    ],
+    "kind": "authorization",
+    "precondition": "Unauthenticated or role without capability; foreign outlet/entity identifier",
+    "action": "Call protected route and corresponding command/query directly, bypass UI",
+    "expected": "Reject or return no unauthorized data; no state/ledger change; sanitized response",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-SYN-001-01",
+    "req": [
+      "SYN-001"
+    ],
+    "kind": "functional",
+    "precondition": "Authorized role; seeded scoped data; relevant mode enabled",
+    "action": "Execute Sync status workflow with valid inputs and inspect persisted state",
+    "expected": "No silent loss; permission failures separate from no WAN",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-SYN-001-02",
+    "req": [
+      "SYN-001"
+    ],
+    "kind": "authorization",
+    "precondition": "Unauthenticated or role without capability; foreign outlet/entity identifier",
+    "action": "Call protected route and corresponding command/query directly, bypass UI",
+    "expected": "Reject or return no unauthorized data; no state/ledger change; sanitized response",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-SYN-002-01",
+    "req": [
+      "SYN-002"
+    ],
+    "kind": "functional",
+    "precondition": "Authorized role; seeded scoped data; relevant mode enabled",
+    "action": "Execute Conflict reconciliation workflow with valid inputs and inspect persisted state",
+    "expected": "Duplicate resolution denied; money conflict remains visible until resolved",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-SYN-002-02",
+    "req": [
+      "SYN-002"
+    ],
+    "kind": "authorization",
+    "precondition": "Unauthenticated or role without capability; foreign outlet/entity identifier",
+    "action": "Call protected route and corresponding command/query directly, bypass UI",
+    "expected": "Reject or return no unauthorized data; no state/ledger change; sanitized response",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-HUB-001-01",
+    "req": [
+      "HUB-001"
+    ],
+    "kind": "functional",
+    "precondition": "Authorized role; seeded scoped data; relevant mode enabled",
+    "action": "Execute Local hub setup workflow with valid inputs and inspect persisted state",
+    "expected": "WAN cut works with hub; no shared writes without authority",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-HUB-001-02",
+    "req": [
+      "HUB-001"
+    ],
+    "kind": "authorization",
+    "precondition": "Unauthenticated or role without capability; foreign outlet/entity identifier",
+    "action": "Call protected route and corresponding command/query directly, bypass UI",
+    "expected": "Reject or return no unauthorized data; no state/ledger change; sanitized response",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-KDS-001-01",
+    "req": [
+      "KDS-001"
+    ],
+    "kind": "functional",
+    "precondition": "Authorized role; seeded scoped data; relevant mode enabled",
+    "action": "Execute Kitchen board workflow with valid inputs and inspect persisted state",
+    "expected": "Sent order appears once; offline LAN delivery if hub available",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-KDS-001-02",
+    "req": [
+      "KDS-001"
+    ],
+    "kind": "authorization",
+    "precondition": "Unauthenticated or role without capability; foreign outlet/entity identifier",
+    "action": "Call protected route and corresponding command/query directly, bypass UI",
+    "expected": "Reject or return no unauthorized data; no state/ledger change; sanitized response",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-KDS-002-01",
+    "req": [
+      "KDS-002"
+    ],
+    "kind": "functional",
+    "precondition": "Authorized role; seeded scoped data; relevant mode enabled",
+    "action": "Execute Kitchen ticket workflow with valid inputs and inspect persisted state",
+    "expected": "Out-of-order version detected; void after prep shows waste handling",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-KDS-002-02",
+    "req": [
+      "KDS-002"
+    ],
+    "kind": "authorization",
+    "precondition": "Unauthenticated or role without capability; foreign outlet/entity identifier",
+    "action": "Call protected route and corresponding command/query directly, bypass UI",
+    "expected": "Reject or return no unauthorized data; no state/ledger change; sanitized response",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-KDS-003-01",
+    "req": [
+      "KDS-003"
+    ],
+    "kind": "functional",
+    "precondition": "Authorized role; seeded scoped data; relevant mode enabled",
+    "action": "Execute Station configuration workflow with valid inputs and inspect persisted state",
+    "expected": "Routing validation warns missing station",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-KDS-003-02",
+    "req": [
+      "KDS-003"
+    ],
+    "kind": "authorization",
+    "precondition": "Unauthenticated or role without capability; foreign outlet/entity identifier",
+    "action": "Call protected route and corresponding command/query directly, bypass UI",
+    "expected": "Reject or return no unauthorized data; no state/ledger change; sanitized response",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-INV-001-01",
+    "req": [
+      "INV-001"
+    ],
+    "kind": "functional",
+    "precondition": "Authorized role; seeded scoped data; relevant mode enabled",
+    "action": "Execute Stock overview workflow with valid inputs and inspect persisted state",
+    "expected": "Stock balance equals movement sum",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-INV-001-02",
+    "req": [
+      "INV-001"
+    ],
+    "kind": "authorization",
+    "precondition": "Unauthenticated or role without capability; foreign outlet/entity identifier",
+    "action": "Call protected route and corresponding command/query directly, bypass UI",
+    "expected": "Reject or return no unauthorized data; no state/ledger change; sanitized response",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-INV-002-01",
+    "req": [
+      "INV-002"
+    ],
+    "kind": "functional",
+    "precondition": "Authorized role; seeded scoped data; relevant mode enabled",
+    "action": "Execute Ingredient editor workflow with valid inputs and inspect persisted state",
+    "expected": "Invalid unit conversion rejected",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-INV-002-02",
+    "req": [
+      "INV-002"
+    ],
+    "kind": "authorization",
+    "precondition": "Unauthenticated or role without capability; foreign outlet/entity identifier",
+    "action": "Call protected route and corresponding command/query directly, bypass UI",
+    "expected": "Reject or return no unauthorized data; no state/ledger change; sanitized response",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-INV-003-01",
+    "req": [
+      "INV-003"
+    ],
+    "kind": "functional",
+    "precondition": "Authorized role; seeded scoped data; relevant mode enabled",
+    "action": "Execute Recipe editor workflow with valid inputs and inspect persisted state",
+    "expected": "Order consumption uses frozen recipe and unit conversion",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-INV-003-02",
+    "req": [
+      "INV-003"
+    ],
+    "kind": "authorization",
+    "precondition": "Unauthenticated or role without capability; foreign outlet/entity identifier",
+    "action": "Call protected route and corresponding command/query directly, bypass UI",
+    "expected": "Reject or return no unauthorized data; no state/ledger change; sanitized response",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-INV-004-01",
+    "req": [
+      "INV-004"
+    ],
+    "kind": "functional",
+    "precondition": "Authorized role; seeded scoped data; relevant mode enabled",
+    "action": "Execute Stock movement workflow with valid inputs and inspect persisted state",
+    "expected": "Duplicate movement id ignored; stock recalculated",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-INV-004-02",
+    "req": [
+      "INV-004"
+    ],
+    "kind": "authorization",
+    "precondition": "Unauthenticated or role without capability; foreign outlet/entity identifier",
+    "action": "Call protected route and corresponding command/query directly, bypass UI",
+    "expected": "Reject or return no unauthorized data; no state/ledger change; sanitized response",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-INV-005-01",
+    "req": [
+      "INV-005"
+    ],
+    "kind": "functional",
+    "precondition": "Authorized role; seeded scoped data; relevant mode enabled",
+    "action": "Execute Waste workflow with valid inputs and inspect persisted state",
+    "expected": "Cooked cancelled item recorded without second consumption",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-INV-005-02",
+    "req": [
+      "INV-005"
+    ],
+    "kind": "authorization",
+    "precondition": "Unauthenticated or role without capability; foreign outlet/entity identifier",
+    "action": "Call protected route and corresponding command/query directly, bypass UI",
+    "expected": "Reject or return no unauthorized data; no state/ledger change; sanitized response",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-INV-006-01",
+    "req": [
+      "INV-006"
+    ],
+    "kind": "functional",
+    "precondition": "Authorized role; seeded scoped data; relevant mode enabled",
+    "action": "Execute Stock count workflow with valid inputs and inspect persisted state",
+    "expected": "Duplicate count approval has no effect",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-INV-006-02",
+    "req": [
+      "INV-006"
+    ],
+    "kind": "authorization",
+    "precondition": "Unauthenticated or role without capability; foreign outlet/entity identifier",
+    "action": "Call protected route and corresponding command/query directly, bypass UI",
+    "expected": "Reject or return no unauthorized data; no state/ledger change; sanitized response",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-RPT-001-01",
+    "req": [
+      "RPT-001"
+    ],
+    "kind": "functional",
+    "precondition": "Authorized role; seeded scoped data; relevant mode enabled",
+    "action": "Execute Sales and payment reports workflow with valid inputs and inspect persisted state",
+    "expected": "Report ties to ledger; completeness indicator",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-RPT-001-02",
+    "req": [
+      "RPT-001"
+    ],
+    "kind": "authorization",
+    "precondition": "Unauthenticated or role without capability; foreign outlet/entity identifier",
+    "action": "Call protected route and corresponding command/query directly, bypass UI",
+    "expected": "Reject or return no unauthorized data; no state/ledger change; sanitized response",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-RPT-002-01",
+    "req": [
+      "RPT-002"
+    ],
+    "kind": "functional",
+    "precondition": "Authorized role; seeded scoped data; relevant mode enabled",
+    "action": "Execute Shift and transaction reports workflow with valid inputs and inspect persisted state",
+    "expected": "Expected cash formula matches receipt ledger",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-RPT-002-02",
+    "req": [
+      "RPT-002"
+    ],
+    "kind": "authorization",
+    "precondition": "Unauthenticated or role without capability; foreign outlet/entity identifier",
+    "action": "Call protected route and corresponding command/query directly, bypass UI",
+    "expected": "Reject or return no unauthorized data; no state/ledger change; sanitized response",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-RPT-003-01",
+    "req": [
+      "RPT-003"
+    ],
+    "kind": "functional",
+    "precondition": "Authorized role; seeded scoped data; relevant mode enabled",
+    "action": "Execute Menu, margin and inventory reports workflow with valid inputs and inspect persisted state",
+    "expected": "Known sales/COGS reconcile; missing costs flagged",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-RPT-003-02",
+    "req": [
+      "RPT-003"
+    ],
+    "kind": "authorization",
+    "precondition": "Unauthenticated or role without capability; foreign outlet/entity identifier",
+    "action": "Call protected route and corresponding command/query directly, bypass UI",
+    "expected": "Reject or return no unauthorized data; no state/ledger change; sanitized response",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-RPT-004-01",
+    "req": [
+      "RPT-004"
+    ],
+    "kind": "functional",
+    "precondition": "Authorized role; seeded scoped data; relevant mode enabled",
+    "action": "Execute Export reports workflow with valid inputs and inspect persisted state",
+    "expected": "Export totals equal filtered report; expired download denied",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-RPT-004-02",
+    "req": [
+      "RPT-004"
+    ],
+    "kind": "authorization",
+    "precondition": "Unauthenticated or role without capability; foreign outlet/entity identifier",
+    "action": "Call protected route and corresponding command/query directly, bypass UI",
+    "expected": "Reject or return no unauthorized data; no state/ledger change; sanitized response",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-AUD-001-01",
+    "req": [
+      "AUD-001"
+    ],
+    "kind": "functional",
+    "precondition": "Authorized role; seeded scoped data; relevant mode enabled",
+    "action": "Execute Audit log workflow with valid inputs and inspect persisted state",
+    "expected": "Refund and role change searchable; no secrets in export",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-AUD-001-02",
+    "req": [
+      "AUD-001"
+    ],
+    "kind": "authorization",
+    "precondition": "Unauthenticated or role without capability; foreign outlet/entity identifier",
+    "action": "Call protected route and corresponding command/query directly, bypass UI",
+    "expected": "Reject or return no unauthorized data; no state/ledger change; sanitized response",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-PROC-001-01",
+    "req": [
+      "PROC-001"
+    ],
+    "kind": "functional",
+    "precondition": "Authorized role; seeded scoped data; relevant mode enabled",
+    "action": "Execute Supplier editor workflow with valid inputs and inspect persisted state",
+    "expected": "Duplicate code rejected",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-PROC-001-02",
+    "req": [
+      "PROC-001"
+    ],
+    "kind": "authorization",
+    "precondition": "Unauthenticated or role without capability; foreign outlet/entity identifier",
+    "action": "Call protected route and corresponding command/query directly, bypass UI",
+    "expected": "Reject or return no unauthorized data; no state/ledger change; sanitized response",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-PROC-002-01",
+    "req": [
+      "PROC-002"
+    ],
+    "kind": "functional",
+    "precondition": "Authorized role; seeded scoped data; relevant mode enabled",
+    "action": "Execute Purchase order workflow with valid inputs and inspect persisted state",
+    "expected": "Unapproved PO cannot receive unless explicit exception",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-PROC-002-02",
+    "req": [
+      "PROC-002"
+    ],
+    "kind": "authorization",
+    "precondition": "Unauthenticated or role without capability; foreign outlet/entity identifier",
+    "action": "Call protected route and corresponding command/query directly, bypass UI",
+    "expected": "Reject or return no unauthorized data; no state/ledger change; sanitized response",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-PROC-003-01",
+    "req": [
+      "PROC-003"
+    ],
+    "kind": "functional",
+    "precondition": "Authorized role; seeded scoped data; relevant mode enabled",
+    "action": "Execute Goods receipt workflow with valid inputs and inspect persisted state",
+    "expected": "Repeat receiving event not duplicated",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-PROC-003-02",
+    "req": [
+      "PROC-003"
+    ],
+    "kind": "authorization",
+    "precondition": "Unauthenticated or role without capability; foreign outlet/entity identifier",
+    "action": "Call protected route and corresponding command/query directly, bypass UI",
+    "expected": "Reject or return no unauthorized data; no state/ledger change; sanitized response",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-PROC-004-01",
+    "req": [
+      "PROC-004"
+    ],
+    "kind": "functional",
+    "precondition": "Authorized role; seeded scoped data; relevant mode enabled",
+    "action": "Execute Stock transfer workflow with valid inputs and inspect persisted state",
+    "expected": "Dispatch and receipt conserve stock; repeated receive rejected",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-PROC-004-02",
+    "req": [
+      "PROC-004"
+    ],
+    "kind": "authorization",
+    "precondition": "Unauthenticated or role without capability; foreign outlet/entity identifier",
+    "action": "Call protected route and corresponding command/query directly, bypass UI",
+    "expected": "Reject or return no unauthorized data; no state/ledger change; sanitized response",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-PROD-001-01",
+    "req": [
+      "PROD-001"
+    ],
+    "kind": "functional",
+    "precondition": "Authorized role; seeded scoped data; relevant mode enabled",
+    "action": "Execute Production batch workflow with valid inputs and inspect persisted state",
+    "expected": "Duplicate posting denied; yield cost auditable",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-PROD-001-02",
+    "req": [
+      "PROD-001"
+    ],
+    "kind": "authorization",
+    "precondition": "Unauthenticated or role without capability; foreign outlet/entity identifier",
+    "action": "Call protected route and corresponding command/query directly, bypass UI",
+    "expected": "Reject or return no unauthorized data; no state/ledger change; sanitized response",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-CRM-001-01",
+    "req": [
+      "CRM-001"
+    ],
+    "kind": "functional",
+    "precondition": "Authorized role; seeded scoped data; relevant mode enabled",
+    "action": "Execute Customer directory workflow with valid inputs and inspect persisted state",
+    "expected": "Customer can opt out; unauthorized PII masked",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-CRM-001-02",
+    "req": [
+      "CRM-001"
+    ],
+    "kind": "authorization",
+    "precondition": "Unauthenticated or role without capability; foreign outlet/entity identifier",
+    "action": "Call protected route and corresponding command/query directly, bypass UI",
+    "expected": "Reject or return no unauthorized data; no state/ledger change; sanitized response",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-CRM-002-01",
+    "req": [
+      "CRM-002"
+    ],
+    "kind": "functional",
+    "precondition": "Authorized role; seeded scoped data; relevant mode enabled",
+    "action": "Execute Loyalty and vouchers workflow with valid inputs and inspect persisted state",
+    "expected": "Double redemption rejected; reversal tied to sale",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-CRM-002-02",
+    "req": [
+      "CRM-002"
+    ],
+    "kind": "authorization",
+    "precondition": "Unauthenticated or role without capability; foreign outlet/entity identifier",
+    "action": "Call protected route and corresponding command/query directly, bypass UI",
+    "expected": "Reject or return no unauthorized data; no state/ledger change; sanitized response",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-WEB-001-01",
+    "req": [
+      "WEB-001"
+    ],
+    "kind": "functional",
+    "precondition": "Authorized role; seeded scoped data; relevant mode enabled",
+    "action": "Execute QR menu and self-order workflow with valid inputs and inspect persisted state",
+    "expected": "Expired token rejected; duplicate submit same order",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-WEB-001-02",
+    "req": [
+      "WEB-001"
+    ],
+    "kind": "authorization",
+    "precondition": "Unauthenticated or role without capability; foreign outlet/entity identifier",
+    "action": "Call protected route and corresponding command/query directly, bypass UI",
+    "expected": "Reject or return no unauthorized data; no state/ledger change; sanitized response",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-WEB-002-01",
+    "req": [
+      "WEB-002"
+    ],
+    "kind": "functional",
+    "precondition": "Authorized role; seeded scoped data; relevant mode enabled",
+    "action": "Execute External delivery orders workflow with valid inputs and inspect persisted state",
+    "expected": "Duplicate event one order; unmapped SKU review",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-WEB-002-02",
+    "req": [
+      "WEB-002"
+    ],
+    "kind": "authorization",
+    "precondition": "Unauthenticated or role without capability; foreign outlet/entity identifier",
+    "action": "Call protected route and corresponding command/query directly, bypass UI",
+    "expected": "Reject or return no unauthorized data; no state/ledger change; sanitized response",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-SAAS-001-01",
+    "req": [
+      "SAAS-001"
+    ],
+    "kind": "functional",
+    "precondition": "Authorized role; seeded scoped data; relevant mode enabled",
+    "action": "Execute Subscription workflow with valid inputs and inspect persisted state",
+    "expected": "Expired plan blocks new restricted feature after grace not data access",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-SAAS-001-02",
+    "req": [
+      "SAAS-001"
+    ],
+    "kind": "authorization",
+    "precondition": "Unauthenticated or role without capability; foreign outlet/entity identifier",
+    "action": "Call protected route and corresponding command/query directly, bypass UI",
+    "expected": "Reject or return no unauthorized data; no state/ledger change; sanitized response",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-SAAS-002-01",
+    "req": [
+      "SAAS-002"
+    ],
+    "kind": "functional",
+    "precondition": "Authorized role; seeded scoped data; relevant mode enabled",
+    "action": "Execute Platform tenant admin workflow with valid inputs and inspect persisted state",
+    "expected": "Cross-tenant access without grant denied",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-SAAS-002-02",
+    "req": [
+      "SAAS-002"
+    ],
+    "kind": "authorization",
+    "precondition": "Unauthenticated or role without capability; foreign outlet/entity identifier",
+    "action": "Call protected route and corresponding command/query directly, bypass UI",
+    "expected": "Reject or return no unauthorized data; no state/ledger change; sanitized response",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-X-001",
+    "req": [
+      "AUTH-001",
+      "AUTH-002",
+      "AUTH-003"
+    ],
+    "kind": "security",
+    "precondition": "Enrolled device; wrong PIN",
+    "action": "Try 5 wrong PIN attempts then valid PIN offline",
+    "expected": "Local lock persists after restart; online recovery required per draft policy",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-X-002",
+    "req": [
+      "AUTH-001",
+      "AUTH-002",
+      "AUTH-003"
+    ],
+    "kind": "boundary",
+    "precondition": "Cached permission expiry at current time",
+    "action": "Unlock at TTL boundary and after expiry",
+    "expected": "Expired permission cannot start new offline session; pending data preserved",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-X-003",
+    "req": [
+      "ORG-001",
+      "ORG-002",
+      "ORG-003",
+      "ORG-004",
+      "ORG-005",
+      "ORG-006"
+    ],
+    "kind": "security",
+    "precondition": "Two tenants; same SKU/outlet names",
+    "action": "Attempt read/export/update using foreign tenant ID",
+    "expected": "No disclosure or mutation across tenant boundary",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-X-004",
+    "req": [
+      "ORG-001",
+      "ORG-002",
+      "ORG-003",
+      "ORG-004",
+      "ORG-005",
+      "ORG-006"
+    ],
+    "kind": "negative",
+    "precondition": "Manager assigned outlet A",
+    "action": "Try grant owner role or outlet B",
+    "expected": "Denied, audit security event",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-X-005",
+    "req": [
+      "CAT-001",
+      "CAT-002",
+      "CAT-003",
+      "CAT-004",
+      "CAT-005",
+      "CAT-006",
+      "CAT-007"
+    ],
+    "kind": "boundary",
+    "precondition": "Required modifier min 1 max 2",
+    "action": "Submit zero, 1, 2 and 3 choices",
+    "expected": "Only 1 and 2 accepted; fields identify violation",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-X-006",
+    "req": [
+      "CAT-001",
+      "CAT-002",
+      "CAT-003",
+      "CAT-004",
+      "CAT-005",
+      "CAT-006",
+      "CAT-007"
+    ],
+    "kind": "negative",
+    "precondition": "Existing SKU; malformed import",
+    "action": "Import duplicate SKU and negative price; retry commit",
+    "expected": "Preview errors, no duplicate or partial unintended apply",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-X-007",
+    "req": [
+      "CAT-001",
+      "CAT-002",
+      "CAT-003",
+      "CAT-004",
+      "CAT-005",
+      "CAT-006",
+      "CAT-007"
+    ],
+    "kind": "regression",
+    "precondition": "Open order priced 35,000",
+    "action": "Change catalog to 40,000; reopen old order and create new",
+    "expected": "Old snapshot unchanged; new order uses effective revision",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-X-008",
+    "req": [
+      "POS-001",
+      "POS-002",
+      "POS-003",
+      "POS-004",
+      "POS-005",
+      "POS-006",
+      "POS-007"
+    ],
+    "kind": "boundary",
+    "precondition": "Cart with 1 item",
+    "action": "Enter 0, negative, decimal and upper bound quantity",
+    "expected": "Invalid quantity rejected or explicit remove; no overflow",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-X-009",
+    "req": [
+      "POS-001",
+      "POS-002",
+      "POS-003",
+      "POS-004",
+      "POS-005",
+      "POS-006",
+      "POS-007"
+    ],
+    "kind": "financial",
+    "precondition": "Three eligible lines 10k/20k/30k",
+    "action": "Apply fixed discount 1000",
+    "expected": "167/333/500 allocation and 59k due",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-X-010",
+    "req": [
+      "POS-001",
+      "POS-002",
+      "POS-003",
+      "POS-004",
+      "POS-005",
+      "POS-006",
+      "POS-007"
+    ],
+    "kind": "concurrency",
+    "precondition": "Two clients revision N",
+    "action": "Split on one, merge stale revision on second",
+    "expected": "One transition; stale rejected; quantities and value conserved",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-X-011",
+    "req": [
+      "POS-001",
+      "POS-002",
+      "POS-003",
+      "POS-004",
+      "POS-005",
+      "POS-006",
+      "POS-007"
+    ],
+    "kind": "negative",
+    "precondition": "Paid or partial order",
+    "action": "Attempt split/merge/void",
+    "expected": "Rejected; no historical mutation",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-X-012",
+    "req": [
+      "TAB-001",
+      "TAB-002",
+      "TAB-003",
+      "TAB-004"
+    ],
+    "kind": "concurrency",
+    "precondition": "One vacant table; two clients",
+    "action": "Assign simultaneously",
+    "expected": "One assignment; other clear conflict",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-X-013",
+    "req": [
+      "TAB-001",
+      "TAB-002",
+      "TAB-003",
+      "TAB-004"
+    ],
+    "kind": "resilience",
+    "precondition": "Shared table cached then LAN cut",
+    "action": "Try move or settle isolated",
+    "expected": "Read-only; no competing authority",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-X-014",
+    "req": [
+      "PAY-001",
+      "PAY-002",
+      "PAY-003",
+      "PAY-004",
+      "PAY-005",
+      "PAY-006"
+    ],
+    "kind": "financial",
+    "precondition": "122k subtotal; illustrative rates 5% and 10%",
+    "action": "Pay 150k cash",
+    "expected": "Due 140910, change 9090, net cash 140910",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-X-015",
+    "req": [
+      "PAY-001",
+      "PAY-002",
+      "PAY-003",
+      "PAY-004",
+      "PAY-005",
+      "PAY-006"
+    ],
+    "kind": "boundary",
+    "precondition": "105 taxable exclusive at 10%, 110 inclusive",
+    "action": "Calculate tax profiles",
+    "expected": "11 exclusive tax, 10 inclusive tax; exact totals",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-X-016",
+    "req": [
+      "PAY-001",
+      "PAY-002",
+      "PAY-003",
+      "PAY-004",
+      "PAY-005",
+      "PAY-006"
+    ],
+    "kind": "concurrency",
+    "precondition": "Open bill, two full-pay attempts",
+    "action": "Double tap then race terminals",
+    "expected": "One effective payment; due zero; no duplicate ledger",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-X-017",
+    "req": [
+      "PAY-001",
+      "PAY-002",
+      "PAY-003",
+      "PAY-004",
+      "PAY-005",
+      "PAY-006"
+    ],
+    "kind": "financial",
+    "precondition": "100k order, 40k cash, 60k pending electronic",
+    "action": "Attempt second tender then verify first intent",
+    "expected": "No over-allocation; pending not paid; verified once",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-X-018",
+    "req": [
+      "PAY-001",
+      "PAY-002",
+      "PAY-003",
+      "PAY-004",
+      "PAY-005",
+      "PAY-006"
+    ],
+    "kind": "external",
+    "precondition": "Provider mock signing key",
+    "action": "Send invalid signature, wrong amount, duplicate and late callback",
+    "expected": "Invalid rejected; mismatch/late review; valid effect once",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-X-019",
+    "req": [
+      "PAY-001",
+      "PAY-002",
+      "PAY-003",
+      "PAY-004",
+      "PAY-005",
+      "PAY-006"
+    ],
+    "kind": "boundary",
+    "precondition": "Paid 90k",
+    "action": "Refund 30k then 60k then 1",
+    "expected": "First two only if eligible; third rejected; no reopen",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-X-020",
+    "req": [
+      "PAY-001",
+      "PAY-002",
+      "PAY-003",
+      "PAY-004",
+      "PAY-005",
+      "PAY-006"
+    ],
+    "kind": "negative",
+    "precondition": "Offline cash receipt owned by different terminal",
+    "action": "Attempt refund",
+    "expected": "Deferred; no debit without authority",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-X-021",
+    "req": [
+      "SHIFT-001",
+      "SHIFT-002",
+      "SHIFT-003",
+      "SHIFT-004"
+    ],
+    "kind": "financial",
+    "precondition": "Opening 200k; sales 550k; in 50k; out 80k; refund 20k",
+    "action": "Count 690k and close",
+    "expected": "Expected 700k; -10k variance; reason/approval",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-X-022",
+    "req": [
+      "SHIFT-001",
+      "SHIFT-002",
+      "SHIFT-003",
+      "SHIFT-004"
+    ],
+    "kind": "boundary",
+    "precondition": "Outlet cutoff 04:00",
+    "action": "Commit at 03:59 and 04:00 across timezone",
+    "expected": "Distinct correct business dates; UTC trace",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-X-023",
+    "req": [
+      "SHIFT-001",
+      "SHIFT-002",
+      "SHIFT-003",
+      "SHIFT-004"
+    ],
+    "kind": "concurrency",
+    "precondition": "Active drawer shift",
+    "action": "Open same drawer twice; attempt payment while closing",
+    "expected": "Second open and late pay denied; no duplicate float",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-X-024",
+    "req": [
+      "PRT-001",
+      "PRT-002"
+    ],
+    "kind": "hardware",
+    "precondition": "LAN printer available",
+    "action": "Disconnect after socket write; retry",
+    "expected": "Uncertain status; explicit marked reprint; payment unchanged",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-X-025",
+    "req": [
+      "PRT-001",
+      "PRT-002"
+    ],
+    "kind": "hardware",
+    "precondition": "Printer out of paper or permission denied",
+    "action": "Commit sale and request print",
+    "expected": "Sale succeeds; print status actionable; queue survives restart",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-X-026",
+    "req": [
+      "SYN-001",
+      "SYN-002"
+    ],
+    "kind": "resilience",
+    "precondition": "Offline 1000 synthetic cash sales",
+    "action": "Crash periodically; reconnect; replay duplicate events",
+    "expected": "Exactly 1000 effects; totals equal; all durable commits recover",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-X-027",
+    "req": [
+      "SYN-001",
+      "SYN-002"
+    ],
+    "kind": "resilience",
+    "precondition": "SQLite storage nearly full",
+    "action": "Commit sale when write fails",
+    "expected": "No false paid; rollback entire transaction; actionable storage error",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-X-028",
+    "req": [
+      "SYN-001",
+      "SYN-002"
+    ],
+    "kind": "concurrency",
+    "precondition": "Same event ID two payloads",
+    "action": "Send twice same payload then different payload",
+    "expected": "Same result for duplicate; changed payload rejected",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-X-029",
+    "req": [
+      "SYN-001",
+      "SYN-002"
+    ],
+    "kind": "resilience",
+    "precondition": "ACK lost after server durable commit",
+    "action": "Restart client and resend",
+    "expected": "No duplicate ledger; ACK eventually recorded",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-X-030",
+    "req": [
+      "SYN-001",
+      "SYN-002"
+    ],
+    "kind": "resilience",
+    "precondition": "Migration in progress",
+    "action": "Interrupt/relaunch migration",
+    "expected": "Atomic migration or recoverable backup; pending records intact",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-X-031",
+    "req": [
+      "SYN-001",
+      "SYN-002"
+    ],
+    "kind": "resilience",
+    "precondition": "Clock skew ±24h",
+    "action": "Create event and reconcile",
+    "expected": "Authority order not determined by wall clock; timestamps flagged",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-X-032",
+    "req": [
+      "HUB-001"
+    ],
+    "kind": "hardware",
+    "precondition": "Android, iOS, hub and KDS on LAN",
+    "action": "Cut WAN, send order, print and settle",
+    "expected": "Shared operations continue under one authority; cloud queue grows",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-X-033",
+    "req": [
+      "HUB-001"
+    ],
+    "kind": "concurrency",
+    "precondition": "Hub epoch E; stale cloud or hub E-1",
+    "action": "Attempt competing commit under old epoch",
+    "expected": "Rejected, no split brain; no implicit takeover",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-X-034",
+    "req": [
+      "HUB-001"
+    ],
+    "kind": "resilience",
+    "precondition": "Hub process killed during payment",
+    "action": "Retry and recover",
+    "expected": "Query durable command outcome; never charge twice",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-X-035",
+    "req": [
+      "HUB-001"
+    ],
+    "kind": "hardware",
+    "precondition": "iOS/Android LAN permission denied",
+    "action": "Pair/connect",
+    "expected": "Clear permission guidance; no false connected state",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-X-036",
+    "req": [
+      "KDS-001",
+      "KDS-002",
+      "KDS-003"
+    ],
+    "kind": "concurrency",
+    "precondition": "Ticket revision 3 already received",
+    "action": "Deliver rev 2 then duplicate 3 then 4 void",
+    "expected": "No rollback; latest valid delta applied once",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-X-037",
+    "req": [
+      "KDS-001",
+      "KDS-002",
+      "KDS-003"
+    ],
+    "kind": "negative",
+    "precondition": "Preparing item",
+    "action": "Cancel without approval then with approval",
+    "expected": "First denied; second explicit waste review and station update",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-X-038",
+    "req": [
+      "INV-001",
+      "INV-002",
+      "INV-003",
+      "INV-004",
+      "INV-005",
+      "INV-006"
+    ],
+    "kind": "boundary",
+    "precondition": "Recipe 0.125 kg, ingredient base grams",
+    "action": "Consume 3 units",
+    "expected": "375 g exact; compatible unit only",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-X-039",
+    "req": [
+      "INV-001",
+      "INV-002",
+      "INV-003",
+      "INV-004",
+      "INV-005",
+      "INV-006"
+    ],
+    "kind": "financial",
+    "precondition": "Stock 10 units value 100k; receipt 10 units value 140k",
+    "action": "Receive and consume 5",
+    "expected": "Average 12k, COGS 60k, balance 15 units/180k under approved method",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-X-040",
+    "req": [
+      "INV-001",
+      "INV-002",
+      "INV-003",
+      "INV-004",
+      "INV-005",
+      "INV-006"
+    ],
+    "kind": "concurrency",
+    "precondition": "Stock count snapshot 10, intervening sale -2",
+    "action": "Post count of 9 as of snapshot",
+    "expected": "Adjustment -1 not +1; current balance 7 if scope matches",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-X-041",
+    "req": [
+      "INV-001",
+      "INV-002",
+      "INV-003",
+      "INV-004",
+      "INV-005",
+      "INV-006"
+    ],
+    "kind": "negative",
+    "precondition": "Cooked item already consumed",
+    "action": "Record cancellation waste twice",
+    "expected": "No second ingredient deduction; duplicate ignored",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-X-042",
+    "req": [
+      "RPT-001",
+      "RPT-002",
+      "RPT-003",
+      "RPT-004"
+    ],
+    "kind": "financial",
+    "precondition": "Sale, refund, cash float and pending payment",
+    "action": "Run report and export",
+    "expected": "Revenue/tax/tender/float separated; export reconciles filtered ledger",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-X-043",
+    "req": [
+      "RPT-001",
+      "RPT-002",
+      "RPT-003",
+      "RPT-004"
+    ],
+    "kind": "security",
+    "precondition": "Spreadsheet formula in item name",
+    "action": "Export CSV",
+    "expected": "Formula treated as data; no formula execution on open",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-X-044",
+    "req": [
+      "AUD-001"
+    ],
+    "kind": "security",
+    "precondition": "User changes role and performs refund",
+    "action": "Search audit and export",
+    "expected": "Actor/time/device/reason present; secrets redacted; no edit endpoint",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-X-045",
+    "req": [
+      "PROC-001",
+      "PROC-002",
+      "PROC-003",
+      "PROC-004"
+    ],
+    "kind": "boundary",
+    "precondition": "PO qty 10, received 6",
+    "action": "Receive 4 then 1",
+    "expected": "4 closes quantity; 1 rejected or explicit approved exception",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-X-046",
+    "req": [
+      "PROC-001",
+      "PROC-002",
+      "PROC-003",
+      "PROC-004"
+    ],
+    "kind": "concurrency",
+    "precondition": "Same transfer receipt replayed",
+    "action": "Receive twice",
+    "expected": "One receipt; in-transit and stock conserved",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-X-047",
+    "req": [
+      "PROD-001"
+    ],
+    "kind": "financial",
+    "precondition": "Recipe inputs and actual yield",
+    "action": "Post batch twice with same ID",
+    "expected": "One consumption/output, variance logged",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-X-048",
+    "req": [
+      "CRM-001",
+      "CRM-002"
+    ],
+    "kind": "concurrency",
+    "precondition": "One voucher remaining",
+    "action": "Redeem simultaneously on two terminals",
+    "expected": "One authorized redemption; offline isolated shared redemption denied",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-X-049",
+    "req": [
+      "CRM-001",
+      "CRM-002"
+    ],
+    "kind": "privacy",
+    "precondition": "Customer opted out",
+    "action": "Attempt marketing export",
+    "expected": "Excluded; audit record without excessive PII",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-X-050",
+    "req": [
+      "WEB-001",
+      "WEB-002"
+    ],
+    "kind": "security",
+    "precondition": "Expired table token and duplicate order",
+    "action": "Submit expired then valid same intent twice",
+    "expected": "Expired rejected; one valid order",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-X-051",
+    "req": [
+      "WEB-001",
+      "WEB-002"
+    ],
+    "kind": "external",
+    "precondition": "External order SKU unmapped",
+    "action": "Replay provider event",
+    "expected": "One review record; no phantom order",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "QA-X-052",
+    "req": [
+      "SAAS-001",
+      "SAAS-002"
+    ],
+    "kind": "resilience",
+    "precondition": "Active checkout; entitlement expires",
+    "action": "Finish sale offline then open restricted feature after grace",
+    "expected": "Active cash sale durable; restriction explicit; export/recovery remains available",
+    "status": "NOT_RUN"
+  }
+]

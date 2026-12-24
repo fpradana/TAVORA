@@ -1,0 +1,1 @@
+import React from 'react';import {Text} from 'react-native';import {useRouter} from 'expo-router';import {Page,Button,styles} from '../src/ui';export default function NotFound(){const router=useRouter();return <Page><Text style={styles.heading}>Halaman tidak ditemukan</Text><Button label='Kembali' onPress={()=>router.replace('/')}/></Page>}

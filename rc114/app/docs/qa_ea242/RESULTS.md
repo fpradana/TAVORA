@@ -1,0 +1,8 @@
+# EA242 actual QA evidence
+
+- EA236 baseline: 2,559 files MATCH before modifications (`baseline.json`).
+- Full Node release QA: ALL_NODE_SUITES_PASS, 1,158/1,158 (critical 211, extended 943, media 4), 110 registered files, zero failures/skipped/cancelled/todo. Started before final recipe pager and operational overview UI changes. After those changes, final critical suite passed 211/211 (`critical-final.json` and `critical-final.tap`). Extended and media not repeated after final UI changes.
+- Six new tests PASS. Combined pure recovery/presentation/worklist tests 32/32 PASS on final source (included in full QA, not additive). Layout split tested at widths 0 to <1,800 dp in 3 dp increments and five font scales; pagination clamps for empty/shrinking source; a synthetic 160,000-event queue still validates report targets against complete data while each displayed page has at most 50 rows. Cash preview tests shortage, exact/change, malformed values, and original settlement payload validation for unverified voucher and insufficient cash. No physical device rendering or performance benchmark.
+- Final syntax transpilation: 66 TypeScript/TSX files PASS. Strict tsc with noUncheckedIndexedAccess on native-operations.ts and native-worklists.ts PASS (exit code 0; empty log). Full RN typecheck not run due to missing dependencies.
+- Final fresh Android staging for offline/shared: PASS, Node/npm PASS; lockfile, registry, SDK root/platform/tools/ADB, JDK17 BLOCKED. APK NOT_BUILT; device, printer, native UI, iOS NOT_RUN. No production or independent acceptance.
+- Nine additional device UAT cases NOT_RUN. Native changes limited to presentation, no API, schema or settlement changes; no new dependencies. No design freeze.

@@ -1,0 +1,180 @@
+TAP version 13
+# (node:19091) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: authority initially unconfigured
+ok 1 - authority initially unconfigured
+  ---
+  duration_ms: 565.893718
+  type: 'test'
+  ...
+# Subtest: accept fails closed without authority
+ok 2 - accept fails closed without authority
+  ---
+  duration_ms: 7.555152
+  type: 'test'
+  ...
+# Subtest: unauthenticated and cashier authority configuration rejected
+ok 3 - unauthenticated and cashier authority configuration rejected
+  ---
+  duration_ms: 7.455896
+  type: 'test'
+  ...
+# Subtest: owner activates epoch once
+ok 4 - owner activates epoch once
+  ---
+  duration_ms: 6.313946
+  type: 'test'
+  ...
+# Subtest: waiter cannot accept or list shared orders
+ok 5 - waiter cannot accept or list shared orders
+  ---
+  duration_ms: 3.359901
+  type: 'test'
+  ...
+# Subtest: accept recalculates quote and creates one order
+ok 6 - accept recalculates quote and creates one order
+  ---
+  duration_ms: 4.914428
+  type: 'test'
+  ...
+# Subtest: waiter sees accepted order and cannot cancel or replay as pending
+ok 7 - waiter sees accepted order and cannot cancel or replay as pending
+  ---
+  duration_ms: 4.070887
+  type: 'test'
+  ...
+# Subtest: lost response recovery and command mutation rejection
+ok 8 - lost response recovery and command mutation rejection
+  ---
+  duration_ms: 7.718473
+  type: 'test'
+  ...
+# Subtest: different command cannot accept same request
+ok 9 - different command cannot accept same request
+  ---
+  duration_ms: 2.445457
+  type: 'test'
+  ...
+# Subtest: different request cannot occupy active table
+ok 10 - different request cannot occupy active table
+  ---
+  duration_ms: 4.781102
+  type: 'test'
+  ...
+# Subtest: two cashiers race for same free table
+ok 11 - two cashiers race for same free table
+  ---
+  duration_ms: 12.148178
+  type: 'test'
+  ...
+# Subtest: cancel versus accept race leaves exactly one outcome
+ok 12 - cancel versus accept race leaves exactly one outcome
+  ---
+  duration_ms: 6.815054
+  type: 'test'
+  ...
+# Subtest: cancelled request cannot be accepted
+ok 13 - cancelled request cannot be accepted
+  ---
+  duration_ms: 6.176154
+  type: 'test'
+  ...
+# Subtest: pause fences new commands, replay still returns prior result
+ok 14 - pause fences new commands, replay still returns prior result
+  ---
+  duration_ms: 6.178427
+  type: 'test'
+  ...
+# Subtest: resume increments epoch and rejects stale writes
+ok 15 - resume increments epoch and rejects stale writes
+  ---
+  duration_ms: 4.82074
+  type: 'test'
+  ...
+# Subtest: cashier cannot void, supervisor stale version denied
+ok 16 - cashier cannot void, supervisor stale version denied
+  ---
+  duration_ms: 6.031711
+  type: 'test'
+  ...
+# Subtest: void retains history, releases table, command replay safe
+ok 17 - void retains history, releases table, command replay safe
+  ---
+  duration_ms: 5.772451
+  type: 'test'
+  ...
+# Subtest: stale catalog request not silently repriced
+ok 18 - stale catalog request not silently repriced
+  ---
+  duration_ms: 4.415835
+  type: 'test'
+  ...
+# Subtest: audit failure rolls back order and command
+ok 19 - audit failure rolls back order and command
+  ---
+  duration_ms: 8.006336
+  type: 'test'
+  ...
+# Subtest: cross tenant denied
+ok 20 - cross tenant denied
+  ---
+  duration_ms: 1.021693
+  type: 'test'
+  ...
+# Subtest: authority and shared order persist on restart
+ok 21 - authority and shared order persist on restart
+  ---
+  duration_ms: 10.94634
+  type: 'test'
+  ...
+# Subtest: stopped authority gives no offline fallback; resume keeps orders
+ok 22 - stopped authority gives no offline fallback; resume keeps orders
+  ---
+  duration_ms: 6.219989
+  type: 'test'
+  ...
+# Subtest: cross outlet cashier cannot read or accept another outlet request
+ok 23 - cross outlet cashier cannot read or accept another outlet request
+  ---
+  duration_ms: 79.01799
+  type: 'test'
+  ...
+# Subtest: authority change audit failure leaves epoch unchanged
+ok 24 - authority change audit failure leaves epoch unchanged
+  ---
+  duration_ms: 3.548479
+  type: 'test'
+  ...
+# Subtest: forged request quote is rejected and creates no order
+ok 25 - forged request quote is rejected and creates no order
+  ---
+  duration_ms: 7.181643
+  type: 'test'
+  ...
+# Subtest: shared command journal immutable and no payment ledger exists
+ok 26 - shared command journal immutable and no payment ledger exists
+  ---
+  duration_ms: 0.535638
+  type: 'test'
+  ...
+# Subtest: revoked cashier denied even replay
+ok 27 - revoked cashier denied even replay
+  ---
+  duration_ms: 2.154229
+  type: 'test'
+  ...
+# Subtest: legacy lab does not expose shared mutation endpoints
+ok 28 - legacy lab does not expose shared mutation endpoints
+  ---
+  duration_ms: 1.899013
+  type: 'test'
+  ...
+1..28
+# tests 28
+# suites 0
+# pass 28
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 881.260571

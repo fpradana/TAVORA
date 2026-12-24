@@ -1,0 +1,9 @@
+TAVORA EA118 — Synthetic local web pilot
+1. Extract ZIP to a new directory. Node.js 22.x >=22.13 required.
+2. Run VERIFY_TAVORA.cmd; then START_TAVORA.cmd for demo.
+3. For new empty restaurant: START_TAVORA.cmd --clean "C:\TavoraData\restaurant-test".
+4. Back Office > Profil outlet > Tarif pajak & service charge. Owner enters percentage and reason; finish active orders/requests and retire offline grants first. Manager read only.
+5. Historic transactions keep original totals. New sales use published catalog version. Rates are illustrative; verify applicable policy before real usage.
+6. For existing data make a verified cold backup; use --existing-data as documented in MULAI_EA100.txt. Never overwrite a real database.
+7. Read docs/EA118_VERSIONED_CHARGES.md, EA118_RELEASE_GATES.csv and qa_ea118/RESULTS.md.
+Full opening balance migration, other mutable operating settings, native APK and production certification remain open.

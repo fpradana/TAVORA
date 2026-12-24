@@ -1,0 +1,190 @@
+{
+  "version": "0.60.1",
+  "executed": 631,
+  "passed": 631,
+  "failed": 0,
+  "skipped": 0,
+  "suites": {
+    "regression": 624,
+    "owner_completion_http_sqlite": 7
+  },
+  "stress_legacy_cash_only": {
+    "newSales": 10000,
+    "retries": 0,
+    "localSales": 10002,
+    "cloudSales": 10002,
+    "localCash": 1409381820,
+    "cloudCash": 1409381820,
+    "pending": 0
+  },
+  "static": {
+    "domain_strict": "PASS",
+    "TS_TSX_syntax_relative_imports": 48,
+    "owner_JS_syntax": "PASS",
+    "framework_build": "NOT_RUN"
+  },
+  "prd_acceptance": {
+    "total": 186,
+    "executed": 0,
+    "passed": 0
+  },
+  "blocked": [
+    "npm registry EAI_AGAIN",
+    "ADB/Android SDK unavailable",
+    "full framework install/build",
+    "native/Windows runtime",
+    "PostgreSQL RLS",
+    "physical LAN/TLS and cross-host authority handoff",
+    "186 PRD acceptance cases NOT_RUN",
+    "native KDS/waiter UI",
+    "physical printer delivery, transport, worker recovery",
+    "partial item cancellation, re-fire",
+    "station ACL, pagination, configurable SLA",
+    "legacy kitchen schema migration",
+    "inventory production API/native/backoffice",
+    "production inventory/accounting integration, direct POS consumption, lot expiry, recipe yield/batches, partial/failed transfer resolution, real stock opname workflow and UI",
+    "invoiced supplier credit notes, accounting close and reports",
+    "finance UI and production GL",
+    "production shared settlement, legacy POS ingestion, partial/mixed/refund/reversal, actual shift reconciliation",
+    "formal P&L, statutory balance sheet, period filters and consolidation",
+    "supplier credit notes and journal correction"
+  ],
+  "demo_http_replay": "PASS_IDENTICAL_OUTPUT",
+  "demo": {
+    "sale": {
+      "amount": 80850,
+      "change": 19150,
+      "totals": {
+        "subtotal": 70000,
+        "discount": 0,
+        "net": 70000,
+        "service": 3500,
+        "tax": 7350,
+        "total": 80850
+      }
+    },
+    "report": {
+      "scope": "SHARED_CASH_LAB_PARTIAL_OPERATING_RESULT",
+      "salesRevenue": 70000,
+      "drawer": 0,
+      "taxPayable": 7350,
+      "servicePayable": 3500,
+      "recordedOperatingResult": 66000,
+      "balanceSheet": {
+        "assets": 211850,
+        "liabilities": 45850,
+        "equityIncludingRecordedResult": 166000,
+        "difference": 0
+      },
+      "accounts": [
+        {
+          "account": "CASH",
+          "type": "ASSET",
+          "debitNet": 155850
+        },
+        {
+          "account": "INVENTORY",
+          "type": "ASSET",
+          "debitNet": 56000
+        },
+        {
+          "account": "TRANSFER_CLEARING",
+          "type": "ASSET",
+          "debitNet": 0
+        },
+        {
+          "account": "GRNI",
+          "type": "LIABILITY",
+          "debitNet": 0
+        },
+        {
+          "account": "AP",
+          "type": "LIABILITY",
+          "debitNet": -35000
+        },
+        {
+          "account": "CAPITAL",
+          "type": "EQUITY",
+          "debitNet": -100000
+        },
+        {
+          "account": "OPERATING_EXPENSE",
+          "type": "EXPENSE",
+          "debitNet": 0
+        },
+        {
+          "account": "COOKING_COST",
+          "type": "EXPENSE",
+          "debitNet": 4000
+        },
+        {
+          "account": "STOCK_LOSS",
+          "type": "EXPENSE",
+          "debitNet": 0
+        },
+        {
+          "account": "RETURN_VARIANCE",
+          "type": "EXPENSE",
+          "debitNet": 0
+        },
+        {
+          "account": "DRAWER",
+          "type": "ASSET",
+          "debitNet": 0
+        },
+        {
+          "account": "SALES",
+          "type": "REVENUE",
+          "debitNet": -70000
+        },
+        {
+          "account": "TAX_PAYABLE",
+          "type": "LIABILITY",
+          "debitNet": -7350
+        },
+        {
+          "account": "SERVICE_PAYABLE",
+          "type": "LIABILITY",
+          "debitNet": -3500
+        }
+      ],
+      "treasuryCash": 155850,
+      "cashFlow": {
+        "funding": 100000,
+        "expensePayments": 0,
+        "supplierPayments": 25000,
+        "net": 155850,
+        "drawerRemittances": 80850
+      },
+      "inventory": 56000,
+      "grni": 0,
+      "payable": 35000,
+      "recordedCosts": 4000,
+      "trialBalanceDifference": 0,
+      "closedThrough": null
+    },
+    "openSharedOrders": 0
+  },
+  "browser_dom": {
+    "executed": 51,
+    "passed": 51,
+    "failed": 0,
+    "regression": 31,
+    "new": 20,
+    "scope": "Injected authored UI, mocked fetch/storage/navigation; actual Chromium CSV file download with fixture; not live HTTP browser"
+  },
+  "product_acceptance": {
+    "total": 186,
+    "passed": 0,
+    "not_run": 186
+  },
+  "notes": "Node SQLite actual HTTP and two identical owner demo executions. npm registry EAI_AGAIN; ADB absent. No browser HTTP E2E, native, Next.js or PostgreSQL verification. 186 product acceptance tests NOT_RUN.",
+  "owner_completion": {
+    "demo_replay_identical": true,
+    "http_new": 7,
+    "dom_new": 20,
+    "csv_download": "PASS_FIXTURE",
+    "native": "NOT_RUN",
+    "period_financial_statement": "NOT_IMPLEMENTED"
+  }
+}

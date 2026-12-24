@@ -1,0 +1,8 @@
+# EA300 QA results
+
+- Baseline EA296 manifest 2,769 MATCH.
+- Initial full regression: critical 276/277, extended 948/948, media 4/4. One failure was a stale literal EA206 landing version assertion in EA200 test; updated it to EA300, and restored explicit `--manual-login` wording in landing. No auth assertion removed. Final critical 277/277 and final targeted 9/9 PASS. Combined 1,229/1,229 over 120 files, not a single final full run: extended/media were run once before that final presentation-only correction. Initial failing evidence retained.
+- Seven new tests included: scope hold, ready-for-human-review only, P41/P15 required, reported excluded-scope failure blocks review, tampered/missing/invalid scenario, Windows wrapper static sequencing, actual synthetic HTTP landing/role routes and privacy. No test results represent independent acceptance.
+- Final Chromium landing: actual HTTP HTML/CSS bytes and CSP header verified; direct navigation unavailable. Static HTTP asset bridge rendered HTML/CSS and HTTP-fetched images via set_content, workspace link targets and scope notice, desktop images, keyboard disclosure, 390/320px no horizontal overflow all passed. Screenshot evidence included; not live end-to-end browser acceptance. First fallback attempt failed on destroyed execution context, corrected by opening fresh page before render.
+- Linux CLI smoke: see host-smoke.log. Windows .cmd wrapper inspected/tested statically, not executed on Windows. Native toolchain not rechecked. No Android/iOS or physical printer test.
+- UAT 0/66 NOT_RUN, 60 required for proposed localhost-only pilot; 6 LAN/native rows outside proposed scope. Untouched report HOLD. Formal 186 remain not independently verified. No release authorization, production NO_GO.

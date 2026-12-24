@@ -1,0 +1,16 @@
+{
+  "pilot_total": 66,
+  "formal_total": 186,
+  "pilot_lanes": {
+    "AUTOMATED_RECHECK_PLUS_REVIEW": 37,
+    "SCENARIO_REVIEW_AND_GAP_TEST": 21,
+    "OUTSIDE_LOCAL_WEB_SCOPE": 6,
+    "HUMAN_REQUIRED": 2
+  },
+  "rc12_related_rechecks": 11,
+  "new_browser_planned": 3,
+  "formal_exact_historical_title_matches": 102,
+  "formal_other": 84,
+  "independent_uat_pass": 0,
+  "formal_acceptance_pass": 0
+}

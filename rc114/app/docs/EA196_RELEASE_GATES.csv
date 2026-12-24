@@ -1,0 +1,14 @@
+Gate,Status,Scope
+Loaded table pagination,TARGETED,Standalone searchable tables above 25 rows; local only
+CSV coverage,TARGETED,All loaded filtered rows not current page
+Approval queue,TARGETED,Existing six categories and scoped maker filters; no bulk decision
+Stock sorting,TARGETED,Header sort continuity and explicit reset
+Catalog view,TARGETED,Local per-account outlet preference
+Dashboard redesign,DEFERRED,No changes
+Product-wide design freeze,NOT_RUN,Targeted inspection only
+Performance comparison,NOT_RUN,No new benchmark
+Actual document navigation,NOT_RUN,HTTP bridge only
+Windows phone LAN printer,NOT_RUN,Physical acceptance required
+Native Android/iOS,BLOCKED_INHERITED,Toolchain not rechecked
+Independent UAT,NOT_RUN,Synthetic pilot only
+Production,NO_GO,Separate acceptance

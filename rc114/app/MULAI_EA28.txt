@@ -1,0 +1,12 @@
+TAVORA EA28 — Restaurant Experience & Analytics
+1. Hentikan server versi lama (Ctrl+C). Ekstrak ZIP ke folder baru.
+2. Buka PowerShell pada folder tavora_dev_0924, jalankan:
+   .\RUN_BETA_RESTAURANT_DEMO.cmd
+   Launcher memakai Node.js 22.13+ dan node:sqlite; tidak perlu npm install.
+3. Tunggu server menampilkan URL /beta. Buka http://127.0.0.1:4310/beta.
+   /owner = Back Office, pilih Owner. Dashboard: pilih periode 30 hari.
+   /ops = kasir/waiter/dapur; /customer = menu pelanggan.
+Profil baru memuat 14 menu, 136 pembayaran selama 28 hari, enam meja, empat tagihan aktif dan satu permintaan baru. Setup pertama dapat memerlukan waktu karena data dibuat melalui API asli.
+Quick Demo Login hanya untuk komputer lokal yang Anda kendalikan. Jangan expose ke LAN/internet. Data sintetis, bukan produksi.
+Database baru: demo-data/beta-restaurant-demo. Launcher lama RUN_BETA_LIVE_DEMO.cmd masih tersedia untuk profil EA27. Data lama tidak ditimpa atau dimigrasikan otomatis. Ikuti panduan backup/update sebelumnya; jangan salin database saat server berjalan.
+Empat menu tambahan menggunakan placeholder; upload gambar opsional melalui Product Image Studio. Engine AI belum diverifikasi.

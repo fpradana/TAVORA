@@ -1,0 +1,9 @@
+# EA154 QA evidence
+
+Linux Node 22.16.0. Full automated suite initially passed 1114/1114 (168 critical, 4 media, 942 extended). After adding the evidence restore/access-control test and final launcher labels, critical was rerun and passed 169/169. Aggregate distinct coverage across final critical and prior media/extended: 1115/1115. No backend changes after full run. Media and extended were not rerun after the extra test and label changes. Four focused cases are included in the final critical total, not added again.
+
+Initial focused test failed because the fixture tried to tamper with a journal protected by the immutable finance trigger. Final fixture first verifies that the protection rejects updates, then deliberately drops the trigger in a disposable test database and checks the revalidation and hash mismatch paths. No production trigger is removed by application code. Initial and final TAP retained. Cold backup and restore retain evidence and signed observation, revoke previous sessions, and access checks deny unauthenticated, inventory role and mismatched tenant requests.
+
+Chromium HTTP bridge to actual synthetic backend: 4/4 checkpoints: invalid file; upload, non-execution of script-like text and maker restriction; independent signoff through Pusat approval; mobile layout and no ledger changes. Screenshots demonstrate QA content (including an intentionally script-like string), not real bank statements. Direct physical browser/LAN/printer/Windows/native acceptance not tested.
+
+Sign-off tests cover missing evidence, self approval, invalid filename, oversize and invalid control characters, unauthorized reader/uploader, replay, overlapping signed interval, same-day rejection, unbalanced snapshot, competing reviews, historical changes and tamper detection. No journal is posted by evidence or review. PDF/images/Office upload, encryption at rest, document lifecycle, full bank period locking and production readiness are NOT implemented.

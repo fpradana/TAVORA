@@ -1,0 +1,18 @@
+{
+  "historical_ui_snapshots": 41,
+  "control_observations": 845,
+  "interactive_observations": 845,
+  "empty_extracted_label_candidates": 0,
+  "screens_with_candidates": 0,
+  "pilot_queue": {
+    "AUTOMATED_RECHECK_PLUS_REVIEW": 26,
+    "SCENARIO_REVIEW_AND_GAP_TEST": 32,
+    "OUTSIDE_LOCAL_WEB_SCOPE": 6,
+    "HUMAN_REQUIRED": 2
+  },
+  "formal_queue": {
+    "RELATED_EVIDENCE_REVIEW": 102,
+    "NO_EXACT_HISTORICAL_TITLE_MATCH": 84
+  },
+  "release_gate": "HOLD_INDEPENDENT_ACCEPTANCE"
+}

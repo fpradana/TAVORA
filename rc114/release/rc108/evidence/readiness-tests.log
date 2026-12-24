@@ -1,0 +1,17 @@
+test_browser_report_hash (__main__.Readiness.test_browser_report_hash) ... ok
+test_changed_log (__main__.Readiness.test_changed_log) ... ok
+test_diagnostic_export (__main__.Readiness.test_diagnostic_export) ... ok
+test_duplicate_group (__main__.Readiness.test_duplicate_group) ... ok
+test_fake_full_pass (__main__.Readiness.test_fake_full_pass) ... ok
+test_full_pass_roundtrip_fixture (__main__.Readiness.test_full_pass_roundtrip_fixture) ... ok
+test_mutated_content (__main__.Readiness.test_mutated_content) ... ok
+test_no_overwrite (__main__.Readiness.test_no_overwrite) ... ok
+test_old_package (__main__.Readiness.test_old_package) ... ok
+test_path_traversal (__main__.Readiness.test_path_traversal) ... ok
+test_unlisted_member (__main__.Readiness.test_unlisted_member) ... ok
+test_wrong_classification (__main__.Readiness.test_wrong_classification) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.107s
+
+OK

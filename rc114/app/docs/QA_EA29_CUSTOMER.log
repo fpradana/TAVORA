@@ -1,0 +1,7 @@
+PASS customer mixed photo, artwork, placeholder and responsive layout
+PASS sorting by price and name composes with category
+PASS original photo in detail and cart
+PASS edit quantity and cancel without changing cart
+PASS mobile edit modifier preserves cart and selection
+PASS failed photo switches to category placeholder
+SUMMARY 6 PASS 0 FAIL

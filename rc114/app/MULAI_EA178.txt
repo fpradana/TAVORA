@@ -1,0 +1,7 @@
+TAVORA EA178 — Dashboard & hospitality refinement (synthetic pilot)
+1. Extract to a new folder. Node 22.x >=22.13. Run VERIFY_TAVORA.cmd.
+2. START_TAVORA.cmd (demo) or START_TAVORA.cmd --clean "C:\TavoraData\restaurant-ea178".
+3. Existing test data: stop server, verified cold backup, use --existing-data. Retain EA172 and restore the pre-upgrade snapshot for rollback.
+4. Back Office dashboard: bank and stock in transfer visible, dynamic chart scale, responsive KPI hierarchy.
+5. Shared forms: required-field feedback and invalid field focus. Customer Menu: normalized search, category focus, loading/empty states.
+6. See docs/EA178_VISUAL_REFINEMENT.md, docs/EA178_RELEASE_GATES.csv and docs/qa_ea178/RESULTS.md. Synthetic pilot only, not production.

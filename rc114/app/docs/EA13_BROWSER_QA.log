@@ -1,0 +1,6 @@
+PASS dashboard
+PASS ten-item management catalog
+PASS image picker and publication to customer API
+PASS cashier new menu selection
+PASS customer category and new product detail
+SUMMARY 5 PASS 0 FAIL

@@ -1,0 +1,8 @@
+TAVORA EA19 — Interactive Analytics & Touch Checkout
+1. Stop the previous server (Ctrl+C).
+2. Extract to a new folder; do not overwrite a tester database.
+3. In PowerShell inside tavora_dev_0924, run .\RUN_BETA_LIVE_DEMO.cmd
+4. Open http://127.0.0.1:4310/beta and choose a demo role.
+5. Owner: dashboard / select 14 days and click a bar; Purchases / open a PO.
+6. Cashier: open served unpaid bill; expand Keypad tunai and try clear, digits, backspace, then Uang pas.
+Local synthetic demo only. See docs/EA19_VISUAL_REFINEMENT.md for limits and test evidence.

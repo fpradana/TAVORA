@@ -1,0 +1,4 @@
+PASS receipt detail renders net/tax/change, fixture
+PASS cashier cannot access void action
+PASS supervisor void validates reason and persists exact scoped command
+SUMMARY 3 0

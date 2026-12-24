@@ -1,0 +1,10 @@
+{
+  "setupReplay": "IDENTICAL",
+  "login": "PASS",
+  "outlets": 1,
+  "deepLink": 200,
+  "bootstrap": "UNIFIED",
+  "revenue": 0,
+  "balanceDifference": 0,
+  "scope": "Actual HTTP; no browser connection; no real data"
+}

@@ -1,0 +1,13 @@
+case,steps,expected,status
+CD01,Open local shift and add two allowed items,Cart and total saved without payment or outbox,NOT_RUN
+CD02,Force stop after save and relaunch without network,Cart and total restored with same scope,NOT_RUN
+CD03,Unlock after offline PIN restart,Previously saved draft visible without HTTP,NOT_RUN
+CD04,Change selection then attempt stale edit,Latest revision retained,NOT_RUN
+CD05,Submit beyond local stock or quota,Draft remains and no order created,NOT_RUN
+CD06,Submit valid draft and force stop after save,One OPEN order and empty draft on restart,NOT_RUN
+CD07,Recall OPEN order and record cash then reconnect,One payment and one acknowledged sale,NOT_RUN
+CD08,Cancel clear confirmation then confirm clear,First action retains draft and second clears it without ledger mutation,NOT_RUN
+CD09,Attempt shift close with nonempty draft,Closure rejected until draft resolved,NOT_RUN
+CD10,Expire offline permit and attempt write,Operation denied and draft unchanged,NOT_RUN
+CD11,Switch authenticated scope,Previous stream draft not visible,NOT_RUN
+CD12,Rotate screen during save,No duplicate order or silent loss after reload,NOT_RUN

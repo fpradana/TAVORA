@@ -1,0 +1,14 @@
+TAVORA EARLY ACCESS 16 - LIVE SERVICE DEMO
+1. Stop server versi sebelumnya (Ctrl+C). Ekstrak ZIP ke folder baru.
+2. PowerShell di folder tavora_dev_0924: .\RUN_BETA_LIVE_DEMO.cmd
+3. Buka http://127.0.0.1:4310/beta atau /ops, /owner, /customer.
+4. Pilih Quick Demo Login. Khusus komputer lokal dan data sintetis.
+5. Pada instalasi live demo pertama: 10 menu, 68 pembayaran historis,
+   enam meja di dua area; satu shift kasir aktif dengan empat tagihan
+   terbuka, satu permintaan waiter, satu meja tersedia. Dapur punya
+   antrean dan tiket sedang dimasak; satu tiket siap diantar.
+6. Semua data dibuat lewat API. Tidak diulang saat restart. Database
+   demo-data/beta-live-demo terpisah dari premium demo lama.
+7. Jika ingin demo tanpa pesanan aktif, gunakan RUN_BETA_PREMIUM_DEMO.cmd.
+   Jangan salin atau reset database lama tanpa backup. Lihat MULAI_BETA.txt.
+8. Server loopback saja; bukan aplikasi LAN, APK, atau produksi.

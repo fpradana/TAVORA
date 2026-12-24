@@ -1,0 +1,2 @@
+STAGE_SOURCE_CHANGED: preserve existing directory and prepare a new one
+build exit: 1

@@ -1,0 +1,6 @@
+TAVORA EA260 — Offline sync integrity and crash recovery / synthetic pilot
+1. Extract fresh directory and run VERIFY_TAVORA.cmd. For web pilot CHECK_TAVORA.cmd and START_TAVORA.cmd.
+2. See docs/EA260_OFFLINE_SYNC_INTEGRITY.md; read docs/EA254_BUILD_AND_DEVICE_GATE.md for native build prerequisites.
+3. CHECK_ANDROID_READINESS.cmd --registry; do not build while prerequisites remain blocked. No APK supplied.
+4. Never clear local database or signing key with pending sales. Stop and escalate local integrity errors. Device UAT remains NOT_RUN.
+5. Keep EA254 and verified pre-upgrade backup. Production NO_GO.

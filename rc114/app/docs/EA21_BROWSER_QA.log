@@ -1,0 +1,4 @@
+PASS upload, preview and publish
+PASS restore original on reopen
+PASS mobile layout
+SUMMARY 3 PASS 0 FAIL

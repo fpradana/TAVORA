@@ -1,0 +1,388 @@
+TAP version 13
+# Subtest: normal app configuration does not enable acceptance plugin
+ok 1 - normal app configuration does not enable acceptance plugin
+  ---
+  duration_ms: 2.434323
+  type: 'test'
+  ...
+# Subtest: acceptance build requires fixed local profile and distinct package
+ok 2 - acceptance build requires fixed local profile and distinct package
+  ---
+  duration_ms: 0.896473
+  type: 'test'
+  ...
+# Subtest: missing lock fails closed
+ok 3 - missing lock fails closed
+  ---
+  duration_ms: 2.381833
+  type: 'test'
+  ...
+# Subtest: workspace lock with integrity and registry references gets stable hash
+ok 4 - workspace lock with integrity and registry references gets stable hash
+  ---
+  duration_ms: 2.921497
+  type: 'test'
+  ...
+# Subtest: changed workspace manifest cannot reuse lock
+ok 5 - changed workspace manifest cannot reuse lock
+  ---
+  duration_ms: 1.438921
+  type: 'test'
+  ...
+# Subtest: external package registry and absent integrity denied
+ok 6 - external package registry and absent integrity denied
+  ---
+  duration_ms: 1.805023
+  type: 'test'
+  ...
+# Subtest: unapproved external workspace link denied
+ok 7 - unapproved external workspace link denied
+  ---
+  duration_ms: 1.228523
+  type: 'test'
+  ...
+# Subtest: only correct non-debuggable package with embedded bundle passes metadata gate
+ok 8 - only correct non-debuggable package with embedded bundle passes metadata gate
+  ---
+  duration_ms: 0.60328
+  type: 'test'
+  ...
+# Subtest: SDK inspection requires platform 37 and both artifact verification tools
+ok 9 - SDK inspection requires platform 37 and both artifact verification tools
+  ---
+  duration_ms: 2.667184
+  type: 'test'
+  ...
+# Subtest: explicit lock import verifies hash, matches workspace and refuses overwrite
+ok 10 - explicit lock import verifies hash, matches workspace and refuses overwrite
+  ---
+  duration_ms: 2.787355
+  type: 'test'
+  ...
+# Subtest: valid hash does not allow a lock from a different workspace manifest
+ok 11 - valid hash does not allow a lock from a different workspace manifest
+  ---
+  duration_ms: 2.163595
+  type: 'test'
+  ...
+# Subtest: installed APK path rejects split packages, shell metacharacters and traversal
+ok 12 - installed APK path rejects split packages, shell metacharacters and traversal
+  ---
+  duration_ms: 0.329897
+  type: 'test'
+  ...
+# Subtest: installed APK hash must exactly match verified artifact
+ok 13 - installed APK hash must exactly match verified artifact
+  ---
+  duration_ms: 0.314494
+  type: 'test'
+  ...
+# Subtest: shared acceptance package is isolated from offline package and uses shared profile
+ok 14 - shared acceptance package is isolated from offline package and uses shared profile
+  ---
+  duration_ms: 0.278831
+  type: 'test'
+  ...
+# Subtest: offline acceptance refuses shared environment and unknown profiles fail closed
+ok 15 - offline acceptance refuses shared environment and unknown profiles fail closed
+  ---
+  duration_ms: 0.270879
+  type: 'test'
+  ...
+# Subtest: shared APK gate rejects offline and dev binaries, debug, wrong version, missing bundle
+ok 16 - shared APK gate rejects offline and dev binaries, debug, wrong version, missing bundle
+  ---
+  duration_ms: 0.274915
+  type: 'test'
+  ...
+# Subtest: runtime Node policy rejects older, newer and pre-release Node
+ok 17 - runtime Node policy rejects older, newer and pre-release Node
+  ---
+  duration_ms: 0.952808
+  type: 'test'
+  ...
+# Subtest: JDK version from stdout or stderr is parsed without storing vendor output
+ok 18 - JDK version from stdout or stderr is parsed without storing vendor output
+  ---
+  duration_ms: 0.803722
+  type: 'test'
+  ...
+# Subtest: explicit SDK roots must agree, even if an alternate is available
+ok 19 - explicit SDK roots must agree, even if an alternate is available
+  ---
+  duration_ms: 2.508384
+  type: 'test'
+  ...
+# Subtest: invalid configured SDK does not silently fall back to a standard location
+ok 20 - invalid configured SDK does not silently fall back to a standard location
+  ---
+  duration_ms: 1.02701
+  type: 'test'
+  ...
+# Subtest: standard Windows SDK directory is found with spaces in paths
+ok 21 - standard Windows SDK directory is found with spaces in paths
+  ---
+  duration_ms: 1.864523
+  type: 'test'
+  ...
+# Subtest: Linux auto-discovery refuses multiple distinct SDK candidates
+ok 22 - Linux auto-discovery refuses multiple distinct SDK candidates
+  ---
+  duration_ms: 2.077739
+  type: 'test'
+  ...
+# Subtest: SDK platform-tools ADB is required instead of an unrelated executable on PATH
+ok 23 - SDK platform-tools ADB is required instead of an unrelated executable on PATH
+  ---
+  duration_ms: 3.204644
+  type: 'test'
+  ...
+# Subtest: JAVA_HOME explicit invalid path blocks; otherwise PATH fallback
+ok 24 - JAVA_HOME explicit invalid path blocks; otherwise PATH fallback
+  ---
+  duration_ms: 1.579884
+  type: 'test'
+  ...
+# Subtest: child process SDK variables match, no parent mutation
+ok 25 - child process SDK variables match, no parent mutation
+  ---
+  duration_ms: 0.190568
+  type: 'test'
+  ...
+# Subtest: sanitized diagnostic excludes raw local paths and command output
+ok 26 - sanitized diagnostic excludes raw local paths and command output
+  ---
+  duration_ms: 0.443719
+  type: 'test'
+  ...
+# (node:10525) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: single launcher provisions both lanes, complete shared cash flow, preserves ledger on restart and protects credentials
+ok 27 - single launcher provisions both lanes, complete shared cash flow, preserves ledger on restart and protects credentials
+  ---
+  duration_ms: 1689.334707
+  type: 'test'
+  ...
+# Subtest: incomplete setup and nonempty foreign directory fail closed without deleting data
+ok 28 - incomplete setup and nonempty foreign directory fail closed without deleting data
+  ---
+  duration_ms: 1.23289
+  type: 'test'
+  ...
+# (node:10556) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: ESC/POS kitchen formatting includes quantities and variant/modifier IDs, no prices or cut by default
+ok 29 - ESC/POS kitchen formatting includes quantities and variant/modifier IDs, no prices or cut by default
+  ---
+  duration_ms: 921.245727
+  type: 'test'
+  ...
+# Subtest: copy and cancellation distinct labels with optional cut
+ok 30 - copy and cancellation distinct labels with optional cut
+  ---
+  duration_ms: 0.728119
+  type: 'test'
+  ...
+# Subtest: additional orders distinct from original
+ok 31 - additional orders distinct from original
+  ---
+  duration_ms: 0.260082
+  type: 'test'
+  ...
+# Subtest: untrusted menu text cannot inject ESC/POS control codes or new lines
+ok 32 - untrusted menu text cannot inject ESC/POS control codes or new lines
+  ---
+  duration_ms: 0.609229
+  type: 'test'
+  ...
+# Subtest: invalid qty, oversized text, option fields and layout rejected
+ok 33 - invalid qty, oversized text, option fields and layout rejected
+  ---
+  duration_ms: 0.703411
+  type: 'test'
+  ...
+# Subtest: receipt renderer reconciles cash, discount, service and tax
+ok 34 - receipt renderer reconciles cash, discount, service and tax
+  ---
+  duration_ms: 0.564081
+  type: 'test'
+  ...
+# Subtest: explicit printer target policy, no public IP, DNS, IPv6 or LAN default
+ok 35 - explicit printer target policy, no public IP, DNS, IPv6 or LAN default
+  ---
+  duration_ms: 0.814579
+  type: 'test'
+  ...
+# Subtest: actual TCP simulator receives exact bytes and returns transport outcome
+ok 36 - actual TCP simulator receives exact bytes and returns transport outcome
+  ---
+  duration_ms: 7.241085
+  type: 'test'
+  ...
+# Subtest: refused connection and unclosed socket produce UNKNOWN
+ok 37 - refused connection and unclosed socket produce UNKNOWN
+  ---
+  duration_ms: 102.659268
+  type: 'test'
+  ...
+# Subtest: actual HTTP claim, TCP send, resolution and repeated poll do not print twice
+ok 38 - actual HTTP claim, TCP send, resolution and repeated poll do not print twice
+  ---
+  duration_ms: 63.875666
+  type: 'test'
+  ...
+# Subtest: station routing ignores unknown station without claiming or sending
+ok 39 - station routing ignores unknown station without claiming or sending
+  ---
+  duration_ms: 22.812387
+  type: 'test'
+  ...
+# Subtest: claim response lost: actual server commits but worker never sends; supervisor recovery is UNKNOWN
+ok 40 - claim response lost: actual server commits but worker never sends; supervisor recovery is UNKNOWN
+  ---
+  duration_ms: 17.310506
+  type: 'test'
+  ...
+# Subtest: authorized copy with concurrent workers prints exactly one copy
+ok 41 - authorized copy with concurrent workers prints exactly one copy
+  ---
+  duration_ms: 24.569828
+  type: 'test'
+  ...
+# Subtest: lost resolution response retries same command, never TCP send again
+ok 42 - lost resolution response retries same command, never TCP send again
+  ---
+  duration_ms: 17.919784
+  type: 'test'
+  ...
+# Subtest: transport failure resolved UNKNOWN and never auto-retried
+ok 43 - transport failure resolved UNKNOWN and never auto-retried
+  ---
+  duration_ms: 15.183146
+  type: 'test'
+  ...
+# Subtest: stale epoch does not send or claim
+ok 44 - stale epoch does not send or claim
+  ---
+  duration_ms: 8.993668
+  type: 'test'
+  ...
+# Subtest: cancellation after claim but before recheck suppresses send and prints separate cancel intent
+ok 45 - cancellation after claim but before recheck suppresses send and prints separate cancel intent
+  ---
+  duration_ms: 38.711263
+  type: 'test'
+  ...
+# (node:10562) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:10562) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (node:10562) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/betaprep03/tavora_dev_0924/apps/mobile/src/unified-core.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/betaprep03/tavora_dev_0924/apps/mobile/package.json.
+# Subtest: receipt validates snapshot arithmetic and COPY output with historical modifier
+ok 46 - receipt validates snapshot arithmetic and COPY output with historical modifier
+  ---
+  duration_ms: 1138.48584
+  type: 'test'
+  ...
+# Subtest: wrong identity, malformed line, totals, voucher, cash and control characters rejected
+ok 47 - wrong identity, malformed line, totals, voucher, cash and control characters rejected
+  ---
+  duration_ms: 0.82866
+  type: 'test'
+  ...
+# Subtest: void reason and version validated
+ok 48 - void reason and version validated
+  ---
+  duration_ms: 1.282495
+  type: 'test'
+  ...
+# Subtest: actual discounted paid receipt detail matches immutable settlement; copy is read-only
+ok 49 - actual discounted paid receipt detail matches immutable settlement; copy is read-only
+  ---
+  duration_ms: 48.381291
+  type: 'test'
+  ...
+# Subtest: detail access is cash actor/device scoped, no mutation, missing ID and supervisor denied
+ok 50 - detail access is cash actor/device scoped, no mutation, missing ID and supervisor denied
+  ---
+  duration_ms: 65.924929
+  type: 'test'
+  ...
+# Subtest: cashier cannot make or send void, supervisor cannot settle, paid order cannot be voided
+ok 51 - cashier cannot make or send void, supervisor cannot settle, paid order cannot be voided
+  ---
+  duration_ms: 3.758711
+  type: 'test'
+  ...
+# Subtest: supervisor void commits once after response loss, forged response stays pending, exact replay clears
+ok 52 - supervisor void commits once after response loss, forged response stays pending, exact replay clears
+  ---
+  duration_ms: 21.296389
+  type: 'test'
+  ...
+# Subtest: stale void command stays pending until distinct manager fence; late command blocked
+ok 53 - stale void command stays pending until distinct manager fence; late command blocked
+  ---
+  duration_ms: 29.486971
+  type: 'test'
+  ...
+# (node:10578) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: ops deep links and assets are served, CSP present, no credential path
+ok 54 - ops deep links and assets are served, CSP present, no credential path
+  ---
+  duration_ms: 720.725239
+  type: 'test'
+  ...
+# Subtest: real device login capability and scope
+ok 55 - real device login capability and scope
+  ---
+  duration_ms: 10.74303
+  type: 'test'
+  ...
+# Subtest: waiter sends multi-line modifier order, stable replay and cashier accepts
+ok 56 - waiter sends multi-line modifier order, stable replay and cashier accepts
+  ---
+  duration_ms: 18.674964
+  type: 'test'
+  ...
+# Subtest: unserved checkout blocked, kitchen and service role enforcement
+ok 57 - unserved checkout blocked, kitchen and service role enforcement
+  ---
+  duration_ms: 7.100947
+  type: 'test'
+  ...
+# Subtest: cooking and serving are versioned, replay consumes stock only once
+ok 58 - cooking and serving are versioned, replay consumes stock only once
+  ---
+  duration_ms: 18.153155
+  type: 'test'
+  ...
+# Subtest: cash checkout and lost-response replay have single journal and release table
+ok 59 - cash checkout and lost-response replay have single journal and release table
+  ---
+  duration_ms: 18.981835
+  type: 'test'
+  ...
+# Subtest: receipt history scoped to settling actor and device; excludes member identity
+ok 60 - receipt history scoped to settling actor and device; excludes member identity
+  ---
+  duration_ms: 57.255146
+  type: 'test'
+  ...
+# Subtest: unified member voucher quote, stale quote rejection, atomic settlement and receipt
+ok 61 - unified member voucher quote, stale quote rejection, atomic settlement and receipt
+  ---
+  duration_ms: 39.949597
+  type: 'test'
+  ...
+1..61
+# tests 61
+# suites 0
+# pass 61
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2645.449768

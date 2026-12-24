@@ -1,0 +1,3 @@
+PASS six cards, four decoded photos, two decoded placeholders, mobile no overflow
+PASS desktop, category and search, broken photo fallback; mobile dialog, Escape and failed storage preserve cart
+PASS cart, guest validation, lost response and idempotent retry

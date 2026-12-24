@@ -1,0 +1,139 @@
+TAP version 13
+# (node:17293) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17293) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/ea230work/tavora_dev_0924/apps/mobile/src/workspace-poll.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/ea230work/tavora_dev_0924/apps/mobile/package.json.
+# Subtest: deadline covers delayed JSON body even if fetch adapter ignores abort; no retry
+ok 1 - deadline covers delayed JSON body even if fetch adapter ignores abort; no retry
+  ---
+  duration_ms: 26.555646
+  type: 'test'
+  ...
+# Subtest: cancelled request never starts when already aborted and in-flight cancellation is bounded
+ok 2 - cancelled request never starts when already aborted and in-flight cancellation is bounded
+  ---
+  duration_ms: 0.639533
+  type: 'test'
+  ...
+# Subtest: valid response is consumed once and authorization denial does not depend on body
+ok 3 - valid response is consumed once and authorization denial does not depend on body
+  ---
+  duration_ms: 1.300701
+  type: 'test'
+  ...
+# Subtest: ambiguous timeout retains durable command and explicit replay uses exactly original ID
+ok 4 - ambiguous timeout retains durable command and explicit replay uses exactly original ID
+  ---
+  duration_ms: 26.815984
+  type: 'test'
+  ...
+# Subtest: authorization denial clears cached pending reference and data without deleting journal
+ok 5 - authorization denial clears cached pending reference and data without deleting journal
+  ---
+  duration_ms: 0.795897
+  type: 'test'
+  ...
+# Subtest: offline sync messages never present retry, conflict or authorization denial as success
+ok 6 - offline sync messages never present retry, conflict or authorization denial as success
+  ---
+  duration_ms: 0.531229
+  type: 'test'
+  ...
+# Subtest: Android evidence must match exact source marker even with same app version
+ok 7 - Android evidence must match exact source marker even with same app version
+  ---
+  duration_ms: 9.395825
+  type: 'test'
+  ...
+# (node:17294) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17294) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/ea230work/tavora_dev_0924/apps/mobile/src/native-readiness.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/ea230work/tavora_dev_0924/apps/mobile/package.json.
+# Subtest: offline close readiness distinguishes unpaid orders, held draft, active draft and no shift
+ok 8 - offline close readiness distinguishes unpaid orders, held draft, active draft and no shift
+  ---
+  duration_ms: 1.582923
+  type: 'test'
+  ...
+# Subtest: local seal is not a server acknowledgement; retry remains available after local seal
+ok 9 - local seal is not a server acknowledgement; retry remains available after local seal
+  ---
+  duration_ms: 0.513818
+  type: 'test'
+  ...
+# Subtest: shift variance previews integer rupiah only, including exact, shortage and surplus
+ok 10 - shift variance previews integer rupiah only, including exact, shortage and surplus
+  ---
+  duration_ms: 0.452077
+  type: 'test'
+  ...
+# Subtest: recovery cycle blocks overlapping actions and invalidates stale focus generation
+ok 11 - recovery cycle blocks overlapping actions and invalidates stale focus generation
+  ---
+  duration_ms: 0.458771
+  type: 'test'
+  ...
+# Subtest: recovery must target exact displayed durable record including payload and scope
+ok 12 - recovery must target exact displayed durable record including payload and scope
+  ---
+  duration_ms: 7.429112
+  type: 'test'
+  ...
+# (node:17300) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17300) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/ea230work/tavora_dev_0924/apps/mobile/src/native-worklists.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/ea230work/tavora_dev_0924/apps/mobile/package.json.
+# Subtest: multi-token cashier matching is case and whitespace tolerant
+ok 13 - multi-token cashier matching is case and whitespace tolerant
+  ---
+  duration_ms: 1.560142
+  type: 'test'
+  ...
+# Subtest: waiter category and search exclude inactive items and categories
+ok 14 - waiter category and search exclude inactive items and categories
+  ---
+  duration_ms: 5.700627
+  type: 'test'
+  ...
+# Subtest: waiter area filtering is read-only and does not mutate source
+ok 15 - waiter area filtering is read-only and does not mutate source
+  ---
+  duration_ms: 0.561783
+  type: 'test'
+  ...
+# Subtest: kitchen counts stay global within role and service cannot see non-ready tickets
+ok 16 - kitchen counts stay global within role and service cannot see non-ready tickets
+  ---
+  duration_ms: 0.916081
+  type: 'test'
+  ...
+# Subtest: station remains a strict filter even after a polling snapshot loses that station
+ok 17 - station remains a strict filter even after a polling snapshot loses that station
+  ---
+  duration_ms: 1.073059
+  type: 'test'
+  ...
+# Subtest: offline diagnostics keep global counts and preserve event identity
+ok 18 - offline diagnostics keep global counts and preserve event identity
+  ---
+  duration_ms: 4.668331
+  type: 'test'
+  ...
+# Subtest: report selection requires a current exact positive integer sequence
+ok 19 - report selection requires a current exact positive integer sequence
+  ---
+  duration_ms: 0.523572
+  type: 'test'
+  ...
+1..19
+# tests 19
+# suites 0
+# pass 19
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 332.832381

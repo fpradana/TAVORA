@@ -1,0 +1,4 @@
+import {fileURLToPath} from 'node:url';
+import {prepareLab,createLabServer} from './server.mjs';
+const dir=fileURLToPath(new URL('../../demo-data/kitchen-completion-lab/',import.meta.url));
+let lab,server;try{lab=await prepareLab(dir,{kitchenDemo:true});server=createLabServer(lab,{sharedMode:true});await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(4303,'127.0.0.1',resolve);});console.log('TAVORA kitchen synthetic lab: http://127.0.0.1:4303');console.log('Credentials stored locally in demo-data/kitchen-completion-lab/LOCAL_CREDENTIALS.json; never share.');console.log('Use docs/KITCHEN_DEV_0301.md to activate authority, configure stations, and submit/accept requests.');for(const signal of ['SIGINT','SIGTERM'])process.once(signal,()=>server.close(()=>{lab.db.close();process.exit(0);}));}catch(e){console.error('Kitchen lab startup failed:',e.code??e.name);server?.close();lab?.db.close();process.exitCode=1;}

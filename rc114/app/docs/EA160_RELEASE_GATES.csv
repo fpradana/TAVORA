@@ -1,0 +1,14 @@
+Gate,Status,Scope
+Cashier inbox,TESTED_PARTIAL,Search and source filter plus poll and reset browser checkpoints
+Kitchen station selection,TESTED_PARTIAL,Station retention while polling and reset
+Waiter workflow,INHERITED,No new mutation code
+Customer demo transaction,TESTED,HTTP bridge actual synthetic backend full sale and tracking
+Clean customer profile,TESTED,Empty and populated browse-only plus backend LAN isolation
+Back Office keyboard navigation,TESTED_PARTIAL,Single authorized search result opens correct route
+Full screen-by-screen audit,NOT_RUN,Targeted source review only
+Finance and evidence,INHERITED,EA154 limitations unchanged
+Windows and physical phone LAN,NOT_RUN,Physical acceptance
+Printer,NOT_RUN,Physical output acceptance
+Android APK and iOS,BLOCKED,Inherited native toolchain gate not rechecked
+Performance and independent UAT,NOT_RUN,Separate gates
+Production,NO_GO,Synthetic closed pilot only

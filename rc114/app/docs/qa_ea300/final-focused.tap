@@ -1,0 +1,68 @@
+TAP version 13
+# (node:14326) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: EA200 preflight blocks incompatible and unknown profiles without mutation
+ok 1 - EA200 preflight blocks incompatible and unknown profiles without mutation
+  ---
+  duration_ms: 18.30351
+  type: 'test'
+  ...
+# Subtest: EA200 manual login flag is explicit, and clean profile never offers quick demo login
+ok 2 - EA200 manual login flag is explicit, and clean profile never offers quick demo login
+  ---
+  duration_ms: 269.792792
+  type: 'test'
+  ...
+# (node:14327) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: untouched pilot template is HOLD with all 60 required checks open
+ok 3 - untouched pilot template is HOLD with all 60 required checks open
+  ---
+  duration_ms: 4.062972
+  type: 'test'
+  ...
+# Subtest: reported local scope completion is review only, not approval
+ok 4 - reported local scope completion is review only, not approval
+  ---
+  duration_ms: 2.953887
+  type: 'test'
+  ...
+# Subtest: required P41 and browser printing P15 cannot be silently deferred
+ok 5 - required P41 and browser printing P15 cannot be silently deferred
+  ---
+  duration_ms: 6.519759
+  type: 'test'
+  ...
+# Subtest: reported blocked excluded capability still requires investigation
+ok 6 - reported blocked excluded capability still requires investigation
+  ---
+  duration_ms: 2.132964
+  type: 'test'
+  ...
+# Subtest: tampering, missing rows and unsupported status invalidate report
+ok 7 - tampering, missing rows and unsupported status invalidate report
+  ---
+  duration_ms: 6.024354
+  type: 'test'
+  ...
+# Subtest: local pilot Windows entry explicitly verifies and checks, no option passthrough
+ok 8 - local pilot Windows entry explicitly verifies and checks, no option passthrough
+  ---
+  duration_ms: 0.370886
+  type: 'test'
+  ...
+# Subtest: actual HTTP landing uses EA300 guidance, safe navigation and no private credentials
+ok 9 - actual HTTP landing uses EA300 guidance, safe navigation and no private credentials
+  ---
+  duration_ms: 1008.045254
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1169.942542

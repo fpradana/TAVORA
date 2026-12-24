@@ -1,0 +1,294 @@
+{
+  "version": "0.85",
+  "executed": 708,
+  "passed": 708,
+  "failed": 0,
+  "skipped": 0,
+  "suites": {
+    "regression": 692,
+    "saas_http_sqlite": 16
+  },
+  "stress_legacy_cash_only": {
+    "newSales": 10000,
+    "retries": 0,
+    "localSales": 10002,
+    "cloudSales": 10002,
+    "localCash": 1409381820,
+    "cloudCash": 1409381820,
+    "pending": 0
+  },
+  "static": {
+    "domain_strict": "PASS",
+    "TS_TSX_syntax_relative_imports": 48,
+    "owner_JS_syntax": "PASS",
+    "framework_build": "NOT_RUN"
+  },
+  "prd_acceptance": {
+    "total": 186,
+    "executed": 0,
+    "passed": 0
+  },
+  "blocked": [
+    "npm registry EAI_AGAIN",
+    "ADB/Android SDK unavailable",
+    "full framework install/build",
+    "native/Windows runtime",
+    "PostgreSQL RLS",
+    "physical LAN/TLS and cross-host authority handoff",
+    "186 PRD acceptance cases NOT_RUN",
+    "native KDS/waiter UI",
+    "physical printer delivery, transport, worker recovery",
+    "partial item cancellation, re-fire",
+    "station ACL, pagination, configurable SLA",
+    "legacy kitchen schema migration",
+    "inventory production API/native/backoffice",
+    "production inventory/accounting integration, direct POS consumption, lot expiry, recipe yield/batches, partial/failed transfer resolution, real stock opname workflow and UI",
+    "invoiced supplier credit notes, accounting close and reports",
+    "finance UI and production GL",
+    "production shared settlement, legacy POS ingestion, partial/mixed/refund/reversal, actual shift reconciliation",
+    "formal P&L, statutory balance sheet, period filters and consolidation",
+    "supplier credit notes and journal correction",
+    "production CRM/privacy lifecycle, native membership checkout, loyalty redemption and refund reversal, discounts/vouchers/promotions, digital menu/self-ordering, cross-outlet membership",
+    "physical printer ACK, USB/Bluetooth, receipt queue, cash drawer, scanner, customer display, printer discovery, station ACL, QRIS provider verification",
+    "Real PSP/QRIS, verified provider cancellation/query, payout/fee, digital refund/reversal, automatic receipt queue, scanner/display, real hardware. Simulated clearing not bank money.",
+    "Operational merchant provisioning, real feature entitlement enforcement, operator identities/MFA/RBAC/UI, real subscription billing, production tenant isolation and resource recovery."
+  ],
+  "demo_http_replay": "PASS_IDENTICAL_OUTPUT",
+  "demo": {
+    "membership": {
+      "active": true,
+      "visits": 1,
+      "points": 7,
+      "net": 70000,
+      "tier": "BRONZE"
+    },
+    "sale": {
+      "amount": 80850,
+      "change": 19150,
+      "totals": {
+        "subtotal": 70000,
+        "discount": 0,
+        "net": 70000,
+        "service": 3500,
+        "tax": 7350,
+        "total": 80850
+      }
+    },
+    "report": {
+      "scope": "SHARED_CASH_LAB_PARTIAL_OPERATING_RESULT",
+      "salesRevenue": 70000,
+      "drawer": 0,
+      "taxPayable": 7350,
+      "servicePayable": 3500,
+      "recordedOperatingResult": 66000,
+      "balanceSheet": {
+        "assets": 211850,
+        "liabilities": 45850,
+        "equityIncludingRecordedResult": 166000,
+        "difference": 0
+      },
+      "accounts": [
+        {
+          "account": "CASH",
+          "type": "ASSET",
+          "debitNet": 155850
+        },
+        {
+          "account": "INVENTORY",
+          "type": "ASSET",
+          "debitNet": 56000
+        },
+        {
+          "account": "TRANSFER_CLEARING",
+          "type": "ASSET",
+          "debitNet": 0
+        },
+        {
+          "account": "GRNI",
+          "type": "LIABILITY",
+          "debitNet": 0
+        },
+        {
+          "account": "AP",
+          "type": "LIABILITY",
+          "debitNet": -35000
+        },
+        {
+          "account": "CAPITAL",
+          "type": "EQUITY",
+          "debitNet": -100000
+        },
+        {
+          "account": "OPERATING_EXPENSE",
+          "type": "EXPENSE",
+          "debitNet": 0
+        },
+        {
+          "account": "COOKING_COST",
+          "type": "EXPENSE",
+          "debitNet": 4000
+        },
+        {
+          "account": "STOCK_LOSS",
+          "type": "EXPENSE",
+          "debitNet": 0
+        },
+        {
+          "account": "RETURN_VARIANCE",
+          "type": "EXPENSE",
+          "debitNet": 0
+        },
+        {
+          "account": "DRAWER",
+          "type": "ASSET",
+          "debitNet": 0
+        },
+        {
+          "account": "SALES",
+          "type": "REVENUE",
+          "debitNet": -70000
+        },
+        {
+          "account": "TAX_PAYABLE",
+          "type": "LIABILITY",
+          "debitNet": -7350
+        },
+        {
+          "account": "SERVICE_PAYABLE",
+          "type": "LIABILITY",
+          "debitNet": -3500
+        }
+      ],
+      "treasuryCash": 155850,
+      "cashFlow": {
+        "funding": 100000,
+        "expensePayments": 0,
+        "supplierPayments": 25000,
+        "net": 155850,
+        "drawerRemittances": 80850
+      },
+      "inventory": 56000,
+      "grni": 0,
+      "payable": 35000,
+      "recordedCosts": 4000,
+      "trialBalanceDifference": 0,
+      "closedThrough": null
+    },
+    "openSharedOrders": 0
+  },
+  "product_acceptance": {
+    "total": 186,
+    "passed": 0,
+    "not_run": 186
+  },
+  "notes": "Actual HTTP/SQLite and prior TCP regression; 69 existing DOM fixture tests re-run. No new SaaS DOM. Prior demo fields historical. All 186 product acceptance tests NOT_RUN.",
+  "owner_completion": {
+    "demo_replay_identical": true,
+    "http_new": 7,
+    "dom_new": 20,
+    "csv_download": "PASS_FIXTURE",
+    "native": "NOT_RUN",
+    "period_financial_statement": "NOT_IMPLEMENTED"
+  },
+  "growth": {
+    "points_policy": "floor(net/10000), non-redeemable",
+    "profile": "isolated growth-lab",
+    "demo_replay_identical": true,
+    "new_http": 14,
+    "new_dom": 8
+  },
+  "promotion": {
+    "profile": "isolated promotion-lab",
+    "demo_replay_identical": true,
+    "new_http": 14,
+    "new_dom": 7,
+    "settlement": 69300,
+    "voucher_discount": 10000,
+    "earned_points": 6,
+    "voucher_uses": 1,
+    "trial_balance_difference": 0
+  },
+  "hardware": {
+    "new_tests": 17,
+    "actual_tcp_demo_bytes": 169,
+    "actual_tcp_demo_sends": 1,
+    "repeat_poll": "NO_ROUTED_PENDING_JOB",
+    "physical_printer": "NOT_RUN",
+    "private_lan": "NOT_RUN",
+    "receipt_queue": "NOT_IMPLEMENTED",
+    "qris": "NOT_IMPLEMENTED"
+  },
+  "payment": {
+    "new_tests": 16,
+    "new_dom": 3,
+    "profile": "isolated payment-lab",
+    "provider": "SIMULATOR_ONLY",
+    "demo_replay_identical": true,
+    "demo": {
+      "provider": "SIMULATOR_ONLY",
+      "status": "SETTLED",
+      "amount": 80850,
+      "method": "SIMULATED_DIGITAL",
+      "clearing": 80850,
+      "drawer": 0,
+      "revenue": 70000,
+      "trialBalanceDifference": 0,
+      "balanceSheetDifference": 0,
+      "openSharedOrders": 0,
+      "receipt": "TAVORA - LAB ONLY\nSIMULATED DIGITAL - NOT REAL PAYMENT\nOrder: 12203f74-2ef4-4a93-bc3c-8fd4feef8c49\nSubtotal IDR 70000\nDiscount IDR 0\nService IDR 3500\nTax IDR 7350\nTOTAL IDR 80850\nSIMULATED CLEARING IDR 80850\n\n\n"
+    },
+    "real_qris": "NOT_IMPLEMENTED",
+    "receipt_queue": "NOT_IMPLEMENTED"
+  },
+  "browser": {
+    "passed": 69,
+    "failed": 0,
+    "scope": "Injected Chromium DOM with mocked fetch/storage/navigation; actual HTTP separately tested"
+  },
+  "saas": {
+    "new_tests": 16,
+    "new_dom": 0,
+    "profile": "isolated saas-lab",
+    "demo_replay_identical": true,
+    "demo": {
+      "mode": "SYNTHETIC_CONTROL_PLANE_ONLY",
+      "merchantA": {
+        "plan": "RESTAURANT",
+        "state": "PAID_SIMULATED",
+        "version": 2,
+        "usage": {
+          "outlets": 1,
+          "users": 1,
+          "devices": 0
+        },
+        "limits": {
+          "outlets": 3,
+          "users": 20,
+          "devices": 12
+        }
+      },
+      "merchantB": {
+        "plan": "RESTAURANT",
+        "state": "TRIAL",
+        "version": 1,
+        "usage": {
+          "outlets": 1,
+          "users": 1,
+          "devices": 0
+        },
+        "limits": {
+          "outlets": 3,
+          "users": 20,
+          "devices": 12
+        }
+      },
+      "renewalVersion": 2,
+      "crossTenantStatus": 401,
+      "demoMerchantCount": 2,
+      "demoBillingCount": 1
+    },
+    "entitlement_enforcement": "PROVISIONING_ONLY (feature flags metadata only)",
+    "real_billing": "NOT_IMPLEMENTED",
+    "operational_tenant_provisioning": "NOT_IMPLEMENTED"
+  }
+}
