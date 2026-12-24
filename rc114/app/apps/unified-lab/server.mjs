@@ -13,6 +13,7 @@ import {createServer} from 'node:http';
 import {existsSync} from 'node:fs';
 import {join} from 'node:path';
 import {DatabaseSync} from 'node:sqlite';
+import {deflateSync} from 'node:zlib';
 import {AuthService,AuthError} from '../../packages/auth-core/index.js';
 import {CatalogService,schema as catalogSchema} from '../../packages/catalog-core/service.js';
 import {prepareSaaS,createSaaSServer} from '../saas-lab/server.mjs';
@@ -53,6 +54,8 @@ export function prepareUnified(dir,{now=Date.now}={}){
  return {...lab,service,auth,catalogService:new CatalogService(auth,{dedicatedCharges:true}),seed:{tenantId:null,kitchen:true,inventory:true,inventoryCompletion:true,finance:true,financeCompletion:true,growth:true,promotion:true,shifts:true}};
  }catch(e){lab.db.close();throw e;}
 }
+function makeFavicon(){const crc=b=>{let c=0xffffffff;for(const x of b){c^=x;for(let k=0;k<8;k++)c=(c&1)?0xedb88320^(c>>>1):c>>>1;}return (c^0xffffffff)>>>0;};const chunk=(t,d)=>{const type=Buffer.from(t,'ascii'),len=Buffer.alloc(4),sum=Buffer.alloc(4);len.writeUInt32BE(d.length);sum.writeUInt32BE(crc(Buffer.concat([type,d])));return Buffer.concat([len,type,d,sum]);};const ihdr=Buffer.alloc(13);ihdr.writeUInt32BE(16,0);ihdr.writeUInt32BE(16,4);ihdr[8]=8;ihdr[9]=6;const raw=Buffer.alloc(16*(1+16*4));for(let y=0;y<16;y++){const row=y*65;for(let x=0;x<16;x++){const i=row+1+x*4;raw[i]=0x1d;raw[i+1]=0x34;raw[i+2]=0x2b;raw[i+3]=0xff;}}const png=Buffer.concat([Buffer.from([0x89,0x50,0x4e,0x47,0x0d,0x0a,0x1a,0x0a]),chunk('IHDR',ihdr),chunk('IDAT',deflateSync(raw)),chunk('IEND',Buffer.alloc(0))]);const ico=Buffer.alloc(22);ico.writeUInt16LE(1,2);ico.writeUInt16LE(1,4);ico[6]=16;ico[7]=16;ico.writeUInt16LE(1,10);ico.writeUInt16LE(32,12);ico.writeUInt32LE(png.length,14);ico.writeUInt32LE(22,18);return Buffer.concat([ico,png]);}
+const favicon=makeFavicon();
 export function createUnifiedServer(lab,{workspace=false,beta=false,customerScope=()=>null,demoLogin=false,server=createServer()}={}){
  // Reuse request handlers, not proxy sockets or separate databases. No single-tenant web bootstrap or payment webhook.
  const customer=customerHandler(lab,customerScope);
@@ -70,6 +73,7 @@ export function createUnifiedServer(lab,{workspace=false,beta=false,customerScop
  if(workspace&&beta&&await imageStudio(req,res))return;
  if(workspace&&beta&&await customer(req,res))return;
  if(workspace&&beta&&betaWeb(req,res))return;
+ if(workspace&&req.method==='GET'&&req.url==='/favicon.ico'){res.writeHead(200,{'Content-Type':'image/x-icon','Content-Length':favicon.length,'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer'});res.end(favicon);return;}
  if(workspace&&opsWeb(req,res))return;
  if(workspace&&ownerWeb(req,res,{seed:{dynamicOwner:true,demoLogin:beta&&demoLogin,imageStudio:beta}}))return;
  const path=req.url??'';

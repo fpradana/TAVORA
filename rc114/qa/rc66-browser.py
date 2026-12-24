@@ -22,7 +22,7 @@ def main():
      t,o=q.c['tenantId'],q.c['outletId'];b=dict(eventId=str(uuid.uuid4()),externalId='RC66-ORDER',timestampMs=int(time.time()*1000),currency='IDR',lines=[dict(sku='RC66-TEA',qty=1)],providerTotal=1);raw=json.dumps(b).encode();derived=hmac.new(secret,('TAVORA-DELIVERY-SIM-V1\n'+t+'\n'+o).encode(),hashlib.sha256).digest();sig=hmac.new(derived,raw,hashlib.sha256).hexdigest()
      with urllib.request.urlopen(urllib.request.Request(q.base+'/api/v1/delivery/'+t+'/callback/'+o,data=raw,headers={'Content-Type':'application/json','X-Tavora-Delivery-Signature':sig}),timeout=12) as r:require(json.load(r)['status']=='REVIEW','EXPECTED_REVIEW')
      q.ready(pg,'/owner/delivery');pg.get_by_text('RC66-ORDER · REVIEW',exact=False).click();expect(pg.get_by_text('TOTAL_MISMATCH',exact=True)).to_be_visible();expect(pg.get_by_role('button',name='Setujui review')).to_have_count(0);pg.get_by_role('button',name='Tolak review').click();pg.locator('#field-reason').fill('Synthetic mismatch')
-     with pg.expect_response(lambda r:r.request.method=='POST' and r.url.endswith('/delivery/'+t+'/reject')) as r:pg.get_by_role('button',name='Tolak review',exact=True).last.click()
+     with pg.expect_response(lambda r:r.request.method=='POST' and r.url.endswith('/delivery/'+t+'/reject')) as r:pg.get_by_label('Form delivery').get_by_role('button',name='Tolak review',exact=True).click()
      require(r.value.status==200,'REJECT_HTTP');expect(pg.get_by_text('RC66-ORDER · REJECTED',exact=False)).to_be_visible();require(q.api(role,'delivery','list')['orders'][0]['status']=='REJECTED','REVIEW_NOT_PERSISTED')
     q.case(PLAN[1],review,pg,requires=ok)
     def denied():
