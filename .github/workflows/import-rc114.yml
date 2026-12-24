@@ -1,0 +1,32 @@
+name: Import verified TAVORA RC114
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  import-bundle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Import verified bundle without executing application code
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          test "$REPO" = "fpradana/TAVORA"
+          work="$(mktemp -d)"
+          gh release download tavora-migration-staging --repo "$REPO" --pattern TAVORA_RC114_Git_Migration.bundle --dir "$work"
+          cd "$work"
+          echo 'c087d0737071a5e96e11cfcd712530a78f88773f491191e054a673304462b95f  TAVORA_RC114_Git_Migration.bundle' | sha256sum -c -
+          git clone "$work/TAVORA_RC114_Git_Migration.bundle" "$work/source"
+          cd "$work/source"
+          test "$(git rev-parse HEAD)" = d6cd23fcb1787246df36ddc351266a026a881fda
+          test "$(git ls-files | wc -l | tr -d ' ')" = 3234
+          git fsck --no-progress
+          git remote set-url origin "https://github.com/$REPO.git"
+          gh auth setup-git
+          test -z "$(git ls-remote --heads origin refs/heads/rc114-import)"
+          test -z "$(git ls-remote --tags origin refs/tags/v0.1-beta-rc114)"
+          git push --atomic origin HEAD:refs/heads/rc114-import refs/tags/v0.1-beta-rc114
+          git ls-remote origin refs/heads/rc114-import refs/tags/v0.1-beta-rc114
