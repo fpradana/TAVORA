@@ -164,6 +164,12 @@ export function translateSimError(err: unknown): string {
       return 'Catatan pembayaran bersifat permanen dan tidak dapat diubah.';
     case 'SELF_APPROVAL_FORBIDDEN':
       return 'Persetujuan tidak dapat diberikan oleh peran yang mengajukan.';
+    case 'VOID_REQUIRES_APPROVAL':
+      return 'Pesanan yang sudah masuk dapur/layanan memerlukan persetujuan Manajer untuk dibatalkan.';
+    case 'ORDER_LOCKED':
+      return 'Pesanan sudah lunas atau dibatalkan sehingga tidak dapat diubah lagi.';
+    case 'INVALID_BILL_REQUEST':
+      return 'Tagihan hanya dapat diminta untuk pesanan aktif yang sudah dikonfirmasi.';
     default:
       return raw || 'Operasi tidak dapat diproses.';
   }

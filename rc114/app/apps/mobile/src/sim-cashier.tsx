@@ -5,7 +5,7 @@
 // - Compact operational POS grid, clear Total Pembayaran label, QA-only expected-cash autofill guard,
 //   and mandatory explanation for non-zero cash variance.
 
-import React, { useMemo, useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import { Image, Pressable, ScrollView, Text, TextInput, useWindowDimensions, View } from 'react-native';
 import * as Crypto from 'expo-crypto';
 import {
@@ -82,6 +82,7 @@ export function CashierWorkspace({
   const [closingCashInput, setClosingCashInput] = useState<string>('');
   const [closingReason, setClosingReason] = useState<string>('');
   const [toast, setToast] = useState<string>('');
+  const [busyAction, setBusyAction] = useState<string | null>(null);
   const [confirmState, setConfirmState] = useState<{
     title: string;
     message: string;
@@ -89,6 +90,26 @@ export function CashierWorkspace({
     variant: 'primary' | 'accent' | 'danger';
     onConfirm: () => void;
   } | null>(null);
+
+  // CP27/CP29: Stable command IDs across retries + in-flight tap guard.
+  const inFlightRef = useRef<boolean>(false);
+  const orderCmdRef = useRef<string | null>(null);
+  const payCmdRef = useRef<{ orderId: string; id: string } | null>(null);
+  const cancelCmdRef = useRef<{ orderId: string; id: string } | null>(null);
+  const openShiftCmdRef = useRef<string | null>(null);
+  const closeShiftCmdRef = useRef<{ shiftId: string; id: string } | null>(null);
+
+  async function runGuarded(key: string, work: () => Promise<void>) {
+    if (inFlightRef.current) return;
+    inFlightRef.current = true;
+    setBusyAction(key);
+    try {
+      await work();
+    } finally {
+      inFlightRef.current = false;
+      setBusyAction(null);
+    }
+  }
 
   const activeShift = snapshot.activeShift;
   const unpaidOrders = useMemo(
@@ -127,11 +148,13 @@ export function CashierWorkspace({
   const cartQty = cart.reduce((s, l) => s + l.qty, 0);
 
   function addToCart(sel: CartSelectionInput) {
+    orderCmdRef.current = null;
     setCart(prev => [...prev, sel]);
     setToast('');
   }
 
   function adjustCartQty(idx: number, delta: number) {
+    orderCmdRef.current = null;
     setCart(prev => {
       const target = prev[idx];
       if (!target) return prev;
@@ -143,51 +166,58 @@ export function CashierWorkspace({
 
   async function submitPosOrder(goPay: boolean) {
     if (!cart.length) return;
-    const order = await act(e =>
-      e.createOrder({
-        actorRole: 'cashier',
-        source: 'CASHIER',
-        tableId: selectedTableId,
-        note: orderNote,
-        selections: cart,
-        sendToKitchen: !goPay,
-        commandId: Crypto.randomUUID(),
-      }),
-    );
-    if (order) {
-      setCart([]);
-      setOrderNote('');
-      setCartSheetOpen(false);
-      if (goPay) {
-        setPayingOrder(order);
-        setCashInput(String(order.totals.total));
-      } else {
-        setToast(`Pesanan ${order.orderCode} dikirim ke dapur.`);
+    await runGuarded('pos-order', async () => {
+      if (!orderCmdRef.current) orderCmdRef.current = Crypto.randomUUID();
+      const order = await act(e =>
+        e.createOrder({
+          actorRole: 'cashier',
+          source: 'CASHIER',
+          tableId: selectedTableId,
+          note: orderNote,
+          selections: cart,
+          sendToKitchen: !goPay,
+          commandId: orderCmdRef.current!,
+        }),
+      );
+      if (order) {
+        orderCmdRef.current = null;
+        setCart([]);
+        setOrderNote('');
+        setCartSheetOpen(false);
+        if (goPay) {
+          setPayingOrder(order);
+          setCashInput(String(order.totals.total));
+        } else {
+          setToast(`Pesanan ${order.orderCode} dikirim ke dapur.`);
+        }
       }
-    }
+    });
   }
 
   async function handleHoldCart() {
     if (!cart.length) return;
-    const label =
-      holdLabel.trim() ||
-      (selectedTableId ? SIM_TABLES.find(t => t.id === selectedTableId)?.name ?? 'Draft' : `Draft ${snapshot.heldCarts.length + 1}`);
-    const held = await act(e =>
-      e.holdCart({
-        actorRole: 'cashier',
-        label,
-        tableId: selectedTableId,
-        note: orderNote,
-        selections: cart,
-      }),
-    );
-    if (held) {
-      setCart([]);
-      setOrderNote('');
-      setHoldLabel('');
-      setCartSheetOpen(false);
-      setToast(`Keranjang "${held.label}" ditahan.`);
-    }
+    await runGuarded('hold-cart', async () => {
+      const label =
+        holdLabel.trim() ||
+        (selectedTableId ? SIM_TABLES.find(t => t.id === selectedTableId)?.name ?? 'Draft' : `Draft ${snapshot.heldCarts.length + 1}`);
+      const held = await act(e =>
+        e.holdCart({
+          actorRole: 'cashier',
+          label,
+          tableId: selectedTableId,
+          note: orderNote,
+          selections: cart,
+        }),
+      );
+      if (held) {
+        orderCmdRef.current = null;
+        setCart([]);
+        setOrderNote('');
+        setHoldLabel('');
+        setCartSheetOpen(false);
+        setToast(`Keranjang "${held.label}" ditahan.`);
+      }
+    });
   }
 
   async function handleRecallHeld(heldId: string) {
@@ -195,37 +225,44 @@ export function CashierWorkspace({
       setToast('Kosongkan atau tahan keranjang aktif terlebih dahulu.');
       return;
     }
-    const recalled = await act(e => e.recallHeldCart({ actorRole: 'cashier', heldId }));
-    if (recalled) {
-      setCart(
-        recalled.lines.map(l => ({
-          itemId: l.itemId,
-          qty: l.qty,
-          variantId: l.variantId,
-          optionIds: l.optionIds,
-          note: l.note,
-        })),
-      );
-      setSelectedTableId(recalled.tableId);
-      setOrderNote(recalled.note);
-      setTab('pos');
-      setCartSheetOpen(true);
-    }
+    await runGuarded('recall-held', async () => {
+      const recalled = await act(e => e.recallHeldCart({ actorRole: 'cashier', heldId }));
+      if (recalled) {
+        orderCmdRef.current = null;
+        setCart(
+          recalled.lines.map(l => ({
+            itemId: l.itemId,
+            qty: l.qty,
+            variantId: l.variantId,
+            optionIds: l.optionIds,
+            note: l.note,
+          })),
+        );
+        setSelectedTableId(recalled.tableId);
+        setOrderNote(recalled.note);
+        setTab('pos');
+        setCartSheetOpen(true);
+      }
+    });
   }
 
   async function performOpenShift(amount: number) {
-    const opened = await act(e =>
-      e.openShift({
-        actorRole: 'cashier',
-        openingCash: amount,
-        operatorName: operatorName.trim() || 'Kasir QA',
-        commandId: Crypto.randomUUID(),
-      }),
-    );
-    if (opened) {
-      setToast(`Shift ${opened.shiftCode} dibuka · Modal ${formatRupiah(opened.openingCash)}.`);
-      setTab('pos');
-    }
+    await runGuarded('open-shift', async () => {
+      if (!openShiftCmdRef.current) openShiftCmdRef.current = Crypto.randomUUID();
+      const opened = await act(e =>
+        e.openShift({
+          actorRole: 'cashier',
+          openingCash: amount,
+          operatorName: operatorName.trim() || 'Kasir QA',
+          commandId: openShiftCmdRef.current!,
+        }),
+      );
+      if (opened) {
+        openShiftCmdRef.current = null;
+        setToast(`Shift ${opened.shiftCode} dibuka · Modal ${formatRupiah(opened.openingCash)}.`);
+        setTab('pos');
+      }
+    });
   }
 
   function requestOpenShift() {
@@ -258,15 +295,20 @@ export function CashierWorkspace({
       variant: 'danger',
       onConfirm: () => {
         setConfirmState(null);
-        void act(e =>
-          e.closeShift({
-            actorRole: 'cashier',
-            actualCash,
-            reason: closingReason.trim(),
-            commandId: Crypto.randomUUID(),
-          }),
-        ).then(closed => {
+        void runGuarded('close-shift', async () => {
+          if (!closeShiftCmdRef.current || closeShiftCmdRef.current.shiftId !== activeShift.id) {
+            closeShiftCmdRef.current = { shiftId: activeShift.id, id: Crypto.randomUUID() };
+          }
+          const closed = await act(e =>
+            e.closeShift({
+              actorRole: 'cashier',
+              actualCash,
+              reason: closingReason.trim(),
+              commandId: closeShiftCmdRef.current!.id,
+            }),
+          );
           if (closed) {
+            closeShiftCmdRef.current = null;
             setClosingCashInput('');
             setClosingReason('');
             setToast(`Shift ${closed.shiftCode} ditutup · Selisih ${formatRupiah(closed.variance ?? 0)}.`);
@@ -285,21 +327,69 @@ export function CashierWorkspace({
 
   async function handleCompletePayment() {
     if (!payingOrder || !cashCheck?.ok) return;
-    const paid = await act(e =>
-      e.payOrder({
-        actorRole: 'cashier',
-        orderId: payingOrder.id,
-        cashReceived: cashCheck.value,
-        commandId: Crypto.randomUUID(),
-      }),
-    );
-    if (paid) {
-      setPayingOrder(null);
-      setCashInput('');
-      setCancelReason('');
-      setReceiptOrder(paid);
-      setToast(`Pembayaran ${paid.orderCode} lunas (${paid.payment?.receiptCode}).`);
-    }
+    await runGuarded('pay-order', async () => {
+      if (!payCmdRef.current || payCmdRef.current.orderId !== payingOrder.id) {
+        payCmdRef.current = { orderId: payingOrder.id, id: Crypto.randomUUID() };
+      }
+      const paid = await act(e =>
+        e.payOrder({
+          actorRole: 'cashier',
+          orderId: payingOrder.id,
+          cashReceived: cashCheck.value,
+          commandId: payCmdRef.current!.id,
+        }),
+      );
+      if (paid) {
+        payCmdRef.current = null;
+        cancelCmdRef.current = null;
+        setPayingOrder(null);
+        setCashInput('');
+        setCancelReason('');
+        setReceiptOrder(paid);
+        setToast(`Pembayaran ${paid.orderCode} lunas (${paid.payment?.receiptCode}).`);
+      }
+    });
+  }
+
+  async function handleCancelOrRequestVoid() {
+    if (!payingOrder || cancelReason.trim().length < 3) return;
+    await runGuarded('cancel-order', async () => {
+      if (payingOrder.status === 'PENDING_CONFIRMATION') {
+        if (!cancelCmdRef.current || cancelCmdRef.current.orderId !== payingOrder.id) {
+          cancelCmdRef.current = { orderId: payingOrder.id, id: Crypto.randomUUID() };
+        }
+        const res = await act(e =>
+          e.cancelOrder({
+            actorRole: 'cashier',
+            orderId: payingOrder.id,
+            reason: cancelReason.trim(),
+            commandId: cancelCmdRef.current!.id,
+          }),
+        );
+        if (res) {
+          cancelCmdRef.current = null;
+          setPayingOrder(null);
+          setCancelReason('');
+          setToast(`Pesanan ${res.orderCode} dibatalkan.`);
+        }
+      } else {
+        // CP28: Post-confirmation cancellation must go through Manager/Owner approval.
+        const req = await act(e =>
+          e.requestApproval({
+            actorRole: 'cashier',
+            orderId: payingOrder.id,
+            kind: 'VOID_ORDER',
+            amount: payingOrder.totals.subtotal,
+            reason: cancelReason.trim(),
+          }),
+        );
+        if (req) {
+          setPayingOrder(null);
+          setCancelReason('');
+          setToast(`Permintaan pembatalan ${req.orderCode} dikirim ke Manajer untuk disetujui.`);
+        }
+      }
+    });
   }
 
   return (
@@ -989,9 +1079,9 @@ export function CashierWorkspace({
             )}
 
             <ActionButton
-              label="Konfirmasi Pembayaran Tunai"
+              label={busyAction === 'pay-order' ? 'Memproses Pembayaran…' : 'Konfirmasi Pembayaran Tunai'}
               variant="accent"
-              disabled={!cashCheck?.ok}
+              disabled={!cashCheck?.ok || busyAction !== null}
               onPress={() => void handleCompletePayment()}
               style={{ minHeight: 50 }}
             />
@@ -999,24 +1089,16 @@ export function CashierWorkspace({
             <View style={ds.divider} />
             <InputField label="Alasan Pembatalan (jika batal)" value={cancelReason} onChangeText={setCancelReason} placeholder="Minimal 3 karakter" />
             <ActionButton
-              label="Batalkan Pesanan"
+              label={
+                busyAction === 'cancel-order'
+                  ? 'Memproses…'
+                  : payingOrder.status === 'PENDING_CONFIRMATION'
+                    ? 'Batalkan Pesanan'
+                    : 'Ajukan Pembatalan ke Manajer'
+              }
               variant="danger"
-              disabled={cancelReason.trim().length < 3}
-              onPress={() => {
-                void act(e =>
-                  e.cancelOrder({
-                    actorRole: 'cashier',
-                    orderId: payingOrder.id,
-                    reason: cancelReason.trim(),
-                    commandId: Crypto.randomUUID(),
-                  }),
-                ).then(res => {
-                  if (res) {
-                    setPayingOrder(null);
-                    setToast(`Pesanan ${res.orderCode} dibatalkan.`);
-                  }
-                });
-              }}
+              disabled={cancelReason.trim().length < 3 || busyAction !== null}
+              onPress={() => void handleCancelOrRequestVoid()}
             />
           </>
         )}

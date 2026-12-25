@@ -126,7 +126,7 @@ test('CP15: full 17-step integrated restaurant workflow across all 6 roles + mul
     assert.equal(served.status, 'SERVED');
 
     // 10-11. Customer sees SERVED and requests bill (and requests assistance)
-    await engine.requestAssistance({ actorRole: 'customer', tableId: 't2', orderId: order.id, note: 'Minta tisu' });
+    await engine.requestAssistance({ actorRole: 'customer', tableId: 't2', orderId: order.id, customerSessionId: order.customerSessionId, note: 'Minta tisu' });
     const billReq = await engine.requestBill({ actorRole: 'customer', orderId: order.id, customerSessionId: order.customerSessionId });
     assert.equal(billReq.status, 'BILL_REQUESTED');
 

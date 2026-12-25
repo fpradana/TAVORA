@@ -153,7 +153,10 @@ export function ManagerWorkspace({
             </View>
 
             <View style={[ds.panel, { gap: 7 }]}>
-              <Text style={ds.sectionTitle}>Aktivitas Transaksi Hari Ini</Text>
+              <View style={ds.rowBetween}>
+                <Text style={ds.sectionTitle}>Aktivitas Transaksi Hari Ini</Text>
+                <Text style={ds.muted}>{ov.businessDate}</Text>
+              </View>
               <View style={ds.rowBetween}>
                 <Text style={ds.muted}>Pesanan Lunas</Text>
                 <Text style={ds.money}>{ov.todayPaidOrders} transaksi</Text>

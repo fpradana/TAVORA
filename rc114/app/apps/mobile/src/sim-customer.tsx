@@ -4,7 +4,7 @@
 // - Zero cashier-shift technical jargon on customer screens
 // - Recognizable shopping-bag floating cart control, improved empty-cart state, and safe-area compliance
 
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Image, Pressable, ScrollView, Text, TextInput, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import * as Crypto from 'expo-crypto';
@@ -82,9 +82,13 @@ export function CustomerWorkspace({
   const cols = width >= 960 ? 3 : 2;
   const cardWidth = cols === 3 ? '31.7%' : '48.2%';
 
-  const [tableId, setTableId] = useState<string>(snapshot.tables[0]?.id ?? 't1');
-  const [customerSessionId, setCustomerSessionId] = useState<string>(() => `sess-${Crypto.randomUUID()}`);
-  const [customerName, setCustomerName] = useState<string>('');
+  // CP26: Durable customer session persisted in SQLite survives QA role switching & app restart.
+  const customerSession = snapshot.customerSession;
+  const customerSessionId = customerSession.sessionId;
+  const tableId = customerSession.tableId;
+  const customerName = customerSession.customerName;
+
+  const [customerNameDraft, setCustomerNameDraft] = useState<string>(customerName);
   const [tableSheetOpen, setTableSheetOpen] = useState<boolean>(false);
   const [categoryId, setCategoryId] = useState<string>('all');
   const [query, setQuery] = useState<string>('');
@@ -97,10 +101,31 @@ export function CustomerWorkspace({
   const [assistNote, setAssistNote] = useState<string>('');
   const [receiptOrder, setReceiptOrder] = useState<SimOrder | null>(null);
   const [toast, setToast] = useState<string>('');
+  const [busyAction, setBusyAction] = useState<string | null>(null);
+
+  // CP27/CP29: Stable commandId across retries for the current cart draft & in-flight lock.
+  const submitCmdRef = useRef<string | null>(null);
+  const inFlightRef = useRef<boolean>(false);
+  const prevSessionRef = useRef<string>(customerSessionId);
+
+  useEffect(() => {
+    setCustomerNameDraft(customerName);
+  }, [customerName]);
+
+  useEffect(() => {
+    if (prevSessionRef.current !== customerSessionId) {
+      prevSessionRef.current = customerSessionId;
+      setCart([]);
+      setOrderNote('');
+      setReceiptOrder(null);
+      setTrackingOpen(false);
+      submitCmdRef.current = null;
+    }
+  }, [customerSessionId]);
 
   const selectedTable = snapshot.tables.find(t => t.id === tableId) ?? snapshot.tables[0]!;
 
-  // Strictly scoped to this customer session on the selected table (CP23 session isolation).
+  // Strictly scoped to this durable customer session on the selected table (CP23/CP26 session isolation).
   const myOrders = useMemo(
     () =>
       snapshot.orders.filter(
@@ -137,11 +162,13 @@ export function CustomerWorkspace({
   const cartQty = cart.reduce((s, l) => s + l.qty, 0);
 
   function addSelection(sel: CartSelectionInput, itemName: string) {
+    submitCmdRef.current = null;
     setCart(prev => [...prev, sel]);
     setToast(`${itemName} ditambahkan ke keranjang.`);
   }
 
   function adjustQty(idx: number, delta: number) {
+    submitCmdRef.current = null;
     setCart(prev => {
       const target = prev[idx];
       if (!target) return prev;
@@ -151,42 +178,119 @@ export function CustomerWorkspace({
     });
   }
 
-  async function handleSubmitOrder() {
-    if (!cart.length) return;
-    const order = await act(e =>
-      e.createOrder({
-        actorRole: 'customer',
-        source: 'CUSTOMER',
-        tableId: selectedTable.id,
-        customerName: customerName.trim() || null,
-        customerSessionId,
-        note: orderNote,
-        selections: cart,
-        commandId: Crypto.randomUUID(),
-      }),
-    );
-    if (order) {
-      setCart([]);
-      setOrderNote('');
-      setCartOpen(false);
-      setToast(`Pesanan ${order.orderCode} terkirim. Pelayan akan segera mengonfirmasi.`);
+  async function runGuarded(key: string, work: () => Promise<void>) {
+    if (inFlightRef.current) return;
+    inFlightRef.current = true;
+    setBusyAction(key);
+    try {
+      await work();
+    } finally {
+      inFlightRef.current = false;
+      setBusyAction(null);
     }
   }
 
+  async function handleSubmitOrder() {
+    if (!cart.length) return;
+    await runGuarded('submit-order', async () => {
+      if (!submitCmdRef.current) {
+        submitCmdRef.current = Crypto.randomUUID();
+      }
+      const order = await act(e =>
+        e.createOrder({
+          actorRole: 'customer',
+          source: 'CUSTOMER',
+          tableId: selectedTable.id,
+          customerName: customerName.trim() || null,
+          customerSessionId,
+          note: orderNote,
+          selections: cart,
+          commandId: submitCmdRef.current!,
+        }),
+      );
+      if (order) {
+        submitCmdRef.current = null;
+        setCart([]);
+        setOrderNote('');
+        setCartOpen(false);
+        setToast(`Pesanan ${order.orderCode} terkirim. Pelayan akan segera mengonfirmasi.`);
+      }
+    });
+  }
+
   async function handleRequestAssistance() {
-    const res = await act(e =>
-      e.requestAssistance({
-        actorRole: 'customer',
-        tableId: selectedTable.id,
-        orderId: activeOrders[0]?.id ?? null,
-        note: assistNote.trim() || 'Mohon bantuan pelayan di meja',
-      }),
-    );
-    if (res) {
-      setAssistNote('');
-      setAssistOpen(false);
-      setToast(`Permintaan bantuan dari ${selectedTable.name} dikirim.`);
+    await runGuarded('assist', async () => {
+      const res = await act(e =>
+        e.requestAssistance({
+          actorRole: 'customer',
+          tableId: selectedTable.id,
+          orderId: activeOrders[0]?.id ?? null,
+          customerSessionId,
+          note: assistNote.trim() || 'Mohon bantuan pelayan di meja',
+        }),
+      );
+      if (res) {
+        setAssistNote('');
+        setAssistOpen(false);
+        setToast(`Permintaan bantuan dari ${selectedTable.name} dikirim.`);
+      }
+    });
+  }
+
+  async function handleRequestBill(orderId: string) {
+    await runGuarded(`bill-${orderId}`, async () => {
+      const updated = await act(e =>
+        e.requestBill({ actorRole: 'customer', orderId, customerSessionId }),
+      );
+      if (updated) {
+        setToast(`Permintaan tagihan ${updated.orderCode} dikirim.`);
+      }
+    });
+  }
+
+  async function handleSaveSessionName() {
+    const trimmed = customerNameDraft.trim();
+    if (trimmed === customerName) {
+      setTableSheetOpen(false);
+      return;
     }
+    await runGuarded('save-name', async () => {
+      const updated = await act(e => e.updateCustomerSession({ customerName: trimmed }));
+      if (updated) {
+        setTableSheetOpen(false);
+        setToast('Sesi aktif diperbarui.');
+      }
+    });
+  }
+
+  async function handleSelectTable(nextTableId: string) {
+    if (nextTableId === tableId) {
+      await handleSaveSessionName();
+      return;
+    }
+    await runGuarded('switch-table', async () => {
+      const updated = await act(e =>
+        e.updateCustomerSession({
+          tableId: nextTableId,
+          customerName: customerNameDraft.trim(),
+        }),
+      );
+      if (updated) {
+        setTableSheetOpen(false);
+        const nextName = snapshot.tables.find(t => t.id === nextTableId)?.name ?? 'meja baru';
+        setToast(`Sesi tamu baru dimulai di ${nextName}. Riwayat tamu sebelumnya terisolasi.`);
+      }
+    });
+  }
+
+  async function handleStartNewSession() {
+    await runGuarded('new-session', async () => {
+      const updated = await act(e => e.updateCustomerSession({ startNewSession: true }));
+      if (updated) {
+        setTableSheetOpen(false);
+        setToast('Sesi tamu baru dimulai. Riwayat tamu sebelumnya terisolasi.');
+      }
+    });
   }
 
   const categoryCounts: Record<string, number> = {
@@ -405,14 +509,11 @@ export function CustomerWorkspace({
 
             {['IN_KITCHEN', 'READY_TO_SERVE', 'SERVED'].includes(latestOrder.status) && (
               <ActionButton
-                label="Minta Tagihan"
+                label={busyAction === `bill-${latestOrder.id}` ? 'Mengirim Tagihan…' : 'Minta Tagihan'}
                 variant="accent"
                 compact
-                onPress={() => {
-                  void act(e => e.requestBill({ actorRole: 'customer', orderId: latestOrder.id, customerSessionId })).then(u => {
-                    if (u) setToast(`Permintaan tagihan ${u.orderCode} dikirim.`);
-                  });
-                }}
+                disabled={busyAction !== null}
+                onPress={() => void handleRequestBill(latestOrder.id)}
               />
             )}
           </View>
@@ -735,8 +836,14 @@ export function CustomerWorkspace({
             {cartTotals && <TotalsBreakdown totals={cartTotals} finalLabel="Estimasi Total" />}
 
             <ActionButton
-              label={snapshot.activeShift ? 'Kirim Pesanan →' : 'Pemesanan Belum Tersedia'}
-              disabled={!snapshot.activeShift}
+              label={
+                busyAction === 'submit-order'
+                  ? 'Mengirim Pesanan…'
+                  : snapshot.activeShift
+                    ? 'Kirim Pesanan →'
+                    : 'Pemesanan Belum Tersedia'
+              }
+              disabled={!snapshot.activeShift || busyAction !== null}
               onPress={() => void handleSubmitOrder()}
               style={{ borderRadius: 14, minHeight: 50 }}
             />
@@ -747,28 +854,48 @@ export function CustomerWorkspace({
         )}
       </SheetModal>
 
-      {/* Table / QR Selector Sheet */}
-      <SheetModal visible={tableSheetOpen} title="Pilih Meja / Sesi Baru" onClose={() => setTableSheetOpen(false)}>
-        <InputField
-          label="Nama Pemesan (opsional)"
-          value={customerName}
-          onChangeText={setCustomerName}
-          placeholder="Contoh: Fauzan"
-          maxLength={60}
-        />
+      {/* Table / Session Sheet — clear distinction between active session and new guest session (CP26/CP29) */}
+      <SheetModal visible={tableSheetOpen} title="Meja & Sesi Tamu" onClose={() => setTableSheetOpen(false)}>
+        <View style={[ds.panel, { backgroundColor: '#F3F7F1', borderColor: '#CFE0CE', gap: 6 }]}>
+          <View style={ds.rowBetween}>
+            <Text style={{ fontSize: 12, fontWeight: '800', color: webTokens.customer.primary }}>
+              SESI AKTIF · {selectedTable.name.toUpperCase()}
+            </Text>
+            <StatusPill label={myOrders.length > 0 ? `${myOrders.length} pesanan` : 'Belum memesan'} tone="success" />
+          </View>
+          <Text style={ds.muted}>
+            Sesi ini tetap aktif saat berpindah peran QA atau setelah aplikasi dimulai ulang.
+          </Text>
+          <InputField
+            label="Nama Pemesan (opsional)"
+            value={customerNameDraft}
+            onChangeText={setCustomerNameDraft}
+            placeholder="Contoh: Fauzan"
+            maxLength={60}
+          />
+          <ActionButton
+            label={busyAction === 'save-name' ? 'Menyimpan…' : 'Lanjutkan Sesi Ini'}
+            variant="primary"
+            compact
+            disabled={busyAction !== null}
+            onPress={() => void handleSaveSessionName()}
+          />
+        </View>
+
+        <View style={{ gap: 6 }}>
+          <Text style={[ds.sectionTitle, { fontSize: 14 }]}>Pindah Meja (Memulai Sesi Baru)</Text>
+          <Text style={ds.muted}>
+            Memilih meja lain otomatis memulai sesi tamu baru agar riwayat tamu sebelumnya tetap terisolasi.
+          </Text>
+        </View>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
           {snapshot.tables.map(table => {
             const active = table.id === selectedTable.id;
             return (
               <Pressable
                 key={table.id}
-                onPress={() => {
-                  if (table.id !== tableId) {
-                    setTableId(table.id);
-                    setCustomerSessionId(`sess-${Crypto.randomUUID()}`);
-                  }
-                  setTableSheetOpen(false);
-                }}
+                disabled={busyAction !== null}
+                onPress={() => void handleSelectTable(table.id)}
                 style={[
                   ds.panel,
                   { width: '48%', gap: 4, padding: 12 },
@@ -786,16 +913,13 @@ export function CustomerWorkspace({
             );
           })}
         </View>
+        <View style={ds.divider} />
         <ActionButton
-          label="Mulai Sesi Tamu Baru (Isolasi Riwayat)"
+          label={busyAction === 'new-session' ? 'Memulai Sesi Baru…' : 'Mulai Sesi Tamu Baru di Meja Ini'}
           variant="secondary"
           compact
-          onPress={() => {
-            setCustomerSessionId(`sess-${Crypto.randomUUID()}`);
-            setCart([]);
-            setTableSheetOpen(false);
-            setToast('Sesi pelanggan baru dimulai. Riwayat tamu sebelumnya terisolasi.');
-          }}
+          disabled={busyAction !== null}
+          onPress={() => void handleStartNewSession()}
         />
       </SheetModal>
 
@@ -820,13 +944,10 @@ export function CustomerWorkspace({
               <TotalsBreakdown totals={order.totals} finalLabel={order.payment ? 'Total Pembayaran' : 'Total Tagihan'} />
               {['IN_KITCHEN', 'READY_TO_SERVE', 'SERVED'].includes(order.status) && (
                 <ActionButton
-                  label="Minta Tagihan"
+                  label={busyAction === `bill-${order.id}` ? 'Mengirim Tagihan…' : 'Minta Tagihan'}
                   variant="accent"
-                  onPress={() => {
-                    void act(e => e.requestBill({ actorRole: 'customer', orderId: order.id, customerSessionId })).then(u => {
-                      if (u) setToast(`Permintaan tagihan ${u.orderCode} dikirim.`);
-                    });
-                  }}
+                  disabled={busyAction !== null}
+                  onPress={() => void handleRequestBill(order.id)}
                 />
               )}
               {order.status === 'PAID' && (
@@ -857,7 +978,11 @@ export function CustomerWorkspace({
             <ActionButton key={preset} label={preset} variant="secondary" compact onPress={() => setAssistNote(preset)} />
           ))}
         </View>
-        <ActionButton label="Kirim Permintaan Bantuan" onPress={() => void handleRequestAssistance()} />
+        <ActionButton
+          label={busyAction === 'assist' ? 'Mengirim Permintaan…' : 'Kirim Permintaan Bantuan'}
+          disabled={busyAction !== null}
+          onPress={() => void handleRequestAssistance()}
+        />
       </SheetModal>
 
       <SheetModal visible={!!receiptOrder} title="Struk Digital" onClose={() => setReceiptOrder(null)}>
