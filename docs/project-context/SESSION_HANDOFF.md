@@ -50,3 +50,8 @@
   - Verified locally: `tests/cp11-cp15-sim.test.mjs` + `standalone-qa.test.mjs` + `cp8-security-financial-hardening.test.mjs` **15/15 PASS**; mobile/native regression **47/47 PASS**; mobile strict `tsc --noEmit` PASS; `expo export --platform android` PASS (standalone 3.5MB, default 3.3MB with 0 simulation strings); `test_rc*.py` **56/56 PASS**; `rc114_handoff.py --mode package` `PACKAGE_CHECK_ONLY`.
   - Commercial gate remains **HOLD**, Production **NO_GO**.
 - **Next:** Download `tavora-standalone-qa-apk` from the triggered GitHub Actions CI run on `work/cp11-cp15-alpha` and execute the 17-step physical Android QA checklist on the Samsung device.
+
+## 2026-12-25 — Android CI timeout (run 51751023975, `c89ac15`)
+- Cause: standalone, offline and shared release builds ran sequentially in one 60-minute job with cold caches (~12.5, ~19, ~18 min to the javac note; the third was cancelled before finishing).
+- Fix: one matrix job per profile (`fail-fast: false`, 40-minute limit), Gradle output visible, actions moved to Node 24 majors. No app or `rc114/` change.
+- Result of the new run: pending.
