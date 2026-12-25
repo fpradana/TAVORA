@@ -1467,8 +1467,8 @@
       "sha256": "16edd08d66e202239c3548782bfca86c32ec6f3c5edd1ff5f8cd3aaf60085eed"
     },
     "apps/mobile/src/design-system.tsx": {
-      "bytes": 29836,
-      "sha256": "2185a351decf6d9a09c13ddf7110f045dc3a1aa2391a268fdc13c3975c0d59da"
+      "bytes": 32987,
+      "sha256": "7c03067e61c856835aa90bf98d4ad1a5b496f0bc5558341d7e8c2c3ff8ceb74c"
     },
     "apps/mobile/src/guard.tsx": {
       "bytes": 1070,
@@ -1531,48 +1531,48 @@
       "sha256": "8aa1406ef443f1a703302791716a4683ea95e4271638208f9372e10bc74d58d6"
     },
     "apps/mobile/src/sim-app.tsx": {
-      "bytes": 3499,
-      "sha256": "2d0b647c910f07e193aa1641340c84adceff95ded0d8bfea08fe72f37bb22baa"
+      "bytes": 3000,
+      "sha256": "74578279e5aff5db4a4a7ef901bd32b9c09a26f1934957e1526ff834715b3542"
     },
     "apps/mobile/src/sim-cashier.tsx": {
-      "bytes": 44084,
-      "sha256": "223dc1ddecfd3e3da97a8fdbb661524c6fffc34ff79045a7c553a10efad9972c"
+      "bytes": 45383,
+      "sha256": "16b356965992057f7ef740ac6af7bfe47bdc33a6392d10e99329e55093e3a402"
     },
     "apps/mobile/src/sim-catalog.ts": {
       "bytes": 14498,
       "sha256": "5d57b5621cfa194aa83057774d914d831566f108a76e71a4807aca014efe7d79"
     },
     "apps/mobile/src/sim-customer.tsx": {
-      "bytes": 33649,
-      "sha256": "62da0461a52d3b998a49fbd4b710b18fff6ba545a9549e4430c31bf10d1f18f9"
+      "bytes": 34367,
+      "sha256": "4c28bbc212019588cf6d3d3b22482f1b4b670ea4f15519a8f17ef4ebee421577"
     },
     "apps/mobile/src/sim-engine.ts": {
-      "bytes": 62288,
-      "sha256": "9a70bcc60b854f7074b24c29f177427aa1d3fc9fb36c436b3c09e091c17ca083"
+      "bytes": 69707,
+      "sha256": "10f6b453140b9e0d8d0e276520b4437935a5900a97569e45caef2efe4e2d43c8"
     },
     "apps/mobile/src/sim-item-modal.tsx": {
       "bytes": 11072,
       "sha256": "92e4b6a9db90dbe7623efc4556b55298d2a1ab32c9fcf0f90b8adb6d5062930a"
     },
     "apps/mobile/src/sim-kitchen.tsx": {
-      "bytes": 13143,
-      "sha256": "b4ab6861aa087b6472bff5e9d0dfaa16e9b13089dd49f59f2c8b033d44eea2f7"
+      "bytes": 15941,
+      "sha256": "593aa820abf48c3a0465aacf170b9ef9a28a51f97e54402230825da84ccf8257"
     },
     "apps/mobile/src/sim-manager.tsx": {
-      "bytes": 11373,
-      "sha256": "fd67cb7d7c67fb1d31609da6c5014a39b865b8e81e6e8116e92c958af14bf1b9"
+      "bytes": 12841,
+      "sha256": "d7ee84f26a9d7f2fb70cb3c6879f6ecfff77a79f2f680fc9030771d6d91b5532"
     },
     "apps/mobile/src/sim-owner.tsx": {
-      "bytes": 13774,
-      "sha256": "03d1552e9428f644b39c68167757495dc765514b2ae7bfafc6ed38d38f0fdf0d"
+      "bytes": 15149,
+      "sha256": "cf0e9f572fb45aa8a7b981ff6387a379dc26e84b00de00aa8ff15a2df6eb56e3"
     },
     "apps/mobile/src/sim-store.ts": {
-      "bytes": 5317,
-      "sha256": "d24ed42dcabab560c9921e6c0a7060a41b045e9200eb810386dc2aaeb210cb7e"
+      "bytes": 6030,
+      "sha256": "574d5fb83d8f9c9d53de9746868cca0f90e7b1de6f6791fb8baea363658c70ed"
     },
     "apps/mobile/src/sim-waiter.tsx": {
-      "bytes": 19572,
-      "sha256": "30b7f0615cd4ac45044298c9398ab2d6d8e07f818b48824c56ce9dbdfe5c5d6f"
+      "bytes": 19944,
+      "sha256": "a83e5c37a0d369170344b32a03630c497f31d8b709c7957b518c2884cb04ec9e"
     },
     "apps/mobile/src/standalone-core.ts": {
       "bytes": 890,
