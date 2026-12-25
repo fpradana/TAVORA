@@ -16,17 +16,21 @@ Powers all 1,234 regression tests, 57 extended RC tests, Playwright browser suit
 
 ### 2. Early Production & Native Framework Scaffolds (not at parity with `unified-lab`)
 - `apps/api` (`@tavora/api` v0.85.0): NestJS 11 + Prisma 7.9 + PostgreSQL 16. **DEV 0.09/0.10.5 scope only**: 4 controllers (`HealthController` reporting `0.10.5`, `IdentityController`, `SyncController`, `CatalogController`; 26 mapped routes) and 4 SQL migrations creating **11 PostgreSQL tables** with `ENABLE/FORCE ROW LEVEL SECURITY` (`tenants`, `outlets`, `devices`, `auth_users`, `auth_memberships`, `auth_device_keys`, `auth_sessions`, `auth_audit`, `sync_streams`, `sync_sales`, `catalog_versions`). None of the POS/KDS/shift/inventory/finance/reservation/production/delivery tables exist in PostgreSQL yet.
-- `apps/backoffice` (`@tavora/backoffice` v0.85.0): Next.js 16 + React 19.3 early scaffold (`/`, `/admin`, `/system`, `/catalog/[[...section]]` + identity/catalog API proxy routes). Does NOT power `/owner/*` beta UI.
-- `apps/mobile` (`@tavora/mobile` v0.90.27): Expo 58 + React Native 0.88 source covering dedicated offline cash lane (signed PIN lease, frozen recipe, allocation, shift, named hold/recall, sync outbox) and online shared unified mode (cashier/waiter/KDS, polling, durable waiter draft, receipt preview, supervisor void), plus Android QA config plugin and isolated staging (`scripts/native-stage.mjs`). Not yet built into an APK/IPA or tested on physical devices.
+- `apps/backoffice` (`@tavora/backoffice` v0.85.0): Next.js 16 + React 19.3 early scaffold (`/`, `/admin`, `/system`, `/catalog/[[...section]]` + identity/catalog API proxy routes); `@types/react(-dom)` aligned to `~19.3.0`. Does NOT power `/owner/*` beta UI.
+- `apps/mobile` (`@tavora/mobile` v0.90.27): Expo `~58.1.5` + React Native `0.88.2` + `expo-router ~58.1.2` + `react-native-screens ~4.31.0` + `@types/react ~19.3.0` source covering dedicated offline cash lane and online shared unified mode, plus Android QA config plugin and isolated staging (`scripts/native-stage.mjs`). Both `offline` and `shared` Android prebuilds verified; Gradle APK build blocked externally by Maven Central HTTP 429; physical device runtime `NOT_RUN`.
 - `apps/hardware-lab` & `apps/local-hub`: ASCII ESC/POS formatters + one-shot TCP loopback worker/simulator; early unauthenticated POC hub.
 
 ## Version & manifest matrix
-- Release package: `TAVORA BETA 0.1 RC114` (`RC114_PACKAGE_MANIFEST.json`: 3,222 files, SHA-256 `5ced993030b07a3e4899161b9540fbfdea96307463c7b3629594ba003f29654c`).
-- Anchored sub-manifests: `RC108` (3,206 files), `RC102` (3,197 files), `RC96` (3,190 files, SHA-256 `48ea2f4e...`).
-- Source manifest: `rc114/app/EA312_FILE_MANIFEST.json` (**2,840 files**, SHA-256 `f8e9833f97cce16b25e18443fa12c4366dd109593a058bdf211949095f85721d`) retains `"release": "EA312"` label for verifier compatibility even though contents include RC36–RC96 changes.
+- **Immutable baseline (`rc114-import` / `v0.1-beta-rc114`, `d6cd23f`):** `RC114` `5ced9930...` (3,222 files), `RC108` `336f23a9...` (3,206), `RC102` `4ba54573...` (3,197), `RC96` `48ea2f4e...` (3,190), `EA312` source `f8e9833f...` (2,840). Preserved untouched.
+- **Working branch (`work/cp1-cp5-batch`):** Synchronized 5-step manifest DAG (file counts unchanged so `rc102_closeout.py` stays valid):
+  - `EA312_FILE_MANIFEST.json`: 2,840 files, SHA-256 `c954c704521a934be88d2001e0d72affe1b109b0765c29cf9c01a75b0ecc953e`
+  - `RC96_PACKAGE_MANIFEST.json`: 3,190 files, SHA-256 `758fa6ec2a860d79b85dd6173df5941d15c524439227acb4cfdacd9472d4e2d3`
+  - `RC102_PACKAGE_MANIFEST.json`: 3,197 files, SHA-256 `89c41db0a6c30f7a59685299b5a605cd454865442bee332411199c236eedba42`
+  - `RC108_PACKAGE_MANIFEST.json`: 3,206 files, SHA-256 `6af2246cf8aa9355eb92917caadb2bb5c7eabf8f51afa3e43f0e62db734cba16`
+  - `RC114_PACKAGE_MANIFEST.json`: 3,222 files, SHA-256 `63dc1b08842ed749025e5fadd7bb25b6c57a7de80e4ffee28d6b5c3312572519`
 - UI/package labels: `/beta` renders `Beta 0.1 RC96`; `beta-launch.mjs` prints `TAVORA EA300`; root `package.json` is `0.0.9027`; `apps/mobile` `0.90.27`; `apps/api` & `apps/backoffice` `0.85.0`; `HealthController` `0.10.5`; core packages `0.0.6`–`0.0.9`.
 
 ## Tooling & immutability
-- `rc114/qa/`: RC1–RC114 verification runners, Playwright scripts (23 groups in `rc96-browser-plan.json`), 4 unittest files (56 tests).
+- `rc114/qa/`: RC1–RC114 verification runners, Playwright scripts (23 groups in `rc96-browser-plan.json`), 4 unittest files (56 tests). `rc102_closeout.py` preserves `HIST_SOURCE` (`f8e9833f...`) for historical RC96 archive checks.
 - `rc114/release/`: Checkpoint reviews, `closure_status.json`, `pilot_acceptance_66.csv`, `formal_acceptance_186.csv`, `coverage_gap_register.csv`.
 - Do NOT run `npm install`, `prisma generate`, `next build`, `diagnose.mjs`, or Python without `-B` inside `rc114/`; always stage in an external directory until an intentional checkpoint updates manifests.

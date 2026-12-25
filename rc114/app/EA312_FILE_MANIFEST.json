@@ -1072,7 +1072,7 @@
     },
     "apps/backoffice/package.json": {
       "bytes": 496,
-      "sha256": "95ac50ba54c415bae8b006c5664df468851bb25944d17b10a8e6aae4dc3a754f"
+      "sha256": "542a3ca7c213fb53bfdcc61399b22934d2e7c900c2841b4470dcaa81841483a6"
     },
     "apps/backoffice/tsconfig.json": {
       "bytes": 393,
@@ -1319,8 +1319,8 @@
       "sha256": "9941a3138ca98fb93c5a8be261f285322c561f8622272a5c8856dee890582060"
     },
     "apps/mobile/app/(operations)/waiter.tsx": {
-      "bytes": 4581,
-      "sha256": "6e08fa113c7230c7d2ce2d29ad7401a3380922950f063e0ab4f90645c8872cc7"
+      "bytes": 4589,
+      "sha256": "88855d8a1a6a85e8c3f29bd833d14d8f7a6631f5772f7f12973f899f112ba760"
     },
     "apps/mobile/app/(operations)/waiter/service.tsx": {
       "bytes": 226,
@@ -1412,7 +1412,7 @@
     },
     "apps/mobile/package.json": {
       "bytes": 954,
-      "sha256": "2b9a713d2a6c57026f2c8ec60faa3c5dd4068a08cdf17a78b545e47d605f3ed8"
+      "sha256": "37dda9bf34165d90009133d90568b3e231ee2d4a2cc2c01a6adacfb626048bd2"
     },
     "apps/mobile/plugins/acceptance-android.cjs": {
       "bytes": 689,
@@ -1507,8 +1507,8 @@
       "sha256": "16b11d024fd4e20ebacf5ac70d66a6a9178b7052ef05a3e5c311c138866a356b"
     },
     "apps/mobile/src/unified-ui.tsx": {
-      "bytes": 36677,
-      "sha256": "68f24015c702ca0a1f3be060cb123fd2293627aa9d470e55e9645a4ebe2e7bf4"
+      "bytes": 36697,
+      "sha256": "84d187b36d0c4ff45eb8e55e4c329d9190065882df43e189afbe7427b802c947"
     },
     "apps/mobile/src/unified.ts": {
       "bytes": 5777,
@@ -1735,8 +1735,8 @@
       "sha256": "cc46c662debbbccf4e623ed0ee711480230776bb447b9b07e6b65d394a6868ab"
     },
     "apps/unified-lab/server.mjs": {
-      "bytes": 7652,
-      "sha256": "1f3099591fdb59c6470553acbcdc9f2a4192938b692a9509ca5bb8b3538fbbbe"
+      "bytes": 9017,
+      "sha256": "ae241d0a437e7eb0eb344acc14da742e68dbe0bb9947a4cf4efc626f18033d11"
     },
     "apps/unified-lab/table-qr.mjs": {
       "bytes": 851,

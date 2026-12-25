@@ -1,22 +1,23 @@
 # Session handoff
 
-- **Date:** 2026-12-24
-- **Environment:** Antigravity cloud VM (Linux x64, Ubuntu 24.04.5 LTS, Node `v22.23.5`, npm `12.2.2`, Python `3.12.16`, Pillow `13.0.0`, Playwright Chromium/Firefox/WebKit, Docker `29.10.0`, OpenJDK `21.0.13`, Android SDK `/opt/android-sdk` with `34/35/36` + `adb`, 85 GB free disk).
-- **Baseline:** `fpradana/TAVORA`, branch `rc114-import`, commit `d6cd23fcb1787246df36ddc351266a026a881fda` (`d6cd23f`), tag `v0.1-beta-rc114`.
-- **Working branch:** `chore/rc114-onboarding-audit` (only `AGENTS.md` and `docs/project-context/*.md` modified; `rc114/` is **100% untouched** and re-verified).
-- **What was executed & verified:**
-  - `RC114` (3,222 files), `RC108` (3,206), `RC96` (3,190), `EA312` source (2,840): **ALL MATCH**.
-  - QA Python unit tests (`test_rc*.py`): **56/56 PASS**.
-  - `rc108_readiness.py preflight --browser`: **`PREFLIGHT_PASS`** (Chromium, Firefox, WebKit loopback probes all PASS).
-  - `rc114_handoff.py --mode package`: **`PACKAGE_CHECK_ONLY`** (`DIAGNOSTIC_ONLY`).
-  - `rc114_handoff.py --mode full`: wrapper hit 10-min command timeout (`exit -1`); child `run_rc96.py` finished cleanly (`FINAL NON_PASS`, run `20261224-201639-5e4d56e5`): `EXTENDED` **57/57**, `HOST` **3/3**, `REPORT-VALIDATOR` **PASS**, `FULL` **1,234/1,234** (122 files), `SOURCE-AFTER` **PASS**; Playwright **20/23 groups PASS** (`135` PASS, `1` FAIL `RC66`, `8` BLOCKED `RC42`/`RC48`). `rc102_closeout.py` exit `1` (`run not PASS`); `rc108_readiness.py export-run` + `verify-bundle` exit `0` (`DIAGNOSTIC_ONLY`, 55 files, SHA-256 `05eea237d5cd6fdeacae24d1c05c760f85f9c2074de9b1aa2d0cd9443a86964f`).
-  - Isolated `/tmp/tavora-qa-runs/framework-stage/app` (deleted after audit): `npm install` (866 pkgs, npm 12 `allowScripts` warning on 3 pkgs), `validate-source` (86 files), `db:generate` (Prisma `7.9.1`), `typecheck:core`, `@tavora/api`, `@tavora/backoffice`, `next build` (`16.5.3`), Docker PG 16 + 4 migrations + RLS + runtime role + NestJS API smoke (26 routes), Expo Android/iOS JS exports (`@noble/hashes/crypto.js` warning): **PASS**.
-  - Newly discovered failures/blockers:
-    1. `BROWSER-RC42` & `BROWSER-RC48` (`BLOCKED`): missing `beta: true` in `rc42-browser.py:7` and `rc48-browser.py:7`.
-    2. `BROWSER-RC66` (`FAIL`): `.last.click()` on `Tolak review` in `rc66-browser.py:25` hits the opener button instead of the `editor` form submit (`apps/owner-lab/app.js:340`).
-    3. `typecheck -w @tavora/mobile` (`FAIL`, exit `2`): 4 strict TS errors in `app/(operations)/waiter.tsx` and `src/unified-ui.tsx`.
-    4. `expo install --check` (`FAIL`, exit `1`): 5 Expo 58 version drifts.
-    5. `ea38-android-readiness.mjs --registry` (`BLOCKED`, exit `1`): `LOCKFILE_MISSING`, `ANDROID_PLATFORM_37_MISSING`, `JDK_17_REQUIRED_FOR_QA`.
-  - Live `browser` UI inspection on `http://127.0.0.1:4310`: `/beta` (`Beta 0.1 RC96`, 1 minor `/favicon.ico` 404), `/customer` (14 items, 18 valid images, 0 errors), `/owner` (4-field login, 0 errors).
-- **Still `NOT_RUN`:** Windows Node 26, independent human UAT (`0/66`), formal PRD acceptance (`0/186`), physical printers/LAN/Android/iOS hardware, commercial security/accounting sign-off. Commercial gate remains **HOLD**.
-- **Next action:** Wait for owner authorization to begin **CP1** (fix `RC42`, `RC48`, `RC66` browser QA scripts + `/favicon.ico` 404) and/or **CP2** (fix 4 `@tavora/mobile` TS errors).
+- **Date:** 2026-12-25
+- **Baseline (untouched):** `rc114-import` / `v0.1-beta-rc114` at `d6cd23fcb1787246df36ddc351266a026a881fda` (`d6cd23f`); `main` at `f7aa86e`.
+- **Working branch:** `work/cp1-cp5-batch` (from `chore/rc114-onboarding-audit` `37c96b8`).
+  - `d030f64`: CP1 — fixed `rc42-browser.py:7`, `rc48-browser.py:7` (`beta: true`), `rc66-browser.py:25` (`Form delivery` scoped locator), inline PNG-in-ICO `/favicon.ico` in `apps/unified-lab/server.mjs`.
+  - `7b55f1c`: CP2 — fixed 4 strict TS errors (`waiter.tsx`, `unified-ui.tsx`), aligned 5 Expo SDK 58 patches + `backoffice` `@types/react(-dom)`.
+  - Consolidation commit (this update): CP3 manifest DAG sync + `HIST_SOURCE` preservation in `rc102_closeout.py` + `test_rc108_readiness.py` fixture + updated English context docs (`ARCHITECTURE`, `CURRENT_STATUS`, `QA_MATRIX`, `RELEASE_GATES`, `DECISIONS`, `NEXT_STEPS`, `SESSION_HANDOFF`).
+- **Updated manifest SHA-256 chain (`work/cp1-cp5-batch`):**
+  - `EA312`: `c954c704521a934be88d2001e0d72affe1b109b0765c29cf9c01a75b0ecc953e` (2,840 `MATCH`)
+  - `RC96`: `758fa6ec2a860d79b85dd6173df5941d15c524439227acb4cfdacd9472d4e2d3` (3,190 `MATCH`)
+  - `RC102`: `89c41db0a6c30f7a59685299b5a605cd454865442bee332411199c236eedba42` (3,197)
+  - `RC108`: `6af2246cf8aa9355eb92917caadb2bb5c7eabf8f51afa3e43f0e62db734cba16` (3,206)
+  - `RC114`: `63dc1b08842ed749025e5fadd7bb25b6c57a7de80e4ffee28d6b5c3312572519` (3,222)
+- **Verified results:**
+  - `test_rc*.py`: **56/56 PASS**; `rc114_handoff.py --mode package`: **`PACKAGE_CHECK_ONLY`**.
+  - `rc114_handoff.py --mode full` (`nohup`): **`REVIEW_REQUIRED` / `FULL_RUN_ARTIFACTS_CONSISTENT`** (`runner_exit: 0`, `summary_sha256: 1db10ce1...`, `EXTENDED` **57/57**, `HOST` **3/3**, `FULL` **1,234/1,234**, **Playwright 23/23 groups / 142/142 entries PASS** across Chromium/Firefox/WebKit, `SOURCE-AFTER` PASS).
+  - `rc102_closeout.py`: `current_run.artifact_consistent: true`, `PENDING_EXTERNAL_QA` (exit `2`).
+  - `rc108_readiness.py export-run` + `verify-bundle`: **`FULL_RUN_ARTIFACTS_CONSISTENT`** (55 files, SHA-256 `e88c263c...`).
+  - Isolated workspace: `typecheck` all workspaces PASS, `next build` `16.5.3` PASS, `expo install --check` PASS, `expo export` Android/iOS PASS, 275/275 native/offline Node tests PASS, Docker PG 16 + 4 migrations + RLS + runtime role + `@tavora/api` smoke (26 routes) PASS.
+  - CP4 Android: JDK 17 + `platforms/android-37` installed; lockfile SHA-256 `dc863f57...`; `ea38-android-readiness.mjs --registry` **`PREFLIGHT_PASS_NOT_BUILD`** (0 blockers); both `offline` (`id.tavora.offlineqa`) and `shared` (`id.tavora.sharedqa`) passed `npm ci`, `expo install --check`, `typecheck`, `expo export`, and `expo prebuild`; **Gradle APK compile `BLOCKED` by external `repo.maven.apache.org/maven2/` `HTTP/2 429` IP rate limit**. No APK built or committed.
+- **Still `NOT_RUN`:** Physical Android/iOS device QA (`14 offline + 38 shared`), Windows Node 26, independent human UAT (`0/66`), formal PRD (`0/186`), physical printers/LAN, PG operational parity, security/accounting approval. Commercial gate: **HOLD**.
+- **Next action:** Review PR/merge plan for `work/cp1-cp5-batch` (keeping `rc114-import` immutable), optionally add a GitHub Actions CI workflow (to run Android Gradle APK builds off the rate-limited cloud egress and keep all checks automated), and proceed toward human UAT + PG parity blueprint.

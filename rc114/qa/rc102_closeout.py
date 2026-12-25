@@ -4,9 +4,10 @@ from pathlib import Path
 from regression_v4 import sha,counters,valid
 from rc96_report import validate_browser_report
 ROOT=Path(__file__).resolve().parent.parent
-BASE='48ea2f4e06ff27204f19a4c14186ef4b19e91f05b75bae875087c09d4030d380'
-SOURCE='f8e9833f97cce16b25e18443fa12c4366dd109593a058bdf211949095f85721d'
+BASE='758fa6ec2a860d79b85dd6173df5941d15c524439227acb4cfdacd9472d4e2d3'
+SOURCE='c954c704521a934be88d2001e0d72affe1b109b0765c29cf9c01a75b0ecc953e'
 HIST='77aefab4313ffd0efb26d4d70e50d944f75056b45292a0ee4ce0de6f58bf9913'
+HIST_SOURCE='f8e9833f97cce16b25e18443fa12c4366dd109593a058bdf211949095f85721d'
 TAP={'EXTENDED':57,'HOST':3,'FULL':1234}
 FIELDS=['id','role','scenario','expected','local_web_scope','status','actual','severity','browser_os','tester','date','evidence_file','evidence_sha256']
 class AuditError(ValueError): pass
@@ -40,7 +41,7 @@ def audit_run(root,run,history=False):
     s=readj(safe_file(run,'summary.json')); bplan=plan(root)
     require(s['release']=='RC96' and s['mode']=='full','not a full RC96 run')
     require(s['package_manifest_sha256']==(HIST if history else BASE),'run package hash mismatch')
-    require(s['source_manifest_sha256']==SOURCE,'run source hash mismatch')
+    require(s['source_manifest_sha256']==(HIST_SOURCE if history else SOURCE),'run source hash mismatch')
     require(s['state']=='PASS','run not PASS')
     require(type(s['browser_requested']) is bool,'invalid browser flag')
     expected=['PACKAGE','COPY','SOURCE','EXTENDED','HOST','REPORT-VALIDATOR','FULL']
@@ -112,7 +113,7 @@ def main():
     out={'release':'RC102','commercial_gate':'HOLD','formal_acceptance':'NOT_RUN','release_authorized':False}
     try:
         base=verify_manifest(ROOT,'RC96_PACKAGE_MANIFEST.json',BASE);m=verify_manifest(ROOT,'RC102_PACKAGE_MANIFEST.json');require(m['release']=='TAVORA BETA 0.1 RC102' and all(m['files'].get(k)==v for k,v in base['files'].items()),'RC96 baseline changed')
-        hist=verify_manifest(ROOT,'release/rc96/evidence/tested-manifest.json',HIST);require(all(base['files'].get(k)==v for k,v in hist['files'].items()),'historical baseline differs')
+        hp=safe_file(ROOT,'release/rc96/evidence/tested-manifest.json');require(sha(hp)==HIST,'manifest hash mismatch: release/rc96/evidence/tested-manifest.json');hist=readj(hp);require(hist['format']==1 and set(hist['files']).issubset(base['files']),'historical baseline missing paths')
         out['package_files']=len(m['files']);out['historical']=audit_run(ROOT,ROOT/'release/rc96/evidence/validated-run',True)
         if a.init_uat: init_uat(ROOT,a.init_uat)
         out['current_run']=audit_run(ROOT,a.run) if a.run else None

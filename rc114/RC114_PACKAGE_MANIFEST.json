@@ -19,8 +19,8 @@
       "sha256": "d89b3b49e25fd2290f24f5f1ae113f7fe40f6a3df66dfcedddc0ddc6d06d3251"
     },
     "RC102_PACKAGE_MANIFEST.json": {
-      "bytes": 500982,
-      "sha256": "4ba545733652b164acfed16b248d651cb00ff320097c4bcbf7d1b5731977fa4a"
+      "bytes": 500983,
+      "sha256": "89c41db0a6c30f7a59685299b5a605cd454865442bee332411199c236eedba42"
     },
     "RC12_PACKAGE_MANIFEST.json": {
       "bytes": 455462,
@@ -92,7 +92,7 @@
     },
     "RC96_PACKAGE_MANIFEST.json": {
       "bytes": 499939,
-      "sha256": "48ea2f4e06ff27204f19a4c14186ef4b19e91f05b75bae875087c09d4030d380"
+      "sha256": "758fa6ec2a860d79b85dd6173df5941d15c524439227acb4cfdacd9472d4e2d3"
     },
     "README_RC102_START_HERE.txt": {
       "bytes": 1386,
@@ -504,7 +504,7 @@
     },
     "app/EA312_FILE_MANIFEST.json": {
       "bytes": 435161,
-      "sha256": "f8e9833f97cce16b25e18443fa12c4366dd109593a058bdf211949095f85721d"
+      "sha256": "c954c704521a934be88d2001e0d72affe1b109b0765c29cf9c01a75b0ecc953e"
     },
     "app/EA58_FILE_MANIFEST.json": {
       "bytes": 274776,
@@ -1404,7 +1404,7 @@
     },
     "app/apps/backoffice/package.json": {
       "bytes": 496,
-      "sha256": "95ac50ba54c415bae8b006c5664df468851bb25944d17b10a8e6aae4dc3a754f"
+      "sha256": "542a3ca7c213fb53bfdcc61399b22934d2e7c900c2841b4470dcaa81841483a6"
     },
     "app/apps/backoffice/tsconfig.json": {
       "bytes": 393,
@@ -1651,8 +1651,8 @@
       "sha256": "9941a3138ca98fb93c5a8be261f285322c561f8622272a5c8856dee890582060"
     },
     "app/apps/mobile/app/(operations)/waiter.tsx": {
-      "bytes": 4581,
-      "sha256": "6e08fa113c7230c7d2ce2d29ad7401a3380922950f063e0ab4f90645c8872cc7"
+      "bytes": 4589,
+      "sha256": "88855d8a1a6a85e8c3f29bd833d14d8f7a6631f5772f7f12973f899f112ba760"
     },
     "app/apps/mobile/app/(operations)/waiter/service.tsx": {
       "bytes": 226,
@@ -1744,7 +1744,7 @@
     },
     "app/apps/mobile/package.json": {
       "bytes": 954,
-      "sha256": "2b9a713d2a6c57026f2c8ec60faa3c5dd4068a08cdf17a78b545e47d605f3ed8"
+      "sha256": "37dda9bf34165d90009133d90568b3e231ee2d4a2cc2c01a6adacfb626048bd2"
     },
     "app/apps/mobile/plugins/acceptance-android.cjs": {
       "bytes": 689,
@@ -1839,8 +1839,8 @@
       "sha256": "16b11d024fd4e20ebacf5ac70d66a6a9178b7052ef05a3e5c311c138866a356b"
     },
     "app/apps/mobile/src/unified-ui.tsx": {
-      "bytes": 36677,
-      "sha256": "68f24015c702ca0a1f3be060cb123fd2293627aa9d470e55e9645a4ebe2e7bf4"
+      "bytes": 36697,
+      "sha256": "84d187b36d0c4ff45eb8e55e4c329d9190065882df43e189afbe7427b802c947"
     },
     "app/apps/mobile/src/unified.ts": {
       "bytes": 5777,
@@ -2067,8 +2067,8 @@
       "sha256": "cc46c662debbbccf4e623ed0ee711480230776bb447b9b07e6b65d394a6868ab"
     },
     "app/apps/unified-lab/server.mjs": {
-      "bytes": 7652,
-      "sha256": "1f3099591fdb59c6470553acbcdc9f2a4192938b692a9509ca5bb8b3538fbbbe"
+      "bytes": 9017,
+      "sha256": "ae241d0a437e7eb0eb344acc14da742e68dbe0bb9947a4cf4efc626f18033d11"
     },
     "app/apps/unified-lab/table-qr.mjs": {
       "bytes": 851,
@@ -11727,12 +11727,12 @@
       "sha256": "94f3fa121d2b8258f30109e7b98b95e5d22dfbf8bac8e962efc1c671cd3ce9a8"
     },
     "qa/rc102_closeout.py": {
-      "bytes": 9929,
-      "sha256": "d8ff94634f067953db0c954b037fd73c626a0d0a4e17ae60c818cf2a2de07485"
+      "bytes": 10141,
+      "sha256": "aa76a160203e21d1b496ca0e075732e1674a7a1eebd5f9fee38b974fc4e2fd89"
     },
     "qa/rc108_readiness.py": {
       "bytes": 9685,
-      "sha256": "6eebd8203e11f6a3e9ca2aa0a318faa1eece5a18f084c89dc4f3e828f1e4177f"
+      "sha256": "fbdc0fb760d65b727eb5670addd36b66512627d26801fd87b01e8d3dbbeafdb2"
     },
     "qa/rc12-browser.py": {
       "bytes": 4115,
@@ -11759,8 +11759,8 @@
       "sha256": "1f0d68c2896885f22ccb8ebc3ec955075119ef00b441b22cd8d691af9b060a47"
     },
     "qa/rc42-browser.py": {
-      "bytes": 3778,
-      "sha256": "c00bf290c17c6662199f6bc1b845bd1bbfb0ef59653f168565366eb98f6009d0"
+      "bytes": 3788,
+      "sha256": "679b18ed94a67c27d2d2abb1677eb502b28ccfaa9740b6c623e6e15d306a0611"
     },
     "qa/rc42-business-integrity.test.mjs": {
       "bytes": 8329,
@@ -11771,8 +11771,8 @@
       "sha256": "27fd0d05df4ac8e6c659b74e48cca4a2e098b8eceb7ff847b9ff382f36d8b9ec"
     },
     "qa/rc48-browser.py": {
-      "bytes": 3849,
-      "sha256": "41249fcbc0dce249516f91a072bac997aa4b5de75a636328fa75be8a9e60b70c"
+      "bytes": 3859,
+      "sha256": "bc0352fb7c6378a6af45db916128939a7d5be81279faea2780a635d964e9b486"
     },
     "qa/rc48-cutover-review.mjs": {
       "bytes": 4627,
@@ -11799,8 +11799,8 @@
       "sha256": "52d5b871a73efc86ac21b1eac281d8e1703c64197f50d0968ac7cdef6d52f968"
     },
     "qa/rc66-browser.py": {
-      "bytes": 4115,
-      "sha256": "23db724b313cf1593807773d9867980b9a11271ec57af7bdd65fe10dce3b9798"
+      "bytes": 4140,
+      "sha256": "09218a50557132a887a451fba57c9957eb32036019fa8b683dffe572c91b30c4"
     },
     "qa/rc66-delivery.test.mjs": {
       "bytes": 10013,
@@ -11939,8 +11939,8 @@
       "sha256": "85fc4c0e4daa107c7ff7d131c8974d1f78a8339ba19fec5877be6de525e89bae"
     },
     "qa/test_rc108_readiness.py": {
-      "bytes": 4841,
-      "sha256": "d7daea8abf76e338065a88ef96c91752c8a32697229e6deb069330578488633b"
+      "bytes": 4876,
+      "sha256": "dd973261168520b1ac8ff47b07df6c6dfc5f7d4063eab503d1f11931505cd210"
     },
     "qa/test_rc96_report.py": {
       "bytes": 1004,
@@ -12827,12 +12827,12 @@
       "sha256": "69bd4ffb54f145b2270985e74e3f2a63934ab683e94dfa6e697fbd6316f5cbc7"
     },
     "RC108_PACKAGE_MANIFEST.json": {
-      "bytes": 502327,
-      "sha256": "336f23a9fe190415c4a5f53134b08310be64ed01904a7cffe80136cfa7bf602e"
+      "bytes": 502328,
+      "sha256": "6af2246cf8aa9355eb92917caadb2bb5c7eabf8f51afa3e43f0e62db734cba16"
     },
     "qa/rc114_handoff.py": {
       "bytes": 6975,
-      "sha256": "8cb09f4149915ff466d3d32caaec39cb07bf3621a6088fc73479116c63783578"
+      "sha256": "512a6141ffb996b41e8fad59b3697b43c8dc892b99522cc3de202a9b99abe5bf"
     },
     "qa/test_rc114_handoff.py": {
       "bytes": 3636,

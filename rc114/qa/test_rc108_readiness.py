@@ -13,7 +13,7 @@ class Readiness(unittest.TestCase):
     def test_full_pass_roundtrip_fixture(self):
         # Adapt historical evidence only inside disposable unit-test fixture. Not a new run.
         shutil.rmtree(self.run);shutil.copytree(ROOT/'release/rc96/evidence/validated-run',self.run)
-        p=self.run/'summary.json';s=json.loads(p.read_text());s['package_manifest_sha256']=BASE
+        p=self.run/'summary.json';s=json.loads(p.read_text());s['package_manifest_sha256']=BASE;s['source_manifest_sha256']=SOURCE
         count=len(json.loads((ROOT/'RC96_PACKAGE_MANIFEST.json').read_text())['files'])
         for row in s['results']:
             if row['group'] in ('PACKAGE','COPY'):

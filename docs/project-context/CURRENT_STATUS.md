@@ -1,42 +1,26 @@
-# Current status — 2026-12-24 (Antigravity cloud baseline audit)
+# Current status — 2026-12-25 (post CP1–CP5 batch)
 
-Baseline: `fpradana/TAVORA`, branch `rc114-import`, commit `d6cd23fcb1787246df36ddc351266a026a881fda` (`d6cd23f`), tag `v0.1-beta-rc114`. Working audit branch: `chore/rc114-onboarding-audit`. `rc114/` remains **100% byte-identical** post-audit. Commercial gate: **HOLD**. Release authorized: **false**.
+- **Baseline (preserved untouched):** `rc114-import`, commit `d6cd23fcb1787246df36ddc351266a026a881fda` (`d6cd23f`), tag `v0.1-beta-rc114` (`origin/main` untouched at `f7aa86e`).
+- **Active working branch:** `work/cp1-cp5-batch` (branched from `chore/rc114-onboarding-audit` `37c96b8`; commits: `d030f64` CP1, `7b55f1c` CP2, plus CP3–CP5 consolidation commit).
+- **Commercial gate:** `HOLD` · **Production:** `NO_GO` · **`release_authorized`: `false`**.
 
-## Fresh cloud verification results (2026-12-24, Linux x64, Ubuntu 24.04.5, Node `v22.23.5`)
-- **Manifest integrity (`FRESH_CLOUD_PASS`):**
-  - `RC114_PACKAGE_MANIFEST.json`: 3,222/3,222 files PASS (SHA-256 `5ced9930...`)
-  - `RC108_PACKAGE_MANIFEST.json`: 3,206/3,206 files PASS
-  - `RC96_PACKAGE_MANIFEST.json`: 3,190/3,190 files PASS
-  - `EA312_FILE_MANIFEST.json` (`rc114/app`): 2,840/2,840 files `MATCH` (SHA-256 `f8e9833f...`)
-- **RC114 QA tooling & preflight (`FRESH_CLOUD_PASS`):**
-  - `python3 -B -m unittest discover -s rc114/qa -p 'test_rc*.py'`: **56/56 PASS** (0.818s across 4 files; note prior doc reported 49/49 excluding `test_rc96_report.py`'s 7 tests).
-  - `rc108_readiness.py preflight --browser`: **`PREFLIGHT_PASS`** (`package`, `node_sqlite`, disks, `pillow`, `chromium`, `firefox`, `webkit` all PASS).
-  - `rc114_handoff.py --mode package --confirm-synthetic`: **`PACKAGE_CHECK_ONLY`** (`runner_state: PASS`, `DIAGNOSTIC_ONLY`, 3,222 files).
-- **RC96 full automated suite (`NON_PASS` — 3 QA script defects exposed for first time!):**
-  - Wrapper `rc114_handoff.py --mode full` hit VM 10-minute command timeout (`exit -1`) during browser stage; child `run_rc96.py` completed naturally (run `20261224-201639-5e4d56e5`):
-  - `PACKAGE` PASS, `COPY` PASS, `SOURCE` PASS, `REPORT-VALIDATOR` PASS, `SOURCE-AFTER` PASS.
-  - `EXTENDED`: **57/57 PASS** (79.58s). `HOST`: **3/3 PASS** (5.41s). `FULL`: **1,234/1,234 PASS** across 122 files (286.77s). Total `individual_tests_pass`: **1,294**.
-  - Playwright 23 browser groups (144 entries): **20/23 groups PASS** (`135` PASS, `1` FAIL, `8` BLOCKED):
-    - `BROWSER-RC42`: **BLOCKED** — `rc114/qa/rc42-browser.py:7` omits `beta: true` in `createUnifiedServer(lab, {workspace: true})`, so `QA.open()` -> `/beta` gets 404.
-    - `BROWSER-RC48`: **BLOCKED** — identical missing `beta: true` bug in `rc114/qa/rc48-browser.py:7`.
-    - `BROWSER-RC66`: **FAIL** — `DEL-UI-02-review-reject` timed out because `rc114/qa/rc66-browser.py:25` clicks `.last` (`Tolak review` card opener) instead of the `editor` form submit button (DOM order in `apps/owner-lab/app.js:340`).
-  - `rc102_closeout.py --run ...`: exit `1` (`INVALID_EVIDENCE: run not PASS`, expected due to 3 non-pass browser groups).
-  - `rc108_readiness.py export-run` + `verify-bundle`: exit `0` (`DIAGNOSTIC_ONLY`, 55 files, SHA-256 `05eea237...`).
-- **Isolated framework / build / DB checks (outside `rc114/`, in `/tmp/tavora-qa-runs/framework-stage/app`):**
-  - `npm install --no-audit --no-fund`: **PASS** (866 packages; warning: npm `12.2.2` `allowScripts` blocked `prisma@7.9.1`, `@prisma/engines@7.9.1`, `esbuild@0.28.2`).
-  - `validate-source.cjs`: **PASS** (86 TS/TSX files). `db:generate`: **PASS** (Prisma `7.9.1`).
-  - `typecheck:core`, `@tavora/api`, `@tavora/backoffice`: **PASS**.
-  - `next build` (`@tavora/backoffice`, Next.js `16.5.3` Turbopack): **PASS**.
-  - Docker PostgreSQL 16 + `db:migrate` (4 migrations) + `grant-runtime.sql` + `test-rls.sql` + `test-runtime-connection.sql` + `@tavora/api` (26 routes) + `api-smoke.mjs`: **ALL PASS**.
-  - `expo export --platform android` (1,262 modules, 3.3 MB) & `--platform ios` (1,268 modules, 3.3 MB): **PASS** (warning: `@noble/hashes/crypto.js` not in `exports`).
-  - **`typecheck -w @tavora/mobile`: `FRESH_CLOUD_FAIL` (exit `2`)** — 4 strict TS errors: `apps/mobile/app/(operations)/waiter.tsx` (lines 3 col 1210 & 1444) and `apps/mobile/src/unified-ui.tsx` (lines 30 & 74).
-  - **`expo install --check`: `FRESH_CLOUD_FAIL` (exit `1`)** — 5 patch/minor drifts (`expo`, `react-native`, `expo-router`, `react-native-screens`, `@types/react`).
-  - **`ea38-android-readiness.mjs --registry`: `BLOCKED` (exit `1`)** — VM has `/opt/android-sdk` (`android-34/35/36`, `build-tools 33.0.2/34.0.0/35.0.0`, `adb`), `registry` reachable; blocked by `LOCKFILE_MISSING`, `ANDROID_PLATFORM_37_MISSING`, `JDK_17_REQUIRED_FOR_QA` (VM has OpenJDK 21).
-- **Live Antigravity `browser` UI check (`http://127.0.0.1:4310`):** `/beta` (`TAVORA | Beta 0.1 RC96`, responsive desktop/mobile, 1 minor console 404 `/favicon.ico`), `/customer` (14 items, 4 filters, 18 rendered images, 0 errors), `/owner` (4-field login form, 0 errors).
+## Fresh cloud verification results (Linux x64, Ubuntu 24.04.5, Node `v22.23.5`)
+- **CP1 — Browser QA & Favicon (`FRESH_CLOUD_PASS`, commit `d030f64`):** Fixed `rc42-browser.py:7` & `rc48-browser.py:7` (`beta: true`), `rc66-browser.py:25` (scoped submit click to `Form delivery`), and inline 16x16 PNG-in-ICO `GET /favicon.ico` in `apps/unified-lab/server.mjs`. Targeted Playwright: `RC42` 4/4, `RC48` 4/4, `RC66` 4/4, `/favicon.ico` HTTP 200 `image/x-icon` (104B, magic `00000100`), `/beta` 0 console/HTTP errors.
+- **CP2 — Mobile Strict TS & Expo SDK 58 Alignment (`FRESH_CLOUD_PASS`, commit `7b55f1c`):** Fixed 4 strict TS errors in source first (`waiter.tsx` line 3, `unified-ui.tsx` lines 30 & 74) and confirmed `npm run typecheck` exit 0 before dependency edits. Aligned 5 Expo SDK 58 patch ranges (`expo ~58.1.5`, `react-native 0.88.2`, `expo-router ~58.1.2`, `react-native-screens ~4.31.0`, `@types/react ~19.3.0`) + `apps/backoffice` `@types/react(-dom) ~19.3.0`. Verified in isolated stage: `npm install` (806 pkgs; npm 12 `allowScripts` warning on `prisma`, `@prisma/engines`, `esbuild`), `validate-source` (86 files), `db:generate` (Prisma `7.9.1`), `typecheck` all workspaces exit 0, `next build` (`16.5.3`) exit 0, `expo install --check` exit 0 (`Dependencies are up to date`), `expo export` Android (1,265 modules, 3.3MB) & iOS (1,271 modules, 3.3MB) exit 0 (`@noble/hashes/crypto.js` transitive warning only), targeted mobile/native/offline Node tests **275/275 PASS**.
+- **CP3 — Manifest Sync, Full Regression & PostgreSQL 16 (`FRESH_CLOUD_PASS`):**
+  - Synchronized 5-step manifest DAG (`EA312` 2,840 `MATCH`, `RC96` 3,190 `MATCH`, `RC102` 3,197, `RC108` 3,206, `RC114` 3,222). Preserved `HIST_SOURCE` in `rc102_closeout.py`.
+  - `test_rc*.py`: **56/56 PASS** (0.730s). `rc114_handoff.py --mode package`: **`PACKAGE_CHECK_ONLY`**.
+  - `rc114_handoff.py --mode full` (via `nohup`): **`REVIEW_REQUIRED`** / **`FULL_RUN_ARTIFACTS_CONSISTENT`** (`runner_state: PASS`, `runner_exit: 0`, `summary_sha256: 1db10ce1...`): `PACKAGE`/`COPY`/`SOURCE`/`REPORT-VALIDATOR`/`SOURCE-AFTER` PASS, `EXTENDED` **57/57**, `HOST` **3/3**, `FULL` **1,234/1,234** (122 files; **1,294 total**), **Playwright 23/23 groups PASS (142/142 entries, 0 FAIL, 0 BLOCKED across Chromium, Firefox, WebKit)**.
+  - `rc102_closeout.py`: `current_run.artifact_consistent: true`, `tests: 1294`, `browser_entries: 142`, `local_browser_complete: true`, `status: PENDING_EXTERNAL_QA` (exit `2`, expected on Linux vs Windows Node 26).
+  - `rc108_readiness.py export-run` + `verify-bundle`: **`FULL_RUN_ARTIFACTS_CONSISTENT`** (55 files, SHA-256 `e88c263c...`).
+  - Docker PostgreSQL 16 + 4 Prisma migrations + `grant-runtime.sql` + `test-rls.sql` + `test-runtime-connection.sql` + `@tavora/api` smoke (26 routes): **PASS** (`CP3_PG_ALL_PASS=1`).
+- **CP4 — Android Cloud Build Validation (`PREFLIGHT_PASS`, Gradle `BLOCKED` by upstream `HTTP 429`):**
+  - Installed `openjdk-17-jdk-headless` (`17.0.21`) and `platforms;android-37.0` (+ copy `platforms/android-37/android.jar`, 43MB).
+  - Isolated lockfile bootstrapped for `offline` & `shared` (Lock SHA-256 `dc863f5797a4373190e9741006611f218f00170cdf95ea2a97044e7f2a4be5cb`).
+  - `ea38-android-readiness.mjs --registry`: **`PREFLIGHT_PASS_NOT_BUILD`** (`exit 0`, **0 blockers** for both profiles).
+  - `offline` (`id.tavora.offlineqa`, `allowBackup=false`, `usesCleartextTraffic=true`) & `shared` (`id.tavora.sharedqa`, `allowBackup=false`, `usesCleartextTraffic=true`): `npm ci` (569 pkgs), `expo install --check`, `tsc --noEmit`, `expo export --platform android` (1,265 modules, 3.3MB), and `expo prebuild --platform android --no-install` all **PASS**.
+  - **`./gradlew :app:assembleRelease --no-daemon`: `BLOCKED`** (Gradle `9.4.1` downloaded cleanly, then failed at `node_modules/@react-native/gradle-plugin/settings.gradle.kts:16` resolving `foojay-resolver-convention:1.0.0` because **`https://repo.maven.apache.org/maven2/` returned `HTTP/2 429` IP rate limit** from the shared cloud egress; `plugins.gradle.org` and `dl.google.com` returned `HTTP 200`). `apk: NOT_BUILT`.
 
-## Historical vs open acceptance status
-- `HISTORICAL` (not re-certified): Migration ZIP SHA-256 `6dc9d104...` (139,597,984 bytes, 3,223 files); `EA312` 1,234/1,234; `FIX1` v41 7/7 + 1,384/1,384; prior `RC114` Linux full run was blocked by unavailable browsers.
-- `NOT_RUN`: Windows Node 26 host acceptance, independent human UAT (`0/66`; 60 required local web), formal PRD acceptance (`0/186`), physical printer/LAN, Android APK / iOS IPA device QA, PostgreSQL operational parity, independent security/penetration review, accounting policy approval.
-
-## Secret screening note
-Migration screening recorded no production secrets, private keys, or live databases (keep repo private). This audit added zero credentials or raw DB artifacts to Git.
+## Historical & still `NOT_RUN`
+- `HISTORICAL`: Original `rc114-import` ZIP SHA-256 `6dc9d104...` (139,597,984 bytes), `EA312` 1,234/1,234, `FIX1` v41 1,384/1,384.
+- `NOT_RUN`: Physical Android/iOS devices (`14 offline + 38 shared`), Windows Node 26 host acceptance, independent human UAT (`0/66`; 60 required local web), formal PRD acceptance (`0/186`), physical printers/LAN, PostgreSQL operational parity (beyond 11 RLS tables), independent security/pentest, accounting/tax/privacy approval.
