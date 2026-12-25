@@ -210,7 +210,6 @@ jobs:
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: '3.12'
-          cache: pip
       - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
           path: ~/.cache/ms-playwright
@@ -293,6 +292,10 @@ jobs:
           node scripts/ea38-android-readiness.mjs --registry
 
           # Build both QA APKs (non-production signing, embedded bundle, loopback-scoped networkSecurityConfig)
+          # expo-modules-core 58.2.x compiles its worklets bridge when react-native-worklets 0.15 is
+          # resolved transitively, but does not define the stable API target. CI-only workaround.
+          export CXXFLAGS='-DWORKLETS_STABLE_API_TARGET=\"0.14.0\"'
+          export ORG_GRADLE_PROJECT_reactNativeArchitectures=arm64-v8a
           OFFLINE_OUT="$(TAVORA_QA_PROFILE=offline node scripts/android-acceptance.mjs build | tail -n 1)"
           SHARED_OUT="$(TAVORA_QA_PROFILE=shared node scripts/android-acceptance.mjs build | tail -n 1)"
 
