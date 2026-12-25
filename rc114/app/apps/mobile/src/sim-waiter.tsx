@@ -1,44 +1,78 @@
-// CP13a: Waiter operations workspace for TAVORA Product Experience Alpha.
-// Floor/table overview, occupancy, incoming customer orders, order confirmation, order additions,
-// service requests, food delivery status, and bill requests.
+// CP18b: Faithful native reconstruction of the TAVORA Operations Waiter & Floor Plan workspace.
+// Mirrors apps/ops-lab/style.css EA11 (.ea11-floor-area, .floor-table, .ea11-table-graphic) + EA15 (.ea15-service):
+// - Dark #202829 tavora OPERATIONS header
+// - Visual Denah Meja grouped by area (Ruang Utama, Teras) with top-down illustrated table+chair graphics & filter pills
+// - Incoming customer orders (border-left #BD462F) -> 1-tap Konfirmasi & Kirim Dapur
+// - Ready-to-serve orders (border-left #537E6D) -> 1-tap Antar & Tandai Disajikan
+// - Order additions with real food photography & customer assistance/bill requests
 
 import React, { useMemo, useState } from 'react';
 import { Pressable, ScrollView, Text, useWindowDimensions, View } from 'react-native';
 import { formatRupiah, SIM_MENU, type SimMenuItem } from './sim-catalog';
-import type { RestaurantSimEngine, SimOrder, SimSnapshot } from './sim-engine';
+import type { RestaurantSimEngine, SimOrder, SimSnapshot, SimTableStatus } from './sim-engine';
 import {
   ActionButton,
   ds,
   EmptyState,
+  FoodPhoto,
+  OpsHeaderBar,
   orderStatusMeta,
   SafeBottomSpacer,
   SegmentedTabs,
   SheetModal,
   StatusPill,
-  theme,
+  ToastBanner,
   TotalsBreakdown,
+  webTokens,
 } from './design-system';
 import { ItemConfigModal } from './sim-item-modal';
 
-type WaiterTab = 'incoming' | 'floor' | 'requests';
+type WaiterTab = 'orders' | 'floor' | 'requests';
+type FloorFilter = 'all' | 'free' | 'occupied' | 'pending';
+
+function TableGraphic({ state }: { state: 'free' | 'open' | 'waiting' }) {
+  const fill =
+    state === 'open'
+      ? webTokens.ops.tableOpenBg
+      : state === 'waiting'
+        ? webTokens.ops.tableWaitBg
+        : webTokens.ops.tableFreeBg;
+  const border =
+    state === 'open'
+      ? webTokens.ops.tableOpenBorder
+      : state === 'waiting'
+        ? webTokens.ops.tableWaitBorder
+        : webTokens.ops.tableFreeBorder;
+  return (
+    <View style={{ width: 64, height: 50, alignItems: 'center', justifyContent: 'center', marginVertical: 4 }}>
+      <View style={{ width: 28, height: 6, borderRadius: 3, backgroundColor: border, marginBottom: 3 }} />
+      <View style={{ width: 52, height: 28, borderRadius: 9, backgroundColor: fill, borderWidth: 1, borderColor: border }} />
+      <View style={{ width: 28, height: 6, borderRadius: 3, backgroundColor: border, marginTop: 3 }} />
+    </View>
+  );
+}
 
 export function WaiterWorkspace({
   snapshot,
   error,
   act,
+  qaTrigger,
 }: {
   snapshot: SimSnapshot;
   error: string;
   act: <T>(work: (e: RestaurantSimEngine) => Promise<T>) => Promise<T | null>;
+  qaTrigger: React.ReactNode;
 }) {
   const { width } = useWindowDimensions();
-  const isTablet = width >= 760;
+  const cols = width >= 900 ? 3 : 2;
+  const tileWidth = cols === 3 ? '31.5%' : '47.8%';
 
-  const [tab, setTab] = useState<WaiterTab>('incoming');
+  const [tab, setTab] = useState<WaiterTab>('orders');
+  const [floorFilter, setFloorFilter] = useState<FloorFilter>('all');
   const [selectedOrderId, setSelectedOrderId] = useState<string | null>(null);
   const [addMenuOpen, setAddMenuOpen] = useState<boolean>(false);
   const [configItem, setConfigItem] = useState<SimMenuItem | null>(null);
-  const [notice, setNotice] = useState<string>('');
+  const [toast, setToast] = useState<string>('');
 
   const activeOrders = useMemo(
     () => snapshot.orders.filter(o => !['PAID', 'CANCELLED'].includes(o.status)),
@@ -53,13 +87,49 @@ export function WaiterWorkspace({
   );
   const selectedOrder: SimOrder | null = snapshot.orders.find(o => o.id === selectedOrderId) ?? null;
 
+  function tableState(table: SimTableStatus): 'free' | 'open' | 'waiting' {
+    const tOrders = activeOrders.filter(o => o.tableId === table.id);
+    if (tOrders.some(o => o.status === 'PENDING_CONFIRMATION' || o.status === 'BILL_REQUESTED') || table.pendingRequests > 0) {
+      return 'waiting';
+    }
+    return table.occupied ? 'open' : 'free';
+  }
+
+  const areas = useMemo(() => {
+    const names = Array.from(new Set(snapshot.tables.map(t => t.areaName)));
+    return names.map(name => ({
+      name,
+      tables: snapshot.tables.filter(t => {
+        if (t.areaName !== name) return false;
+        const st = tableState(t);
+        if (floorFilter === 'free') return st === 'free';
+        if (floorFilter === 'occupied') return st === 'open';
+        if (floorFilter === 'pending') return st === 'waiting';
+        return true;
+      }),
+    }));
+  }, [snapshot.tables, activeOrders, floorFilter]);
+
+  const counts = {
+    all: snapshot.tables.length,
+    free: snapshot.tables.filter(t => tableState(t) === 'free').length,
+    occupied: snapshot.tables.filter(t => tableState(t) === 'open').length,
+    pending: snapshot.tables.filter(t => tableState(t) === 'waiting').length,
+  };
+
   return (
-    <View style={{ flex: 1 }}>
+    <View style={{ flex: 1, backgroundColor: webTokens.ops.canvas }}>
+      <OpsHeaderBar
+        workspaceLabel="OPERATIONS"
+        roleLabel="Pelayan · Meja, Konfirmasi & Pengantaran"
+        rightContent={qaTrigger}
+      />
+
       <SegmentedTabs
         active={tab}
         onChange={setTab}
         tabs={[
-          { key: 'incoming', label: 'Pesanan', count: needsActionCount },
+          { key: 'orders', label: 'Pesanan Aktif', count: needsActionCount || activeOrders.length },
           { key: 'floor', label: 'Denah Meja', count: snapshot.tables.filter(t => t.occupied).length },
           { key: 'requests', label: 'Permintaan', count: openRequests.length },
         ]}
@@ -68,16 +138,12 @@ export function WaiterWorkspace({
       <ScrollView contentContainerStyle={{ padding: 14, gap: 12 }}>
         {!!error && (
           <View style={ds.bannerError}>
-            <Text style={{ color: theme.danger, fontSize: 13, fontWeight: '600' }}>{error}</Text>
+            <Text style={{ color: webTokens.semantic.danger, fontSize: 13, fontWeight: '600' }}>{error}</Text>
           </View>
         )}
-        {!!notice && (
-          <View style={ds.bannerSuccess}>
-            <Text style={{ color: theme.success, fontSize: 13, fontWeight: '600' }}>{notice}</Text>
-          </View>
-        )}
+        <ToastBanner message={toast} />
 
-        {tab === 'incoming' && (
+        {tab === 'orders' && (
           <>
             {activeOrders.length === 0 ? (
               <EmptyState
@@ -87,12 +153,24 @@ export function WaiterWorkspace({
             ) : (
               activeOrders.map(order => {
                 const st = orderStatusMeta(order.status);
+                const borderAccent =
+                  order.status === 'PENDING_CONFIRMATION'
+                    ? webTokens.ops.inboxAccent
+                    : order.status === 'READY_TO_SERVE'
+                      ? webTokens.ops.billsAccent
+                      : '#CBD4CE';
                 return (
-                  <View key={order.id} style={[ds.surface, { gap: 10 }]}>
+                  <View
+                    key={order.id}
+                    style={[
+                      ds.panel,
+                      { borderLeftWidth: 4, borderLeftColor: borderAccent, gap: 10 },
+                    ]}
+                  >
                     <View style={ds.rowBetween}>
                       <View>
                         <Text style={ds.sectionTitle}>
-                          {order.orderCode} · {order.tableName ?? 'Bawa Pulang'}
+                          {order.tableName ?? 'Bawa Pulang'} · {order.orderCode}
                         </Text>
                         <Text style={ds.muted}>
                           {order.customerName ? `${order.customerName} · ` : ''}
@@ -102,26 +180,28 @@ export function WaiterWorkspace({
                       <StatusPill label={st.label} tone={st.tone} />
                     </View>
 
-                    <View style={{ gap: 3 }}>
+                    <View style={{ gap: 4 }}>
                       {order.items.map(i => (
-                        <Text key={i.id} style={ds.body}>
-                          {i.qty}× {i.name}
-                          {i.variantName ? ` (${i.variantName})` : ''}
-                          {i.optionNames.length ? ` + ${i.optionNames.join(', ')}` : ''}
-                          {i.note ? ` · "${i.note}"` : ''}
-                        </Text>
+                        <View key={i.id} style={ds.rowBetween}>
+                          <Text style={ds.body}>
+                            {i.qty}× {i.name}
+                            {i.variantName ? ` (${i.variantName})` : ''}
+                            {i.optionNames.length ? ` + ${i.optionNames.join(', ')}` : ''}
+                          </Text>
+                          <Text style={ds.muted}>{formatRupiah(i.lineTotal)}</Text>
+                        </View>
                       ))}
-                      {!!order.note && <Text style={[ds.muted, { fontStyle: 'italic' }]}>Catatan pesanan: {order.note}</Text>}
+                      {!!order.note && <Text style={[ds.muted, { fontStyle: 'italic' }]}>Catatan: {order.note}</Text>}
                     </View>
 
                     <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
                       {order.status === 'PENDING_CONFIRMATION' && (
                         <ActionButton
-                          label="Konfirmasi & Kirim ke Dapur"
+                          label="Terima & Kirim ke Dapur"
                           variant="accent"
                           onPress={() => {
                             void act(e => e.confirmOrder({ actorRole: 'waiter', orderId: order.id })).then(o => {
-                              if (o) setNotice(`Pesanan ${o.orderCode} dikirim ke dapur.`);
+                              if (o) setToast(`Pesanan ${o.orderCode} dikirim ke dapur.`);
                             });
                           }}
                           style={{ flex: 1 }}
@@ -133,7 +213,7 @@ export function WaiterWorkspace({
                           variant="primary"
                           onPress={() => {
                             void act(e => e.markOrderServed({ actorRole: 'waiter', orderId: order.id })).then(o => {
-                              if (o) setNotice(`Pesanan ${o.orderCode} telah disajikan ke ${o.tableName ?? 'tamu'}.`);
+                              if (o) setToast(`Pesanan ${o.orderCode} disajikan ke ${o.tableName ?? 'tamu'}.`);
                             });
                           }}
                           style={{ flex: 1 }}
@@ -146,7 +226,7 @@ export function WaiterWorkspace({
                           compact
                           onPress={() => {
                             void act(e => e.requestBill({ actorRole: 'waiter', orderId: order.id })).then(o => {
-                              if (o) setNotice(`Tagihan ${o.orderCode} diteruskan ke kasir.`);
+                              if (o) setToast(`Tagihan ${o.orderCode} diteruskan ke kasir.`);
                             });
                           }}
                         />
@@ -161,31 +241,111 @@ export function WaiterWorkspace({
         )}
 
         {tab === 'floor' && (
-          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
-            {snapshot.tables.map(table => (
+          <View style={[ds.panel, { gap: 12 }]}>
+            <View>
+              <Text style={ds.sectionTitle}>Denah Meja</Text>
+              <Text style={ds.muted}>Dikelompokkan berdasarkan area restoran.</Text>
+            </View>
+
+            {/* EA11 Floor filter pills (cashier_mobile.png) */}
+            <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
+              {(
+                [
+                  ['all', 'Semua', counts.all],
+                  ['free', 'Tersedia', counts.free],
+                  ['occupied', 'Terisi', counts.occupied],
+                  ['pending', 'Menunggu', counts.pending],
+                ] as const
+              ).map(([key, label, count]) => {
+                const active = floorFilter === key;
+                return (
+                  <Pressable
+                    key={key}
+                    onPress={() => setFloorFilter(key)}
+                    style={{
+                      flexDirection: 'row',
+                      alignItems: 'center',
+                      gap: 7,
+                      paddingHorizontal: 11,
+                      paddingVertical: 8,
+                      borderRadius: 10,
+                      backgroundColor: active ? '#282B26' : '#F5F5F1',
+                      borderWidth: 1,
+                      borderColor: active ? '#282B26' : '#E6E7DF',
+                    }}
+                  >
+                    <Text style={{ fontSize: 12, fontWeight: '700', color: active ? '#FFFFFF' : '#383A35' }}>{label}</Text>
+                    <View style={{ backgroundColor: active ? '#484B43' : '#FFFFFF', paddingHorizontal: 6, paddingVertical: 1, borderRadius: 6 }}>
+                      <Text style={{ fontSize: 11, fontWeight: '700', color: active ? '#FFFFFF' : '#383A35' }}>{count}</Text>
+                    </View>
+                  </Pressable>
+                );
+              })}
+            </View>
+
+            {areas.map(area => (
               <View
-                key={table.id}
-                style={[
-                  ds.surface,
-                  { width: isTablet ? '31.8%' : '48.2%', gap: 6 },
-                  table.occupied && { borderColor: theme.brand },
-                ]}
+                key={area.name}
+                style={{
+                  backgroundColor: webTokens.ops.floorAreaBg,
+                  borderWidth: 1,
+                  borderColor: '#E8E8DF',
+                  borderRadius: 14,
+                  padding: 12,
+                  gap: 10,
+                }}
               >
                 <View style={ds.rowBetween}>
-                  <Text style={ds.sectionTitle}>{table.name}</Text>
-                  <StatusPill label={table.occupied ? 'Terisi' : 'Kosong'} tone={table.occupied ? 'brand' : 'neutral'} />
+                  <Text style={{ fontSize: 14, fontWeight: '700', color: webTokens.ops.ink }}>{area.name}</Text>
+                  <Text style={ds.muted}>{area.tables.length} meja</Text>
                 </View>
-                <Text style={ds.muted}>
-                  {table.areaName} · {table.capacity} kursi
-                </Text>
-                {table.occupied ? (
-                  <Text style={[ds.money, { color: theme.brand, fontSize: 13 }]}>
-                    {table.activeOrderCount} pesanan · {formatRupiah(table.activeTotal)}
-                  </Text>
-                ) : (
-                  <Text style={ds.muted}>Siap menerima tamu</Text>
-                )}
-                {table.pendingRequests > 0 && <StatusPill label={`${table.pendingRequests} permintaan`} tone="accent" />}
+
+                <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
+                  {area.tables.map(table => {
+                    const st = tableState(table);
+                    const dotColor =
+                      st === 'open'
+                        ? webTokens.ops.tableOpenDot
+                        : st === 'waiting'
+                          ? webTokens.ops.tableWaitDot
+                          : webTokens.ops.tableFreeDot;
+                    const labelColor = st === 'open' ? '#973B28' : st === 'waiting' ? '#8A5B1E' : '#46584A';
+                    const stateText = st === 'open' ? 'Tagihan aktif' : st === 'waiting' ? 'Perlu tindakan' : 'Tersedia';
+                    const tableOrder = activeOrders.find(o => o.tableId === table.id);
+
+                    return (
+                      <Pressable
+                        key={table.id}
+                        onPress={() => {
+                          if (tableOrder) setSelectedOrderId(tableOrder.id);
+                        }}
+                        style={{
+                          width: tileWidth,
+                          backgroundColor: '#FFFFFF',
+                          borderWidth: 1,
+                          borderColor: '#E2E3DA',
+                          borderRadius: 14,
+                          padding: 12,
+                          alignItems: 'center',
+                          gap: 4,
+                        }}
+                      >
+                        <View style={[ds.rowBetween, { alignSelf: 'stretch' }]}>
+                          <Text style={{ fontSize: 14, fontWeight: '700', color: webTokens.ops.ink }}>{table.name}</Text>
+                          <View style={{ width: 9, height: 9, borderRadius: 4.5, backgroundColor: dotColor }} />
+                        </View>
+                        <TableGraphic state={st} />
+                        <Text style={ds.muted}>{table.capacity} kursi</Text>
+                        <Text style={{ fontSize: 12, fontWeight: '700', color: labelColor }}>{stateText}</Text>
+                        {table.occupied && (
+                          <Text style={{ fontSize: 13, fontWeight: '800', color: webTokens.ops.ink, fontVariant: ['tabular-nums'] }}>
+                            {formatRupiah(table.activeTotal)}
+                          </Text>
+                        )}
+                      </Pressable>
+                    );
+                  })}
+                </View>
               </View>
             ))}
           </View>
@@ -197,7 +357,7 @@ export function WaiterWorkspace({
               <EmptyState title="Tidak Ada Permintaan Terbuka" subtitle="Permintaan bantuan meja dan permintaan tagihan pelanggan akan muncul di sini." />
             ) : (
               openRequests.map(req => (
-                <View key={req.id} style={[ds.surface, { gap: 8 }]}>
+                <View key={req.id} style={[ds.panel, { borderLeftWidth: 4, borderLeftColor: webTokens.ops.inboxAccent, gap: 8 }]}>
                   <View style={ds.rowBetween}>
                     <Text style={ds.sectionTitle}>{req.tableName}</Text>
                     <StatusPill label={req.kind === 'BILL' ? 'Minta Tagihan' : 'Bantuan Meja'} tone={req.kind === 'BILL' ? 'warning' : 'accent'} />
@@ -210,7 +370,7 @@ export function WaiterWorkspace({
                     compact
                     onPress={() => {
                       void act(e => e.resolveServiceRequest({ actorRole: 'waiter', requestId: req.id })).then(() => {
-                        setNotice(`Permintaan di ${req.tableName} diselesaikan.`);
+                        setToast(`Permintaan di ${req.tableName} diselesaikan.`);
                       });
                     }}
                   />
@@ -230,11 +390,12 @@ export function WaiterWorkspace({
               <Text style={ds.sectionTitle}>{selectedOrder.tableName ?? 'Bawa Pulang'}</Text>
               <StatusPill label={orderStatusMeta(selectedOrder.status).label} tone={orderStatusMeta(selectedOrder.status).tone} />
             </View>
-            <View style={[ds.surface, { gap: 8 }]}>
+            <View style={{ gap: 8 }}>
               {selectedOrder.items.map(item => (
                 <View key={item.id} style={ds.rowBetween}>
+                  <FoodPhoto itemId={item.itemId} size={40} radius={8} />
                   <View style={{ flex: 1 }}>
-                    <Text style={{ fontWeight: '600', color: theme.ink }}>
+                    <Text style={{ fontWeight: '600', color: webTokens.ops.ink }}>
                       {item.qty}× {item.name}
                     </Text>
                     {item.optionNames.length > 0 && <Text style={ds.muted}>+ {item.optionNames.join(', ')}</Text>}
@@ -242,7 +403,6 @@ export function WaiterWorkspace({
                   <Text style={ds.money}>{formatRupiah(item.lineTotal)}</Text>
                 </View>
               ))}
-              <View style={ds.divider} />
               <TotalsBreakdown totals={selectedOrder.totals} />
             </View>
             {!['PAID', 'CANCELLED'].includes(selectedOrder.status) && (
@@ -260,13 +420,16 @@ export function WaiterWorkspace({
               setAddMenuOpen(false);
               setConfigItem(item);
             }}
-            style={[ds.surface, ds.rowBetween]}
+            style={[ds.panel, ds.rowBetween, { padding: 10 }]}
           >
-            <View>
-              <Text style={{ fontWeight: '700', color: theme.ink }}>{item.name}</Text>
-              <Text style={ds.muted}>{formatRupiah(item.price)}</Text>
+            <View style={ds.row}>
+              <FoodPhoto itemId={item.id} categoryId={item.categoryId} size={44} radius={9} />
+              <View>
+                <Text style={{ fontWeight: '700', color: webTokens.ops.ink }}>{item.name}</Text>
+                <Text style={ds.muted}>{formatRupiah(item.price)}</Text>
+              </View>
             </View>
-            <Text style={{ color: theme.brand, fontWeight: '700' }}>Tambah →</Text>
+            <Text style={{ color: webTokens.ops.primary, fontWeight: '700' }}>Tambah →</Text>
           </Pressable>
         ))}
       </SheetModal>
@@ -277,7 +440,7 @@ export function WaiterWorkspace({
         onAdd={sel => {
           if (!selectedOrder) return;
           void act(e => e.addItemsToOrder({ actorRole: 'waiter', orderId: selectedOrder.id, selections: [sel] })).then(o => {
-            if (o) setNotice(`Menu tambahan dikirim ke dapur untuk ${o.orderCode}.`);
+            if (o) setToast(`Menu tambahan dikirim ke dapur untuk ${o.orderCode}.`);
           });
         }}
       />

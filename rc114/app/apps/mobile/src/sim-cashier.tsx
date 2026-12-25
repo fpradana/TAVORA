@@ -1,9 +1,13 @@
-// CP11: Redesigned Cashier POS experience for TAVORA Product Experience Alpha.
-// Covers shift open/close with large-amount contextual warning, searchable visual catalog, variants/modifiers,
-// sticky cart, hold/resume, itemized checkout, quick cash denominations, change, receipt preview, and multi-shift history.
+// CP18a: Faithful native reconstruction of the TAVORA Operations Cashier POS workspace.
+// Mirrors apps/ops-lab/style.css (EA11 / EA15 / EA24 / EA25):
+// - Dark #202829 tavora OPERATIONS bar, dark #243B34 primary KPI tile
+// - Image-led POS catalog with real food photography & in-cart badges
+// - Terracotta #BD462F bill-request section + sage #537E6D open-bills section with #EEF3EE summary
+// - EA11 cash checkout sheet (#282B26 total block, #F8EBE5 cash method, 2x2 quick denominations, #EAF1E8 change)
+// - Thermal receipt preview & multi-shift opening/closing reconciliation with large-amount warning
 
 import React, { useMemo, useState } from 'react';
-import { Alert, Pressable, ScrollView, Text, useWindowDimensions, View } from 'react-native';
+import { Alert, Image, Pressable, ScrollView, Text, TextInput, useWindowDimensions, View } from 'react-native';
 import * as Crypto from 'expo-crypto';
 import {
   calculateOrderTotals,
@@ -19,12 +23,14 @@ import {
   type SimMenuItem,
 } from './sim-catalog';
 import type { RestaurantSimEngine, SimOrder, SimSnapshot } from './sim-engine';
+import { getCategoryStageBg, getMenuImage } from './menu-assets';
 import {
   ActionButton,
-  DishThumb,
   ds,
   EmptyState,
+  FoodPhoto,
   InputField,
+  OpsHeaderBar,
   orderStatusMeta,
   ReceiptPreview,
   SafeBottomSpacer,
@@ -32,8 +38,9 @@ import {
   SheetModal,
   StatusPill,
   StickyFooter,
-  theme,
+  ToastBanner,
   TotalsBreakdown,
+  webTokens,
 } from './design-system';
 import { ItemConfigModal } from './sim-item-modal';
 
@@ -43,13 +50,17 @@ export function CashierWorkspace({
   snapshot,
   error,
   act,
+  qaTrigger,
 }: {
   snapshot: SimSnapshot;
   error: string;
   act: <T>(work: (e: RestaurantSimEngine) => Promise<T>) => Promise<T | null>;
+  qaTrigger: React.ReactNode;
 }) {
   const { width } = useWindowDimensions();
   const isTablet = width >= 760;
+  const cols = width >= 960 ? 3 : 2;
+  const cardWidth = cols === 3 ? '31.7%' : '48.2%';
 
   const [tab, setTab] = useState<CashierTab>(snapshot.activeShift ? 'pos' : 'shift');
   const [categoryId, setCategoryId] = useState<string>('all');
@@ -67,14 +78,17 @@ export function CashierWorkspace({
   const [openingInput, setOpeningInput] = useState<string>('500000');
   const [closingCashInput, setClosingCashInput] = useState<string>('');
   const [closingReason, setClosingReason] = useState<string>('');
-  const [notice, setNotice] = useState<string>('');
+  const [toast, setToast] = useState<string>('');
 
   const activeShift = snapshot.activeShift;
   const unpaidOrders = useMemo(
     () => snapshot.orders.filter(o => !['PAID', 'CANCELLED'].includes(o.status)),
     [snapshot.orders],
   );
-  const billRequestedCount = unpaidOrders.filter(o => o.status === 'BILL_REQUESTED').length;
+  const billRequestedOrders = unpaidOrders.filter(o => o.status === 'BILL_REQUESTED');
+  const otherOpenOrders = unpaidOrders.filter(o => o.status !== 'BILL_REQUESTED');
+  const openBillsTotal = unpaidOrders.reduce((s, o) => s + o.totals.total, 0);
+  const availableTables = snapshot.tables.filter(t => !t.occupied).length;
   const historyOrders = useMemo(
     () => snapshot.orders.filter(o => o.status === 'PAID' || o.status === 'CANCELLED'),
     [snapshot.orders],
@@ -85,9 +99,15 @@ export function CashierWorkspace({
     return SIM_MENU.filter(item => {
       if (categoryId !== 'all' && item.categoryId !== categoryId) return false;
       if (!q) return true;
-      return item.name.toLowerCase().includes(q) || item.sku.toLowerCase().includes(q) || item.description.toLowerCase().includes(q);
+      return item.name.toLowerCase().includes(q) || item.sku.toLowerCase().includes(q);
     });
   }, [categoryId, query]);
+
+  const itemCountInCart = useMemo(() => {
+    const map: Record<string, number> = {};
+    for (const c of cart) map[c.itemId] = (map[c.itemId] ?? 0) + c.qty;
+    return map;
+  }, [cart]);
 
   const pricedCart = useMemo(() => cart.map(priceSelection), [cart]);
   const cartTotals = useMemo(
@@ -98,7 +118,7 @@ export function CashierWorkspace({
 
   function addToCart(sel: CartSelectionInput) {
     setCart(prev => [...prev, sel]);
-    setNotice('');
+    setToast('');
   }
 
   function adjustCartQty(idx: number, delta: number) {
@@ -113,7 +133,6 @@ export function CashierWorkspace({
 
   async function submitPosOrder(goPay: boolean) {
     if (!cart.length) return;
-    const cmdId = Crypto.randomUUID();
     const order = await act(e =>
       e.createOrder({
         actorRole: 'cashier',
@@ -122,7 +141,7 @@ export function CashierWorkspace({
         note: orderNote,
         selections: cart,
         sendToKitchen: !goPay,
-        commandId: cmdId,
+        commandId: Crypto.randomUUID(),
       }),
     );
     if (order) {
@@ -133,14 +152,16 @@ export function CashierWorkspace({
         setPayingOrder(order);
         setCashInput(String(order.totals.total));
       } else {
-        setNotice(`Pesanan ${order.orderCode} dikirim ke dapur.`);
+        setToast(`Pesanan ${order.orderCode} dikirim ke dapur.`);
       }
     }
   }
 
   async function handleHoldCart() {
     if (!cart.length) return;
-    const label = holdLabel.trim() || (selectedTableId ? SIM_TABLES.find(t => t.id === selectedTableId)?.name ?? 'Draft' : `Draft ${snapshot.heldCarts.length + 1}`);
+    const label =
+      holdLabel.trim() ||
+      (selectedTableId ? SIM_TABLES.find(t => t.id === selectedTableId)?.name ?? 'Draft' : `Draft ${snapshot.heldCarts.length + 1}`);
     const held = await act(e =>
       e.holdCart({
         actorRole: 'cashier',
@@ -155,7 +176,7 @@ export function CashierWorkspace({
       setOrderNote('');
       setHoldLabel('');
       setCartSheetOpen(false);
-      setNotice(`Keranjang "${held.label}" ditahan.`);
+      setToast(`Keranjang "${held.label}" ditahan.`);
     }
   }
 
@@ -188,14 +209,14 @@ export function CashierWorkspace({
     const proceed = async () => {
       const opened = await act(e => e.openShift({ actorRole: 'cashier', openingCash: amount, commandId: Crypto.randomUUID() }));
       if (opened) {
-        setNotice(`Shift ${opened.shiftCode} dibuka dengan modal ${formatRupiah(opened.openingCash)}.`);
+        setToast(`Shift ${opened.shiftCode} dibuka · Modal ${formatRupiah(opened.openingCash)}.`);
         setTab('pos');
       }
     };
     if (amount > SIM_RESTAURANT.largeOpeningWarningIdr) {
       Alert.alert(
         'Konfirmasi Modal Awal Besar',
-        `Anda memasukkan modal awal ${formatRupiah(amount)}. Pastikan nominal sudah sesuai uang kas di laci.`,
+        `Modal awal ${formatRupiah(amount)} sangat besar. Pastikan nominal sudah sesuai uang kas di laci.`,
         [
           { text: 'Periksa Lagi', style: 'cancel' },
           { text: 'Ya, Buka Shift', onPress: () => void proceed() },
@@ -229,7 +250,7 @@ export function CashierWorkspace({
               if (closed) {
                 setClosingCashInput('');
                 setClosingReason('');
-                setNotice(`Shift ${closed.shiftCode} ditutup. Selisih kas ${formatRupiah(closed.variance ?? 0)}.`);
+                setToast(`Shift ${closed.shiftCode} ditutup · Selisih ${formatRupiah(closed.variance ?? 0)}.`);
               }
             });
           },
@@ -255,34 +276,58 @@ export function CashierWorkspace({
       setCashInput('');
       setCancelReason('');
       setReceiptOrder(paid);
-      setNotice(`Pembayaran ${paid.orderCode} lunas (${paid.payment?.receiptCode}).`);
+      setToast(`Pembayaran ${paid.orderCode} lunas (${paid.payment?.receiptCode}).`);
     }
   }
 
   return (
-    <View style={{ flex: 1 }}>
+    <View style={{ flex: 1, backgroundColor: webTokens.ops.canvas }}>
+      <OpsHeaderBar
+        workspaceLabel="OPERATIONS"
+        roleLabel={`Kasir · ${activeShift ? `${activeShift.shiftCode} Aktif` : 'Shift Belum Dibuka'}`}
+        rightContent={qaTrigger}
+      />
+
       <SegmentedTabs
         active={tab}
         onChange={setTab}
         tabs={[
           { key: 'pos', label: 'Kasir POS', count: cartQty },
-          { key: 'bills', label: 'Tagihan', count: billRequestedCount || unpaidOrders.length },
+          { key: 'bills', label: 'Tagihan', count: unpaidOrders.length },
           { key: 'history', label: 'Riwayat', count: historyOrders.length },
           { key: 'shift', label: activeShift ? activeShift.shiftCode : 'Buka Shift' },
         ]}
       />
 
-      <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ padding: 14, gap: 12 }}>
+      <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ padding: 14, gap: 14 }}>
+        {/* EA15 3-tile Cashier Summary Strip (cashier_mobile.png) */}
+        <View style={{ flexDirection: 'row', gap: 8 }}>
+          <View style={{ flex: 1, backgroundColor: webTokens.ops.darkKpi, borderRadius: 12, padding: 12, gap: 2 }}>
+            <Text style={{ color: '#FFFFFF', fontSize: 22, fontWeight: '800', fontVariant: ['tabular-nums'] }}>
+              {billRequestedOrders.length}
+            </Text>
+            <Text style={{ color: webTokens.ops.darkKpiSub, fontSize: 11, fontWeight: '600' }}>Minta tagihan</Text>
+          </View>
+          <View style={[ds.panel, { flex: 1, padding: 12, gap: 2, borderRadius: 12 }]}>
+            <Text style={{ color: webTokens.ops.ink, fontSize: 22, fontWeight: '800', fontVariant: ['tabular-nums'] }}>
+              {unpaidOrders.length}
+            </Text>
+            <Text style={{ color: webTokens.ops.muted, fontSize: 11, fontWeight: '600' }}>Tagihan terbuka</Text>
+          </View>
+          <View style={[ds.panel, { flex: 1, padding: 12, gap: 2, borderRadius: 12 }]}>
+            <Text style={{ color: webTokens.ops.ink, fontSize: 22, fontWeight: '800', fontVariant: ['tabular-nums'] }}>
+              {availableTables}
+            </Text>
+            <Text style={{ color: webTokens.ops.muted, fontSize: 11, fontWeight: '600' }}>Meja tersedia</Text>
+          </View>
+        </View>
+
         {!!error && (
           <View style={ds.bannerError}>
-            <Text style={{ color: theme.danger, fontSize: 13, fontWeight: '600' }}>{error}</Text>
+            <Text style={{ color: webTokens.semantic.danger, fontSize: 13, fontWeight: '600' }}>{error}</Text>
           </View>
         )}
-        {!!notice && (
-          <View style={ds.bannerSuccess}>
-            <Text style={{ color: theme.success, fontSize: 13, fontWeight: '600' }}>{notice}</Text>
-          </View>
-        )}
+        <ToastBanner message={toast} />
 
         {tab === 'pos' && (
           <>
@@ -295,124 +340,178 @@ export function CashierWorkspace({
               />
             ) : (
               <>
-                <View style={ds.rowBetween}>
-                  <View style={{ flex: 1 }}>
-                    <InputField
-                      label=""
-                      placeholder="Cari menu atau SKU…"
+                <View style={[ds.panel, { padding: 12, gap: 10 }]}>
+                  <View style={ds.rowBetween}>
+                    <Text style={ds.sectionTitle}>Katalog POS</Text>
+                    <Text style={ds.muted}>{filteredMenu.length} menu</Text>
+                  </View>
+
+                  <View
+                    style={{
+                      flexDirection: 'row',
+                      alignItems: 'center',
+                      backgroundColor: '#F7F9F6',
+                      borderWidth: 1,
+                      borderColor: '#D4DDD6',
+                      borderRadius: 10,
+                      paddingHorizontal: 12,
+                      minHeight: 44,
+                    }}
+                  >
+                    <Text style={{ color: webTokens.ops.muted, marginRight: 6 }}>⌕</Text>
+                    <TextInput
                       value={query}
                       onChangeText={setQuery}
-                      style={{ marginTop: -5 }}
+                      placeholder="Cari menu atau SKU…"
+                      placeholderTextColor="#7A847E"
+                      style={{ flex: 1, fontSize: 13, color: webTokens.ops.ink, paddingVertical: 8 }}
                     />
+                  </View>
+
+                  <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 6 }}>
+                    {[{ id: 'all', name: 'Semua' }, ...SIM_CATEGORIES].map(cat => {
+                      const sel = categoryId === cat.id;
+                      return (
+                        <Pressable
+                          key={cat.id}
+                          onPress={() => setCategoryId(cat.id)}
+                          style={{
+                            paddingHorizontal: 13,
+                            paddingVertical: 7,
+                            borderRadius: 9,
+                            backgroundColor: sel ? webTokens.ops.primary : '#F5F5F1',
+                            borderWidth: 1,
+                            borderColor: sel ? webTokens.ops.primary : '#E2E5DF',
+                          }}
+                        >
+                          <Text style={{ color: sel ? '#FFFFFF' : webTokens.ops.ink, fontSize: 12, fontWeight: '700' }}>
+                            {cat.name}
+                          </Text>
+                        </Pressable>
+                      );
+                    })}
+                  </ScrollView>
+
+                  <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 6 }}>
+                    <Pressable
+                      onPress={() => setSelectedTableId(null)}
+                      style={{
+                        paddingHorizontal: 11,
+                        paddingVertical: 6,
+                        borderRadius: 8,
+                        backgroundColor: selectedTableId === null ? webTokens.ops.accentSoft : '#F5F5F1',
+                        borderWidth: 1,
+                        borderColor: selectedTableId === null ? webTokens.ops.accent : '#E2E5DF',
+                      }}
+                    >
+                      <Text style={{ fontSize: 12, fontWeight: '700', color: selectedTableId === null ? '#8E2E1B' : webTokens.ops.muted }}>
+                        Bawa Pulang
+                      </Text>
+                    </Pressable>
+                    {SIM_TABLES.map(t => {
+                      const sel = selectedTableId === t.id;
+                      return (
+                        <Pressable
+                          key={t.id}
+                          onPress={() => setSelectedTableId(t.id)}
+                          style={{
+                            paddingHorizontal: 11,
+                            paddingVertical: 6,
+                            borderRadius: 8,
+                            backgroundColor: sel ? '#DCECE0' : '#F5F5F1',
+                            borderWidth: 1,
+                            borderColor: sel ? '#315E44' : '#E2E5DF',
+                          }}
+                        >
+                          <Text style={{ fontSize: 12, fontWeight: '700', color: sel ? '#264C35' : webTokens.ops.muted }}>{t.name}</Text>
+                        </Pressable>
+                      );
+                    })}
+                  </ScrollView>
+
+                  {/* Image-led POS grid matching ops-lab EA24/EA25 .product-choice */}
+                  <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
+                    {filteredMenu.map(item => {
+                      const inCart = itemCountInCart[item.id] ?? 0;
+                      return (
+                        <Pressable
+                          key={item.id}
+                          onPress={() => setConfigItem(item)}
+                          style={{
+                            width: cardWidth,
+                            backgroundColor: inCart > 0 ? '#EFF5EE' : '#FFFFFF',
+                            borderWidth: 1,
+                            borderColor: inCart > 0 ? '#64866A' : '#E0E5DF',
+                            borderRadius: 13,
+                            padding: 8,
+                            gap: 6,
+                            justifyContent: 'space-between',
+                          }}
+                        >
+                          <View
+                            style={{
+                              width: '100%',
+                              height: isTablet ? 104 : 88,
+                              borderRadius: 9,
+                              backgroundColor: getCategoryStageBg(item.categoryId),
+                              alignItems: 'center',
+                              justifyContent: 'center',
+                              padding: 6,
+                              position: 'relative',
+                            }}
+                          >
+                            {inCart > 0 && (
+                              <View
+                                style={{
+                                  position: 'absolute',
+                                  top: 5,
+                                  left: 5,
+                                  zIndex: 2,
+                                  backgroundColor: '#254B38',
+                                  borderRadius: 6,
+                                  paddingHorizontal: 6,
+                                  paddingVertical: 2,
+                                }}
+                              >
+                                <Text style={{ color: '#FFFFFF', fontSize: 10, fontWeight: '800' }}>{inCart}×</Text>
+                              </View>
+                            )}
+                            <Image source={getMenuImage(item.id)} style={{ width: '92%', height: '92%' }} resizeMode="contain" />
+                          </View>
+                          <Text style={{ fontSize: 13, fontWeight: '700', color: webTokens.ops.ink }} numberOfLines={1}>
+                            {item.name}
+                          </Text>
+                          <View style={ds.rowBetween}>
+                            <Text style={{ fontSize: 12, fontWeight: '700', color: '#43584B', fontVariant: ['tabular-nums'] }}>
+                              {formatRupiah(item.price)}
+                            </Text>
+                            <Pressable
+                              onPress={() => addToCart({ itemId: item.id, qty: 1, variantId: item.variants[0]?.id ?? null, optionIds: [] })}
+                              style={{
+                                width: 32,
+                                height: 32,
+                                borderRadius: 16,
+                                backgroundColor: webTokens.ops.primary,
+                                alignItems: 'center',
+                                justifyContent: 'center',
+                              }}
+                            >
+                              <Text style={{ color: '#FFFFFF', fontSize: 18, lineHeight: 20 }}>+</Text>
+                            </Pressable>
+                          </View>
+                        </Pressable>
+                      );
+                    })}
                   </View>
                 </View>
 
-                <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8 }}>
-                  {[{ id: 'all', name: 'Semua' }, ...SIM_CATEGORIES].map(cat => {
-                    const sel = categoryId === cat.id;
-                    return (
-                      <Pressable
-                        key={cat.id}
-                        onPress={() => setCategoryId(cat.id)}
-                        style={{
-                          paddingHorizontal: 14,
-                          paddingVertical: 7,
-                          borderRadius: 999,
-                          backgroundColor: sel ? theme.brand : theme.surface,
-                          borderWidth: 1,
-                          borderColor: sel ? theme.brand : theme.hairline,
-                        }}
-                      >
-                        <Text style={{ color: sel ? '#FFFFFF' : theme.ink, fontSize: 13, fontWeight: '600' }}>{cat.name}</Text>
-                      </Pressable>
-                    );
-                  })}
-                </ScrollView>
-
-                <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 6 }}>
-                  <Pressable
-                    onPress={() => setSelectedTableId(null)}
-                    style={{
-                      paddingHorizontal: 11,
-                      paddingVertical: 6,
-                      borderRadius: 8,
-                      backgroundColor: selectedTableId === null ? theme.accentSoft : theme.surface,
-                      borderWidth: 1,
-                      borderColor: selectedTableId === null ? theme.accent : theme.hairline,
-                    }}
-                  >
-                    <Text style={{ fontSize: 12, fontWeight: '700', color: selectedTableId === null ? theme.accent : theme.inkMuted }}>
-                      Bawa Pulang
-                    </Text>
-                  </Pressable>
-                  {SIM_TABLES.map(t => {
-                    const sel = selectedTableId === t.id;
-                    return (
-                      <Pressable
-                        key={t.id}
-                        onPress={() => setSelectedTableId(t.id)}
-                        style={{
-                          paddingHorizontal: 11,
-                          paddingVertical: 6,
-                          borderRadius: 8,
-                          backgroundColor: sel ? theme.brandSoft : theme.surface,
-                          borderWidth: 1,
-                          borderColor: sel ? theme.brand : theme.hairline,
-                        }}
-                      >
-                        <Text style={{ fontSize: 12, fontWeight: '600', color: sel ? theme.brand : theme.inkMuted }}>{t.name}</Text>
-                      </Pressable>
-                    );
-                  })}
-                </ScrollView>
-
-                <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
-                  {filteredMenu.map(item => (
-                    <Pressable
-                      key={item.id}
-                      onPress={() => setConfigItem(item)}
-                      style={[
-                        ds.surface,
-                        {
-                          width: isTablet ? '31.8%' : '48.3%',
-                          padding: 12,
-                          gap: 8,
-                          justifyContent: 'space-between',
-                        },
-                      ]}
-                    >
-                      <View style={ds.rowBetween}>
-                        <DishThumb monogram={item.monogram} accentBg={item.accentBg} accentFg={item.accentFg} badge={item.badge} size={46} />
-                        <Text style={[ds.muted, { fontSize: 10 }]}>{item.sku}</Text>
-                      </View>
-                      <View style={{ gap: 2 }}>
-                        <Text style={{ fontSize: 14, fontWeight: '700', color: theme.ink }} numberOfLines={2}>
-                          {item.name}
-                        </Text>
-                        <Text style={[ds.money, { color: theme.brand, fontSize: 14 }]}>{formatRupiah(item.price)}</Text>
-                      </View>
-                      <Pressable
-                        onPress={() => addToCart({ itemId: item.id, qty: 1, variantId: item.variants[0]?.id ?? null, optionIds: [] })}
-                        style={{
-                          backgroundColor: theme.brandSoft,
-                          borderRadius: 8,
-                          paddingVertical: 6,
-                          alignItems: 'center',
-                        }}
-                      >
-                        <Text style={{ color: theme.brand, fontSize: 12, fontWeight: '700' }}>+ Tambah Cepat</Text>
-                      </Pressable>
-                    </Pressable>
-                  ))}
-                </View>
-
                 {snapshot.heldCarts.length > 0 && (
-                  <View style={{ gap: 8, marginTop: 4 }}>
+                  <View style={[ds.panel, { gap: 8 }]}>
                     <Text style={ds.sectionTitle}>Keranjang Tertahan ({snapshot.heldCarts.length})</Text>
                     {snapshot.heldCarts.map(h => (
-                      <View key={h.id} style={[ds.surface, ds.rowBetween]}>
+                      <View key={h.id} style={[ds.rowBetween, { paddingVertical: 8, borderTopWidth: 1, borderColor: webTokens.ops.line }]}>
                         <View style={{ flex: 1 }}>
-                          <Text style={{ fontWeight: '700', color: theme.ink }}>{h.label}</Text>
+                          <Text style={{ fontWeight: '700', color: webTokens.ops.ink }}>{h.label}</Text>
                           <Text style={ds.muted}>
                             {h.lines.reduce((s, l) => s + l.qty, 0)} item · {formatRupiah(h.totals.total)}
                           </Text>
@@ -437,41 +536,44 @@ export function CashierWorkspace({
 
         {tab === 'bills' && (
           <>
-            {unpaidOrders.length === 0 ? (
-              <EmptyState title="Tidak Ada Tagihan Terbuka" subtitle="Pesanan dari pelanggan, pelayan, atau kasir akan muncul di sini sampai lunas." />
-            ) : (
-              unpaidOrders.map(order => {
-                const st = orderStatusMeta(order.status);
-                return (
-                  <View key={order.id} style={[ds.surface, { gap: 10 }]}>
+            {/* Permintaan Tagihan (border-top: 4px solid #BD462F matching cashier_mobile.png) */}
+            {billRequestedOrders.length > 0 && (
+              <View style={[ds.panel, { borderTopWidth: 4, borderTopColor: webTokens.ops.inboxAccent, gap: 10 }]}>
+                <Text style={ds.sectionTitle}>Permintaan Tagihan ({billRequestedOrders.length})</Text>
+                {billRequestedOrders.map(order => (
+                  <View
+                    key={order.id}
+                    style={{
+                      backgroundColor: '#FAFAF7',
+                      borderWidth: 1,
+                      borderColor: '#E9E9E4',
+                      borderLeftWidth: 3,
+                      borderLeftColor: webTokens.ops.inboxAccent,
+                      borderRadius: 10,
+                      padding: 13,
+                      gap: 8,
+                    }}
+                  >
                     <View style={ds.rowBetween}>
-                      <View>
-                        <Text style={ds.sectionTitle}>
-                          {order.orderCode} · {order.tableName ?? 'Bawa Pulang'}
-                        </Text>
-                        <Text style={ds.muted}>
-                          {order.items.reduce((s, i) => s + i.qty, 0)} item · {new Date(order.createdAt).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })}
-                        </Text>
-                      </View>
-                      <StatusPill label={st.label} tone={st.tone} />
+                      <Text style={ds.sectionTitle}>
+                        {order.tableName ?? 'Bawa Pulang'} · {order.orderCode}
+                      </Text>
+                      <StatusPill label="Minta Tagihan" tone="warning" />
                     </View>
-                    <View style={{ gap: 3 }}>
-                      {order.items.map(i => (
-                        <Text key={i.id} style={ds.body}>
+                    {order.items.map(i => (
+                      <View key={i.id} style={ds.rowBetween}>
+                        <Text style={ds.body}>
                           {i.qty}× {i.name}
-                          {i.variantName ? ` (${i.variantName})` : ''}
-                          {i.optionNames.length ? ` + ${i.optionNames.join(', ')}` : ''}
                         </Text>
-                      ))}
-                    </View>
-                    <View style={ds.rowBetween}>
-                      <View>
-                        <Text style={ds.muted}>Total (termasuk layanan & PB1)</Text>
-                        <Text style={ds.moneyLg}>{formatRupiah(order.totals.total)}</Text>
+                        <Text style={ds.muted}>{formatRupiah(i.lineTotal)}</Text>
                       </View>
+                    ))}
+                    <View style={ds.rowBetween}>
+                      <Text style={ds.moneyLg}>{formatRupiah(order.totals.total)}</Text>
                       <ActionButton
-                        label="Bayar Tunai"
-                        variant={order.status === 'BILL_REQUESTED' ? 'accent' : 'primary'}
+                        label="Selesaikan Pembayaran"
+                        variant="accent"
+                        compact
                         disabled={!activeShift}
                         onPress={() => {
                           setPayingOrder(order);
@@ -481,21 +583,91 @@ export function CashierWorkspace({
                       />
                     </View>
                   </View>
-                );
-              })
+                ))}
+              </View>
             )}
+
+            {/* Tagihan Terbuka (border-top: 4px solid #537E6D + #EEF3EE summary matching cashier_mobile.png) */}
+            <View style={[ds.panel, { borderTopWidth: 4, borderTopColor: webTokens.ops.billsAccent, gap: 10 }]}>
+              <Text style={ds.sectionTitle}>Tagihan Terbuka</Text>
+              <View
+                style={{
+                  backgroundColor: webTokens.ops.billSummaryBg,
+                  borderRadius: 10,
+                  padding: 12,
+                  flexDirection: 'row',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                }}
+              >
+                <Text style={{ color: webTokens.ops.billSummaryInk, fontSize: 12, fontWeight: '600' }}>
+                  Total seluruh tagihan aktif
+                </Text>
+                <Text style={{ color: webTokens.ops.billSummaryInk, fontSize: 17, fontWeight: '800', fontVariant: ['tabular-nums'] }}>
+                  {formatRupiah(openBillsTotal)}
+                </Text>
+              </View>
+
+              {unpaidOrders.length === 0 ? (
+                <EmptyState title="Tidak Ada Tagihan Terbuka" subtitle="Pesanan dari pelanggan, pelayan, atau kasir akan muncul di sini." />
+              ) : (
+                otherOpenOrders.map(order => {
+                  const st = orderStatusMeta(order.status);
+                  return (
+                    <View
+                      key={order.id}
+                      style={{
+                        flexDirection: 'row',
+                        alignItems: 'center',
+                        justifyContent: 'space-between',
+                        gap: 10,
+                        paddingVertical: 12,
+                        borderBottomWidth: 1,
+                        borderColor: '#E2E8E4',
+                      }}
+                    >
+                      <View style={{ flex: 1, gap: 3 }}>
+                        <Text style={{ fontSize: 15, fontWeight: '700', color: webTokens.ops.ink }}>
+                          {order.tableName ?? 'Bawa Pulang'} · {order.orderCode}
+                        </Text>
+                        <Text style={ds.muted}>
+                          {order.items.reduce((s, i) => s + i.qty, 0)} item · {st.label}
+                        </Text>
+                      </View>
+                      <View style={{ alignItems: 'flex-end', gap: 5 }}>
+                        <Text style={{ fontSize: 17, fontWeight: '800', color: webTokens.ops.ink, fontVariant: ['tabular-nums'] }}>
+                          {formatRupiah(order.totals.total)}
+                        </Text>
+                        <Pressable
+                          disabled={!activeShift}
+                          onPress={() => {
+                            setPayingOrder(order);
+                            setCashInput(String(order.totals.total));
+                            setCancelReason('');
+                          }}
+                        >
+                          <Text style={{ color: '#2B5B45', fontSize: 12, fontWeight: '700', textDecorationLine: 'underline' }}>
+                            Bayar tagihan
+                          </Text>
+                        </Pressable>
+                      </View>
+                    </View>
+                  );
+                })
+              )}
+            </View>
           </>
         )}
 
         {tab === 'history' && (
           <>
             {historyOrders.length === 0 ? (
-              <EmptyState title="Belum Ada Riwayat Transaksi" subtitle="Transaksi yang sudah dibayar atau dibatalkan akan tercatat permanen di sini." />
+              <EmptyState title="Belum Ada Riwayat Transaksi" subtitle="Transaksi yang sudah lunas atau dibatalkan akan tercatat permanen di sini." />
             ) : (
               historyOrders.map(order => {
                 const st = orderStatusMeta(order.status);
                 return (
-                  <View key={order.id} style={[ds.surface, { gap: 8 }]}>
+                  <View key={order.id} style={[ds.panel, { gap: 8 }]}>
                     <View style={ds.rowBetween}>
                       <View>
                         <Text style={ds.sectionTitle}>
@@ -513,7 +685,7 @@ export function CashierWorkspace({
                         <ActionButton label="Lihat Struk" variant="secondary" compact onPress={() => setReceiptOrder(order)} />
                       )}
                     </View>
-                    {order.cancelReason && <Text style={[ds.muted, { color: theme.danger }]}>Alasan batal: {order.cancelReason}</Text>}
+                    {order.cancelReason && <Text style={[ds.muted, { color: webTokens.semantic.danger }]}>Alasan batal: {order.cancelReason}</Text>}
                   </View>
                 );
               })
@@ -524,10 +696,10 @@ export function CashierWorkspace({
         {tab === 'shift' && (
           <View style={{ gap: 12 }}>
             {!activeShift ? (
-              <View style={[ds.surface, { gap: 12 }]}>
+              <View style={[ds.panel, { gap: 12 }]}>
                 <Text style={ds.sectionTitle}>Buka Shift Kasir Baru</Text>
                 <Text style={ds.muted}>
-                  Masukkan modal kas awal di laci. Anda dapat membuka shift baru berulang kali tanpa menghapus riwayat transaksi sebelumnya.
+                  Masukkan modal kas awal di laci. Riwayat shift dan transaksi sebelumnya tetap tersimpan.
                 </Text>
                 <InputField
                   label="Modal Kas Awal (Rp)"
@@ -543,8 +715,8 @@ export function CashierWorkspace({
                 />
                 {/^\d+$/.test(openingInput.trim()) && Number(openingInput.trim()) > SIM_RESTAURANT.largeOpeningWarningIdr && (
                   <View style={ds.bannerWarn}>
-                    <Text style={{ color: theme.warning, fontSize: 12, fontWeight: '700' }}>
-                      Nominal sangat besar ({formatRupiah(Number(openingInput.trim()))}). Sistem akan meminta konfirmasi tambahan sebelum membuka shift.
+                    <Text style={{ color: webTokens.semantic.warning, fontSize: 12, fontWeight: '700' }}>
+                      Nominal sangat besar ({formatRupiah(Number(openingInput.trim()))}). Sistem akan meminta konfirmasi sebelum membuka shift.
                     </Text>
                   </View>
                 )}
@@ -560,12 +732,12 @@ export function CashierWorkspace({
                 />
               </View>
             ) : (
-              <View style={[ds.surface, { gap: 12 }]}>
+              <View style={[ds.panel, { gap: 12 }]}>
                 <View style={ds.rowBetween}>
                   <Text style={ds.sectionTitle}>Shift Aktif · {activeShift.shiftCode}</Text>
                   <StatusPill label="Terbuka" tone="success" />
                 </View>
-                <View style={{ gap: 6 }}>
+                <View style={{ backgroundColor: '#F3F5EF', borderRadius: 10, padding: 12, gap: 6 }}>
                   <View style={ds.rowBetween}>
                     <Text style={ds.muted}>Modal Awal</Text>
                     <Text style={ds.money}>{formatRupiah(activeShift.openingCash)}</Text>
@@ -576,14 +748,13 @@ export function CashierWorkspace({
                   </View>
                   <View style={ds.rowBetween}>
                     <Text style={[ds.body, { fontWeight: '700' }]}>Kas Diharapkan di Laci</Text>
-                    <Text style={[ds.moneyLg, { color: theme.brand }]}>{formatRupiah(activeShift.expectedCash)}</Text>
+                    <Text style={[ds.moneyLg, { color: webTokens.ops.primary }]}>{formatRupiah(activeShift.expectedCash)}</Text>
                   </View>
                 </View>
-                <View style={ds.divider} />
                 {unpaidOrders.length > 0 && (
                   <View style={ds.bannerWarn}>
-                    <Text style={{ color: theme.warning, fontSize: 12, fontWeight: '600' }}>
-                      Masih ada {unpaidOrders.length} tagihan terbuka. Selesaikan pembayaran sebelum menutup shift.
+                    <Text style={{ color: webTokens.semantic.warning, fontSize: 12, fontWeight: '600' }}>
+                      Selesaikan {unpaidOrders.length} tagihan terbuka sebelum menutup shift.
                     </Text>
                   </View>
                 )}
@@ -626,12 +797,12 @@ export function CashierWorkspace({
             )}
 
             {snapshot.shifts.length > 0 && (
-              <View style={{ gap: 8 }}>
+              <View style={[ds.panel, { gap: 8 }]}>
                 <Text style={ds.sectionTitle}>Riwayat Shift ({snapshot.shifts.length})</Text>
                 {snapshot.shifts.map(sh => (
-                  <View key={sh.id} style={[ds.surface, { gap: 4 }]}>
+                  <View key={sh.id} style={{ paddingTop: 8, borderTopWidth: 1, borderColor: webTokens.ops.line, gap: 3 }}>
                     <View style={ds.rowBetween}>
-                      <Text style={{ fontWeight: '700', color: theme.ink }}>{sh.shiftCode}</Text>
+                      <Text style={{ fontWeight: '700', color: webTokens.ops.ink }}>{sh.shiftCode}</Text>
                       <StatusPill label={sh.status === 'OPEN' ? 'Aktif' : 'Ditutup'} tone={sh.status === 'OPEN' ? 'success' : 'neutral'} />
                     </View>
                     <Text style={ds.muted}>
@@ -654,8 +825,11 @@ export function CashierWorkspace({
 
       {tab === 'pos' && activeShift && cartQty > 0 && cartTotals && (
         <StickyFooter>
-          <Pressable onPress={() => setCartSheetOpen(true)} style={[ds.btnPrimary, { flexDirection: 'row', justifyContent: 'space-between', paddingHorizontal: 16 }]}>
-            <Text style={ds.btnPrimaryText}>Keranjang ({cartQty} item)</Text>
+          <Pressable
+            onPress={() => setCartSheetOpen(true)}
+            style={[ds.btnPrimary, { flexDirection: 'row', justifyContent: 'space-between', paddingHorizontal: 18 }]}
+          >
+            <Text style={ds.btnPrimaryText}>Keranjang Kasir ({cartQty} item)</Text>
             <Text style={ds.btnPrimaryText}>{formatRupiah(cartTotals.total)} →</Text>
           </Pressable>
         </StickyFooter>
@@ -669,37 +843,29 @@ export function CashierWorkspace({
         ) : (
           <>
             {pricedCart.map((line, idx) => (
-              <View key={`${line.itemId}-${idx}`} style={[ds.surface, ds.rowBetween]}>
+              <View key={`${line.itemId}-${idx}`} style={[ds.rowBetween, { paddingVertical: 8, borderBottomWidth: 1, borderColor: webTokens.ops.line }]}>
+                <FoodPhoto itemId={line.itemId} size={44} radius={9} />
                 <View style={{ flex: 1 }}>
-                  <Text style={{ fontWeight: '700', color: theme.ink }}>
+                  <Text style={{ fontWeight: '700', color: webTokens.ops.ink }}>
                     {line.name}
                     {line.variantName ? ` (${line.variantName})` : ''}
                   </Text>
                   {line.optionNames.length > 0 && <Text style={ds.muted}>+ {line.optionNames.join(', ')}</Text>}
-                  {!!line.note && <Text style={[ds.muted, { fontStyle: 'italic' }]}>{line.note}</Text>}
-                  <Text style={[ds.money, { color: theme.brand, marginTop: 2 }]}>{formatRupiah(line.lineTotal)}</Text>
+                  <Text style={[ds.money, { color: webTokens.ops.primary, fontSize: 13 }]}>{formatRupiah(line.lineTotal)}</Text>
                 </View>
                 <View style={ds.row}>
                   <ActionButton label="−" variant="secondary" compact onPress={() => adjustCartQty(idx, -1)} />
-                  <Text style={[ds.money, { minWidth: 22, textAlign: 'center' }]}>{line.qty}</Text>
+                  <Text style={[ds.money, { minWidth: 20, textAlign: 'center' }]}>{line.qty}</Text>
                   <ActionButton label="+" variant="secondary" compact onPress={() => adjustCartQty(idx, 1)} />
                 </View>
               </View>
             ))}
-
             <InputField label="Catatan Pesanan" value={orderNote} onChangeText={setOrderNote} placeholder="Catatan umum untuk dapur…" />
-
-            {cartTotals && (
-              <View style={ds.surface}>
-                <TotalsBreakdown totals={cartTotals} />
-              </View>
-            )}
-
+            {cartTotals && <TotalsBreakdown totals={cartTotals} darkGrand />}
             <ActionButton label="Bayar Langsung (Tunai)" variant="accent" onPress={() => void submitPosOrder(true)} />
             <ActionButton label="Kirim ke Dapur (Buka Tagihan)" onPress={() => void submitPosOrder(false)} />
-
             <View style={ds.divider} />
-            <InputField label="Tahan Keranjang (Nama Referensi)" value={holdLabel} onChangeText={setHoldLabel} placeholder="Contoh: Tamu Meja 02" />
+            <InputField label="Tahan Keranjang (Referensi)" value={holdLabel} onChangeText={setHoldLabel} placeholder="Contoh: Tamu Meja 02" />
             <View style={ds.rowBetween}>
               <ActionButton label="Tahan Keranjang" variant="secondary" onPress={() => void handleHoldCart()} style={{ flex: 1 }} />
               <ActionButton label="Kosongkan" variant="danger" onPress={() => { setCart([]); setCartSheetOpen(false); }} />
@@ -708,38 +874,94 @@ export function CashierWorkspace({
         )}
       </SheetModal>
 
-      <SheetModal visible={!!payingOrder} title={payingOrder ? `Pembayaran ${payingOrder.orderCode}` : ''} onClose={() => setPayingOrder(null)}>
+      {/* EA11 Cash Checkout Sheet */}
+      <SheetModal visible={!!payingOrder} title={payingOrder ? `Pembayaran · ${payingOrder.orderCode}` : ''} onClose={() => setPayingOrder(null)}>
         {payingOrder && (
           <>
-            <View style={ds.surface}>
-              <TotalsBreakdown totals={payingOrder.totals} />
+            <TotalsBreakdown totals={payingOrder.totals} darkGrand />
+            <View
+              style={{
+                backgroundColor: webTokens.ops.cashMethodBg,
+                borderWidth: 1,
+                borderColor: webTokens.ops.cashMethodBorder,
+                borderRadius: 14,
+                padding: 12,
+                flexDirection: 'row',
+                alignItems: 'center',
+                gap: 12,
+              }}
+            >
+              <View style={{ width: 40, height: 40, borderRadius: 11, backgroundColor: '#FFFFFF', alignItems: 'center', justifyContent: 'center' }}>
+                <Text style={{ color: '#A34330', fontWeight: '800', fontSize: 14 }}>Rp</Text>
+              </View>
+              <View>
+                <Text style={{ fontWeight: '700', color: webTokens.ops.ink }}>Pembayaran Tunai</Text>
+                <Text style={ds.muted}>Pencatatan kas lokal dengan struk otomatis</Text>
+              </View>
             </View>
+
             <InputField
               label="Uang Tunai Diterima (Rp)"
               keyboardType="number-pad"
               value={cashInput}
               onChangeText={setCashInput}
+              style={{ fontSize: 22, fontWeight: '700', minHeight: 56 }}
               error={cashInput && cashCheck && !cashCheck.ok ? cashCheck.error : undefined}
             />
+
             <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
-              {quickCashDenominations(payingOrder.totals.total).map(amt => (
-                <ActionButton
-                  key={amt}
-                  label={amt === payingOrder.totals.total ? `Uang Pas (${formatRupiah(amt)})` : formatRupiah(amt)}
-                  variant="secondary"
-                  compact
-                  onPress={() => setCashInput(String(amt))}
-                />
-              ))}
+              {quickCashDenominations(payingOrder.totals.total).map(amt => {
+                const selected = cashInput === String(amt);
+                return (
+                  <Pressable
+                    key={amt}
+                    onPress={() => setCashInput(String(amt))}
+                    style={{
+                      width: '48.4%',
+                      minHeight: 44,
+                      borderRadius: 10,
+                      borderWidth: 1,
+                      borderColor: selected ? '#CF8E7E' : '#E1E3DA',
+                      backgroundColor: selected ? '#FAE9E2' : '#F6F6F2',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      paddingHorizontal: 8,
+                    }}
+                  >
+                    <Text style={{ fontSize: 13, fontWeight: '700', color: selected ? '#A33E29' : '#30322D', fontVariant: ['tabular-nums'] }}>
+                      {amt === payingOrder.totals.total ? `Uang Pas (${formatRupiah(amt)})` : formatRupiah(amt)}
+                    </Text>
+                  </Pressable>
+                );
+              })}
             </View>
+
             {cashCheck?.ok && (
-              <View style={ds.bannerSuccess}>
-                <Text style={{ color: theme.success, fontSize: 15, fontWeight: '800' }}>
-                  Kembalian: {formatRupiah(cashCheck.value - payingOrder.totals.total)}
+              <View
+                style={{
+                  backgroundColor: webTokens.ops.changeBg,
+                  borderRadius: 12,
+                  padding: 15,
+                  flexDirection: 'row',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                }}
+              >
+                <Text style={{ color: webTokens.ops.changeInk, fontSize: 13, fontWeight: '700' }}>Kembalian</Text>
+                <Text style={{ color: webTokens.ops.changeInk, fontSize: 22, fontWeight: '800', fontVariant: ['tabular-nums'] }}>
+                  {formatRupiah(cashCheck.value - payingOrder.totals.total)}
                 </Text>
               </View>
             )}
-            <ActionButton label="Konfirmasi Pembayaran Tunai" disabled={!cashCheck?.ok} onPress={() => void handleCompletePayment()} />
+
+            <ActionButton
+              label="Konfirmasi Pembayaran Tunai"
+              variant="accent"
+              disabled={!cashCheck?.ok}
+              onPress={() => void handleCompletePayment()}
+              style={{ minHeight: 52 }}
+            />
+
             <View style={ds.divider} />
             <InputField label="Alasan Pembatalan (jika batal)" value={cancelReason} onChangeText={setCancelReason} placeholder="Minimal 3 karakter" />
             <ActionButton
@@ -757,7 +979,7 @@ export function CashierWorkspace({
                 ).then(res => {
                   if (res) {
                     setPayingOrder(null);
-                    setNotice(`Pesanan ${res.orderCode} dibatalkan.`);
+                    setToast(`Pesanan ${res.orderCode} dibatalkan.`);
                   }
                 });
               }}

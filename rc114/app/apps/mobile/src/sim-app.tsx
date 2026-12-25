@@ -1,11 +1,12 @@
-// CP15: Integrated Standalone Restaurant Simulation shell.
+// CP15/CP17-CP19: Integrated Standalone Restaurant Simulation shell.
 // Strictly loaded only in id.tavora.standaloneqa (EXPO_PUBLIC_STANDALONE_QA === '1').
+// Each role renders its own authentic TAVORA web-parity header; the QA role switcher is a discreet testing chip.
 
 import React, { useMemo, useState } from 'react';
 import { ActivityIndicator, Text, View } from 'react-native';
-import { SIM_RESTAURANT, SIM_ROLE_META, type SimRole } from './sim-catalog';
+import type { SimRole } from './sim-catalog';
 import { useSimStore } from './sim-store';
-import { ActionButton, ds, RoleSwitcherModal, ScreenHeader, theme } from './design-system';
+import { ActionButton, ds, QaSwitchChip, RoleSwitcherModal, webTokens } from './design-system';
 import { CashierWorkspace } from './sim-cashier';
 import { CustomerWorkspace } from './sim-customer';
 import { WaiterWorkspace } from './sim-waiter';
@@ -15,7 +16,7 @@ import { OwnerWorkspace } from './sim-owner';
 
 export function StandaloneSimApp() {
   const { snapshot, loading, error, refresh, act } = useSimStore();
-  const [role, setRole] = useState<SimRole>('cashier');
+  const [role, setRole] = useState<SimRole>('customer');
   const [switcherOpen, setSwitcherOpen] = useState<boolean>(false);
 
   const roleBadges = useMemo<Partial<Record<SimRole, number>>>(() => {
@@ -29,46 +30,46 @@ export function StandaloneSimApp() {
     };
   }, [snapshot]);
 
-  const roleMeta = SIM_ROLE_META[role];
-  const headerSubtitle = snapshot?.activeShift
-    ? `${SIM_RESTAURANT.name} · ${snapshot.activeShift.shiftCode} Aktif`
-    : `${SIM_RESTAURANT.name} · Shift Belum Dibuka`;
+  const otherAlerts = (Object.entries(roleBadges) as [SimRole, number][])
+    .filter(([r, c]) => r !== role && c > 0)
+    .reduce((s, [, c]) => s + c, 0);
+
+  const qaTrigger = (
+    <QaSwitchChip
+      activeRole={role}
+      otherAlerts={otherAlerts}
+      dark={role !== 'customer'}
+      onPress={() => setSwitcherOpen(true)}
+    />
+  );
+
+  if (!snapshot) {
+    return (
+      <View style={{ flex: 1, backgroundColor: webTokens.customer.canvas, alignItems: 'center', justifyContent: 'center', padding: 24, gap: 12 }}>
+        {loading ? (
+          <>
+            <ActivityIndicator size="large" color={webTokens.customer.primary} />
+            <Text style={ds.muted}>Menyiapkan TAVORA QA Mandiri…</Text>
+          </>
+        ) : (
+          <>
+            <Text style={ds.sectionTitle}>Simulasi Tidak Dapat Dimuat</Text>
+            <Text style={ds.muted}>{error || 'Terjadi kesalahan inisialisasi database lokal.'}</Text>
+            <ActionButton label="Coba Lagi" onPress={() => void refresh()} />
+          </>
+        )}
+      </View>
+    );
+  }
 
   return (
-    <View style={ds.screen}>
-      <ScreenHeader
-        title={roleMeta.label}
-        subtitle={headerSubtitle}
-        activeRole={role}
-        roleBadges={roleBadges}
-        onOpenRoleSwitcher={() => setSwitcherOpen(true)}
-      />
-
-      {!snapshot ? (
-        <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24, gap: 12 }}>
-          {loading ? (
-            <>
-              <ActivityIndicator size="large" color={theme.brand} />
-              <Text style={ds.muted}>Menyiapkan simulasi restoran lokal…</Text>
-            </>
-          ) : (
-            <>
-              <Text style={ds.sectionTitle}>Simulasi Tidak Dapat Dimuat</Text>
-              <Text style={ds.muted}>{error || 'Terjadi kesalahan inisialisasi database lokal.'}</Text>
-              <ActionButton label="Coba Lagi" onPress={() => void refresh()} />
-            </>
-          )}
-        </View>
-      ) : (
-        <View style={{ flex: 1 }}>
-          {role === 'cashier' && <CashierWorkspace snapshot={snapshot} error={error} act={act} />}
-          {role === 'customer' && <CustomerWorkspace snapshot={snapshot} error={error} act={act} />}
-          {role === 'waiter' && <WaiterWorkspace snapshot={snapshot} error={error} act={act} />}
-          {role === 'kitchen' && <KitchenWorkspace snapshot={snapshot} error={error} act={act} />}
-          {role === 'manager' && <ManagerWorkspace snapshot={snapshot} error={error} act={act} />}
-          {role === 'owner' && <OwnerWorkspace snapshot={snapshot} />}
-        </View>
-      )}
+    <View style={{ flex: 1 }}>
+      {role === 'customer' && <CustomerWorkspace snapshot={snapshot} error={error} act={act} qaTrigger={qaTrigger} />}
+      {role === 'cashier' && <CashierWorkspace snapshot={snapshot} error={error} act={act} qaTrigger={qaTrigger} />}
+      {role === 'waiter' && <WaiterWorkspace snapshot={snapshot} error={error} act={act} qaTrigger={qaTrigger} />}
+      {role === 'kitchen' && <KitchenWorkspace snapshot={snapshot} error={error} act={act} qaTrigger={qaTrigger} />}
+      {role === 'manager' && <ManagerWorkspace snapshot={snapshot} error={error} act={act} qaTrigger={qaTrigger} />}
+      {role === 'owner' && <OwnerWorkspace snapshot={snapshot} qaTrigger={qaTrigger} />}
 
       <RoleSwitcherModal
         visible={switcherOpen}

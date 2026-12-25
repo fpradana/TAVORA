@@ -281,3 +281,34 @@ test('CP15: QA role selector and standalone simulation are strictly excluded fro
   const prod = run({ APP_ENV: 'production', EXPO_PUBLIC_AUTH_API_URL: 'https://api.tavora.id' });
   assert.equal(prod.extra?.tavoraStandaloneQA, undefined);
 });
+
+test('CP16-CP20: all 10 menu items bundle local offline images, zero remote URLs, and preserve TAVORA web visual tokens', () => {
+  const assetsDir = new URL('../rc114/app/apps/mobile/assets/menu/', import.meta.url);
+  const expectedFiles = [
+    'rice.webp', 'tea.webp', 'noodles.webp', 'orange.webp', 'omelette.png',
+    'mineral.png', 'satay.webp', 'geprek.webp', 'coffee.webp', 'banana.webp',
+  ];
+  for (const fname of expectedFiles) {
+    const buf = readFileSync(new URL(fname, assetsDir));
+    assert.ok(buf.length > 1000, `Asset ${fname} should be a real bundled image`);
+  }
+
+  const dsSrc = readFileSync(new URL('../rc114/app/apps/mobile/src/design-system.tsx', import.meta.url), 'utf8');
+  const custSrc = readFileSync(new URL('../rc114/app/apps/mobile/src/sim-customer.tsx', import.meta.url), 'utf8');
+  const kitSrc = readFileSync(new URL('../rc114/app/apps/mobile/src/sim-kitchen.tsx', import.meta.url), 'utf8');
+  const ownerSrc = readFileSync(new URL('../rc114/app/apps/mobile/src/sim-owner.tsx', import.meta.url), 'utf8');
+
+  // Authentic TAVORA web tokens present
+  assert.match(dsSrc, /#F8F7F3/); // Dapur alabaster canvas
+  assert.match(dsSrc, /#233D32/); // Dapur deep forest hero
+  assert.match(dsSrc, /#182325/); // Kitchen dark slate KDS
+  assert.match(dsSrc, /#203D35/); // Owner executive hero
+  assert.match(dsSrc, /KeyboardAvoidingView/);
+  assert.match(dsSrc, /useSafeAreaInsets/);
+
+  // No initial-based DishThumb placeholders or remote HTTP image URLs in standalone UI
+  for (const src of [dsSrc, custSrc, kitSrc, ownerSrc]) {
+    assert.doesNotMatch(src, /DishThumb/);
+    assert.doesNotMatch(src, /https?:\/\/[^\s'"]+\.(webp|png|jpg|jpeg)/i);
+  }
+});

@@ -1,9 +1,15 @@
-// Cohesive native design system for TAVORA Product Experience Alpha (CP11).
-// Warm hospitality palette, intentional typography, safe-area awareness, zero generic dashboard bloat.
+// CP16: Faithful React Native reconstruction of the authoritative TAVORA web design system.
+// Tokens extracted directly from:
+// - apps/unified-lab/customer.css (EA25 / EA32 / EA178 — Dapur by TAVORA)
+// - apps/ops-lab/style.css (EA11 / EA15 / EA24 / EA25 — Cashier, Waiter, Kitchen KDS)
+// - apps/owner-lab/style.css (EA12 / EA15 / EA19 — Manager & Owner Management)
 
 import React from 'react';
 import {
+  Image,
+  KeyboardAvoidingView,
   Modal,
+  Platform,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -16,104 +22,161 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { formatRupiah, SIM_RESTAURANT, SIM_ROLE_META, SIM_ROLES, type OrderTotals, type SimRole } from './sim-catalog';
 import type { OrderStatus, SimOrder } from './sim-engine';
+import { getCategoryStageBg, getMenuImage } from './menu-assets';
 
-export const theme = {
-  bg: '#F7F5F0',
-  surface: '#FFFFFF',
-  surfaceMuted: '#EFECE4',
-  ink: '#1A2420',
-  inkMuted: '#5C6963',
-  inkSubtle: '#7F8B85',
-  hairline: '#E2DDD3',
-  fieldBorder: '#C7C1B5',
-  brand: '#153E35',
-  brandSoft: '#E4EFEA',
-  brandText: '#FFFFFF',
-  accent: '#C45D35',
-  accentSoft: '#FCEEE8',
-  success: '#1F6E4A',
-  successSoft: '#E5F4EC',
-  warning: '#9A6000',
-  warningSoft: '#FFF4DC',
-  danger: '#B02A2A',
-  dangerSoft: '#FCEAEA',
-  info: '#185D82',
-  infoSoft: '#E5F2F8',
+export const webTokens = {
+  customer: {
+    canvas: '#F8F7F3',
+    surface: '#FFFFFF',
+    surfaceSoft: '#F4F3EE',
+    heroBg: '#233D32',
+    heroRing: 'rgba(211, 226, 206, 0.25)',
+    heroEyebrow: '#F2D2A5',
+    heroDot: '#FFB096',
+    heroSub: '#E0E8DF',
+    brandMark: '#234637',
+    primary: '#294A39',
+    primaryPressed: '#1E392B',
+    accent: '#B74330',
+    accentSoft: '#F9E5DD',
+    ink: '#202D27',
+    muted: '#58645C',
+    subtle: '#69736A',
+    line: '#E0E4DA',
+    cardBorder: '#E4E6DC',
+    pickedBorder: '#709676',
+    pickedBg: '#EAF1E8',
+    toastBg: '#242928',
+    toastCheck: '#B7E6C4',
+    foodStage: '#F1EEE5',
+    drinkStage: '#EAF0E5',
+    snackStage: '#F5E9DC',
+  },
+  ops: {
+    canvas: '#F5F6F4',
+    surface: '#FFFFFF',
+    surfaceSoft: '#F5F5F1',
+    barBg: '#202829',
+    barBorder: '#374244',
+    brandDot: '#E77357',
+    darkKpi: '#243B34',
+    darkKpiSub: '#DCE9E0',
+    inboxAccent: '#BD462F',
+    billsAccent: '#537E6D',
+    billSummaryBg: '#EEF3EE',
+    billSummaryInk: '#264B36',
+    accent: '#B93E29',
+    accentSoft: '#FCEAE3',
+    primary: '#244737',
+    ink: '#232A2B',
+    muted: '#62696B',
+    line: '#E2E5E5',
+    floorAreaBg: '#F3F5F1',
+    tableFreeBg: '#E6E9DF',
+    tableFreeBorder: '#CBD0C1',
+    tableFreeDot: '#668A6E',
+    tableOpenBg: '#F6D7CB',
+    tableOpenBorder: '#D6A092',
+    tableOpenDot: '#B7442E',
+    tableWaitBg: '#F7E5C8',
+    tableWaitBorder: '#DFC190',
+    tableWaitDot: '#B47C28',
+    checkoutTotalBg: '#282B26',
+    cashMethodBg: '#F8EBE5',
+    cashMethodBorder: '#EFD7CD',
+    changeBg: '#EAF1E8',
+    changeInk: '#2B5637',
+  },
+  kds: {
+    canvas: '#182325',
+    topSurface: '#263537',
+    topBorder: '#405354',
+    laneQueuedBg: '#253335',
+    laneQueuedBorder: '#425356',
+    lanePrepBg: '#302E28',
+    lanePrepBorder: '#6D634B',
+    countQueuedBg: '#4B6061',
+    countPrepBg: '#73613E',
+    summaryQueuedAccent: '#E5B95C',
+    summaryPrepAccent: '#87B5A6',
+    ticketPaper: '#FDFDF9',
+    ticketInk: '#1C2C2B',
+    ticketQueuedBar: '#678F8C',
+    ticketPrepBar: '#D2A34A',
+    ticketItemsBg: '#EEF1E9',
+    ticketAgeBg: '#E0E8DF',
+    ticketAgeInk: '#254B36',
+    btnStart: '#254B43',
+    btnReady: '#6C4C18',
+    text: '#EDF2EF',
+    muted: '#B4C5C3',
+  },
+  owner: {
+    canvas: '#F5F5F1',
+    surface: '#FFFFFF',
+    surfaceSoft: '#F6F7F4',
+    heroBg: '#203D35',
+    heroSub: '#D4E6DC',
+    barPrimary: '#537E6D',
+    barHighlight: '#203D35',
+    barTrack: '#E6EBE7',
+    ink: '#192720',
+    muted: '#52645B',
+    line: '#DCE4DE',
+    accent: '#B33E2B',
+  },
+  semantic: {
+    success: '#23573B',
+    successSoft: '#E1EFE5',
+    warning: '#865017',
+    warningSoft: '#FFF0D8',
+    danger: '#8B2929',
+    dangerSoft: '#FAE7E7',
+    info: '#244C74',
+    infoSoft: '#E2EDF8',
+  },
 } as const;
 
 export const ds = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: theme.bg },
-  header: {
-    backgroundColor: theme.brand,
-    paddingHorizontal: 16,
-    paddingBottom: 12,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    gap: 10,
-  },
-  headerTitle: { color: '#FFFFFF', fontSize: 18, fontWeight: '700', letterSpacing: -0.2 },
-  headerSub: { color: '#C6DBD3', fontSize: 12, marginTop: 1 },
-  rolePill: {
-    backgroundColor: '#225348',
+  screen: { flex: 1, backgroundColor: webTokens.ops.canvas },
+  sectionTitle: { fontSize: 17, fontWeight: '700', color: webTokens.ops.ink, letterSpacing: -0.35 },
+  body: { fontSize: 14, color: webTokens.ops.ink, lineHeight: 20 },
+  muted: { fontSize: 12, color: webTokens.ops.muted, lineHeight: 17 },
+  money: { fontSize: 15, fontWeight: '700', color: webTokens.ops.ink, fontVariant: ['tabular-nums'] },
+  moneyLg: { fontSize: 22, fontWeight: '800', color: webTokens.ops.ink, fontVariant: ['tabular-nums'], letterSpacing: -0.5 },
+  panel: {
+    backgroundColor: '#FFFFFF',
     borderWidth: 1,
-    borderColor: '#3D7367',
-    paddingHorizontal: 12,
-    paddingVertical: 7,
-    borderRadius: 999,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 6,
+    borderColor: webTokens.ops.line,
+    borderRadius: 14,
+    padding: 16,
   },
-  rolePillText: { color: '#FFFFFF', fontSize: 12, fontWeight: '700' },
-  roleBadgeDot: {
-    minWidth: 18,
-    height: 18,
-    borderRadius: 9,
-    backgroundColor: theme.accent,
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingHorizontal: 4,
-  },
-  roleBadgeText: { color: '#FFFFFF', fontSize: 10, fontWeight: '800' },
-  sectionTitle: { fontSize: 16, fontWeight: '700', color: theme.ink, letterSpacing: -0.2 },
-  body: { fontSize: 14, color: theme.ink, lineHeight: 20 },
-  muted: { fontSize: 12, color: theme.inkMuted, lineHeight: 17 },
-  money: { fontSize: 15, fontWeight: '700', color: theme.ink, fontVariant: ['tabular-nums'] },
-  moneyLg: { fontSize: 22, fontWeight: '800', color: theme.ink, fontVariant: ['tabular-nums'] },
-  surface: {
-    backgroundColor: theme.surface,
-    borderWidth: 1,
-    borderColor: theme.hairline,
-    borderRadius: 12,
-    padding: 14,
-  },
-  divider: { height: 1, backgroundColor: theme.hairline, marginVertical: 10 },
+  divider: { height: 1, backgroundColor: webTokens.ops.line, marginVertical: 10 },
   rowBetween: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 10 },
   row: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   input: {
-    backgroundColor: theme.surface,
+    backgroundColor: '#FFFFFF',
     borderWidth: 1,
-    borderColor: theme.fieldBorder,
+    borderColor: '#CDD3D3',
     borderRadius: 10,
-    paddingHorizontal: 12,
+    paddingHorizontal: 13,
     paddingVertical: 10,
     minHeight: 44,
-    color: theme.ink,
-    fontSize: 15,
+    color: webTokens.ops.ink,
+    fontSize: 14,
   },
-  inputLabel: { fontSize: 13, fontWeight: '600', color: theme.ink, marginBottom: 5 },
+  inputLabel: { fontSize: 13, fontWeight: '600', color: webTokens.ops.ink, marginBottom: 6 },
   btnPrimary: {
-    backgroundColor: theme.brand,
+    backgroundColor: webTokens.customer.primary,
     minHeight: 46,
-    borderRadius: 10,
+    borderRadius: 12,
     paddingHorizontal: 16,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  btnPrimaryText: { color: theme.brandText, fontSize: 14, fontWeight: '700' },
+  btnPrimaryText: { color: '#FFFFFF', fontSize: 14, fontWeight: '700' },
   btnAccent: {
-    backgroundColor: theme.accent,
+    backgroundColor: webTokens.ops.accent,
     minHeight: 46,
     borderRadius: 10,
     paddingHorizontal: 16,
@@ -121,53 +184,46 @@ export const ds = StyleSheet.create({
     justifyContent: 'center',
   },
   btnSecondary: {
-    backgroundColor: theme.surface,
+    backgroundColor: '#FFFFFF',
     borderWidth: 1,
-    borderColor: theme.fieldBorder,
+    borderColor: '#D7D8D2',
     minHeight: 44,
     borderRadius: 10,
     paddingHorizontal: 14,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  btnSecondaryText: { color: theme.ink, fontSize: 14, fontWeight: '600' },
+  btnSecondaryText: { color: webTokens.ops.ink, fontSize: 14, fontWeight: '600' },
   btnDanger: {
-    backgroundColor: theme.dangerSoft,
+    backgroundColor: webTokens.semantic.dangerSoft,
     borderWidth: 1,
-    borderColor: '#E5B4B4',
+    borderColor: '#E5B8B8',
     minHeight: 44,
     borderRadius: 10,
     paddingHorizontal: 14,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  btnDangerText: { color: theme.danger, fontSize: 14, fontWeight: '700' },
-  stickyBar: {
-    backgroundColor: theme.surface,
-    borderTopWidth: 1,
-    borderColor: theme.hairline,
-    paddingHorizontal: 16,
-    paddingTop: 10,
-  },
+  btnDangerText: { color: webTokens.semantic.danger, fontSize: 14, fontWeight: '700' },
   bannerError: {
-    backgroundColor: theme.dangerSoft,
-    borderWidth: 1,
-    borderColor: '#E8B8B8',
-    borderRadius: 10,
+    backgroundColor: '#FFF1EF',
+    borderLeftWidth: 3,
+    borderLeftColor: '#BA3B2D',
+    borderRadius: 8,
     padding: 12,
   },
   bannerWarn: {
-    backgroundColor: theme.warningSoft,
-    borderWidth: 1,
-    borderColor: '#E6CF96',
-    borderRadius: 10,
+    backgroundColor: '#FFF4DF',
+    borderLeftWidth: 3,
+    borderLeftColor: '#B7791F',
+    borderRadius: 8,
     padding: 12,
   },
   bannerSuccess: {
-    backgroundColor: theme.successSoft,
-    borderWidth: 1,
-    borderColor: '#B5DFC7',
-    borderRadius: 10,
+    backgroundColor: '#E8F2E9',
+    borderLeftWidth: 3,
+    borderLeftColor: '#265B39',
+    borderRadius: 8,
     padding: 12,
   },
 });
@@ -209,8 +265,8 @@ export function ActionButton({
       onPress={onPress}
       style={({ pressed }) => [
         base,
-        compact && { minHeight: 36, paddingHorizontal: 12, paddingVertical: 6 },
-        pressed && !disabled && { opacity: 0.84 },
+        compact && { minHeight: 38, paddingHorizontal: 12, paddingVertical: 6, borderRadius: 9 },
+        pressed && !disabled && { opacity: 0.85 },
         disabled && { opacity: 0.45 },
         style,
       ]}
@@ -228,13 +284,13 @@ export function InputField({
 }: TextInputProps & { label: string; error?: string; hint?: string }) {
   return (
     <View>
-      <Text style={ds.inputLabel}>{label}</Text>
+      {!!label && <Text style={ds.inputLabel}>{label}</Text>}
       <TextInput
-        placeholderTextColor={theme.inkSubtle}
+        placeholderTextColor="#7A847E"
         {...props}
-        style={[ds.input, !!error && { borderColor: theme.danger }, props.style]}
+        style={[ds.input, !!error && { borderColor: '#B33E2B', backgroundColor: '#FFF8F6' }, props.style]}
       />
-      {!!error && <Text style={{ color: theme.danger, fontSize: 12, marginTop: 4 }}>{error}</Text>}
+      {!!error && <Text style={{ color: '#B33E2B', fontSize: 12, marginTop: 4 }}>{error}</Text>}
       {!error && !!hint && <Text style={[ds.muted, { marginTop: 4 }]}>{hint}</Text>}
     </View>
   );
@@ -248,16 +304,16 @@ export function StatusPill({
   tone?: 'neutral' | 'brand' | 'success' | 'warning' | 'danger' | 'info' | 'accent';
 }) {
   const map = {
-    neutral: { bg: theme.surfaceMuted, fg: theme.inkMuted },
-    brand: { bg: theme.brandSoft, fg: theme.brand },
-    success: { bg: theme.successSoft, fg: theme.success },
-    warning: { bg: theme.warningSoft, fg: theme.warning },
-    danger: { bg: theme.dangerSoft, fg: theme.danger },
-    info: { bg: theme.infoSoft, fg: theme.info },
-    accent: { bg: theme.accentSoft, fg: theme.accent },
+    neutral: { bg: '#EFEFE9', fg: '#52645B' },
+    brand: { bg: '#E4EFEA', fg: '#17463C' },
+    success: { bg: webTokens.semantic.successSoft, fg: webTokens.semantic.success },
+    warning: { bg: webTokens.semantic.warningSoft, fg: webTokens.semantic.warning },
+    danger: { bg: webTokens.semantic.dangerSoft, fg: webTokens.semantic.danger },
+    info: { bg: webTokens.semantic.infoSoft, fg: webTokens.semantic.info },
+    accent: { bg: webTokens.ops.accentSoft, fg: '#8E2E1B' },
   }[tone];
   return (
-    <View style={{ backgroundColor: map.bg, paddingHorizontal: 9, paddingVertical: 4, borderRadius: 999, alignSelf: 'flex-start' }}>
+    <View style={{ backgroundColor: map.bg, paddingHorizontal: 10, paddingVertical: 4, borderRadius: 999, alignSelf: 'flex-start' }}>
       <Text style={{ color: map.fg, fontSize: 11, fontWeight: '700' }}>{label}</Text>
     </View>
   );
@@ -285,20 +341,138 @@ export function orderStatusMeta(status: OrderStatus): {
   }
 }
 
+// Dapur by TAVORA brand mark matching customer.html + customer.css EA25.
+export function DapurBrandMark({ subtitle = 'BY TAVORA' }: { subtitle?: string }) {
+  return (
+    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+      <View
+        style={{
+          width: 40,
+          height: 40,
+          borderRadius: 13,
+          backgroundColor: webTokens.customer.brandMark,
+          alignItems: 'center',
+          justifyContent: 'center',
+        }}
+      >
+        {/* Minimalist geometric table/utensil glyph matching customer.html SVG */}
+        <View style={{ width: 4, height: 4, borderRadius: 2, backgroundColor: '#FFFFFF', marginBottom: 3 }} />
+        <View style={{ width: 20, height: 2.2, borderRadius: 1, backgroundColor: '#FFFFFF' }} />
+        <View style={{ width: 12, height: 2, borderRadius: 1, backgroundColor: '#DCEAE4', marginTop: 3 }} />
+        <View style={{ width: 2.2, height: 10, borderRadius: 1, backgroundColor: '#FFFFFF', marginTop: -2 }} />
+      </View>
+      <View>
+        <Text style={{ fontSize: 22, fontWeight: '800', color: webTokens.customer.ink, letterSpacing: -1.1, lineHeight: 24 }}>
+          dapur<Text style={{ color: webTokens.customer.accent }}>.</Text>
+        </Text>
+        <Text style={{ fontSize: 9, fontWeight: '700', color: webTokens.customer.muted, letterSpacing: 1.5, marginTop: 1 }}>
+          {subtitle}
+        </Text>
+      </View>
+    </View>
+  );
+}
+
+// TAVORA Operations / Management dark bar matching ops-lab & owner-lab EA12.
+export function OpsHeaderBar({
+  workspaceLabel,
+  roleLabel,
+  rightContent,
+}: {
+  workspaceLabel: 'OPERATIONS' | 'MANAGEMENT';
+  roleLabel: string;
+  rightContent?: React.ReactNode;
+}) {
+  const insets = useSafeAreaInsets();
+  return (
+    <View
+      style={{
+        backgroundColor: webTokens.ops.barBg,
+        paddingTop: Math.max(insets.top + 8, 14),
+        paddingBottom: 12,
+        paddingHorizontal: 16,
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        gap: 10,
+      }}
+    >
+      <View style={{ flex: 1, minWidth: 0 }}>
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+          <View
+            style={{
+              width: 10,
+              height: 10,
+              borderRadius: 3,
+              backgroundColor: webTokens.ops.brandDot,
+              transform: [{ rotate: '-12deg' }],
+            }}
+          />
+          <Text style={{ color: '#FFFFFF', fontSize: 22, fontWeight: '800', letterSpacing: -1 }}>tavora</Text>
+          <Text style={{ color: '#A9B3B3', fontSize: 9, fontWeight: '700', letterSpacing: 1.5, marginTop: 3 }}>
+            {workspaceLabel}
+          </Text>
+        </View>
+        <Text style={{ color: '#BBC6C5', fontSize: 11, marginTop: 2 }} numberOfLines={1}>
+          {roleLabel}
+        </Text>
+      </View>
+      {rightContent}
+    </View>
+  );
+}
+
+// Real food photography dish tile (zero initial placeholders).
+export function FoodPhoto({
+  itemId,
+  categoryId,
+  size = 64,
+  radius = 12,
+}: {
+  itemId: string;
+  categoryId?: string;
+  size?: number;
+  radius?: number;
+}) {
+  return (
+    <View
+      style={{
+        width: size,
+        height: size,
+        borderRadius: radius,
+        backgroundColor: getCategoryStageBg(categoryId ?? 'food'),
+        alignItems: 'center',
+        justifyContent: 'center',
+        overflow: 'hidden',
+        padding: 4,
+      }}
+    >
+      <Image source={getMenuImage(itemId)} style={{ width: '100%', height: '100%' }} resizeMode="contain" />
+    </View>
+  );
+}
+
 export function SegmentedTabs<T extends string>({
   tabs,
   active,
   onChange,
+  dark = false,
 }: {
   tabs: readonly { key: T; label: string; count?: number }[];
   active: T;
   onChange: (key: T) => void;
+  dark?: boolean;
 }) {
   return (
     <ScrollView
       horizontal
       showsHorizontalScrollIndicator={false}
-      style={{ flexGrow: 0, backgroundColor: theme.surface, borderBottomWidth: 1, borderColor: theme.hairline }}
+      style={{
+        flexGrow: 0,
+        backgroundColor: dark ? webTokens.kds.topSurface : '#FFFFFF',
+        borderBottomWidth: 1,
+        borderColor: dark ? webTokens.kds.topBorder : webTokens.ops.line,
+      }}
       contentContainerStyle={{ paddingHorizontal: 14, paddingVertical: 8, gap: 8 }}
     >
       {tabs.map(tab => {
@@ -310,29 +484,52 @@ export function SegmentedTabs<T extends string>({
             style={{
               paddingHorizontal: 14,
               paddingVertical: 8,
-              borderRadius: 999,
-              backgroundColor: selected ? theme.brand : theme.surfaceMuted,
+              borderRadius: 10,
+              minHeight: 40,
+              backgroundColor: dark
+                ? selected
+                  ? '#3A4F51'
+                  : 'transparent'
+                : selected
+                  ? webTokens.ops.accentSoft
+                  : webTokens.ops.surfaceSoft,
+              borderWidth: 1,
+              borderColor: dark
+                ? selected
+                  ? '#678F8C'
+                  : webTokens.kds.topBorder
+                : selected
+                  ? '#E8C5B8'
+                  : '#E6E7DF',
               flexDirection: 'row',
               alignItems: 'center',
-              gap: 6,
+              gap: 7,
             }}
           >
-            <Text style={{ fontSize: 13, fontWeight: '700', color: selected ? '#FFFFFF' : theme.inkMuted }}>
+            <Text
+              style={{
+                fontSize: 13,
+                fontWeight: '700',
+                color: dark ? (selected ? '#FFFFFF' : webTokens.kds.muted) : selected ? '#8E2E1B' : '#383A35',
+              }}
+            >
               {tab.label}
             </Text>
             {tab.count !== undefined && tab.count > 0 && (
               <View
                 style={{
-                  backgroundColor: selected ? '#2E675A' : theme.accent,
+                  backgroundColor: dark ? webTokens.kds.countPrepBg : selected ? webTokens.ops.accent : '#FFFFFF',
                   borderRadius: 999,
-                  minWidth: 18,
-                  height: 18,
+                  minWidth: 20,
+                  height: 20,
                   paddingHorizontal: 5,
                   alignItems: 'center',
                   justifyContent: 'center',
                 }}
               >
-                <Text style={{ color: '#FFFFFF', fontSize: 10, fontWeight: '800' }}>{tab.count}</Text>
+                <Text style={{ color: dark || selected ? '#FFFFFF' : '#383A35', fontSize: 11, fontWeight: '800' }}>
+                  {tab.count}
+                </Text>
               </View>
             )}
           </Pressable>
@@ -342,107 +539,113 @@ export function SegmentedTabs<T extends string>({
   );
 }
 
-export function DishThumb({
-  monogram,
-  accentBg,
-  accentFg,
-  badge,
-  size = 54,
+export function EmptyState({
+  title,
+  subtitle,
+  actionLabel,
+  onAction,
+  dark = false,
 }: {
-  monogram: string;
-  accentBg: string;
-  accentFg: string;
-  badge?: string;
-  size?: number;
+  title: string;
+  subtitle: string;
+  actionLabel?: string;
+  onAction?: () => void;
+  dark?: boolean;
 }) {
   return (
     <View
       style={{
-        width: size,
-        height: size,
-        borderRadius: 12,
-        backgroundColor: accentBg,
+        backgroundColor: dark ? webTokens.kds.laneQueuedBg : '#F7F7EF',
+        borderWidth: 1,
+        borderStyle: 'dashed',
+        borderColor: dark ? '#607371' : '#C6CCBC',
+        borderRadius: 16,
         alignItems: 'center',
-        justifyContent: 'center',
-        position: 'relative',
+        paddingVertical: 28,
+        paddingHorizontal: 18,
+        gap: 6,
       }}
     >
-      <Text style={{ color: accentFg, fontSize: Math.round(size * 0.34), fontWeight: '800', letterSpacing: 0.5 }}>
-        {monogram}
+      <Text style={{ fontSize: 16, fontWeight: '700', color: dark ? '#EDF2EF' : '#243B2C', textAlign: 'center' }}>
+        {title}
       </Text>
-      {!!badge && (
-        <View
-          style={{
-            position: 'absolute',
-            bottom: -5,
-            backgroundColor: theme.brand,
-            paddingHorizontal: 6,
-            paddingVertical: 1,
-            borderRadius: 999,
-          }}
-        >
-          <Text style={{ color: '#FFFFFF', fontSize: 8, fontWeight: '700' }}>{badge}</Text>
-        </View>
-      )}
+      <Text style={{ fontSize: 13, color: dark ? '#CAD6D3' : '#52665A', textAlign: 'center', maxWidth: 280, lineHeight: 19 }}>
+        {subtitle}
+      </Text>
+      {!!actionLabel && !!onAction && <ActionButton label={actionLabel} onPress={onAction} compact style={{ marginTop: 8 }} />}
     </View>
   );
 }
 
-export function EmptyState({ title, subtitle, actionLabel, onAction }: { title: string; subtitle: string; actionLabel?: string; onAction?: () => void }) {
-  return (
-    <View style={[ds.surface, { alignItems: 'center', paddingVertical: 28, gap: 6 }]}>
-      <Text style={[ds.sectionTitle, { textAlign: 'center' }]}>{title}</Text>
-      <Text style={[ds.muted, { textAlign: 'center', maxWidth: 280 }]}>{subtitle}</Text>
-      {!!actionLabel && !!onAction && (
-        <ActionButton label={actionLabel} onPress={onAction} compact style={{ marginTop: 8 }} />
-      )}
-    </View>
-  );
-}
-
-export function TotalsBreakdown({ totals }: { totals: OrderTotals }) {
+export function TotalsBreakdown({ totals, darkGrand = false }: { totals: OrderTotals; darkGrand?: boolean }) {
   const servicePct = (totals.serviceBps / 100).toFixed(0);
   const taxPct = (totals.taxBps / 100).toFixed(0);
   return (
-    <View style={{ gap: 6 }}>
+    <View style={{ gap: 7 }}>
       <View style={ds.rowBetween}>
         <Text style={ds.muted}>Subtotal</Text>
-        <Text style={ds.body}>{formatRupiah(totals.subtotal)}</Text>
+        <Text style={[ds.body, { fontVariant: ['tabular-nums'] }]}>{formatRupiah(totals.subtotal)}</Text>
       </View>
       {totals.discount > 0 && (
         <View style={ds.rowBetween}>
-          <Text style={[ds.muted, { color: theme.success }]}>Diskon</Text>
-          <Text style={[ds.body, { color: theme.success }]}>-{formatRupiah(totals.discount)}</Text>
+          <Text style={[ds.muted, { color: webTokens.semantic.success }]}>Diskon</Text>
+          <Text style={[ds.body, { color: webTokens.semantic.success, fontVariant: ['tabular-nums'] }]}>
+            -{formatRupiah(totals.discount)}
+          </Text>
         </View>
       )}
       <View style={ds.rowBetween}>
         <Text style={ds.muted}>Biaya Layanan ({servicePct}%)</Text>
-        <Text style={ds.body}>{formatRupiah(totals.service)}</Text>
+        <Text style={[ds.body, { fontVariant: ['tabular-nums'] }]}>{formatRupiah(totals.service)}</Text>
       </View>
       <View style={ds.rowBetween}>
         <Text style={ds.muted}>Pajak Restoran PB1 ({taxPct}%)</Text>
-        <Text style={ds.body}>{formatRupiah(totals.tax)}</Text>
+        <Text style={[ds.body, { fontVariant: ['tabular-nums'] }]}>{formatRupiah(totals.tax)}</Text>
       </View>
-      <View style={ds.divider} />
-      <View style={ds.rowBetween}>
-        <Text style={ds.sectionTitle}>Total Tagihan</Text>
-        <Text style={ds.moneyLg}>{formatRupiah(totals.total)}</Text>
-      </View>
+      {darkGrand ? (
+        <View
+          style={{
+            backgroundColor: webTokens.ops.checkoutTotalBg,
+            borderRadius: 12,
+            padding: 16,
+            marginTop: 6,
+            flexDirection: 'row',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+          }}
+        >
+          <Text style={{ color: '#D4DCD6', fontSize: 13, fontWeight: '600' }}>Total Tagihan</Text>
+          <Text style={{ color: '#FFFFFF', fontSize: 24, fontWeight: '800', fontVariant: ['tabular-nums'], letterSpacing: -0.6 }}>
+            {formatRupiah(totals.total)}
+          </Text>
+        </View>
+      ) : (
+        <>
+          <View style={ds.divider} />
+          <View style={ds.rowBetween}>
+            <Text style={ds.sectionTitle}>Estimasi Total</Text>
+            <Text style={ds.moneyLg}>{formatRupiah(totals.total)}</Text>
+          </View>
+        </>
+      )}
     </View>
   );
 }
 
+// Thermal receipt preview matching ops-lab/style.css .receipt-paper.
 export function ReceiptPreview({ order }: { order: SimOrder }) {
-  const paidDate = order.payment ? new Date(order.payment.paidAt).toLocaleString('id-ID') : new Date(order.createdAt).toLocaleString('id-ID');
+  const paidDate = order.payment
+    ? new Date(order.payment.paidAt).toLocaleString('id-ID')
+    : new Date(order.createdAt).toLocaleString('id-ID');
   return (
-    <View style={[ds.surface, { gap: 10, borderStyle: 'dashed' }]}>
+    <View style={[ds.panel, { gap: 10, borderStyle: 'dashed', borderColor: '#8C968E', backgroundColor: '#FFFFFF' }]}>
       <View style={{ alignItems: 'center', gap: 2 }}>
-        <Text style={[ds.sectionTitle, { fontSize: 17 }]}>{SIM_RESTAURANT.name}</Text>
+        <Text style={{ fontSize: 18, fontWeight: '800', color: '#111111', letterSpacing: -0.4 }}>{SIM_RESTAURANT.name}</Text>
         <Text style={ds.muted}>{SIM_RESTAURANT.branch}</Text>
         <Text style={[ds.muted, { fontSize: 11, textAlign: 'center' }]}>{SIM_RESTAURANT.address}</Text>
       </View>
-      <View style={ds.divider} />
-      <View style={{ gap: 3 }}>
+      <View style={{ borderTopWidth: 1, borderStyle: 'dashed', borderColor: '#888', marginVertical: 4 }} />
+      <View style={{ gap: 4 }}>
         <View style={ds.rowBetween}>
           <Text style={ds.muted}>No. Pesanan</Text>
           <Text style={[ds.body, { fontWeight: '700' }]}>{order.orderCode}</Text>
@@ -462,7 +665,7 @@ export function ReceiptPreview({ order }: { order: SimOrder }) {
           <Text style={ds.muted}>{paidDate}</Text>
         </View>
       </View>
-      <View style={ds.divider} />
+      <View style={{ borderTopWidth: 1, borderStyle: 'dashed', borderColor: '#888', marginVertical: 4 }} />
       <View style={{ gap: 8 }}>
         {order.items.map(item => (
           <View key={item.id} style={ds.rowBetween}>
@@ -478,19 +681,19 @@ export function ReceiptPreview({ order }: { order: SimOrder }) {
           </View>
         ))}
       </View>
-      <View style={ds.divider} />
+      <View style={{ borderTopWidth: 1, borderStyle: 'dashed', borderColor: '#888', marginVertical: 4 }} />
       <TotalsBreakdown totals={order.totals} />
       {order.payment && (
         <>
-          <View style={ds.divider} />
+          <View style={{ borderTopWidth: 1, borderStyle: 'dashed', borderColor: '#888', marginVertical: 4 }} />
           <View style={{ gap: 4 }}>
             <View style={ds.rowBetween}>
               <Text style={ds.muted}>Tunai Diterima</Text>
               <Text style={ds.money}>{formatRupiah(order.payment.cashReceived)}</Text>
             </View>
             <View style={ds.rowBetween}>
-              <Text style={[ds.body, { fontWeight: '700', color: theme.success }]}>Kembalian</Text>
-              <Text style={[ds.money, { color: theme.success }]}>{formatRupiah(order.payment.changeAmount)}</Text>
+              <Text style={[ds.body, { fontWeight: '700', color: webTokens.ops.changeInk }]}>Kembalian</Text>
+              <Text style={[ds.money, { color: webTokens.ops.changeInk }]}>{formatRupiah(order.payment.changeAmount)}</Text>
             </View>
           </View>
         </>
@@ -507,88 +710,119 @@ export function SheetModal({
   title,
   onClose,
   children,
+  noHeader = false,
 }: {
   visible: boolean;
   title: string;
   onClose: () => void;
   children: React.ReactNode;
+  noHeader?: boolean;
 }) {
   const insets = useSafeAreaInsets();
   return (
     <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
-      <View style={{ flex: 1, backgroundColor: 'rgba(15, 28, 24, 0.48)', justifyContent: 'flex-end' }}>
+      <KeyboardAvoidingView
+        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+        style={{ flex: 1, backgroundColor: 'rgba(20, 26, 24, 0.56)', justifyContent: 'flex-end' }}
+      >
         <Pressable style={{ flex: 1 }} onPress={onClose} />
         <View
           style={{
-            backgroundColor: theme.bg,
-            borderTopLeftRadius: 20,
-            borderTopRightRadius: 20,
-            maxHeight: '88%',
+            backgroundColor: '#FFFFFF',
+            borderTopLeftRadius: 26,
+            borderTopRightRadius: 26,
+            maxHeight: '90%',
+            overflow: 'hidden',
             paddingBottom: Math.max(insets.bottom, 16),
           }}
         >
-          <View
-            style={{
-              paddingHorizontal: 18,
-              paddingVertical: 14,
-              borderBottomWidth: 1,
-              borderColor: theme.hairline,
-              flexDirection: 'row',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-            }}
-          >
-            <Text style={[ds.sectionTitle, { fontSize: 17 }]}>{title}</Text>
-            <Pressable onPress={onClose} style={{ paddingHorizontal: 10, paddingVertical: 4 }}>
-              <Text style={{ color: theme.brand, fontWeight: '700', fontSize: 14 }}>Tutup</Text>
-            </Pressable>
-          </View>
-          <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ padding: 16, gap: 14 }}>
+          {!noHeader && (
+            <View
+              style={{
+                paddingHorizontal: 20,
+                paddingVertical: 15,
+                borderBottomWidth: 1,
+                borderColor: webTokens.ops.line,
+                flexDirection: 'row',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+              }}
+            >
+              <Text style={[ds.sectionTitle, { fontSize: 18 }]}>{title}</Text>
+              <Pressable
+                onPress={onClose}
+                accessibilityLabel="Tutup"
+                style={{
+                  width: 36,
+                  height: 36,
+                  borderRadius: 18,
+                  backgroundColor: '#F0F0EC',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                }}
+              >
+                <Text style={{ color: webTokens.ops.ink, fontWeight: '700', fontSize: 18, lineHeight: 20 }}>×</Text>
+              </Pressable>
+            </View>
+          )}
+          <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={noHeader ? undefined : { padding: 18, gap: 14 }}>
             {children}
           </ScrollView>
         </View>
-      </View>
+      </KeyboardAvoidingView>
     </Modal>
   );
 }
 
-export function ScreenHeader({
-  title,
-  subtitle,
+// Discreet QA-only role switcher button (never dominates product UI, excluded from production bundles).
+export function QaSwitchChip({
   activeRole,
-  roleBadges,
-  onOpenRoleSwitcher,
+  otherAlerts,
+  onPress,
+  dark = false,
 }: {
-  title: string;
-  subtitle: string;
   activeRole: SimRole;
-  roleBadges: Partial<Record<SimRole, number>>;
-  onOpenRoleSwitcher: () => void;
+  otherAlerts: number;
+  onPress: () => void;
+  dark?: boolean;
 }) {
-  const insets = useSafeAreaInsets();
-  const totalOtherAlerts = (Object.entries(roleBadges) as [SimRole, number][])
-    .filter(([r, c]) => r !== activeRole && c > 0)
-    .reduce((s, [, c]) => s + c, 0);
-
   return (
-    <View style={[ds.header, { paddingTop: Math.max(insets.top + 8, 16) }]}>
-      <View style={{ flex: 1 }}>
-        <Text style={ds.headerTitle} numberOfLines={1}>
-          {title}
-        </Text>
-        <Text style={ds.headerSub} numberOfLines={1}>
-          {subtitle}
-        </Text>
-      </View>
-      <Pressable onPress={onOpenRoleSwitcher} style={ds.rolePill} accessibilityRole="button">
-        <Text style={ds.rolePillText}>{SIM_ROLE_META[activeRole].short} ▾</Text>
-        {totalOtherAlerts > 0 && (
-          <View style={ds.roleBadgeDot}>
-            <Text style={ds.roleBadgeText}>{totalOtherAlerts}</Text>
-          </View>
-        )}
-      </Pressable>
-    </View>
+    <Pressable
+      onPress={onPress}
+      accessibilityRole="button"
+      accessibilityLabel={`Ganti peran QA, aktif ${SIM_ROLE_META[activeRole].short}`}
+      style={{
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: 6,
+        paddingHorizontal: 10,
+        paddingVertical: 6,
+        minHeight: 36,
+        borderRadius: 999,
+        backgroundColor: dark ? 'rgba(255,255,255,0.1)' : '#EFECE4',
+        borderWidth: 1,
+        borderColor: dark ? 'rgba(255,255,255,0.22)' : '#D8D6CC',
+      }}
+    >
+      <Text style={{ fontSize: 11, fontWeight: '700', color: dark ? '#E8EEE9' : webTokens.customer.ink }}>
+        QA · {SIM_ROLE_META[activeRole].short} ▾
+      </Text>
+      {otherAlerts > 0 && (
+        <View
+          style={{
+            minWidth: 17,
+            height: 17,
+            borderRadius: 9,
+            backgroundColor: webTokens.ops.accent,
+            alignItems: 'center',
+            justifyContent: 'center',
+            paddingHorizontal: 4,
+          }}
+        >
+          <Text style={{ color: '#FFFFFF', fontSize: 10, fontWeight: '800' }}>{otherAlerts}</Text>
+        </View>
+      )}
+    </Pressable>
   );
 }
 
@@ -606,9 +840,9 @@ export function RoleSwitcherModal({
   onClose: () => void;
 }) {
   return (
-    <SheetModal visible={visible} title="Pilih Peran Simulasi QA" onClose={onClose}>
+    <SheetModal visible={visible} title="Mode Uji QA · Pilih Peran" onClose={onClose}>
       <Text style={ds.muted}>
-        Semua peran berbagi satu database lokal yang sama di perangkat ini. Hanya tersedia di build QA Mandiri.
+        Kontrol khusus build QA Mandiri (tidak muncul di build produksi). Semua peran berbagi satu database lokal SQLite.
       </Text>
       <View style={{ gap: 8 }}>
         {SIM_ROLES.map(role => {
@@ -623,17 +857,17 @@ export function RoleSwitcherModal({
                 onClose();
               }}
               style={[
-                ds.surface,
-                selected && { borderColor: theme.brand, backgroundColor: theme.brandSoft },
+                ds.panel,
+                selected && { borderColor: webTokens.customer.primary, backgroundColor: '#EAF1E8' },
                 { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingVertical: 12 },
               ]}
             >
               <View style={{ flex: 1 }}>
-                <Text style={[ds.sectionTitle, selected && { color: theme.brand }]}>{meta.label}</Text>
+                <Text style={[ds.sectionTitle, selected && { color: webTokens.customer.primary }]}>{meta.label}</Text>
                 <Text style={ds.muted}>{meta.subtitle}</Text>
               </View>
               <View style={ds.row}>
-                {badge > 0 && <StatusPill label={`${badge} aktif`} tone="accent" />}
+                {badge > 0 && <StatusPill label={`${badge}`} tone="accent" />}
                 {selected && <StatusPill label="Aktif" tone="brand" />}
               </View>
             </Pressable>
@@ -644,15 +878,49 @@ export function RoleSwitcherModal({
   );
 }
 
+// EA14 dark confirmation toast matching customer.css #message.ea14-cart-toast.
+export function ToastBanner({ message }: { message: string }) {
+  if (!message) return null;
+  return (
+    <View
+      style={{
+        backgroundColor: webTokens.customer.toastBg,
+        borderRadius: 12,
+        paddingHorizontal: 14,
+        paddingVertical: 11,
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: 8,
+      }}
+    >
+      <Text style={{ color: webTokens.customer.toastCheck, fontSize: 14, fontWeight: '800' }}>✓</Text>
+      <Text style={{ color: '#FFFFFF', fontSize: 13, fontWeight: '500', flex: 1 }}>{message}</Text>
+    </View>
+  );
+}
+
 export function SafeBottomSpacer({ extra = 20 }: { extra?: number }) {
   const insets = useSafeAreaInsets();
   return <View style={{ height: Math.max(insets.bottom, 12) + extra }} />;
 }
 
-export function StickyFooter({ children }: { children: React.ReactNode }) {
+export function StickyFooter({ children, transparent = false }: { children: React.ReactNode; transparent?: boolean }) {
   const insets = useSafeAreaInsets();
   return (
-    <View style={[ds.stickyBar, { paddingBottom: Math.max(insets.bottom, 12) }]}>
+    <View
+      style={[
+        transparent
+          ? { paddingHorizontal: 16, paddingTop: 6, backgroundColor: 'transparent' }
+          : {
+              backgroundColor: '#FFFFFF',
+              borderTopWidth: 1,
+              borderColor: webTokens.ops.line,
+              paddingHorizontal: 16,
+              paddingTop: 10,
+            },
+        { paddingBottom: Math.max(insets.bottom, 12) },
+      ]}
+    >
       {children}
     </View>
   );

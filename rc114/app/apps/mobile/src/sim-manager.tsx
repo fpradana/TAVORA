@@ -1,11 +1,22 @@
-// CP14a: Manager Operational Supervision workspace for TAVORA Product Experience Alpha.
-// Focused on live floor, kitchen workload, shift supervision, exceptions, and authorized approvals.
+// CP19b: Faithful native reconstruction of the TAVORA Management — Manager Operational Supervision workspace.
+// Distinct operational architecture from Owner: live shift monitoring, floor occupancy, kitchen workload,
+// exception resolution, authorization approvals, and operational audit trail.
 
 import React, { useState } from 'react';
 import { ScrollView, Text, View } from 'react-native';
 import { formatRupiah } from './sim-catalog';
 import type { RestaurantSimEngine, SimSnapshot } from './sim-engine';
-import { ActionButton, ds, EmptyState, SafeBottomSpacer, SegmentedTabs, StatusPill, theme } from './design-system';
+import {
+  ActionButton,
+  ds,
+  EmptyState,
+  OpsHeaderBar,
+  SafeBottomSpacer,
+  SegmentedTabs,
+  StatusPill,
+  ToastBanner,
+  webTokens,
+} from './design-system';
 
 type ManagerTab = 'ops' | 'approvals' | 'audit';
 
@@ -13,19 +24,27 @@ export function ManagerWorkspace({
   snapshot,
   error,
   act,
+  qaTrigger,
 }: {
   snapshot: SimSnapshot;
   error: string;
   act: <T>(work: (e: RestaurantSimEngine) => Promise<T>) => Promise<T | null>;
+  qaTrigger: React.ReactNode;
 }) {
   const [tab, setTab] = useState<ManagerTab>('ops');
-  const [notice, setNotice] = useState<string>('');
+  const [toast, setToast] = useState<string>('');
   const ov = snapshot.managerOverview;
   const openReqs = snapshot.serviceRequests.filter(r => r.status === 'OPEN');
   const pendingApprovals = snapshot.approvals.filter(a => a.status === 'PENDING');
 
   return (
-    <View style={{ flex: 1 }}>
+    <View style={{ flex: 1, backgroundColor: webTokens.owner.canvas }}>
+      <OpsHeaderBar
+        workspaceLabel="MANAGEMENT"
+        roleLabel="Manajer · Supervisi Operasional & Persetujuan"
+        rightContent={qaTrigger}
+      />
+
       <SegmentedTabs
         active={tab}
         onChange={setTab}
@@ -36,62 +55,85 @@ export function ManagerWorkspace({
         ]}
       />
 
-      <ScrollView contentContainerStyle={{ padding: 14, gap: 12 }}>
+      <ScrollView contentContainerStyle={{ padding: 14, gap: 14 }}>
         {!!error && (
           <View style={ds.bannerError}>
-            <Text style={{ color: theme.danger, fontSize: 13, fontWeight: '600' }}>{error}</Text>
+            <Text style={{ color: webTokens.semantic.danger, fontSize: 13, fontWeight: '600' }}>{error}</Text>
           </View>
         )}
-        {!!notice && (
-          <View style={ds.bannerSuccess}>
-            <Text style={{ color: theme.success, fontSize: 13, fontWeight: '600' }}>{notice}</Text>
-          </View>
-        )}
+        <ToastBanner message={toast} />
 
         {tab === 'ops' && (
           <>
-            <View style={[ds.surface, { gap: 8 }]}>
+            {/* Shift monitoring hero card */}
+            <View
+              style={{
+                backgroundColor: ov.activeShift ? webTokens.owner.heroBg : '#FFFFFF',
+                borderWidth: 1,
+                borderColor: ov.activeShift ? webTokens.owner.heroBg : webTokens.owner.line,
+                borderRadius: 14,
+                padding: 18,
+                gap: 10,
+              }}
+            >
               <View style={ds.rowBetween}>
-                <Text style={ds.sectionTitle}>Status Shift Kasir</Text>
-                <StatusPill label={ov.activeShift ? `${ov.activeShift.shiftCode} · Aktif` : 'Belum Dibuka'} tone={ov.activeShift ? 'success' : 'warning'} />
+                <View>
+                  <Text style={{ fontSize: 10, fontWeight: '700', letterSpacing: 1.3, color: ov.activeShift ? '#C6DBD0' : webTokens.owner.muted }}>
+                    MONITORING SHIFT KASIR
+                  </Text>
+                  <Text style={{ fontSize: 20, fontWeight: '800', color: ov.activeShift ? '#FFFFFF' : webTokens.owner.ink, marginTop: 2 }}>
+                    {ov.activeShift ? `${ov.activeShift.shiftCode} · Sedang Berjalan` : 'Belum Ada Shift Aktif'}
+                  </Text>
+                </View>
+                <StatusPill label={ov.activeShift ? 'Aktif' : 'Tutup'} tone={ov.activeShift ? 'success' : 'warning'} />
               </View>
+
               {ov.activeShift ? (
-                <View style={{ gap: 4 }}>
-                  <View style={ds.rowBetween}>
-                    <Text style={ds.muted}>Modal Awal</Text>
-                    <Text style={ds.money}>{formatRupiah(ov.activeShift.openingCash)}</Text>
+                <View style={{ flexDirection: 'row', gap: 10 }}>
+                  <View style={{ flex: 1, backgroundColor: 'rgba(255,255,255,0.09)', borderRadius: 10, padding: 10 }}>
+                    <Text style={{ color: '#C6DBD0', fontSize: 11 }}>Modal Awal</Text>
+                    <Text style={{ color: '#FFFFFF', fontSize: 15, fontWeight: '700', fontVariant: ['tabular-nums'], marginTop: 2 }}>
+                      {formatRupiah(ov.activeShift.openingCash)}
+                    </Text>
                   </View>
-                  <View style={ds.rowBetween}>
-                    <Text style={ds.muted}>Penjualan Tunai Shift</Text>
-                    <Text style={ds.money}>{formatRupiah(ov.activeShift.cashSales)}</Text>
-                  </View>
-                  <View style={ds.rowBetween}>
-                    <Text style={ds.muted}>Kas Diharapkan</Text>
-                    <Text style={[ds.money, { color: theme.brand }]}>{formatRupiah(ov.activeShift.expectedCash)}</Text>
+                  <View style={{ flex: 1, backgroundColor: 'rgba(255,255,255,0.09)', borderRadius: 10, padding: 10 }}>
+                    <Text style={{ color: '#C6DBD0', fontSize: 11 }}>Kas Diharapkan</Text>
+                    <Text style={{ color: '#FFFFFF', fontSize: 15, fontWeight: '800', fontVariant: ['tabular-nums'], marginTop: 2 }}>
+                      {formatRupiah(ov.activeShift.expectedCash)}
+                    </Text>
                   </View>
                 </View>
               ) : (
-                <Text style={ds.muted}>Belum ada shift kasir aktif. Instruksikan kasir membuka shift untuk mulai operasional.</Text>
+                <Text style={ds.muted}>Instruksikan kasir membuka shift di peran Kasir untuk memulai layanan.</Text>
               )}
             </View>
 
+            {/* Operational workload grid (top-accented cards matching owner-lab EA18) */}
             <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
               {[
-                { label: 'Meja Terisi', value: `${ov.occupiedTables}/${ov.totalTables}`, tone: ov.occupiedTables > 0 ? theme.brand : theme.ink },
-                { label: 'Menunggu Konfirmasi', value: String(ov.pendingConfirmations), tone: ov.pendingConfirmations > 0 ? theme.warning : theme.ink },
-                { label: 'Beban Dapur', value: `${ov.kitchenQueued + ov.kitchenPreparing} tiket`, tone: ov.kitchenQueued + ov.kitchenPreparing > 0 ? theme.accent : theme.ink },
-                { label: 'Siap Diantar', value: String(ov.readyToServe), tone: ov.readyToServe > 0 ? theme.success : theme.ink },
-                { label: 'Minta Tagihan', value: String(ov.billRequested), tone: ov.billRequested > 0 ? theme.warning : theme.ink },
-                { label: 'Permintaan Meja', value: String(ov.openServiceRequests), tone: ov.openServiceRequests > 0 ? theme.danger : theme.ink },
+                { label: 'Meja Terisi', value: `${ov.occupiedTables}/${ov.totalTables}`, accent: '#598168' },
+                { label: 'Menunggu Konfirmasi', value: String(ov.pendingConfirmations), accent: '#C6903C' },
+                { label: 'Beban Dapur', value: `${ov.kitchenQueued + ov.kitchenPreparing} tiket`, accent: '#648997' },
+                { label: 'Siap Diantar', value: String(ov.readyToServe), accent: '#537E6D' },
+                { label: 'Minta Tagihan', value: String(ov.billRequested), accent: '#BD462F' },
+                { label: 'Permintaan Meja', value: String(ov.openServiceRequests), accent: '#AD584F' },
               ].map(card => (
-                <View key={card.label} style={[ds.surface, { width: '48.3%', gap: 4 }]}>
+                <View
+                  key={card.label}
+                  style={[
+                    ds.panel,
+                    { width: '48.2%', borderTopWidth: 3, borderTopColor: card.accent, borderRadius: 12, padding: 14, gap: 4 },
+                  ]}
+                >
                   <Text style={ds.muted}>{card.label}</Text>
-                  <Text style={[ds.moneyLg, { color: card.tone }]}>{card.value}</Text>
+                  <Text style={{ fontSize: 24, fontWeight: '800', color: webTokens.owner.ink, fontVariant: ['tabular-nums'] }}>
+                    {card.value}
+                  </Text>
                 </View>
               ))}
             </View>
 
-            <View style={[ds.surface, { gap: 6 }]}>
+            <View style={[ds.panel, { gap: 8 }]}>
               <Text style={ds.sectionTitle}>Ringkasan Operasional Hari Ini</Text>
               <View style={ds.rowBetween}>
                 <Text style={ds.muted}>Transaksi Lunas</Text>
@@ -99,11 +141,13 @@ export function ManagerWorkspace({
               </View>
               <View style={ds.rowBetween}>
                 <Text style={ds.muted}>Pesanan Dibatalkan</Text>
-                <Text style={[ds.money, ov.todayCancelledOrders > 0 && { color: theme.danger }]}>{ov.todayCancelledOrders}</Text>
+                <Text style={[ds.money, ov.todayCancelledOrders > 0 && { color: webTokens.semantic.danger }]}>
+                  {ov.todayCancelledOrders}
+                </Text>
               </View>
               <View style={ds.rowBetween}>
                 <Text style={ds.muted}>Total Penerimaan Kas</Text>
-                <Text style={[ds.money, { color: theme.brand }]}>{formatRupiah(ov.todayRevenue)}</Text>
+                <Text style={[ds.money, { color: webTokens.owner.heroBg }]}>{formatRupiah(ov.todayRevenue)}</Text>
               </View>
             </View>
           </>
@@ -111,12 +155,12 @@ export function ManagerWorkspace({
 
         {tab === 'approvals' && (
           <>
-            <Text style={ds.sectionTitle}>Persetujuan Otorisasi ({pendingApprovals.length})</Text>
+            <Text style={ds.sectionTitle}>Antrean Persetujuan ({pendingApprovals.length})</Text>
             {pendingApprovals.length === 0 ? (
               <EmptyState title="Tidak Ada Permintaan Persetujuan" subtitle="Permintaan void atau diskon khusus dari kasir/pelayan akan muncul di sini." />
             ) : (
               pendingApprovals.map(a => (
-                <View key={a.id} style={[ds.surface, { gap: 8 }]}>
+                <View key={a.id} style={[ds.panel, { borderLeftWidth: 4, borderLeftColor: '#C6903C', gap: 8 }]}>
                   <View style={ds.rowBetween}>
                     <Text style={ds.sectionTitle}>
                       {a.kind === 'VOID_ORDER' ? 'Pembatalan Pesanan' : 'Diskon Khusus'} · {a.orderCode}
@@ -139,7 +183,7 @@ export function ManagerWorkspace({
                       compact
                       onPress={() =>
                         void act(e => e.decideApproval({ actorRole: 'manager', approvalId: a.id, approve: true })).then(res => {
-                          if (res) setNotice(`Persetujuan ${res.orderCode} telah disetujui.`);
+                          if (res) setToast(`Persetujuan ${res.orderCode} disetujui.`);
                         })
                       }
                       style={{ flex: 1 }}
@@ -149,14 +193,14 @@ export function ManagerWorkspace({
               ))
             )}
 
-            <Text style={[ds.sectionTitle, { marginTop: 6 }]}>Pengecualian & Panggilan Meja ({openReqs.length})</Text>
+            <Text style={[ds.sectionTitle, { marginTop: 4 }]}>Pengecualian & Panggilan Meja ({openReqs.length})</Text>
             {openReqs.length === 0 ? (
               <Text style={ds.muted}>Semua permintaan meja telah ditangani.</Text>
             ) : (
               openReqs.map(req => (
-                <View key={req.id} style={[ds.surface, ds.rowBetween]}>
+                <View key={req.id} style={[ds.panel, ds.rowBetween]}>
                   <View style={{ flex: 1 }}>
-                    <Text style={{ fontWeight: '700', color: theme.ink }}>
+                    <Text style={{ fontWeight: '700', color: webTokens.owner.ink }}>
                       {req.tableName} · {req.kind === 'BILL' ? 'Tagihan' : 'Bantuan'}
                     </Text>
                     <Text style={ds.muted}>{req.note}</Text>
@@ -178,17 +222,27 @@ export function ManagerWorkspace({
             {snapshot.auditEvents.length === 0 ? (
               <EmptyState title="Belum Ada Log Aktivitas" subtitle="Setiap pembukaan shift, pesanan, proses dapur, dan pembayaran dicatat otomatis." />
             ) : (
-              snapshot.auditEvents.map(ev => (
-                <View key={ev.id} style={[ds.surface, { paddingVertical: 10, gap: 2 }]}>
-                  <View style={ds.rowBetween}>
-                    <Text style={{ fontSize: 12, fontWeight: '700', color: theme.brand }}>{ev.entityId}</Text>
-                    <Text style={[ds.muted, { fontSize: 11 }]}>
-                      {ev.actorRole.toUpperCase()} · {new Date(ev.createdAt).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })}
-                    </Text>
+              <View style={[ds.panel, { paddingVertical: 4 }]}>
+                {snapshot.auditEvents.map((ev, idx) => (
+                  <View
+                    key={ev.id}
+                    style={{
+                      paddingVertical: 11,
+                      borderTopWidth: idx === 0 ? 0 : 1,
+                      borderColor: '#E8ECE9',
+                      gap: 2,
+                    }}
+                  >
+                    <View style={ds.rowBetween}>
+                      <Text style={{ fontSize: 12, fontWeight: '700', color: webTokens.owner.heroBg }}>{ev.entityId}</Text>
+                      <Text style={[ds.muted, { fontSize: 11 }]}>
+                        {ev.actorRole.toUpperCase()} · {new Date(ev.createdAt).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })}
+                      </Text>
+                    </View>
+                    <Text style={ds.body}>{ev.summary}</Text>
                   </View>
-                  <Text style={ds.body}>{ev.summary}</Text>
-                </View>
-              ))
+                ))}
+              </View>
             )}
           </>
         )}

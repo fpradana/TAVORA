@@ -1,87 +1,179 @@
-// CP14b: Owner Executive Performance & Financial Reconciliation workspace for TAVORA Product Experience Alpha.
-// Strictly computed from actual local SQLite records — zero fabricated analytics, meaningful empty states.
+// CP19c: Faithful native reconstruction of the TAVORA Management — Owner Business Dashboard.
+// Mirrors apps/owner-lab/style.css (EA15 .ea15-business, .sales-trend, .ea10-ranking) & bank_finance.png:
+// - Dark #203D35 executive revenue hero card, clean KPI cards (AOV, paid orders, cash settlement)
+// - Actual data-driven bar chart (#537E6D & #203D35 bars) from real SQLite shift/order records
+// - Ranked best-selling products with real food photography & #537E6D horizontal progress bars
+// - Shift reconciliation ledger across all shifts — zero fabricated analytics, honest empty states
 
 import React, { useState } from 'react';
 import { ScrollView, Text, View } from 'react-native';
 import { formatRupiah } from './sim-catalog';
 import type { SimSnapshot } from './sim-engine';
-import { ds, EmptyState, SafeBottomSpacer, SegmentedTabs, StatusPill, theme } from './design-system';
+import {
+  ds,
+  EmptyState,
+  FoodPhoto,
+  OpsHeaderBar,
+  SafeBottomSpacer,
+  SegmentedTabs,
+  StatusPill,
+  webTokens,
+} from './design-system';
 
-type OwnerTab = 'revenue' | 'products' | 'shifts';
+type OwnerTab = 'overview' | 'products' | 'shifts';
 
-export function OwnerWorkspace({ snapshot }: { snapshot: SimSnapshot }) {
-  const [tab, setTab] = useState<OwnerTab>('revenue');
+export function OwnerWorkspace({
+  snapshot,
+  qaTrigger,
+}: {
+  snapshot: SimSnapshot;
+  qaTrigger: React.ReactNode;
+}) {
+  const [tab, setTab] = useState<OwnerTab>('overview');
   const rep = snapshot.ownerReport;
   const maxProductRev = rep.bestSellers[0]?.grossRevenue ?? 1;
 
+  // Real shift revenue series for bar chart (oldest -> newest, up to last 6 shifts)
+  const shiftSeries = [...rep.shifts].reverse().slice(-6);
+  const maxShiftSales = Math.max(1, ...shiftSeries.map(s => s.cashSales));
+
   return (
-    <View style={{ flex: 1 }}>
+    <View style={{ flex: 1, backgroundColor: webTokens.owner.canvas }}>
+      <OpsHeaderBar
+        workspaceLabel="MANAGEMENT"
+        roleLabel="Pemilik · Performa Bisnis & Rekonsiliasi"
+        rightContent={qaTrigger}
+      />
+
       <SegmentedTabs
         active={tab}
         onChange={setTab}
         tabs={[
-          { key: 'revenue', label: 'Ringkasan Bisnis' },
+          { key: 'overview', label: 'Ringkasan Bisnis' },
           { key: 'products', label: 'Menu Terlaris', count: rep.bestSellers.length },
           { key: 'shifts', label: 'Rekonsiliasi Shift', count: rep.shifts.length },
         ]}
       />
 
-      <ScrollView contentContainerStyle={{ padding: 14, gap: 12 }}>
-        {tab === 'revenue' && (
+      <ScrollView contentContainerStyle={{ padding: 14, gap: 14 }}>
+        {tab === 'overview' && (
           <>
-            <View style={[ds.surface, { backgroundColor: theme.brand, borderColor: theme.brand, gap: 6, padding: 18 }]}>
-              <Text style={{ color: '#C6DBD3', fontSize: 12, fontWeight: '700' }}>TOTAL PENDAPATAN LUNAS (DATA AKTUAL)</Text>
-              <Text style={{ color: '#FFFFFF', fontSize: 28, fontWeight: '800', fontVariant: ['tabular-nums'] }}>
+            {/* EA15 Executive Dark Forest Hero Card (#203D35) */}
+            <View
+              style={{
+                backgroundColor: webTokens.owner.heroBg,
+                borderRadius: 14,
+                padding: 20,
+                gap: 6,
+              }}
+            >
+              <Text style={{ color: webTokens.owner.heroSub, fontSize: 11, fontWeight: '700', letterSpacing: 1.2 }}>
+                PENDAPATAN LUNAS TERCATAT (DATA AKTUAL)
+              </Text>
+              <Text style={{ color: '#FFFFFF', fontSize: 30, fontWeight: '800', fontVariant: ['tabular-nums'], letterSpacing: -0.8 }}>
                 {formatRupiah(rep.totalRevenue)}
               </Text>
-              <Text style={{ color: '#DCEAE4', fontSize: 12 }}>
-                {rep.paidOrderCount} transaksi lunas · {rep.cancelledOrderCount} dibatalkan · {rep.shifts.length} shift tercatat
+              <Text style={{ color: '#CFE0D7', fontSize: 12 }}>
+                {rep.paidOrderCount} transaksi lunas · {rep.cancelledOrderCount} dibatalkan · {rep.shifts.length} shift
               </Text>
             </View>
 
             {rep.paidOrderCount === 0 ? (
               <EmptyState
-                title="Belum Ada Data Penjualan"
-                subtitle="Selesaikan minimal satu pembayaran tunai di Kasir untuk melihat omzet aktual, rata-rata pesanan, dan rincian pajak."
+                title="Belum Ada Transaksi Lunas"
+                subtitle="Omzet, rata-rata pesanan (AOV), grafik per shift, dan menu terlaris akan tampil otomatis setelah ada pembayaran tunai di Kasir."
               />
             ) : (
               <>
                 <View style={{ flexDirection: 'row', gap: 10 }}>
-                  <View style={[ds.surface, { flex: 1, gap: 4 }]}>
+                  <View style={[ds.panel, { flex: 1, borderTopWidth: 3, borderTopColor: '#C7D5CE', gap: 4 }]}>
                     <Text style={ds.muted}>Rata-rata Pesanan (AOV)</Text>
-                    <Text style={ds.moneyLg}>{formatRupiah(rep.averageOrderValue)}</Text>
+                    <Text style={{ fontSize: 20, fontWeight: '800', color: webTokens.owner.ink, fontVariant: ['tabular-nums'] }}>
+                      {formatRupiah(rep.averageOrderValue)}
+                    </Text>
                   </View>
-                  <View style={[ds.surface, { flex: 1, gap: 4 }]}>
+                  <View style={[ds.panel, { flex: 1, borderTopWidth: 3, borderTopColor: '#C7D5CE', gap: 4 }]}>
                     <Text style={ds.muted}>Pembayaran Tunai</Text>
-                    <Text style={ds.moneyLg}>{rep.cashPaymentCount}× Lunas</Text>
+                    <Text style={{ fontSize: 20, fontWeight: '800', color: webTokens.owner.ink, fontVariant: ['tabular-nums'] }}>
+                      {rep.cashPaymentCount}× Lunas
+                    </Text>
                   </View>
                 </View>
 
-                <View style={[ds.surface, { gap: 8 }]}>
-                  <Text style={ds.sectionTitle}>Komposisi Pendapatan</Text>
-                  <View style={ds.rowBetween}>
-                    <Text style={ds.muted}>Penjualan Kotor (Subtotal)</Text>
-                    <Text style={ds.money}>{formatRupiah(rep.totalSubtotal)}</Text>
+                {/* Actual Shift Sales Bar Chart (owner-lab EA15 .sales-trend) */}
+                {shiftSeries.length > 0 && (
+                  <View style={[ds.panel, { gap: 12 }]}>
+                    <View>
+                      <Text style={ds.sectionTitle}>Penjualan per Shift</Text>
+                      <Text style={ds.muted}>Berdasarkan transaksi tunai lunas pada database lokal.</Text>
+                    </View>
+                    <View
+                      style={{
+                        flexDirection: 'row',
+                        alignItems: 'flex-end',
+                        gap: 10,
+                        height: 150,
+                        paddingTop: 22,
+                        borderBottomWidth: 1,
+                        borderColor: webTokens.owner.barTrack,
+                      }}
+                    >
+                      {shiftSeries.map((sh, idx) => {
+                        const isLatest = idx === shiftSeries.length - 1;
+                        const hPct = sh.cashSales > 0 ? Math.max(12, Math.round((sh.cashSales / maxShiftSales) * 100)) : 4;
+                        return (
+                          <View key={sh.id} style={{ flex: 1, alignItems: 'center', height: '100%', justifyContent: 'flex-end', gap: 6 }}>
+                            <Text style={{ fontSize: 10, fontWeight: '700', color: webTokens.owner.ink, fontVariant: ['tabular-nums'] }} numberOfLines={1}>
+                              {formatRupiah(sh.cashSales)}
+                            </Text>
+                            <View
+                              style={{
+                                width: '58%',
+                                maxWidth: 48,
+                                height: `${hPct}%`,
+                                backgroundColor: isLatest ? webTokens.owner.barHighlight : webTokens.owner.barPrimary,
+                                borderTopLeftRadius: 6,
+                                borderTopRightRadius: 6,
+                              }}
+                            />
+                          </View>
+                        );
+                      })}
+                    </View>
+                    <View style={{ flexDirection: 'row', gap: 10 }}>
+                      {shiftSeries.map(sh => (
+                        <Text key={sh.id} style={{ flex: 1, textAlign: 'center', fontSize: 11, fontWeight: '600', color: webTokens.owner.muted }}>
+                          {sh.shiftCode}
+                        </Text>
+                      ))}
+                    </View>
                   </View>
+                )}
+
+                {/* Revenue composition breakdown */}
+                <View style={[ds.panel, { gap: 10 }]}>
+                  <Text style={ds.sectionTitle}>Komposisi Pendapatan</Text>
+                  {[
+                    { label: 'Penjualan Kotor (Subtotal)', value: rep.totalSubtotal, pct: Math.round((rep.totalSubtotal / Math.max(1, rep.totalRevenue)) * 100) },
+                    { label: 'Biaya Layanan (5%)', value: rep.totalService, pct: Math.round((rep.totalService / Math.max(1, rep.totalRevenue)) * 100) },
+                    { label: 'Pajak Restoran PB1 (10%)', value: rep.totalTax, pct: Math.round((rep.totalTax / Math.max(1, rep.totalRevenue)) * 100) },
+                  ].map(row => (
+                    <View key={row.label} style={{ gap: 5 }}>
+                      <View style={ds.rowBetween}>
+                        <Text style={ds.muted}>{row.label}</Text>
+                        <Text style={ds.money}>{formatRupiah(row.value)}</Text>
+                      </View>
+                      <View style={{ height: 8, backgroundColor: webTokens.owner.barTrack, borderRadius: 4, overflow: 'hidden' }}>
+                        <View style={{ height: 8, width: `${Math.max(4, Math.min(100, row.pct))}%`, backgroundColor: webTokens.owner.barPrimary, borderRadius: 4 }} />
+                      </View>
+                    </View>
+                  ))}
                   {rep.totalDiscount > 0 && (
                     <View style={ds.rowBetween}>
-                      <Text style={ds.muted}>Total Diskon</Text>
-                      <Text style={[ds.money, { color: theme.danger }]}>-{formatRupiah(rep.totalDiscount)}</Text>
+                      <Text style={ds.muted}>Total Diskon Disetujui</Text>
+                      <Text style={[ds.money, { color: webTokens.semantic.danger }]}>-{formatRupiah(rep.totalDiscount)}</Text>
                     </View>
                   )}
-                  <View style={ds.rowBetween}>
-                    <Text style={ds.muted}>Biaya Layanan (5%)</Text>
-                    <Text style={ds.money}>{formatRupiah(rep.totalService)}</Text>
-                  </View>
-                  <View style={ds.rowBetween}>
-                    <Text style={ds.muted}>Pajak Restoran PB1 (10%)</Text>
-                    <Text style={ds.money}>{formatRupiah(rep.totalTax)}</Text>
-                  </View>
-                  <View style={ds.divider} />
-                  <View style={ds.rowBetween}>
-                    <Text style={ds.sectionTitle}>Total Diterima (Tunai)</Text>
-                    <Text style={[ds.moneyLg, { color: theme.brand }]}>{formatRupiah(rep.cashPaymentTotal)}</Text>
-                  </View>
                 </View>
               </>
             )}
@@ -91,27 +183,47 @@ export function OwnerWorkspace({ snapshot }: { snapshot: SimSnapshot }) {
         {tab === 'products' && (
           <>
             {rep.bestSellers.length === 0 ? (
-              <EmptyState
-                title="Belum Ada Produk Terjual"
-                subtitle="Peringkat produk terlaris dihitung murni dari pesanan berstatus Lunas."
-              />
+              <EmptyState title="Belum Ada Produk Terjual" subtitle="Peringkat produk terlaris dihitung murni dari pesanan berstatus Lunas." />
             ) : (
-              <View style={[ds.surface, { gap: 12 }]}>
-                <Text style={ds.sectionTitle}>Produk Terlaris (Aktual)</Text>
+              <View style={[ds.panel, { gap: 12 }]}>
+                <View>
+                  <Text style={ds.sectionTitle}>Peringkat Menu Terlaris</Text>
+                  <Text style={ds.muted}>Diurutkan berdasarkan porsi terjual dan pendapatan aktual.</Text>
+                </View>
                 {rep.bestSellers.map((prod, index) => {
                   const pct = Math.max(8, Math.round((prod.grossRevenue / maxProductRev) * 100));
                   return (
-                    <View key={prod.itemId} style={{ gap: 4 }}>
-                      <View style={ds.rowBetween}>
-                        <Text style={{ fontWeight: '700', color: theme.ink }}>
-                          {index + 1}. {prod.name}
-                        </Text>
-                        <Text style={ds.money}>
-                          {prod.qtySold} porsi · {formatRupiah(prod.grossRevenue)}
-                        </Text>
-                      </View>
-                      <View style={{ height: 6, backgroundColor: theme.surfaceMuted, borderRadius: 3, overflow: 'hidden' }}>
-                        <View style={{ height: 6, width: `${pct}%`, backgroundColor: index === 0 ? theme.accent : theme.brand, borderRadius: 3 }} />
+                    <View
+                      key={prod.itemId}
+                      style={{
+                        flexDirection: 'row',
+                        alignItems: 'center',
+                        gap: 10,
+                        paddingTop: index === 0 ? 0 : 10,
+                        borderTopWidth: index === 0 ? 0 : 1,
+                        borderColor: '#ECEEE9',
+                      }}
+                    >
+                      <Text style={{ width: 20, fontSize: 13, fontWeight: '700', color: webTokens.owner.muted, fontVariant: ['tabular-nums'] }}>
+                        {index + 1}
+                      </Text>
+                      <FoodPhoto itemId={prod.itemId} size={42} radius={9} />
+                      <View style={{ flex: 1, gap: 5 }}>
+                        <View style={ds.rowBetween}>
+                          <Text style={{ fontWeight: '700', color: webTokens.owner.ink, fontSize: 14 }}>{prod.name}</Text>
+                          <Text style={ds.money}>{formatRupiah(prod.grossRevenue)}</Text>
+                        </View>
+                        <View style={{ height: 7, backgroundColor: webTokens.owner.barTrack, borderRadius: 4, overflow: 'hidden' }}>
+                          <View
+                            style={{
+                              height: 7,
+                              width: `${pct}%`,
+                              backgroundColor: index === 0 ? webTokens.owner.barHighlight : webTokens.owner.barPrimary,
+                              borderRadius: 4,
+                            }}
+                          />
+                        </View>
+                        <Text style={[ds.muted, { fontSize: 11 }]}>{prod.qtySold} porsi terjual</Text>
                       </View>
                     </View>
                   );
@@ -127,7 +239,7 @@ export function OwnerWorkspace({ snapshot }: { snapshot: SimSnapshot }) {
               <EmptyState title="Belum Ada Shift Tercatat" subtitle="Buka dan tutup shift kasir untuk melihat laporan rekonsiliasi kas di sini." />
             ) : (
               rep.shifts.map(sh => (
-                <View key={sh.id} style={[ds.surface, { gap: 6 }]}>
+                <View key={sh.id} style={[ds.panel, { gap: 7 }]}>
                   <View style={ds.rowBetween}>
                     <Text style={ds.sectionTitle}>{sh.shiftCode}</Text>
                     <StatusPill label={sh.status === 'OPEN' ? 'Sedang Berjalan' : 'Ditutup'} tone={sh.status === 'OPEN' ? 'success' : 'neutral'} />
@@ -155,7 +267,7 @@ export function OwnerWorkspace({ snapshot }: { snapshot: SimSnapshot }) {
                         <Text
                           style={[
                             ds.money,
-                            { color: (sh.variance ?? 0) === 0 ? theme.success : theme.danger },
+                            { color: (sh.variance ?? 0) === 0 ? webTokens.semantic.success : webTokens.semantic.danger },
                           ]}
                         >
                           {formatRupiah(sh.variance ?? 0)}
