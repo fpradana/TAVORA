@@ -1,8 +1,10 @@
-// CP16: Faithful React Native reconstruction of the authoritative TAVORA web design system.
+// CP16 + CP21 + CP24: Faithful React Native reconstruction of the authoritative TAVORA web design system.
 // Tokens extracted directly from:
 // - apps/unified-lab/customer.css (EA25 / EA32 / EA178 — Dapur by TAVORA)
 // - apps/ops-lab/style.css (EA11 / EA15 / EA24 / EA25 — Cashier, Waiter, Kitchen KDS)
 // - apps/owner-lab/style.css (EA12 / EA15 / EA19 — Manager & Owner Management)
+// CP21 upgrades: expo-status-bar per-role contrast, non-clipping SegmentedTabs, formatted CurrencyInput,
+// TAVORA ConfirmDialog, edge-to-edge safe-area insets, separated QA switcher, and final receipt labeling.
 
 import React from 'react';
 import {
@@ -19,6 +21,7 @@ import {
   type TextInputProps,
   type ViewStyle,
 } from 'react-native';
+import { StatusBar } from 'expo-status-bar';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { formatRupiah, SIM_RESTAURANT, SIM_ROLE_META, SIM_ROLES, type OrderTotals, type SimRole } from './sim-catalog';
 import type { OrderStatus, SimOrder } from './sim-engine';
@@ -139,17 +142,17 @@ export const webTokens = {
 
 export const ds = StyleSheet.create({
   screen: { flex: 1, backgroundColor: webTokens.ops.canvas },
-  sectionTitle: { fontSize: 17, fontWeight: '700', color: webTokens.ops.ink, letterSpacing: -0.35 },
+  sectionTitle: { fontSize: 16, fontWeight: '700', color: webTokens.ops.ink, letterSpacing: -0.3 },
   body: { fontSize: 14, color: webTokens.ops.ink, lineHeight: 20 },
   muted: { fontSize: 12, color: webTokens.ops.muted, lineHeight: 17 },
   money: { fontSize: 15, fontWeight: '700', color: webTokens.ops.ink, fontVariant: ['tabular-nums'] },
-  moneyLg: { fontSize: 22, fontWeight: '800', color: webTokens.ops.ink, fontVariant: ['tabular-nums'], letterSpacing: -0.5 },
+  moneyLg: { fontSize: 21, fontWeight: '800', color: webTokens.ops.ink, fontVariant: ['tabular-nums'], letterSpacing: -0.5 },
   panel: {
     backgroundColor: '#FFFFFF',
     borderWidth: 1,
     borderColor: webTokens.ops.line,
     borderRadius: 14,
-    padding: 16,
+    padding: 14,
   },
   divider: { height: 1, backgroundColor: webTokens.ops.line, marginVertical: 10 },
   rowBetween: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 10 },
@@ -228,6 +231,129 @@ export const ds = StyleSheet.create({
   },
 });
 
+export function ScreenStatusBar({ tone }: { tone: 'light-bg' | 'dark-bg' }) {
+  return <StatusBar style={tone === 'light-bg' ? 'dark' : 'light'} />;
+}
+
+export function formatDigitsId(rawDigits: string): string {
+  const digits = rawDigits.replace(/\D/g, '');
+  if (!digits) return '';
+  const trimmed = digits.replace(/^0+(?=\d)/, '');
+  return trimmed.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+}
+
+export function CurrencyInput({
+  label,
+  value,
+  onChangeDigits,
+  placeholder = '0',
+  error,
+  hint,
+  large = false,
+}: {
+  label: string;
+  value: string;
+  onChangeDigits: (digits: string) => void;
+  placeholder?: string;
+  error?: string;
+  hint?: string;
+  large?: boolean;
+}) {
+  const formatted = formatDigitsId(value);
+  return (
+    <View>
+      {!!label && <Text style={ds.inputLabel}>{label}</Text>}
+      <View
+        style={{
+          flexDirection: 'row',
+          alignItems: 'center',
+          backgroundColor: error ? '#FFF8F6' : '#FFFFFF',
+          borderWidth: 1,
+          borderColor: error ? '#B33E2B' : '#CDD3D3',
+          borderRadius: 10,
+          paddingHorizontal: 13,
+          minHeight: large ? 56 : 46,
+          gap: 8,
+        }}
+      >
+        <Text style={{ fontSize: large ? 18 : 14, fontWeight: '700', color: webTokens.ops.muted }}>Rp</Text>
+        <TextInput
+          value={formatted}
+          onChangeText={txt => {
+            const digits = txt.replace(/\D/g, '').slice(0, 12);
+            onChangeDigits(digits);
+          }}
+          keyboardType="number-pad"
+          placeholder={formatDigitsId(placeholder) || placeholder}
+          placeholderTextColor="#8B948E"
+          accessibilityLabel={label}
+          style={{
+            flex: 1,
+            fontSize: large ? 22 : 16,
+            fontWeight: '700',
+            color: webTokens.ops.ink,
+            fontVariant: ['tabular-nums'],
+            paddingVertical: 8,
+          }}
+        />
+      </View>
+      {!!error && <Text style={{ color: '#B33E2B', fontSize: 12, marginTop: 4 }}>{error}</Text>}
+      {!error && !!hint && <Text style={[ds.muted, { marginTop: 4 }]}>{hint}</Text>}
+    </View>
+  );
+}
+
+export function ConfirmDialog({
+  visible,
+  title,
+  message,
+  confirmLabel,
+  cancelLabel = 'Batal',
+  variant = 'primary',
+  onConfirm,
+  onCancel,
+}: {
+  visible: boolean;
+  title: string;
+  message: string;
+  confirmLabel: string;
+  cancelLabel?: string;
+  variant?: 'primary' | 'accent' | 'danger';
+  onConfirm: () => void;
+  onCancel: () => void;
+}) {
+  return (
+    <Modal visible={visible} transparent animationType="fade" onRequestClose={onCancel}>
+      <View
+        style={{
+          flex: 1,
+          backgroundColor: 'rgba(18, 26, 23, 0.58)',
+          justifyContent: 'center',
+          paddingHorizontal: 22,
+        }}
+      >
+        <View
+          style={{
+            backgroundColor: '#FFFFFF',
+            borderRadius: 20,
+            padding: 20,
+            gap: 14,
+            borderWidth: 1,
+            borderColor: webTokens.ops.line,
+          }}
+        >
+          <Text style={{ fontSize: 18, fontWeight: '800', color: webTokens.ops.ink, letterSpacing: -0.3 }}>{title}</Text>
+          <Text style={{ fontSize: 14, color: webTokens.ops.muted, lineHeight: 20 }}>{message}</Text>
+          <View style={{ flexDirection: 'row', gap: 10, marginTop: 4 }}>
+            <ActionButton label={cancelLabel} variant="secondary" onPress={onCancel} style={{ flex: 1 }} />
+            <ActionButton label={confirmLabel} variant={variant} onPress={onConfirm} style={{ flex: 1 }} />
+          </View>
+        </View>
+      </View>
+    </Modal>
+  );
+}
+
 export function ActionButton({
   label,
   onPress,
@@ -265,13 +391,15 @@ export function ActionButton({
       onPress={onPress}
       style={({ pressed }) => [
         base,
-        compact && { minHeight: 38, paddingHorizontal: 12, paddingVertical: 6, borderRadius: 9 },
+        compact && { minHeight: 38, paddingHorizontal: 11, paddingVertical: 6, borderRadius: 9 },
         pressed && !disabled && { opacity: 0.85 },
         disabled && { opacity: 0.45 },
         style,
       ]}
     >
-      <Text style={[textStyle, compact && { fontSize: 12 }]}>{label}</Text>
+      <Text style={[textStyle, compact && { fontSize: 12 }]} numberOfLines={1}>
+        {label}
+      </Text>
     </Pressable>
   );
 }
@@ -313,7 +441,7 @@ export function StatusPill({
     accent: { bg: webTokens.ops.accentSoft, fg: '#8E2E1B' },
   }[tone];
   return (
-    <View style={{ backgroundColor: map.bg, paddingHorizontal: 10, paddingVertical: 4, borderRadius: 999, alignSelf: 'flex-start' }}>
+    <View style={{ backgroundColor: map.bg, paddingHorizontal: 9, paddingVertical: 4, borderRadius: 999, alignSelf: 'flex-start' }}>
       <Text style={{ color: map.fg, fontSize: 11, fontWeight: '700' }}>{label}</Text>
     </View>
   );
@@ -341,31 +469,29 @@ export function orderStatusMeta(status: OrderStatus): {
   }
 }
 
-// Dapur by TAVORA brand mark matching customer.html + customer.css EA25.
 export function DapurBrandMark({ subtitle = 'BY TAVORA' }: { subtitle?: string }) {
   return (
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
       <View
         style={{
-          width: 40,
-          height: 40,
-          borderRadius: 13,
+          width: 38,
+          height: 38,
+          borderRadius: 12,
           backgroundColor: webTokens.customer.brandMark,
           alignItems: 'center',
           justifyContent: 'center',
         }}
       >
-        {/* Minimalist geometric table/utensil glyph matching customer.html SVG */}
         <View style={{ width: 4, height: 4, borderRadius: 2, backgroundColor: '#FFFFFF', marginBottom: 3 }} />
-        <View style={{ width: 20, height: 2.2, borderRadius: 1, backgroundColor: '#FFFFFF' }} />
-        <View style={{ width: 12, height: 2, borderRadius: 1, backgroundColor: '#DCEAE4', marginTop: 3 }} />
-        <View style={{ width: 2.2, height: 10, borderRadius: 1, backgroundColor: '#FFFFFF', marginTop: -2 }} />
+        <View style={{ width: 18, height: 2.2, borderRadius: 1, backgroundColor: '#FFFFFF' }} />
+        <View style={{ width: 11, height: 2, borderRadius: 1, backgroundColor: '#DCEAE4', marginTop: 3 }} />
+        <View style={{ width: 2.2, height: 9, borderRadius: 1, backgroundColor: '#FFFFFF', marginTop: -2 }} />
       </View>
       <View>
-        <Text style={{ fontSize: 22, fontWeight: '800', color: webTokens.customer.ink, letterSpacing: -1.1, lineHeight: 24 }}>
+        <Text style={{ fontSize: 21, fontWeight: '800', color: webTokens.customer.ink, letterSpacing: -1, lineHeight: 23 }}>
           dapur<Text style={{ color: webTokens.customer.accent }}>.</Text>
         </Text>
-        <Text style={{ fontSize: 9, fontWeight: '700', color: webTokens.customer.muted, letterSpacing: 1.5, marginTop: 1 }}>
+        <Text style={{ fontSize: 9, fontWeight: '700', color: webTokens.customer.muted, letterSpacing: 1.4, marginTop: 1 }}>
           {subtitle}
         </Text>
       </View>
@@ -373,7 +499,6 @@ export function DapurBrandMark({ subtitle = 'BY TAVORA' }: { subtitle?: string }
   );
 }
 
-// TAVORA Operations / Management dark bar matching ops-lab & owner-lab EA12.
 export function OpsHeaderBar({
   workspaceLabel,
   roleLabel,
@@ -388,9 +513,9 @@ export function OpsHeaderBar({
     <View
       style={{
         backgroundColor: webTokens.ops.barBg,
-        paddingTop: Math.max(insets.top + 8, 14),
-        paddingBottom: 12,
-        paddingHorizontal: 16,
+        paddingTop: Math.max(insets.top + 6, 12),
+        paddingBottom: 10,
+        paddingHorizontal: 14,
         flexDirection: 'row',
         alignItems: 'center',
         justifyContent: 'space-between',
@@ -398,22 +523,22 @@ export function OpsHeaderBar({
       }}
     >
       <View style={{ flex: 1, minWidth: 0 }}>
-        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 7 }}>
           <View
             style={{
-              width: 10,
-              height: 10,
-              borderRadius: 3,
+              width: 9,
+              height: 9,
+              borderRadius: 2.5,
               backgroundColor: webTokens.ops.brandDot,
               transform: [{ rotate: '-12deg' }],
             }}
           />
-          <Text style={{ color: '#FFFFFF', fontSize: 22, fontWeight: '800', letterSpacing: -1 }}>tavora</Text>
-          <Text style={{ color: '#A9B3B3', fontSize: 9, fontWeight: '700', letterSpacing: 1.5, marginTop: 3 }}>
+          <Text style={{ color: '#FFFFFF', fontSize: 20, fontWeight: '800', letterSpacing: -0.9 }}>tavora</Text>
+          <Text style={{ color: '#A9B3B3', fontSize: 9, fontWeight: '700', letterSpacing: 1.4, marginTop: 2 }}>
             {workspaceLabel}
           </Text>
         </View>
-        <Text style={{ color: '#BBC6C5', fontSize: 11, marginTop: 2 }} numberOfLines={1}>
+        <Text style={{ color: '#BBC6C5', fontSize: 11, marginTop: 1 }} numberOfLines={1}>
           {roleLabel}
         </Text>
       </View>
@@ -422,7 +547,6 @@ export function OpsHeaderBar({
   );
 }
 
-// Real food photography dish tile (zero initial placeholders).
 export function FoodPhoto({
   itemId,
   categoryId,
@@ -452,6 +576,8 @@ export function FoodPhoto({
   );
 }
 
+// Non-clipping responsive segmented navigation bar (CP21):
+// Fits all 2-4 tabs cleanly across phone widths without hiding rightmost tabs like Permintaan or Rekonsiliasi.
 export function SegmentedTabs<T extends string>({
   tabs,
   active,
@@ -464,28 +590,31 @@ export function SegmentedTabs<T extends string>({
   dark?: boolean;
 }) {
   return (
-    <ScrollView
-      horizontal
-      showsHorizontalScrollIndicator={false}
+    <View
       style={{
-        flexGrow: 0,
         backgroundColor: dark ? webTokens.kds.topSurface : '#FFFFFF',
         borderBottomWidth: 1,
         borderColor: dark ? webTokens.kds.topBorder : webTokens.ops.line,
+        paddingHorizontal: 10,
+        paddingVertical: 7,
+        flexDirection: 'row',
+        gap: 6,
       }}
-      contentContainerStyle={{ paddingHorizontal: 14, paddingVertical: 8, gap: 8 }}
     >
       {tabs.map(tab => {
         const selected = tab.key === active;
         return (
           <Pressable
             key={tab.key}
+            accessibilityRole="tab"
+            accessibilityState={{ selected }}
             onPress={() => onChange(tab.key)}
             style={{
-              paddingHorizontal: 14,
-              paddingVertical: 8,
-              borderRadius: 10,
+              flex: 1,
               minHeight: 40,
+              paddingHorizontal: 6,
+              paddingVertical: 7,
+              borderRadius: 9,
               backgroundColor: dark
                 ? selected
                   ? '#3A4F51'
@@ -503,12 +632,16 @@ export function SegmentedTabs<T extends string>({
                   : '#E6E7DF',
               flexDirection: 'row',
               alignItems: 'center',
-              gap: 7,
+              justifyContent: 'center',
+              gap: 4,
             }}
           >
             <Text
+              numberOfLines={1}
+              adjustsFontSizeToFit
+              minimumFontScale={0.82}
               style={{
-                fontSize: 13,
+                fontSize: 12,
                 fontWeight: '700',
                 color: dark ? (selected ? '#FFFFFF' : webTokens.kds.muted) : selected ? '#8E2E1B' : '#383A35',
               }}
@@ -518,24 +651,22 @@ export function SegmentedTabs<T extends string>({
             {tab.count !== undefined && tab.count > 0 && (
               <View
                 style={{
-                  backgroundColor: dark ? webTokens.kds.countPrepBg : selected ? webTokens.ops.accent : '#FFFFFF',
+                  backgroundColor: dark ? webTokens.kds.countPrepBg : selected ? webTokens.ops.accent : '#202829',
                   borderRadius: 999,
-                  minWidth: 20,
-                  height: 20,
-                  paddingHorizontal: 5,
+                  minWidth: 18,
+                  height: 18,
+                  paddingHorizontal: 4,
                   alignItems: 'center',
                   justifyContent: 'center',
                 }}
               >
-                <Text style={{ color: dark || selected ? '#FFFFFF' : '#383A35', fontSize: 11, fontWeight: '800' }}>
-                  {tab.count}
-                </Text>
+                <Text style={{ color: '#FFFFFF', fontSize: 10, fontWeight: '800' }}>{tab.count}</Text>
               </View>
             )}
           </Pressable>
         );
       })}
-    </ScrollView>
+    </View>
   );
 }
 
@@ -561,12 +692,12 @@ export function EmptyState({
         borderColor: dark ? '#607371' : '#C6CCBC',
         borderRadius: 16,
         alignItems: 'center',
-        paddingVertical: 28,
+        paddingVertical: 24,
         paddingHorizontal: 18,
         gap: 6,
       }}
     >
-      <Text style={{ fontSize: 16, fontWeight: '700', color: dark ? '#EDF2EF' : '#243B2C', textAlign: 'center' }}>
+      <Text style={{ fontSize: 15, fontWeight: '700', color: dark ? '#EDF2EF' : '#243B2C', textAlign: 'center' }}>
         {title}
       </Text>
       <Text style={{ fontSize: 13, color: dark ? '#CAD6D3' : '#52665A', textAlign: 'center', maxWidth: 280, lineHeight: 19 }}>
@@ -577,13 +708,21 @@ export function EmptyState({
   );
 }
 
-export function TotalsBreakdown({ totals, darkGrand = false }: { totals: OrderTotals; darkGrand?: boolean }) {
+export function TotalsBreakdown({
+  totals,
+  darkGrand = false,
+  finalLabel = 'Estimasi Total',
+}: {
+  totals: OrderTotals;
+  darkGrand?: boolean;
+  finalLabel?: string;
+}) {
   const servicePct = (totals.serviceBps / 100).toFixed(0);
   const taxPct = (totals.taxBps / 100).toFixed(0);
   return (
     <View style={{ gap: 7 }}>
       <View style={ds.rowBetween}>
-        <Text style={ds.muted}>Subtotal</Text>
+        <Text style={ds.muted}>Subtotal Produk</Text>
         <Text style={[ds.body, { fontVariant: ['tabular-nums'] }]}>{formatRupiah(totals.subtotal)}</Text>
       </View>
       {totals.discount > 0 && (
@@ -595,11 +734,11 @@ export function TotalsBreakdown({ totals, darkGrand = false }: { totals: OrderTo
         </View>
       )}
       <View style={ds.rowBetween}>
-        <Text style={ds.muted}>Biaya Layanan ({servicePct}%)</Text>
+        <Text style={ds.muted}>Biaya Layanan ({servicePct}% · QA)</Text>
         <Text style={[ds.body, { fontVariant: ['tabular-nums'] }]}>{formatRupiah(totals.service)}</Text>
       </View>
       <View style={ds.rowBetween}>
-        <Text style={ds.muted}>Pajak Restoran PB1 ({taxPct}%)</Text>
+        <Text style={ds.muted}>Pajak PBJT/PB1 ({taxPct}% · Simulasi QA)</Text>
         <Text style={[ds.body, { fontVariant: ['tabular-nums'] }]}>{formatRupiah(totals.tax)}</Text>
       </View>
       {darkGrand ? (
@@ -607,15 +746,15 @@ export function TotalsBreakdown({ totals, darkGrand = false }: { totals: OrderTo
           style={{
             backgroundColor: webTokens.ops.checkoutTotalBg,
             borderRadius: 12,
-            padding: 16,
+            padding: 15,
             marginTop: 6,
             flexDirection: 'row',
             alignItems: 'center',
             justifyContent: 'space-between',
           }}
         >
-          <Text style={{ color: '#D4DCD6', fontSize: 13, fontWeight: '600' }}>Total Tagihan</Text>
-          <Text style={{ color: '#FFFFFF', fontSize: 24, fontWeight: '800', fontVariant: ['tabular-nums'], letterSpacing: -0.6 }}>
+          <Text style={{ color: '#D4DCD6', fontSize: 13, fontWeight: '600' }}>{finalLabel}</Text>
+          <Text style={{ color: '#FFFFFF', fontSize: 23, fontWeight: '800', fontVariant: ['tabular-nums'], letterSpacing: -0.6 }}>
             {formatRupiah(totals.total)}
           </Text>
         </View>
@@ -623,7 +762,7 @@ export function TotalsBreakdown({ totals, darkGrand = false }: { totals: OrderTo
         <>
           <View style={ds.divider} />
           <View style={ds.rowBetween}>
-            <Text style={ds.sectionTitle}>Estimasi Total</Text>
+            <Text style={ds.sectionTitle}>{finalLabel}</Text>
             <Text style={ds.moneyLg}>{formatRupiah(totals.total)}</Text>
           </View>
         </>
@@ -632,7 +771,6 @@ export function TotalsBreakdown({ totals, darkGrand = false }: { totals: OrderTo
   );
 }
 
-// Thermal receipt preview matching ops-lab/style.css .receipt-paper.
 export function ReceiptPreview({ order }: { order: SimOrder }) {
   const paidDate = order.payment
     ? new Date(order.payment.paidAt).toLocaleString('id-ID')
@@ -682,7 +820,7 @@ export function ReceiptPreview({ order }: { order: SimOrder }) {
         ))}
       </View>
       <View style={{ borderTopWidth: 1, borderStyle: 'dashed', borderColor: '#888', marginVertical: 4 }} />
-      <TotalsBreakdown totals={order.totals} />
+      <TotalsBreakdown totals={order.totals} finalLabel={order.payment ? 'Total Pembayaran' : 'Total Tagihan'} />
       {order.payment && (
         <>
           <View style={{ borderTopWidth: 1, borderStyle: 'dashed', borderColor: '#888', marginVertical: 4 }} />
@@ -699,7 +837,7 @@ export function ReceiptPreview({ order }: { order: SimOrder }) {
         </>
       )}
       <Text style={[ds.muted, { textAlign: 'center', marginTop: 4, fontSize: 11 }]}>
-        Struk Simulasi QA · Bukan bukti transaksi komersial
+        Struk Simulasi QA · Tarif layanan & pajak bersifat sintetis
       </Text>
     </View>
   );
@@ -722,25 +860,25 @@ export function SheetModal({
   return (
     <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
       <KeyboardAvoidingView
-        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
         style={{ flex: 1, backgroundColor: 'rgba(20, 26, 24, 0.56)', justifyContent: 'flex-end' }}
       >
         <Pressable style={{ flex: 1 }} onPress={onClose} />
         <View
           style={{
             backgroundColor: '#FFFFFF',
-            borderTopLeftRadius: 26,
-            borderTopRightRadius: 26,
+            borderTopLeftRadius: 24,
+            borderTopRightRadius: 24,
             maxHeight: '90%',
             overflow: 'hidden',
-            paddingBottom: Math.max(insets.bottom, 16),
+            paddingBottom: Math.max(insets.bottom, 20),
           }}
         >
           {!noHeader && (
             <View
               style={{
-                paddingHorizontal: 20,
-                paddingVertical: 15,
+                paddingHorizontal: 18,
+                paddingVertical: 14,
                 borderBottomWidth: 1,
                 borderColor: webTokens.ops.line,
                 flexDirection: 'row',
@@ -748,7 +886,7 @@ export function SheetModal({
                 justifyContent: 'space-between',
               }}
             >
-              <Text style={[ds.sectionTitle, { fontSize: 18 }]}>{title}</Text>
+              <Text style={[ds.sectionTitle, { fontSize: 17 }]}>{title}</Text>
               <Pressable
                 onPress={onClose}
                 accessibilityLabel="Tutup"
@@ -774,15 +912,13 @@ export function SheetModal({
   );
 }
 
-// Discreet QA-only role switcher button (never dominates product UI, excluded from production bundles).
+// Discreet QA-only role switcher strictly separated from operational alerts (CP21).
 export function QaSwitchChip({
   activeRole,
-  otherAlerts,
   onPress,
   dark = false,
 }: {
   activeRole: SimRole;
-  otherAlerts: number;
   onPress: () => void;
   dark?: boolean;
 }) {
@@ -790,11 +926,10 @@ export function QaSwitchChip({
     <Pressable
       onPress={onPress}
       accessibilityRole="button"
-      accessibilityLabel={`Ganti peran QA, aktif ${SIM_ROLE_META[activeRole].short}`}
+      accessibilityLabel={`Ganti peran uji QA, saat ini ${SIM_ROLE_META[activeRole].short}`}
       style={{
         flexDirection: 'row',
         alignItems: 'center',
-        gap: 6,
         paddingHorizontal: 10,
         paddingVertical: 6,
         minHeight: 36,
@@ -807,21 +942,6 @@ export function QaSwitchChip({
       <Text style={{ fontSize: 11, fontWeight: '700', color: dark ? '#E8EEE9' : webTokens.customer.ink }}>
         QA · {SIM_ROLE_META[activeRole].short} ▾
       </Text>
-      {otherAlerts > 0 && (
-        <View
-          style={{
-            minWidth: 17,
-            height: 17,
-            borderRadius: 9,
-            backgroundColor: webTokens.ops.accent,
-            alignItems: 'center',
-            justifyContent: 'center',
-            paddingHorizontal: 4,
-          }}
-        >
-          <Text style={{ color: '#FFFFFF', fontSize: 10, fontWeight: '800' }}>{otherAlerts}</Text>
-        </View>
-      )}
     </Pressable>
   );
 }
@@ -829,26 +949,23 @@ export function QaSwitchChip({
 export function RoleSwitcherModal({
   visible,
   activeRole,
-  badges,
   onSelect,
   onClose,
 }: {
   visible: boolean;
   activeRole: SimRole;
-  badges: Partial<Record<SimRole, number>>;
   onSelect: (role: SimRole) => void;
   onClose: () => void;
 }) {
   return (
     <SheetModal visible={visible} title="Mode Uji QA · Pilih Peran" onClose={onClose}>
       <Text style={ds.muted}>
-        Kontrol khusus build QA Mandiri (tidak muncul di build produksi). Semua peran berbagi satu database lokal SQLite.
+        Kontrol khusus build QA Mandiri (dikecualikan dari build produksi). Semua peran berbagi satu database SQLite lokal.
       </Text>
       <View style={{ gap: 8 }}>
         {SIM_ROLES.map(role => {
           const meta = SIM_ROLE_META[role];
           const selected = role === activeRole;
-          const badge = badges[role] ?? 0;
           return (
             <Pressable
               key={role}
@@ -866,10 +983,7 @@ export function RoleSwitcherModal({
                 <Text style={[ds.sectionTitle, selected && { color: webTokens.customer.primary }]}>{meta.label}</Text>
                 <Text style={ds.muted}>{meta.subtitle}</Text>
               </View>
-              <View style={ds.row}>
-                {badge > 0 && <StatusPill label={`${badge}`} tone="accent" />}
-                {selected && <StatusPill label="Aktif" tone="brand" />}
-              </View>
+              {selected && <StatusPill label="Aktif" tone="brand" />}
             </Pressable>
           );
         })}
@@ -878,7 +992,6 @@ export function RoleSwitcherModal({
   );
 }
 
-// EA14 dark confirmation toast matching customer.css #message.ea14-cart-toast.
 export function ToastBanner({ message }: { message: string }) {
   if (!message) return null;
   return (
@@ -887,7 +1000,7 @@ export function ToastBanner({ message }: { message: string }) {
         backgroundColor: webTokens.customer.toastBg,
         borderRadius: 12,
         paddingHorizontal: 14,
-        paddingVertical: 11,
+        paddingVertical: 10,
         flexDirection: 'row',
         alignItems: 'center',
         gap: 8,
@@ -899,9 +1012,9 @@ export function ToastBanner({ message }: { message: string }) {
   );
 }
 
-export function SafeBottomSpacer({ extra = 20 }: { extra?: number }) {
+export function SafeBottomSpacer({ extra = 24 }: { extra?: number }) {
   const insets = useSafeAreaInsets();
-  return <View style={{ height: Math.max(insets.bottom, 12) + extra }} />;
+  return <View style={{ height: Math.max(insets.bottom, 24) + extra }} />;
 }
 
 export function StickyFooter({ children, transparent = false }: { children: React.ReactNode; transparent?: boolean }) {
@@ -918,7 +1031,7 @@ export function StickyFooter({ children, transparent = false }: { children: Reac
               paddingHorizontal: 16,
               paddingTop: 10,
             },
-        { paddingBottom: Math.max(insets.bottom, 12) },
+        { paddingBottom: Math.max(insets.bottom, 18) + 6 },
       ]}
     >
       {children}

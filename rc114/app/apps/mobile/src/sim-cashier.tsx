@@ -1,13 +1,12 @@
-// CP18a: Faithful native reconstruction of the TAVORA Operations Cashier POS workspace.
-// Mirrors apps/ops-lab/style.css (EA11 / EA15 / EA24 / EA25):
-// - Dark #202829 tavora OPERATIONS bar, dark #243B34 primary KPI tile
-// - Image-led POS catalog with real food photography & in-cart badges
-// - Terracotta #BD462F bill-request section + sage #537E6D open-bills section with #EEF3EE summary
-// - EA11 cash checkout sheet (#282B26 total block, #F8EBE5 cash method, 2x2 quick denominations, #EAF1E8 change)
-// - Thermal receipt preview & multi-shift opening/closing reconciliation with large-amount warning
+// CP18a + CP21 + CP22 + CP24: Refined TAVORA Operations Cashier POS workspace.
+// - Non-clipping 4-tab bar (POS / Tagihan / Riwayat / Shift)
+// - Formatted Indonesian CurrencyInput (thousands separators, exact integer digits)
+// - Accessible TAVORA ConfirmDialog replacing native Alert.alert
+// - Compact operational POS grid, clear Total Pembayaran label, QA-only expected-cash autofill guard,
+//   and mandatory explanation for non-zero cash variance.
 
 import React, { useMemo, useState } from 'react';
-import { Alert, Image, Pressable, ScrollView, Text, TextInput, useWindowDimensions, View } from 'react-native';
+import { Image, Pressable, ScrollView, Text, TextInput, useWindowDimensions, View } from 'react-native';
 import * as Crypto from 'expo-crypto';
 import {
   calculateOrderTotals,
@@ -23,9 +22,12 @@ import {
   type SimMenuItem,
 } from './sim-catalog';
 import type { RestaurantSimEngine, SimOrder, SimSnapshot } from './sim-engine';
+import { standaloneProfile } from './standalone-profile';
 import { getCategoryStageBg, getMenuImage } from './menu-assets';
 import {
   ActionButton,
+  ConfirmDialog,
+  CurrencyInput,
   ds,
   EmptyState,
   FoodPhoto,
@@ -59,8 +61,8 @@ export function CashierWorkspace({
 }) {
   const { width } = useWindowDimensions();
   const isTablet = width >= 760;
-  const cols = width >= 960 ? 3 : 2;
-  const cardWidth = cols === 3 ? '31.7%' : '48.2%';
+  const cols = width >= 960 ? 4 : isTablet ? 3 : 2;
+  const cardWidth = cols === 4 ? '23.4%' : cols === 3 ? '31.7%' : '48.2%';
 
   const [tab, setTab] = useState<CashierTab>(snapshot.activeShift ? 'pos' : 'shift');
   const [categoryId, setCategoryId] = useState<string>('all');
@@ -76,9 +78,17 @@ export function CashierWorkspace({
   const [cancelReason, setCancelReason] = useState<string>('');
   const [receiptOrder, setReceiptOrder] = useState<SimOrder | null>(null);
   const [openingInput, setOpeningInput] = useState<string>('500000');
+  const [operatorName, setOperatorName] = useState<string>('Kasir QA');
   const [closingCashInput, setClosingCashInput] = useState<string>('');
   const [closingReason, setClosingReason] = useState<string>('');
   const [toast, setToast] = useState<string>('');
+  const [confirmState, setConfirmState] = useState<{
+    title: string;
+    message: string;
+    confirmLabel: string;
+    variant: 'primary' | 'accent' | 'danger';
+    onConfirm: () => void;
+  } | null>(null);
 
   const activeShift = snapshot.activeShift;
   const unpaidOrders = useMemo(
@@ -182,7 +192,7 @@ export function CashierWorkspace({
 
   async function handleRecallHeld(heldId: string) {
     if (cart.length > 0) {
-      Alert.alert('Keranjang Aktif Terisi', 'Kosongkan atau tahan keranjang aktif terlebih dahulu.');
+      setToast('Kosongkan atau tahan keranjang aktif terlebih dahulu.');
       return;
     }
     const recalled = await act(e => e.recallHeldCart({ actorRole: 'cashier', heldId }));
@@ -203,63 +213,75 @@ export function CashierWorkspace({
     }
   }
 
-  async function handleOpenShift() {
-    if (!/^\d+$/.test(openingInput.trim())) return;
-    const amount = Number(openingInput.trim());
-    const proceed = async () => {
-      const opened = await act(e => e.openShift({ actorRole: 'cashier', openingCash: amount, commandId: Crypto.randomUUID() }));
-      if (opened) {
-        setToast(`Shift ${opened.shiftCode} dibuka · Modal ${formatRupiah(opened.openingCash)}.`);
-        setTab('pos');
-      }
-    };
-    if (amount > SIM_RESTAURANT.largeOpeningWarningIdr) {
-      Alert.alert(
-        'Konfirmasi Modal Awal Besar',
-        `Modal awal ${formatRupiah(amount)} sangat besar. Pastikan nominal sudah sesuai uang kas di laci.`,
-        [
-          { text: 'Periksa Lagi', style: 'cancel' },
-          { text: 'Ya, Buka Shift', onPress: () => void proceed() },
-        ],
-      );
-      return;
+  async function performOpenShift(amount: number) {
+    const opened = await act(e =>
+      e.openShift({
+        actorRole: 'cashier',
+        openingCash: amount,
+        operatorName: operatorName.trim() || 'Kasir QA',
+        commandId: Crypto.randomUUID(),
+      }),
+    );
+    if (opened) {
+      setToast(`Shift ${opened.shiftCode} dibuka · Modal ${formatRupiah(opened.openingCash)}.`);
+      setTab('pos');
     }
-    await proceed();
   }
 
-  async function handleCloseShift() {
+  function requestOpenShift() {
+    if (!/^\d+$/.test(openingInput.trim())) return;
+    const amount = Number(openingInput.trim());
+    if (amount > SIM_RESTAURANT.largeOpeningWarningIdr) {
+      setConfirmState({
+        title: 'Konfirmasi Modal Awal Besar',
+        message: `Modal awal ${formatRupiah(amount)} sangat besar. Pastikan nominal sesuai uang tunai di laci kasir.`,
+        confirmLabel: 'Ya, Buka Shift',
+        variant: 'accent',
+        onConfirm: () => {
+          setConfirmState(null);
+          void performOpenShift(amount);
+        },
+      });
+      return;
+    }
+    void performOpenShift(amount);
+  }
+
+  function requestCloseShift() {
     if (!activeShift || !/^\d+$/.test(closingCashInput.trim())) return;
     const actualCash = Number(closingCashInput.trim());
     const variance = actualCash - activeShift.expectedCash;
-    Alert.alert(
-      `Tutup ${activeShift.shiftCode}?`,
-      `Kas diharapkan: ${formatRupiah(activeShift.expectedCash)}\nKas fisik: ${formatRupiah(actualCash)}\nSelisih: ${formatRupiah(variance)}\n\nRiwayat transaksi tetap tersimpan dan Anda dapat membuka shift baru setelahnya.`,
-      [
-        { text: 'Batal', style: 'cancel' },
-        {
-          text: 'Tutup Shift',
-          onPress: () => {
-            void act(e =>
-              e.closeShift({
-                actorRole: 'cashier',
-                actualCash,
-                reason: closingReason.trim(),
-                commandId: Crypto.randomUUID(),
-              }),
-            ).then(closed => {
-              if (closed) {
-                setClosingCashInput('');
-                setClosingReason('');
-                setToast(`Shift ${closed.shiftCode} ditutup · Selisih ${formatRupiah(closed.variance ?? 0)}.`);
-              }
-            });
-          },
-        },
-      ],
-    );
+    setConfirmState({
+      title: `Tutup & Rekonsiliasi ${activeShift.shiftCode}?`,
+      message: `Kas diharapkan: ${formatRupiah(activeShift.expectedCash)}\nKas fisik dihitung: ${formatRupiah(actualCash)}\nSelisih kas: ${formatRupiah(variance)}\n\nCatatan shift yang ditutup bersifat permanen dan riwayat transaksi tetap tersimpan.`,
+      confirmLabel: 'Tutup Shift',
+      variant: 'danger',
+      onConfirm: () => {
+        setConfirmState(null);
+        void act(e =>
+          e.closeShift({
+            actorRole: 'cashier',
+            actualCash,
+            reason: closingReason.trim(),
+            commandId: Crypto.randomUUID(),
+          }),
+        ).then(closed => {
+          if (closed) {
+            setClosingCashInput('');
+            setClosingReason('');
+            setToast(`Shift ${closed.shiftCode} ditutup · Selisih ${formatRupiah(closed.variance ?? 0)}.`);
+          }
+        });
+      },
+    });
   }
 
   const cashCheck = payingOrder ? parseCashAmount(cashInput, payingOrder.totals.total) : null;
+  const closingVariance =
+    activeShift && /^\d+$/.test(closingCashInput.trim())
+      ? Number(closingCashInput.trim()) - activeShift.expectedCash
+      : null;
+  const minReasonLen = closingVariance !== null && closingVariance !== 0 ? 5 : 3;
 
   async function handleCompletePayment() {
     if (!payingOrder || !cashCheck?.ok) return;
@@ -292,35 +314,37 @@ export function CashierWorkspace({
         active={tab}
         onChange={setTab}
         tabs={[
-          { key: 'pos', label: 'Kasir POS', count: cartQty },
+          { key: 'pos', label: 'POS', count: cartQty },
           { key: 'bills', label: 'Tagihan', count: unpaidOrders.length },
           { key: 'history', label: 'Riwayat', count: historyOrders.length },
-          { key: 'shift', label: activeShift ? activeShift.shiftCode : 'Buka Shift' },
+          { key: 'shift', label: 'Shift' },
         ]}
       />
 
-      <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ padding: 14, gap: 14 }}>
-        {/* EA15 3-tile Cashier Summary Strip (cashier_mobile.png) */}
-        <View style={{ flexDirection: 'row', gap: 8 }}>
-          <View style={{ flex: 1, backgroundColor: webTokens.ops.darkKpi, borderRadius: 12, padding: 12, gap: 2 }}>
-            <Text style={{ color: '#FFFFFF', fontSize: 22, fontWeight: '800', fontVariant: ['tabular-nums'] }}>
-              {billRequestedOrders.length}
-            </Text>
-            <Text style={{ color: webTokens.ops.darkKpiSub, fontSize: 11, fontWeight: '600' }}>Minta tagihan</Text>
+      <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ padding: 12, gap: 12 }}>
+        {/* Compact 3-tile KPI strip (CP24) */}
+        {tab !== 'shift' && (
+          <View style={{ flexDirection: 'row', gap: 8 }}>
+            <View style={{ flex: 1, backgroundColor: webTokens.ops.darkKpi, borderRadius: 11, paddingVertical: 10, paddingHorizontal: 11 }}>
+              <Text style={{ color: '#FFFFFF', fontSize: 19, fontWeight: '800', fontVariant: ['tabular-nums'] }}>
+                {billRequestedOrders.length}
+              </Text>
+              <Text style={{ color: webTokens.ops.darkKpiSub, fontSize: 10, fontWeight: '600' }}>Minta tagihan</Text>
+            </View>
+            <View style={[ds.panel, { flex: 1, paddingVertical: 10, paddingHorizontal: 11, borderRadius: 11 }]}>
+              <Text style={{ color: webTokens.ops.ink, fontSize: 19, fontWeight: '800', fontVariant: ['tabular-nums'] }}>
+                {unpaidOrders.length}
+              </Text>
+              <Text style={{ color: webTokens.ops.muted, fontSize: 10, fontWeight: '600' }}>Tagihan terbuka</Text>
+            </View>
+            <View style={[ds.panel, { flex: 1, paddingVertical: 10, paddingHorizontal: 11, borderRadius: 11 }]}>
+              <Text style={{ color: webTokens.ops.ink, fontSize: 19, fontWeight: '800', fontVariant: ['tabular-nums'] }}>
+                {availableTables}
+              </Text>
+              <Text style={{ color: webTokens.ops.muted, fontSize: 10, fontWeight: '600' }}>Meja kosong</Text>
+            </View>
           </View>
-          <View style={[ds.panel, { flex: 1, padding: 12, gap: 2, borderRadius: 12 }]}>
-            <Text style={{ color: webTokens.ops.ink, fontSize: 22, fontWeight: '800', fontVariant: ['tabular-nums'] }}>
-              {unpaidOrders.length}
-            </Text>
-            <Text style={{ color: webTokens.ops.muted, fontSize: 11, fontWeight: '600' }}>Tagihan terbuka</Text>
-          </View>
-          <View style={[ds.panel, { flex: 1, padding: 12, gap: 2, borderRadius: 12 }]}>
-            <Text style={{ color: webTokens.ops.ink, fontSize: 22, fontWeight: '800', fontVariant: ['tabular-nums'] }}>
-              {availableTables}
-            </Text>
-            <Text style={{ color: webTokens.ops.muted, fontSize: 11, fontWeight: '600' }}>Meja tersedia</Text>
-          </View>
-        </View>
+        )}
 
         {!!error && (
           <View style={ds.bannerError}>
@@ -340,12 +364,7 @@ export function CashierWorkspace({
               />
             ) : (
               <>
-                <View style={[ds.panel, { padding: 12, gap: 10 }]}>
-                  <View style={ds.rowBetween}>
-                    <Text style={ds.sectionTitle}>Katalog POS</Text>
-                    <Text style={ds.muted}>{filteredMenu.length} menu</Text>
-                  </View>
-
+                <View style={[ds.panel, { padding: 11, gap: 9 }]}>
                   <View
                     style={{
                       flexDirection: 'row',
@@ -354,8 +373,8 @@ export function CashierWorkspace({
                       borderWidth: 1,
                       borderColor: '#D4DDD6',
                       borderRadius: 10,
-                      paddingHorizontal: 12,
-                      minHeight: 44,
+                      paddingHorizontal: 11,
+                      minHeight: 42,
                     }}
                   >
                     <Text style={{ color: webTokens.ops.muted, marginRight: 6 }}>⌕</Text>
@@ -364,7 +383,7 @@ export function CashierWorkspace({
                       onChangeText={setQuery}
                       placeholder="Cari menu atau SKU…"
                       placeholderTextColor="#7A847E"
-                      style={{ flex: 1, fontSize: 13, color: webTokens.ops.ink, paddingVertical: 8 }}
+                      style={{ flex: 1, fontSize: 13, color: webTokens.ops.ink, paddingVertical: 6 }}
                     />
                   </View>
 
@@ -376,9 +395,9 @@ export function CashierWorkspace({
                           key={cat.id}
                           onPress={() => setCategoryId(cat.id)}
                           style={{
-                            paddingHorizontal: 13,
-                            paddingVertical: 7,
-                            borderRadius: 9,
+                            paddingHorizontal: 12,
+                            paddingVertical: 6,
+                            borderRadius: 8,
                             backgroundColor: sel ? webTokens.ops.primary : '#F5F5F1',
                             borderWidth: 1,
                             borderColor: sel ? webTokens.ops.primary : '#E2E5DF',
@@ -396,15 +415,15 @@ export function CashierWorkspace({
                     <Pressable
                       onPress={() => setSelectedTableId(null)}
                       style={{
-                        paddingHorizontal: 11,
-                        paddingVertical: 6,
+                        paddingHorizontal: 10,
+                        paddingVertical: 5,
                         borderRadius: 8,
                         backgroundColor: selectedTableId === null ? webTokens.ops.accentSoft : '#F5F5F1',
                         borderWidth: 1,
                         borderColor: selectedTableId === null ? webTokens.ops.accent : '#E2E5DF',
                       }}
                     >
-                      <Text style={{ fontSize: 12, fontWeight: '700', color: selectedTableId === null ? '#8E2E1B' : webTokens.ops.muted }}>
+                      <Text style={{ fontSize: 11, fontWeight: '700', color: selectedTableId === null ? '#8E2E1B' : webTokens.ops.muted }}>
                         Bawa Pulang
                       </Text>
                     </Pressable>
@@ -415,22 +434,22 @@ export function CashierWorkspace({
                           key={t.id}
                           onPress={() => setSelectedTableId(t.id)}
                           style={{
-                            paddingHorizontal: 11,
-                            paddingVertical: 6,
+                            paddingHorizontal: 10,
+                            paddingVertical: 5,
                             borderRadius: 8,
                             backgroundColor: sel ? '#DCECE0' : '#F5F5F1',
                             borderWidth: 1,
                             borderColor: sel ? '#315E44' : '#E2E5DF',
                           }}
                         >
-                          <Text style={{ fontSize: 12, fontWeight: '700', color: sel ? '#264C35' : webTokens.ops.muted }}>{t.name}</Text>
+                          <Text style={{ fontSize: 11, fontWeight: '700', color: sel ? '#264C35' : webTokens.ops.muted }}>{t.name}</Text>
                         </Pressable>
                       );
                     })}
                   </ScrollView>
 
-                  {/* Image-led POS grid matching ops-lab EA24/EA25 .product-choice */}
-                  <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
+                  {/* Compact photo-led POS grid (CP24) */}
+                  <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
                     {filteredMenu.map(item => {
                       const inCart = itemCountInCart[item.id] ?? 0;
                       return (
@@ -442,21 +461,21 @@ export function CashierWorkspace({
                             backgroundColor: inCart > 0 ? '#EFF5EE' : '#FFFFFF',
                             borderWidth: 1,
                             borderColor: inCart > 0 ? '#64866A' : '#E0E5DF',
-                            borderRadius: 13,
-                            padding: 8,
-                            gap: 6,
+                            borderRadius: 12,
+                            padding: 7,
+                            gap: 5,
                             justifyContent: 'space-between',
                           }}
                         >
                           <View
                             style={{
                               width: '100%',
-                              height: isTablet ? 104 : 88,
-                              borderRadius: 9,
+                              height: isTablet ? 86 : 74,
+                              borderRadius: 8,
                               backgroundColor: getCategoryStageBg(item.categoryId),
                               alignItems: 'center',
                               justifyContent: 'center',
-                              padding: 6,
+                              padding: 5,
                               position: 'relative',
                             }}
                           >
@@ -464,12 +483,12 @@ export function CashierWorkspace({
                               <View
                                 style={{
                                   position: 'absolute',
-                                  top: 5,
-                                  left: 5,
+                                  top: 4,
+                                  left: 4,
                                   zIndex: 2,
                                   backgroundColor: '#254B38',
-                                  borderRadius: 6,
-                                  paddingHorizontal: 6,
+                                  borderRadius: 5,
+                                  paddingHorizontal: 5,
                                   paddingVertical: 2,
                                 }}
                               >
@@ -509,7 +528,7 @@ export function CashierWorkspace({
                   <View style={[ds.panel, { gap: 8 }]}>
                     <Text style={ds.sectionTitle}>Keranjang Tertahan ({snapshot.heldCarts.length})</Text>
                     {snapshot.heldCarts.map(h => (
-                      <View key={h.id} style={[ds.rowBetween, { paddingVertical: 8, borderTopWidth: 1, borderColor: webTokens.ops.line }]}>
+                      <View key={h.id} style={[ds.rowBetween, { paddingTop: 8, borderTopWidth: 1, borderColor: webTokens.ops.line }]}>
                         <View style={{ flex: 1 }}>
                           <Text style={{ fontWeight: '700', color: webTokens.ops.ink }}>{h.label}</Text>
                           <Text style={ds.muted}>
@@ -536,7 +555,6 @@ export function CashierWorkspace({
 
         {tab === 'bills' && (
           <>
-            {/* Permintaan Tagihan (border-top: 4px solid #BD462F matching cashier_mobile.png) */}
             {billRequestedOrders.length > 0 && (
               <View style={[ds.panel, { borderTopWidth: 4, borderTopColor: webTokens.ops.inboxAccent, gap: 10 }]}>
                 <Text style={ds.sectionTitle}>Permintaan Tagihan ({billRequestedOrders.length})</Text>
@@ -550,8 +568,8 @@ export function CashierWorkspace({
                       borderLeftWidth: 3,
                       borderLeftColor: webTokens.ops.inboxAccent,
                       borderRadius: 10,
-                      padding: 13,
-                      gap: 8,
+                      padding: 12,
+                      gap: 7,
                     }}
                   >
                     <View style={ds.rowBetween}>
@@ -571,7 +589,7 @@ export function CashierWorkspace({
                     <View style={ds.rowBetween}>
                       <Text style={ds.moneyLg}>{formatRupiah(order.totals.total)}</Text>
                       <ActionButton
-                        label="Selesaikan Pembayaran"
+                        label="Bayar Tunai"
                         variant="accent"
                         compact
                         disabled={!activeShift}
@@ -587,14 +605,13 @@ export function CashierWorkspace({
               </View>
             )}
 
-            {/* Tagihan Terbuka (border-top: 4px solid #537E6D + #EEF3EE summary matching cashier_mobile.png) */}
             <View style={[ds.panel, { borderTopWidth: 4, borderTopColor: webTokens.ops.billsAccent, gap: 10 }]}>
               <Text style={ds.sectionTitle}>Tagihan Terbuka</Text>
               <View
                 style={{
                   backgroundColor: webTokens.ops.billSummaryBg,
                   borderRadius: 10,
-                  padding: 12,
+                  padding: 11,
                   flexDirection: 'row',
                   alignItems: 'center',
                   justifyContent: 'space-between',
@@ -603,7 +620,7 @@ export function CashierWorkspace({
                 <Text style={{ color: webTokens.ops.billSummaryInk, fontSize: 12, fontWeight: '600' }}>
                   Total seluruh tagihan aktif
                 </Text>
-                <Text style={{ color: webTokens.ops.billSummaryInk, fontSize: 17, fontWeight: '800', fontVariant: ['tabular-nums'] }}>
+                <Text style={{ color: webTokens.ops.billSummaryInk, fontSize: 16, fontWeight: '800', fontVariant: ['tabular-nums'] }}>
                   {formatRupiah(openBillsTotal)}
                 </Text>
               </View>
@@ -621,12 +638,12 @@ export function CashierWorkspace({
                         alignItems: 'center',
                         justifyContent: 'space-between',
                         gap: 10,
-                        paddingVertical: 12,
+                        paddingVertical: 11,
                         borderBottomWidth: 1,
                         borderColor: '#E2E8E4',
                       }}
                     >
-                      <View style={{ flex: 1, gap: 3 }}>
+                      <View style={{ flex: 1, gap: 2 }}>
                         <Text style={{ fontSize: 15, fontWeight: '700', color: webTokens.ops.ink }}>
                           {order.tableName ?? 'Bawa Pulang'} · {order.orderCode}
                         </Text>
@@ -634,8 +651,8 @@ export function CashierWorkspace({
                           {order.items.reduce((s, i) => s + i.qty, 0)} item · {st.label}
                         </Text>
                       </View>
-                      <View style={{ alignItems: 'flex-end', gap: 5 }}>
-                        <Text style={{ fontSize: 17, fontWeight: '800', color: webTokens.ops.ink, fontVariant: ['tabular-nums'] }}>
+                      <View style={{ alignItems: 'flex-end', gap: 4 }}>
+                        <Text style={{ fontSize: 16, fontWeight: '800', color: webTokens.ops.ink, fontVariant: ['tabular-nums'] }}>
                           {formatRupiah(order.totals.total)}
                         </Text>
                         <Pressable
@@ -699,24 +716,26 @@ export function CashierWorkspace({
               <View style={[ds.panel, { gap: 12 }]}>
                 <Text style={ds.sectionTitle}>Buka Shift Kasir Baru</Text>
                 <Text style={ds.muted}>
-                  Masukkan modal kas awal di laci. Riwayat shift dan transaksi sebelumnya tetap tersimpan.
+                  Masukkan nama operator dan modal kas awal di laci. Riwayat shift sebelumnya tetap terjaga permanen.
                 </Text>
                 <InputField
-                  label="Modal Kas Awal (Rp)"
-                  keyboardType="number-pad"
-                  value={openingInput}
-                  onChangeText={setOpeningInput}
-                  placeholder="500000"
-                  hint={
-                    /^\d+$/.test(openingInput.trim())
-                      ? `Terbaca: ${formatRupiah(Number(openingInput.trim()))}`
-                      : 'Masukkan angka bulat tanpa titik atau koma.'
-                  }
+                  label="Nama Operator Kasir"
+                  value={operatorName}
+                  onChangeText={setOperatorName}
+                  placeholder="Kasir QA"
+                  maxLength={60}
                 />
-                {/^\d+$/.test(openingInput.trim()) && Number(openingInput.trim()) > SIM_RESTAURANT.largeOpeningWarningIdr && (
+                <CurrencyInput
+                  label="Modal Kas Awal"
+                  value={openingInput}
+                  onChangeDigits={setOpeningInput}
+                  placeholder="500000"
+                  hint={openingInput ? `Nominal: ${formatRupiah(Number(openingInput))}` : 'Masukkan nominal rupiah bulat.'}
+                />
+                {/^\d+$/.test(openingInput) && Number(openingInput) > SIM_RESTAURANT.largeOpeningWarningIdr && (
                   <View style={ds.bannerWarn}>
                     <Text style={{ color: webTokens.semantic.warning, fontSize: 12, fontWeight: '700' }}>
-                      Nominal sangat besar ({formatRupiah(Number(openingInput.trim()))}). Sistem akan meminta konfirmasi sebelum membuka shift.
+                      Nominal sangat besar ({formatRupiah(Number(openingInput))}). Konfirmasi tambahan akan muncul sebelum membuka shift.
                     </Text>
                   </View>
                 )}
@@ -727,23 +746,29 @@ export function CashierWorkspace({
                 </View>
                 <ActionButton
                   label="Buka Shift Kasir"
-                  disabled={!/^\d+$/.test(openingInput.trim())}
-                  onPress={() => void handleOpenShift()}
+                  disabled={!/^\d+$/.test(openingInput)}
+                  onPress={requestOpenShift}
                 />
               </View>
             ) : (
               <View style={[ds.panel, { gap: 12 }]}>
                 <View style={ds.rowBetween}>
-                  <Text style={ds.sectionTitle}>Shift Aktif · {activeShift.shiftCode}</Text>
+                  <View>
+                    <Text style={ds.sectionTitle}>Shift Aktif · {activeShift.shiftCode}</Text>
+                    <Text style={ds.muted}>
+                      Operator: {activeShift.operatorName} · Buka {new Date(activeShift.openedAt).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })}
+                    </Text>
+                  </View>
                   <StatusPill label="Terbuka" tone="success" />
                 </View>
+
                 <View style={{ backgroundColor: '#F3F5EF', borderRadius: 10, padding: 12, gap: 6 }}>
                   <View style={ds.rowBetween}>
                     <Text style={ds.muted}>Modal Awal</Text>
                     <Text style={ds.money}>{formatRupiah(activeShift.openingCash)}</Text>
                   </View>
                   <View style={ds.rowBetween}>
-                    <Text style={ds.muted}>Penjualan Tunai Shift Ini</Text>
+                    <Text style={ds.muted}>Penerimaan Tunai Shift</Text>
                     <Text style={ds.money}>{formatRupiah(activeShift.cashSales)}</Text>
                   </View>
                   <View style={ds.rowBetween}>
@@ -751,6 +776,7 @@ export function CashierWorkspace({
                     <Text style={[ds.moneyLg, { color: webTokens.ops.primary }]}>{formatRupiah(activeShift.expectedCash)}</Text>
                   </View>
                 </View>
+
                 {unpaidOrders.length > 0 && (
                   <View style={ds.bannerWarn}>
                     <Text style={{ color: webTokens.semantic.warning, fontSize: 12, fontWeight: '600' }}>
@@ -758,40 +784,46 @@ export function CashierWorkspace({
                     </Text>
                   </View>
                 )}
-                <InputField
-                  label="Kas Fisik Dihitung (Rp)"
-                  keyboardType="number-pad"
+
+                <CurrencyInput
+                  label="Kas Fisik Dihitung"
                   value={closingCashInput}
-                  onChangeText={setClosingCashInput}
+                  onChangeDigits={setClosingCashInput}
                   placeholder={String(activeShift.expectedCash)}
                   hint={
-                    /^\d+$/.test(closingCashInput.trim())
-                      ? `Selisih kas: ${formatRupiah(Number(closingCashInput.trim()) - activeShift.expectedCash)}`
-                      : 'Hitung uang tunai di laci lalu masukkan nominal bulat.'
+                    closingVariance !== null
+                      ? `Selisih kas: ${formatRupiah(closingVariance)}`
+                      : 'Hitung uang fisik di laci lalu ketik nominal sebenarnya.'
                   }
                 />
-                <ActionButton
-                  label={`Isi Sesuai Kas Diharapkan (${formatRupiah(activeShift.expectedCash)})`}
-                  variant="secondary"
-                  compact
-                  onPress={() => setClosingCashInput(String(activeShift.expectedCash))}
-                />
+
+                {/* Expected-cash autofill strictly restricted to isolated standalone QA builds (CP22) */}
+                {standaloneProfile() && (
+                  <ActionButton
+                    label={`Isi Otomatis Sesuai Kas Diharapkan (Bantu QA)`}
+                    variant="secondary"
+                    compact
+                    onPress={() => setClosingCashInput(String(activeShift.expectedCash))}
+                  />
+                )}
+
                 <InputField
-                  label="Catatan Penutupan Shift"
+                  label={closingVariance !== null && closingVariance !== 0 ? 'Catatan Penjelasan Selisih Kas (Wajib min. 5 karakter)' : 'Catatan Penutupan Shift'}
                   value={closingReason}
                   onChangeText={setClosingReason}
-                  placeholder="Contoh: Tutup shift sore, kas sesuai"
+                  placeholder={closingVariance !== null && closingVariance !== 0 ? 'Jelaskan penyebab selisih kas…' : 'Contoh: Tutup shift sore, kas sesuai'}
                 />
+
                 <ActionButton
                   label={`Tutup & Rekonsiliasi ${activeShift.shiftCode}`}
                   variant="danger"
                   disabled={
-                    !/^\d+$/.test(closingCashInput.trim()) ||
-                    closingReason.trim().length < 3 ||
+                    !/^\d+$/.test(closingCashInput) ||
+                    closingReason.trim().length < minReasonLen ||
                     unpaidOrders.length > 0 ||
                     snapshot.heldCarts.length > 0
                   }
-                  onPress={() => void handleCloseShift()}
+                  onPress={requestCloseShift}
                 />
               </View>
             )}
@@ -802,15 +834,18 @@ export function CashierWorkspace({
                 {snapshot.shifts.map(sh => (
                   <View key={sh.id} style={{ paddingTop: 8, borderTopWidth: 1, borderColor: webTokens.ops.line, gap: 3 }}>
                     <View style={ds.rowBetween}>
-                      <Text style={{ fontWeight: '700', color: webTokens.ops.ink }}>{sh.shiftCode}</Text>
+                      <Text style={{ fontWeight: '700', color: webTokens.ops.ink }}>
+                        {sh.shiftCode} · {sh.operatorName}
+                      </Text>
                       <StatusPill label={sh.status === 'OPEN' ? 'Aktif' : 'Ditutup'} tone={sh.status === 'OPEN' ? 'success' : 'neutral'} />
                     </View>
                     <Text style={ds.muted}>
-                      Modal {formatRupiah(sh.openingCash)} · Penjualan {formatRupiah(sh.cashSales)} · Diharapkan {formatRupiah(sh.expectedCash)}
+                      Modal {formatRupiah(sh.openingCash)} · Penerimaan {formatRupiah(sh.cashSales)} · Diharapkan {formatRupiah(sh.expectedCash)}
                     </Text>
                     {sh.status === 'CLOSED' && (
                       <Text style={ds.muted}>
-                        Kas fisik {formatRupiah(sh.actualCash ?? 0)} · Selisih {formatRupiah(sh.variance ?? 0)}
+                        Fisik {formatRupiah(sh.actualCash ?? 0)} · Selisih {formatRupiah(sh.variance ?? 0)}
+                        {sh.closeReason ? ` · "${sh.closeReason}"` : ''}
                       </Text>
                     )}
                   </View>
@@ -820,7 +855,7 @@ export function CashierWorkspace({
           </View>
         )}
 
-        <SafeBottomSpacer extra={cartQty > 0 && tab === 'pos' ? 76 : 16} />
+        <SafeBottomSpacer extra={cartQty > 0 && tab === 'pos' ? 84 : 20} />
       </ScrollView>
 
       {tab === 'pos' && activeShift && cartQty > 0 && cartTotals && (
@@ -861,7 +896,7 @@ export function CashierWorkspace({
               </View>
             ))}
             <InputField label="Catatan Pesanan" value={orderNote} onChangeText={setOrderNote} placeholder="Catatan umum untuk dapur…" />
-            {cartTotals && <TotalsBreakdown totals={cartTotals} darkGrand />}
+            {cartTotals && <TotalsBreakdown totals={cartTotals} darkGrand finalLabel="Total Tagihan" />}
             <ActionButton label="Bayar Langsung (Tunai)" variant="accent" onPress={() => void submitPosOrder(true)} />
             <ActionButton label="Kirim ke Dapur (Buka Tagihan)" onPress={() => void submitPosOrder(false)} />
             <View style={ds.divider} />
@@ -874,25 +909,25 @@ export function CashierWorkspace({
         )}
       </SheetModal>
 
-      {/* EA11 Cash Checkout Sheet */}
+      {/* EA11 Cash Checkout Sheet with formatted CurrencyInput */}
       <SheetModal visible={!!payingOrder} title={payingOrder ? `Pembayaran · ${payingOrder.orderCode}` : ''} onClose={() => setPayingOrder(null)}>
         {payingOrder && (
           <>
-            <TotalsBreakdown totals={payingOrder.totals} darkGrand />
+            <TotalsBreakdown totals={payingOrder.totals} darkGrand finalLabel="Total Pembayaran" />
             <View
               style={{
                 backgroundColor: webTokens.ops.cashMethodBg,
                 borderWidth: 1,
                 borderColor: webTokens.ops.cashMethodBorder,
-                borderRadius: 14,
-                padding: 12,
+                borderRadius: 12,
+                padding: 11,
                 flexDirection: 'row',
                 alignItems: 'center',
-                gap: 12,
+                gap: 11,
               }}
             >
-              <View style={{ width: 40, height: 40, borderRadius: 11, backgroundColor: '#FFFFFF', alignItems: 'center', justifyContent: 'center' }}>
-                <Text style={{ color: '#A34330', fontWeight: '800', fontSize: 14 }}>Rp</Text>
+              <View style={{ width: 38, height: 38, borderRadius: 10, backgroundColor: '#FFFFFF', alignItems: 'center', justifyContent: 'center' }}>
+                <Text style={{ color: '#A34330', fontWeight: '800', fontSize: 13 }}>Rp</Text>
               </View>
               <View>
                 <Text style={{ fontWeight: '700', color: webTokens.ops.ink }}>Pembayaran Tunai</Text>
@@ -900,12 +935,11 @@ export function CashierWorkspace({
               </View>
             </View>
 
-            <InputField
-              label="Uang Tunai Diterima (Rp)"
-              keyboardType="number-pad"
+            <CurrencyInput
+              label="Uang Tunai Diterima"
               value={cashInput}
-              onChangeText={setCashInput}
-              style={{ fontSize: 22, fontWeight: '700', minHeight: 56 }}
+              onChangeDigits={setCashInput}
+              large
               error={cashInput && cashCheck && !cashCheck.ok ? cashCheck.error : undefined}
             />
 
@@ -941,14 +975,14 @@ export function CashierWorkspace({
                 style={{
                   backgroundColor: webTokens.ops.changeBg,
                   borderRadius: 12,
-                  padding: 15,
+                  padding: 14,
                   flexDirection: 'row',
                   alignItems: 'center',
                   justifyContent: 'space-between',
                 }}
               >
                 <Text style={{ color: webTokens.ops.changeInk, fontSize: 13, fontWeight: '700' }}>Kembalian</Text>
-                <Text style={{ color: webTokens.ops.changeInk, fontSize: 22, fontWeight: '800', fontVariant: ['tabular-nums'] }}>
+                <Text style={{ color: webTokens.ops.changeInk, fontSize: 21, fontWeight: '800', fontVariant: ['tabular-nums'] }}>
                   {formatRupiah(cashCheck.value - payingOrder.totals.total)}
                 </Text>
               </View>
@@ -959,7 +993,7 @@ export function CashierWorkspace({
               variant="accent"
               disabled={!cashCheck?.ok}
               onPress={() => void handleCompletePayment()}
-              style={{ minHeight: 52 }}
+              style={{ minHeight: 50 }}
             />
 
             <View style={ds.divider} />
@@ -991,6 +1025,18 @@ export function CashierWorkspace({
       <SheetModal visible={!!receiptOrder} title="Struk Pembayaran" onClose={() => setReceiptOrder(null)}>
         {receiptOrder && <ReceiptPreview order={receiptOrder} />}
       </SheetModal>
+
+      {confirmState && (
+        <ConfirmDialog
+          visible
+          title={confirmState.title}
+          message={confirmState.message}
+          confirmLabel={confirmState.confirmLabel}
+          variant={confirmState.variant}
+          onConfirm={confirmState.onConfirm}
+          onCancel={() => setConfirmState(null)}
+        />
+      )}
     </View>
   );
 }

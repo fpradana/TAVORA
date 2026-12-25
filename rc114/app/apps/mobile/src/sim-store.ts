@@ -152,6 +152,18 @@ export function translateSimError(err: unknown): string {
       return 'Pilih meja terlebih dahulu.';
     case 'INVALID_HOLD_LABEL':
       return 'Nama referensi keranjang tertahan minimal 2 karakter.';
+    case 'KITCHEN_ITEMS_INCOMPLETE':
+      return 'Tandai semua item pada tiket sebagai Siap terlebih dahulu sebelum menyelesaikan tiket.';
+    case 'VARIANCE_REASON_REQUIRED':
+      return 'Selisih kas tidak nol wajib disertai catatan alasan minimal 5 karakter.';
+    case 'CUSTOMER_SESSION_MISMATCH':
+      return 'Sesi pelanggan tidak cocok dengan pemilik pesanan ini.';
+    case 'CLOSED_SHIFT_IMMUTABLE':
+      return 'Shift yang sudah ditutup bersifat permanen dan tidak dapat diubah.';
+    case 'PAYMENT_IMMUTABLE':
+      return 'Catatan pembayaran bersifat permanen dan tidak dapat diubah.';
+    case 'SELF_APPROVAL_FORBIDDEN':
+      return 'Persetujuan tidak dapat diberikan oleh peran yang mengajukan.';
     default:
       return raw || 'Operasi tidak dapat diproses.';
   }

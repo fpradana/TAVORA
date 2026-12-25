@@ -1,11 +1,8 @@
-// CP17: Faithful native reconstruction of the Dapur by TAVORA Customer Self-Ordering experience.
-// Mirrors rc114/app/apps/unified-lab/customer.html + customer.css (EA25 / EA32 / EA178):
-// - Alabaster #F8F7F3 canvas, Dapur by TAVORA header + pill cart button
-// - Deep forest #233D32 hero banner with floating nasi goreng photography & concentric rings
-// - Pill category tabs with circular food thumbnails + item counts
-// - Visual 2-col (phone) / 3-col (tablet) photo-led menu cards with in-cart badges & circular + CTA
-// - Floating dark #294A39 cart jump pill, bottom-sheet cart with item thumbnails & checkout breakdown
-// - EA32 order tracking card, table/QR selector sheet, assistance request, bill request, digital receipt
+// CP17 + CP21 + CP23 + CP24: Refined Dapur by TAVORA Customer Self-Ordering experience.
+// - Per-session customer isolation (customerSessionId): new customer on same table cannot view prior orders/receipts
+// - Compact hero banner & reduced vertical space above catalog
+// - Zero cashier-shift technical jargon on customer screens
+// - Recognizable shopping-bag floating cart control, improved empty-cart state, and safe-area compliance
 
 import React, { useMemo, useState } from 'react';
 import { Image, Pressable, ScrollView, Text, TextInput, useWindowDimensions, View } from 'react-native';
@@ -86,6 +83,7 @@ export function CustomerWorkspace({
   const cardWidth = cols === 3 ? '31.7%' : '48.2%';
 
   const [tableId, setTableId] = useState<string>(snapshot.tables[0]?.id ?? 't1');
+  const [customerSessionId, setCustomerSessionId] = useState<string>(() => `sess-${Crypto.randomUUID()}`);
   const [customerName, setCustomerName] = useState<string>('');
   const [tableSheetOpen, setTableSheetOpen] = useState<boolean>(false);
   const [categoryId, setCategoryId] = useState<string>('all');
@@ -101,12 +99,20 @@ export function CustomerWorkspace({
   const [toast, setToast] = useState<string>('');
 
   const selectedTable = snapshot.tables.find(t => t.id === tableId) ?? snapshot.tables[0]!;
-  const tableOrders = useMemo(
-    () => snapshot.orders.filter(o => o.tableId === selectedTable.id && o.status !== 'CANCELLED'),
-    [snapshot.orders, selectedTable.id],
+
+  // Strictly scoped to this customer session on the selected table (CP23 session isolation).
+  const myOrders = useMemo(
+    () =>
+      snapshot.orders.filter(
+        o =>
+          o.tableId === selectedTable.id &&
+          o.customerSessionId === customerSessionId &&
+          o.status !== 'CANCELLED',
+      ),
+    [snapshot.orders, selectedTable.id, customerSessionId],
   );
-  const activeOrders = tableOrders.filter(o => o.status !== 'PAID');
-  const latestOrder = tableOrders[0] ?? null;
+  const activeOrders = myOrders.filter(o => o.status !== 'PAID');
+  const latestOrder = myOrders[0] ?? null;
 
   const filteredMenu = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -153,6 +159,7 @@ export function CustomerWorkspace({
         source: 'CUSTOMER',
         tableId: selectedTable.id,
         customerName: customerName.trim() || null,
+        customerSessionId,
         note: orderNote,
         selections: cart,
         commandId: Crypto.randomUUID(),
@@ -162,7 +169,7 @@ export function CustomerWorkspace({
       setCart([]);
       setOrderNote('');
       setCartOpen(false);
-      setToast(`Pesanan ${order.orderCode} terkirim ke pelayan.`);
+      setToast(`Pesanan ${order.orderCode} terkirim. Pelayan akan segera mengonfirmasi.`);
     }
   }
 
@@ -191,17 +198,17 @@ export function CustomerWorkspace({
 
   return (
     <View style={{ flex: 1, backgroundColor: webTokens.customer.canvas }}>
-      {/* Clean Dapur by TAVORA header (customer.html .bar) */}
+      {/* Clean Dapur by TAVORA header */}
       <View
         style={{
-          paddingTop: Math.max(insets.top + 8, 14),
-          paddingBottom: 10,
-          paddingHorizontal: 18,
+          paddingTop: Math.max(insets.top + 6, 12),
+          paddingBottom: 8,
+          paddingHorizontal: 16,
           backgroundColor: webTokens.customer.canvas,
           flexDirection: 'row',
           alignItems: 'center',
           justifyContent: 'space-between',
-          gap: 10,
+          gap: 8,
         }}
       >
         <DapurBrandMark subtitle="BY TAVORA" />
@@ -214,30 +221,31 @@ export function CustomerWorkspace({
             style={{
               flexDirection: 'row',
               alignItems: 'center',
-              gap: 8,
+              gap: 6,
               backgroundColor: '#FFFFFF',
               borderWidth: 1,
               borderColor: '#D8DED3',
               borderRadius: 40,
-              paddingVertical: 6,
+              paddingVertical: 5,
               paddingHorizontal: 10,
-              minHeight: 42,
+              minHeight: 40,
             }}
           >
+            <Text style={{ fontSize: 13 }}>🛍</Text>
             {isTablet && (
               <Text style={{ fontSize: 13, fontWeight: '600', color: webTokens.customer.ink }}>Pesanan</Text>
             )}
             <View
               style={{
-                width: 26,
-                height: 26,
-                borderRadius: 13,
+                width: 24,
+                height: 24,
+                borderRadius: 12,
                 backgroundColor: webTokens.customer.brandMark,
                 alignItems: 'center',
                 justifyContent: 'center',
               }}
             >
-              <Text style={{ color: '#FFFFFF', fontSize: 12, fontWeight: '800', fontVariant: ['tabular-nums'] }}>
+              <Text style={{ color: '#FFFFFF', fontSize: 11, fontWeight: '800', fontVariant: ['tabular-nums'] }}>
                 {cartQty}
               </Text>
             </View>
@@ -245,28 +253,27 @@ export function CustomerWorkspace({
         </View>
       </View>
 
-      <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ paddingHorizontal: 18, paddingTop: 4, gap: 16 }}>
-        {/* Deep forest hero banner matching customer_mixed_mobile.png (.welcome) */}
+      <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ paddingHorizontal: 16, paddingTop: 2, gap: 12 }}>
+        {/* Compact deep forest hero banner (CP24: reduced height so catalog appears higher) */}
         <View
           style={{
             backgroundColor: webTokens.customer.heroBg,
-            borderRadius: 20,
-            paddingVertical: 20,
-            paddingHorizontal: 18,
-            minHeight: 152,
+            borderRadius: 18,
+            paddingVertical: 15,
+            paddingHorizontal: 16,
+            minHeight: 128,
             overflow: 'hidden',
             justifyContent: 'center',
           }}
         >
-          {/* Decorative concentric rings behind hero dish */}
           <View
             style={{
               position: 'absolute',
-              right: -24,
-              top: -18,
-              width: 190,
-              height: 190,
-              borderRadius: 95,
+              right: -20,
+              top: -22,
+              width: 170,
+              height: 170,
+              borderRadius: 85,
               borderWidth: 1,
               borderColor: 'rgba(211, 226, 206, 0.22)',
               backgroundColor: 'rgba(211, 226, 206, 0.05)',
@@ -276,35 +283,35 @@ export function CustomerWorkspace({
             source={HERO_FOOD_IMAGE}
             style={{
               position: 'absolute',
-              right: -6,
-              bottom: 6,
-              width: isTablet ? 185 : 138,
-              height: isTablet ? 160 : 126,
+              right: -4,
+              bottom: 4,
+              width: isTablet ? 168 : 124,
+              height: isTablet ? 144 : 112,
             }}
             resizeMode="contain"
           />
-          <View style={{ maxWidth: isTablet ? '64%' : '62%', gap: 6 }}>
-            <Text style={{ color: webTokens.customer.heroEyebrow, fontSize: 10, fontWeight: '700', letterSpacing: 1.5 }}>
+          <View style={{ maxWidth: isTablet ? '64%' : '62%', gap: 4 }}>
+            <Text style={{ color: webTokens.customer.heroEyebrow, fontSize: 10, fontWeight: '700', letterSpacing: 1.4 }}>
               MENU DINE-IN · {selectedTable.name.toUpperCase()}
             </Text>
-            <Text style={{ color: '#FFFFFF', fontSize: isTablet ? 34 : 26, fontWeight: '800', lineHeight: isTablet ? 36 : 29, letterSpacing: -0.9 }}>
+            <Text style={{ color: '#FFFFFF', fontSize: isTablet ? 30 : 24, fontWeight: '800', lineHeight: isTablet ? 33 : 27, letterSpacing: -0.8 }}>
               Makan enak,{'\n'}pilih sesukamu<Text style={{ color: webTokens.customer.heroDot }}>.</Text>
             </Text>
-            <Text style={{ color: webTokens.customer.heroSub, fontSize: 12, lineHeight: 17 }}>
-              Pilih hidangan, pesan langsung dari meja.
+            <Text style={{ color: webTokens.customer.heroSub, fontSize: 12, lineHeight: 16 }}>
+              Pesan langsung dari meja Anda.
             </Text>
           </View>
         </View>
 
-        {/* Compact table identity & assistance bar */}
+        {/* Compact table bar */}
         <View
           style={{
             backgroundColor: '#FFFFFF',
             borderWidth: 1,
             borderColor: webTokens.customer.cardBorder,
-            borderRadius: 14,
-            paddingVertical: 10,
-            paddingHorizontal: 13,
+            borderRadius: 12,
+            paddingVertical: 8,
+            paddingHorizontal: 12,
             flexDirection: 'row',
             alignItems: 'center',
             justifyContent: 'space-between',
@@ -316,14 +323,14 @@ export function CustomerWorkspace({
               {selectedTable.name} · {selectedTable.areaName}
             </Text>
             <Text style={{ fontSize: 11, color: webTokens.customer.muted }}>
-              {customerName ? `Tamu: ${customerName} · ` : ''}Ketuk untuk ganti meja / pindai QR
+              {customerName ? `${customerName} · ` : ''}Ketuk untuk ganti meja
             </Text>
           </Pressable>
           <View style={ds.row}>
             <ActionButton label="Bantuan" variant="secondary" compact onPress={() => setAssistOpen(true)} />
-            {tableOrders.length > 0 && (
+            {myOrders.length > 0 && (
               <ActionButton
-                label={`Status (${activeOrders.length || tableOrders.length})`}
+                label={`Pesanan (${activeOrders.length || myOrders.length})`}
                 variant="primary"
                 compact
                 onPress={() => setTrackingOpen(true)}
@@ -333,9 +340,9 @@ export function CustomerWorkspace({
         </View>
 
         {!snapshot.activeShift && (
-          <View style={ds.bannerWarn}>
-            <Text style={{ color: webTokens.semantic.warning, fontSize: 12, fontWeight: '600' }}>
-              Shift kasir belum dibuka. Anda dapat menelusuri menu; buka shift di peran Kasir untuk mengirim pesanan.
+          <View style={{ backgroundColor: '#EEF2E8', borderWidth: 1, borderColor: '#D4DCD0', borderRadius: 10, padding: 10 }}>
+            <Text style={{ color: '#304D38', fontSize: 12, fontWeight: '600' }}>
+              Mode lihat menu · Layanan pemesanan sedang bersiap dibuka oleh restoran.
             </Text>
           </View>
         )}
@@ -347,29 +354,29 @@ export function CustomerWorkspace({
         )}
         <ToastBanner message={toast} />
 
-        {/* Live EA32 Order Status Card inline if an active order exists */}
+        {/* Live Order Status Card for this customer session */}
         {latestOrder && latestOrder.status !== 'PAID' && (
           <View
             style={{
               backgroundColor: '#FFFFFF',
               borderWidth: 1,
               borderColor: '#D8E2D7',
-              borderRadius: 18,
-              padding: 16,
-              gap: 12,
+              borderRadius: 16,
+              padding: 14,
+              gap: 10,
             }}
           >
             <View style={ds.rowBetween}>
               <View>
-                <Text style={{ fontSize: 10, fontWeight: '700', letterSpacing: 1.3, color: '#52695C' }}>STATUS PESANAN AKTIF</Text>
-                <Text style={{ fontSize: 20, fontWeight: '800', color: '#203A30', letterSpacing: -0.4 }}>
+                <Text style={{ fontSize: 10, fontWeight: '700', letterSpacing: 1.2, color: '#52695C' }}>PESANAN AKTIF ANDA</Text>
+                <Text style={{ fontSize: 19, fontWeight: '800', color: '#203A30', letterSpacing: -0.4 }}>
                   {latestOrder.orderCode}
                 </Text>
               </View>
               <StatusPill label={orderStatusMeta(latestOrder.status).label} tone={orderStatusMeta(latestOrder.status).tone} />
             </View>
 
-            <View style={{ flexDirection: 'row', gap: 6 }}>
+            <View style={{ flexDirection: 'row', gap: 5 }}>
               {ORDER_STEPS.map((s, i) => {
                 const reached = stepIndex(latestOrder.status) >= i;
                 return (
@@ -384,11 +391,11 @@ export function CustomerWorkspace({
             </View>
 
             <View style={{ flexDirection: 'row', gap: 8 }}>
-              <View style={{ flex: 1, backgroundColor: '#F3F5EF', borderRadius: 10, padding: 10 }}>
+              <View style={{ flex: 1, backgroundColor: '#F3F5EF', borderRadius: 9, padding: 9 }}>
                 <Text style={{ fontSize: 11, color: '#52695C' }}>Meja</Text>
-                <Text style={{ fontSize: 14, fontWeight: '700', color: webTokens.customer.ink }}>{latestOrder.tableName}</Text>
+                <Text style={{ fontSize: 13, fontWeight: '700', color: webTokens.customer.ink }}>{latestOrder.tableName}</Text>
               </View>
-              <View style={{ flex: 1, backgroundColor: '#F3F5EF', borderRadius: 10, padding: 10 }}>
+              <View style={{ flex: 1, backgroundColor: '#F3F5EF', borderRadius: 9, padding: 9 }}>
                 <Text style={{ fontSize: 11, color: '#52695C' }}>Total Tagihan</Text>
                 <Text style={{ fontSize: 14, fontWeight: '800', color: webTokens.customer.primary, fontVariant: ['tabular-nums'] }}>
                   {formatRupiah(latestOrder.totals.total)}
@@ -398,12 +405,12 @@ export function CustomerWorkspace({
 
             {['IN_KITCHEN', 'READY_TO_SERVE', 'SERVED'].includes(latestOrder.status) && (
               <ActionButton
-                label="Minta Tagihan ke Kasir"
+                label="Minta Tagihan"
                 variant="accent"
                 compact
                 onPress={() => {
-                  void act(e => e.requestBill({ actorRole: 'customer', orderId: latestOrder.id })).then(u => {
-                    if (u) setToast(`Permintaan tagihan ${u.orderCode} dikirim ke kasir.`);
+                  void act(e => e.requestBill({ actorRole: 'customer', orderId: latestOrder.id, customerSessionId })).then(u => {
+                    if (u) setToast(`Permintaan tagihan ${u.orderCode} dikirim.`);
                   });
                 }}
               />
@@ -411,24 +418,24 @@ export function CustomerWorkspace({
           </View>
         )}
 
-        {/* Section head: PILIH HIDANGAN / Menu kami + rounded Search (customer_mixed_mobile.png) */}
-        <View style={{ flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between', gap: 12 }}>
+        {/* Section head + Search */}
+        <View style={{ flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between', gap: 10 }}>
           <View>
-            <Text style={{ fontSize: 10, fontWeight: '700', letterSpacing: 1.5, color: '#77796F' }}>PILIH HIDANGAN</Text>
-            <Text style={{ fontSize: 22, fontWeight: '800', color: webTokens.customer.ink, letterSpacing: -0.6 }}>Menu kami</Text>
+            <Text style={{ fontSize: 10, fontWeight: '700', letterSpacing: 1.4, color: '#77796F' }}>PILIH HIDANGAN</Text>
+            <Text style={{ fontSize: 20, fontWeight: '800', color: webTokens.customer.ink, letterSpacing: -0.5 }}>Menu kami</Text>
           </View>
           <View
             style={{
               flex: 1,
-              maxWidth: 230,
+              maxWidth: 220,
               flexDirection: 'row',
               alignItems: 'center',
               backgroundColor: '#FFFFFF',
               borderWidth: 1,
               borderColor: '#DFE3D9',
-              borderRadius: 14,
-              paddingHorizontal: 12,
-              minHeight: 44,
+              borderRadius: 12,
+              paddingHorizontal: 11,
+              minHeight: 42,
             }}
           >
             <Text style={{ color: webTokens.customer.muted, marginRight: 6, fontSize: 14 }}>⌕</Text>
@@ -437,13 +444,13 @@ export function CustomerWorkspace({
               onChangeText={setQuery}
               placeholder="Cari hidangan"
               placeholderTextColor="#7F8A83"
-              style={{ flex: 1, fontSize: 13, color: webTokens.customer.ink, paddingVertical: 8 }}
+              style={{ flex: 1, fontSize: 13, color: webTokens.customer.ink, paddingVertical: 6 }}
             />
           </View>
         </View>
 
-        {/* Pill Category Tabs with circular food thumbnails & item counts (customer.css EA25 .category-tab) */}
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8, paddingVertical: 2 }}>
+        {/* Pill Category Tabs with circular food thumbnails */}
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 7, paddingVertical: 2, paddingRight: 16 }}>
           {[{ id: 'all', name: 'Semua' }, ...SIM_CATEGORIES].map(cat => {
             const active = categoryId === cat.id;
             const thumb = cat.id === 'all' ? null : CATEGORY_IMAGES[cat.id];
@@ -454,11 +461,11 @@ export function CustomerWorkspace({
                 style={{
                   flexDirection: 'row',
                   alignItems: 'center',
-                  gap: 7,
-                  paddingVertical: 6,
-                  paddingLeft: 7,
-                  paddingRight: 13,
-                  minHeight: 46,
+                  gap: 6,
+                  paddingVertical: 5,
+                  paddingLeft: 6,
+                  paddingRight: 12,
+                  minHeight: 44,
                   borderRadius: 30,
                   backgroundColor: active ? webTokens.customer.primary : '#FFFFFF',
                   borderWidth: 1,
@@ -467,9 +474,9 @@ export function CustomerWorkspace({
               >
                 <View
                   style={{
-                    width: 30,
-                    height: 30,
-                    borderRadius: 15,
+                    width: 28,
+                    height: 28,
+                    borderRadius: 14,
                     backgroundColor: '#F4F3EE',
                     alignItems: 'center',
                     justifyContent: 'center',
@@ -477,24 +484,17 @@ export function CustomerWorkspace({
                   }}
                 >
                   {thumb ? (
-                    <Image source={thumb} style={{ width: 26, height: 26 }} resizeMode="contain" />
+                    <Image source={thumb} style={{ width: 24, height: 24 }} resizeMode="contain" />
                   ) : (
-                    <View style={{ flexDirection: 'row', flexWrap: 'wrap', width: 14, gap: 2 }}>
+                    <View style={{ flexDirection: 'row', flexWrap: 'wrap', width: 12, gap: 2 }}>
                       {[0, 1, 2, 3].map(d => (
                         <View key={d} style={{ width: 5, height: 5, borderRadius: 2.5, backgroundColor: '#314239' }} />
                       ))}
                     </View>
                   )}
                 </View>
-                <Text style={{ fontSize: 13, fontWeight: '700', color: active ? '#FFFFFF' : '#3D4E43' }}>{cat.name}</Text>
-                <Text
-                  style={{
-                    fontSize: 11,
-                    fontWeight: '700',
-                    color: active ? '#E0EBDE' : '#69736A',
-                    fontVariant: ['tabular-nums'],
-                  }}
-                >
+                <Text style={{ fontSize: 12, fontWeight: '700', color: active ? '#FFFFFF' : '#3D4E43' }}>{cat.name}</Text>
+                <Text style={{ fontSize: 11, fontWeight: '700', color: active ? '#E0EBDE' : '#69736A', fontVariant: ['tabular-nums'] }}>
                   {categoryCounts[cat.id] ?? 0}
                 </Text>
               </Pressable>
@@ -502,14 +502,7 @@ export function CustomerWorkspace({
           })}
         </ScrollView>
 
-        <View style={ds.rowBetween}>
-          <Text style={{ fontSize: 18, fontWeight: '700', color: webTokens.customer.ink, letterSpacing: -0.4 }}>
-            {categoryId === 'all' ? 'Semua hidangan' : SIM_CATEGORIES.find(c => c.id === categoryId)?.name}
-          </Text>
-          <Text style={ds.muted}>{filteredMenu.length} menu</Text>
-        </View>
-
-        {/* Visual Product Grid (customer.css EA25 .menu .item) */}
+        {/* Visual Product Grid */}
         {filteredMenu.length === 0 ? (
           <EmptyState
             title="Hidangan tidak ditemukan"
@@ -521,7 +514,7 @@ export function CustomerWorkspace({
             }}
           />
         ) : (
-          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 12 }}>
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
             {filteredMenu.map(item => {
               const inCart = itemCountInCart[item.id] ?? 0;
               const catLabel = SIM_CATEGORIES.find(c => c.id === item.categoryId)?.name ?? '';
@@ -532,23 +525,23 @@ export function CustomerWorkspace({
                   style={{
                     width: cardWidth,
                     backgroundColor: '#FFFFFF',
-                    borderRadius: 18,
+                    borderRadius: 16,
                     borderWidth: 1,
                     borderColor: inCart > 0 ? webTokens.customer.pickedBorder : webTokens.customer.cardBorder,
-                    padding: 9,
-                    gap: 6,
+                    padding: 8,
+                    gap: 5,
                     justifyContent: 'space-between',
                   }}
                 >
                   <View
                     style={{
                       width: '100%',
-                      aspectRatio: 1.15,
-                      borderRadius: 12,
+                      aspectRatio: 1.18,
+                      borderRadius: 11,
                       backgroundColor: getCategoryStageBg(item.categoryId),
                       alignItems: 'center',
                       justifyContent: 'center',
-                      padding: 8,
+                      padding: 7,
                       position: 'relative',
                     }}
                   >
@@ -556,16 +549,16 @@ export function CustomerWorkspace({
                       <View
                         style={{
                           position: 'absolute',
-                          top: 6,
-                          left: 6,
+                          top: 5,
+                          left: 5,
                           zIndex: 2,
                           backgroundColor: '#244B36',
                           borderRadius: 6,
-                          paddingHorizontal: 7,
-                          paddingVertical: 3,
+                          paddingHorizontal: 6,
+                          paddingVertical: 2,
                         }}
                       >
-                        <Text style={{ color: '#FFFFFF', fontSize: 10, fontWeight: '800' }}>{inCart} di keranjang</Text>
+                        <Text style={{ color: '#FFFFFF', fontSize: 10, fontWeight: '800' }}>{inCart}×</Text>
                       </View>
                     )}
                     <Image source={getMenuImage(item.id)} style={{ width: '92%', height: '92%' }} resizeMode="contain" />
@@ -575,7 +568,7 @@ export function CustomerWorkspace({
                     <Text style={{ fontSize: 9, fontWeight: '700', letterSpacing: 0.7, color: '#627167', textTransform: 'uppercase' }}>
                       {catLabel}
                     </Text>
-                    <Text style={{ fontSize: 15, fontWeight: '700', color: webTokens.customer.ink, letterSpacing: -0.3 }} numberOfLines={1}>
+                    <Text style={{ fontSize: 14, fontWeight: '700', color: webTokens.customer.ink, letterSpacing: -0.3 }} numberOfLines={1}>
                       {item.name}
                     </Text>
                     <Text style={{ fontSize: 11, color: webTokens.customer.muted, lineHeight: 15 }} numberOfLines={2}>
@@ -588,7 +581,7 @@ export function CustomerWorkspace({
                       flexDirection: 'row',
                       alignItems: 'center',
                       justifyContent: 'space-between',
-                      paddingTop: 7,
+                      paddingTop: 6,
                       paddingHorizontal: 2,
                       borderTopWidth: 1,
                       borderColor: '#ECEEE7',
@@ -607,15 +600,15 @@ export function CustomerWorkspace({
                       }}
                       accessibilityLabel={`Tambah ${item.name}`}
                       style={{
-                        width: 40,
-                        height: 40,
-                        borderRadius: 20,
+                        width: 38,
+                        height: 38,
+                        borderRadius: 19,
                         backgroundColor: webTokens.customer.primary,
                         alignItems: 'center',
                         justifyContent: 'center',
                       }}
                     >
-                      <Text style={{ color: '#FFFFFF', fontSize: 22, lineHeight: 24, fontWeight: '400' }}>+</Text>
+                      <Text style={{ color: '#FFFFFF', fontSize: 21, lineHeight: 23, fontWeight: '400' }}>+</Text>
                     </Pressable>
                   </View>
                 </Pressable>
@@ -627,41 +620,57 @@ export function CustomerWorkspace({
         <SafeBottomSpacer extra={cartQty > 0 ? 84 : 24} />
       </ScrollView>
 
-      {/* Floating pill cart bar matching customer.css .cart-jump */}
+      {/* Recognizable Shopping Bag Floating Cart Pill (CP24) */}
       {cartQty > 0 && cartTotals && (
         <StickyFooter transparent>
           <Pressable
             onPress={() => setCartOpen(true)}
+            accessibilityRole="button"
+            accessibilityLabel={`Lihat keranjang ${cartQty} item, total ${formatRupiah(cartTotals.total)}`}
             style={{
               backgroundColor: webTokens.customer.primary,
               borderRadius: 50,
-              minHeight: 56,
-              paddingLeft: 20,
+              minHeight: 54,
+              paddingLeft: 14,
               paddingRight: 8,
-              paddingVertical: 7,
+              paddingVertical: 6,
               flexDirection: 'row',
               alignItems: 'center',
               justifyContent: 'space-between',
               gap: 10,
             }}
           >
-            <View>
-              <Text style={{ color: '#D7E5DC', fontSize: 11, fontWeight: '600' }}>Keranjang · {cartQty} item</Text>
-              <Text style={{ color: '#FFFFFF', fontSize: 15, fontWeight: '800', fontVariant: ['tabular-nums'] }}>
-                {formatRupiah(cartTotals.total)}
-              </Text>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+              <View
+                style={{
+                  width: 38,
+                  height: 38,
+                  borderRadius: 19,
+                  backgroundColor: 'rgba(255,255,255,0.14)',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                }}
+              >
+                <Text style={{ fontSize: 16 }}>🛍</Text>
+              </View>
+              <View>
+                <Text style={{ color: '#D7E5DC', fontSize: 11, fontWeight: '600' }}>Keranjang · {cartQty} item</Text>
+                <Text style={{ color: '#FFFFFF', fontSize: 15, fontWeight: '800', fontVariant: ['tabular-nums'] }}>
+                  {formatRupiah(cartTotals.total)}
+                </Text>
+              </View>
             </View>
             <View
               style={{
-                width: 42,
-                height: 42,
-                borderRadius: 21,
+                paddingHorizontal: 14,
+                height: 40,
+                borderRadius: 20,
                 backgroundColor: webTokens.customer.accent,
                 alignItems: 'center',
                 justifyContent: 'center',
               }}
             >
-              <Text style={{ color: '#FFFFFF', fontSize: 18, fontWeight: '700' }}>→</Text>
+              <Text style={{ color: '#FFFFFF', fontSize: 13, fontWeight: '700' }}>Pesan →</Text>
             </View>
           </Pressable>
         </StickyFooter>
@@ -676,7 +685,12 @@ export function CustomerWorkspace({
       {/* Cart Bottom Sheet */}
       <SheetModal visible={cartOpen} title={`Pesananmu · ${selectedTable.name}`} onClose={() => setCartOpen(false)}>
         {pricedCart.length === 0 ? (
-          <EmptyState title="Keranjang masih kosong" subtitle="Tambahkan hidangan dari menu untuk mulai memesan dari meja Anda." />
+          <EmptyState
+            title="Keranjang masih kosong"
+            subtitle="Tambahkan hidangan favorit Anda dari menu untuk mulai memesan langsung dari meja."
+            actionLabel="Telusuri Menu"
+            onAction={() => setCartOpen(false)}
+          />
         ) : (
           <>
             {pricedCart.map((line, idx) => (
@@ -686,12 +700,12 @@ export function CustomerWorkspace({
                   flexDirection: 'row',
                   alignItems: 'center',
                   gap: 10,
-                  paddingVertical: 10,
+                  paddingVertical: 9,
                   borderBottomWidth: 1,
                   borderColor: webTokens.customer.line,
                 }}
               >
-                <FoodPhoto itemId={line.itemId} size={48} radius={10} />
+                <FoodPhoto itemId={line.itemId} size={46} radius={10} />
                 <View style={{ flex: 1 }}>
                   <Text style={{ fontWeight: '700', color: webTokens.customer.ink, fontSize: 14 }}>
                     {line.name}
@@ -718,23 +732,23 @@ export function CustomerWorkspace({
               placeholder="Contoh: minuman disajikan duluan"
             />
 
-            {cartTotals && <TotalsBreakdown totals={cartTotals} />}
+            {cartTotals && <TotalsBreakdown totals={cartTotals} finalLabel="Estimasi Total" />}
 
             <ActionButton
-              label={snapshot.activeShift ? 'Kirim Pesanan →' : 'Shift Kasir Belum Dibuka'}
+              label={snapshot.activeShift ? 'Kirim Pesanan →' : 'Pemesanan Belum Tersedia'}
               disabled={!snapshot.activeShift}
               onPress={() => void handleSubmitOrder()}
-              style={{ borderRadius: 16, minHeight: 50 }}
+              style={{ borderRadius: 14, minHeight: 50 }}
             />
             <Text style={[ds.muted, { textAlign: 'center' }]}>
-              Bayar di kasir. Harga akhir termasuk biaya layanan 5% dan PB1 10%.
+              Bayar di kasir. Harga akhir dikonfirmasi oleh restoran.
             </Text>
           </>
         )}
       </SheetModal>
 
       {/* Table / QR Selector Sheet */}
-      <SheetModal visible={tableSheetOpen} title="Pilih Meja / Simulasi QR" onClose={() => setTableSheetOpen(false)}>
+      <SheetModal visible={tableSheetOpen} title="Pilih Meja / Sesi Baru" onClose={() => setTableSheetOpen(false)}>
         <InputField
           label="Nama Pemesan (opsional)"
           value={customerName}
@@ -749,7 +763,10 @@ export function CustomerWorkspace({
               <Pressable
                 key={table.id}
                 onPress={() => {
-                  setTableId(table.id);
+                  if (table.id !== tableId) {
+                    setTableId(table.id);
+                    setCustomerSessionId(`sess-${Crypto.randomUUID()}`);
+                  }
                   setTableSheetOpen(false);
                 }}
                 style={[
@@ -765,16 +782,26 @@ export function CustomerWorkspace({
                 <Text style={ds.muted}>
                   {table.areaName} · {table.capacity} kursi
                 </Text>
-                <Text style={{ fontSize: 10, fontWeight: '700', color: webTokens.customer.primary }}>{table.qrCode}</Text>
               </Pressable>
             );
           })}
         </View>
+        <ActionButton
+          label="Mulai Sesi Tamu Baru (Isolasi Riwayat)"
+          variant="secondary"
+          compact
+          onPress={() => {
+            setCustomerSessionId(`sess-${Crypto.randomUUID()}`);
+            setCart([]);
+            setTableSheetOpen(false);
+            setToast('Sesi pelanggan baru dimulai. Riwayat tamu sebelumnya terisolasi.');
+          }}
+        />
       </SheetModal>
 
-      {/* Order Tracking & History Sheet */}
-      <SheetModal visible={trackingOpen} title={`Pesanan · ${selectedTable.name}`} onClose={() => setTrackingOpen(false)}>
-        {tableOrders.map(order => {
+      {/* Order Tracking & Paid Receipt Sheet */}
+      <SheetModal visible={trackingOpen} title={`Pesanan Saya · ${selectedTable.name}`} onClose={() => setTrackingOpen(false)}>
+        {myOrders.map(order => {
           const st = orderStatusMeta(order.status);
           return (
             <View key={order.id} style={[ds.panel, { gap: 10 }]}>
@@ -790,13 +817,13 @@ export function CustomerWorkspace({
                   <Text style={ds.muted}>{formatRupiah(i.lineTotal)}</Text>
                 </View>
               ))}
-              <TotalsBreakdown totals={order.totals} />
+              <TotalsBreakdown totals={order.totals} finalLabel={order.payment ? 'Total Pembayaran' : 'Total Tagihan'} />
               {['IN_KITCHEN', 'READY_TO_SERVE', 'SERVED'].includes(order.status) && (
                 <ActionButton
                   label="Minta Tagihan"
                   variant="accent"
                   onPress={() => {
-                    void act(e => e.requestBill({ actorRole: 'customer', orderId: order.id })).then(u => {
+                    void act(e => e.requestBill({ actorRole: 'customer', orderId: order.id, customerSessionId })).then(u => {
                       if (u) setToast(`Permintaan tagihan ${u.orderCode} dikirim.`);
                     });
                   }}

@@ -1,13 +1,10 @@
-// CP18b: Faithful native reconstruction of the TAVORA Operations Waiter & Floor Plan workspace.
-// Mirrors apps/ops-lab/style.css EA11 (.ea11-floor-area, .floor-table, .ea11-table-graphic) + EA15 (.ea15-service):
-// - Dark #202829 tavora OPERATIONS header
-// - Visual Denah Meja grouped by area (Ruang Utama, Teras) with top-down illustrated table+chair graphics & filter pills
-// - Incoming customer orders (border-left #BD462F) -> 1-tap Konfirmasi & Kirim Dapur
-// - Ready-to-serve orders (border-left #537E6D) -> 1-tap Antar & Tandai Disajikan
-// - Order additions with real food photography & customer assistance/bill requests
+// CP18b + CP21 + CP24: Refined TAVORA Operations Waiter & Floor Plan workspace.
+// - Non-clipping 3-tab bar (Pesanan / Denah / Permintaan)
+// - Accurate capacity-matched table illustrations (2, 4, and 6 chairs)
+// - Live waiting duration indicators from persisted timestamps, reduced nested borders
 
-import React, { useMemo, useState } from 'react';
-import { Pressable, ScrollView, Text, useWindowDimensions, View } from 'react-native';
+import React, { useEffect, useMemo, useState } from 'react';
+import { AppState, Pressable, ScrollView, Text, useWindowDimensions, View } from 'react-native';
 import { formatRupiah, SIM_MENU, type SimMenuItem } from './sim-catalog';
 import type { RestaurantSimEngine, SimOrder, SimSnapshot, SimTableStatus } from './sim-engine';
 import {
@@ -30,7 +27,13 @@ import { ItemConfigModal } from './sim-item-modal';
 type WaiterTab = 'orders' | 'floor' | 'requests';
 type FloorFilter = 'all' | 'free' | 'occupied' | 'pending';
 
-function TableGraphic({ state }: { state: 'free' | 'open' | 'waiting' }) {
+function formatWaitMinutes(createdAt: number, nowMs: number): string {
+  const min = Math.max(0, Math.floor((nowMs - createdAt) / 60000));
+  return min < 1 ? 'Baru saja' : `${min} mnt`;
+}
+
+// Capacity-accurate top-down table illustration (2, 4, or 6 seats — CP24).
+function TableGraphic({ state, capacity }: { state: 'free' | 'open' | 'waiting'; capacity: number }) {
   const fill =
     state === 'open'
       ? webTokens.ops.tableOpenBg
@@ -43,11 +46,23 @@ function TableGraphic({ state }: { state: 'free' | 'open' | 'waiting' }) {
       : state === 'waiting'
         ? webTokens.ops.tableWaitBorder
         : webTokens.ops.tableFreeBorder;
+
+  const chairsPerSide = capacity >= 6 ? 3 : capacity >= 4 ? 2 : 1;
+  const tableWidth = capacity >= 6 ? 72 : capacity >= 4 ? 58 : 42;
+
   return (
-    <View style={{ width: 64, height: 50, alignItems: 'center', justifyContent: 'center', marginVertical: 4 }}>
-      <View style={{ width: 28, height: 6, borderRadius: 3, backgroundColor: border, marginBottom: 3 }} />
-      <View style={{ width: 52, height: 28, borderRadius: 9, backgroundColor: fill, borderWidth: 1, borderColor: border }} />
-      <View style={{ width: 28, height: 6, borderRadius: 3, backgroundColor: border, marginTop: 3 }} />
+    <View style={{ height: 50, alignItems: 'center', justifyContent: 'center', marginVertical: 4 }}>
+      <View style={{ flexDirection: 'row', gap: 6, marginBottom: 3 }}>
+        {Array.from({ length: chairsPerSide }).map((_, i) => (
+          <View key={`t-${i}`} style={{ width: 16, height: 6, borderRadius: 3, backgroundColor: border }} />
+        ))}
+      </View>
+      <View style={{ width: tableWidth, height: 26, borderRadius: 8, backgroundColor: fill, borderWidth: 1, borderColor: border }} />
+      <View style={{ flexDirection: 'row', gap: 6, marginTop: 3 }}>
+        {Array.from({ length: chairsPerSide }).map((_, i) => (
+          <View key={`b-${i}`} style={{ width: 16, height: 6, borderRadius: 3, backgroundColor: border }} />
+        ))}
+      </View>
     </View>
   );
 }
@@ -72,7 +87,19 @@ export function WaiterWorkspace({
   const [selectedOrderId, setSelectedOrderId] = useState<string | null>(null);
   const [addMenuOpen, setAddMenuOpen] = useState<boolean>(false);
   const [configItem, setConfigItem] = useState<SimMenuItem | null>(null);
+  const [nowMs, setNowMs] = useState<number>(() => Date.now());
   const [toast, setToast] = useState<string>('');
+
+  useEffect(() => {
+    const timer = setInterval(() => setNowMs(Date.now()), 15000);
+    const sub = AppState.addEventListener('change', s => {
+      if (s === 'active') setNowMs(Date.now());
+    });
+    return () => {
+      clearInterval(timer);
+      sub.remove();
+    };
+  }, []);
 
   const activeOrders = useMemo(
     () => snapshot.orders.filter(o => !['PAID', 'CANCELLED'].includes(o.status)),
@@ -129,13 +156,13 @@ export function WaiterWorkspace({
         active={tab}
         onChange={setTab}
         tabs={[
-          { key: 'orders', label: 'Pesanan Aktif', count: needsActionCount || activeOrders.length },
-          { key: 'floor', label: 'Denah Meja', count: snapshot.tables.filter(t => t.occupied).length },
+          { key: 'orders', label: 'Pesanan', count: needsActionCount || activeOrders.length },
+          { key: 'floor', label: 'Denah', count: snapshot.tables.filter(t => t.occupied).length },
           { key: 'requests', label: 'Permintaan', count: openRequests.length },
         ]}
       />
 
-      <ScrollView contentContainerStyle={{ padding: 14, gap: 12 }}>
+      <ScrollView contentContainerStyle={{ padding: 12, gap: 11 }}>
         {!!error && (
           <View style={ds.bannerError}>
             <Text style={{ color: webTokens.semantic.danger, fontSize: 13, fontWeight: '600' }}>{error}</Text>
@@ -160,27 +187,21 @@ export function WaiterWorkspace({
                       ? webTokens.ops.billsAccent
                       : '#CBD4CE';
                 return (
-                  <View
-                    key={order.id}
-                    style={[
-                      ds.panel,
-                      { borderLeftWidth: 4, borderLeftColor: borderAccent, gap: 10 },
-                    ]}
-                  >
+                  <View key={order.id} style={[ds.panel, { borderLeftWidth: 4, borderLeftColor: borderAccent, gap: 9 }]}>
                     <View style={ds.rowBetween}>
-                      <View>
+                      <View style={{ flex: 1 }}>
                         <Text style={ds.sectionTitle}>
                           {order.tableName ?? 'Bawa Pulang'} · {order.orderCode}
                         </Text>
                         <Text style={ds.muted}>
-                          {order.customerName ? `${order.customerName} · ` : ''}
-                          {order.items.reduce((s, i) => s + i.qty, 0)} item · {formatRupiah(order.totals.total)}
+                          {formatWaitMinutes(order.createdAt, nowMs)} · {order.items.reduce((s, i) => s + i.qty, 0)} item ·{' '}
+                          {formatRupiah(order.totals.total)}
                         </Text>
                       </View>
                       <StatusPill label={st.label} tone={st.tone} />
                     </View>
 
-                    <View style={{ gap: 4 }}>
+                    <View style={{ gap: 3 }}>
                       {order.items.map(i => (
                         <View key={i.id} style={ds.rowBetween}>
                           <Text style={ds.body}>
@@ -197,7 +218,7 @@ export function WaiterWorkspace({
                     <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
                       {order.status === 'PENDING_CONFIRMATION' && (
                         <ActionButton
-                          label="Terima & Kirim ke Dapur"
+                          label="Terima & Kirim Dapur"
                           variant="accent"
                           onPress={() => {
                             void act(e => e.confirmOrder({ actorRole: 'waiter', orderId: order.id })).then(o => {
@@ -241,20 +262,15 @@ export function WaiterWorkspace({
         )}
 
         {tab === 'floor' && (
-          <View style={[ds.panel, { gap: 12 }]}>
-            <View>
-              <Text style={ds.sectionTitle}>Denah Meja</Text>
-              <Text style={ds.muted}>Dikelompokkan berdasarkan area restoran.</Text>
-            </View>
-
-            {/* EA11 Floor filter pills (cashier_mobile.png) */}
-            <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
+          <View style={{ gap: 12 }}>
+            {/* Compact floor filters without extra outer card */}
+            <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>
               {(
                 [
                   ['all', 'Semua', counts.all],
                   ['free', 'Tersedia', counts.free],
                   ['occupied', 'Terisi', counts.occupied],
-                  ['pending', 'Menunggu', counts.pending],
+                  ['pending', 'Perlu Aksi', counts.pending],
                 ] as const
               ).map(([key, label, count]) => {
                 const active = floorFilter === key;
@@ -265,38 +281,26 @@ export function WaiterWorkspace({
                     style={{
                       flexDirection: 'row',
                       alignItems: 'center',
-                      gap: 7,
-                      paddingHorizontal: 11,
-                      paddingVertical: 8,
-                      borderRadius: 10,
-                      backgroundColor: active ? '#282B26' : '#F5F5F1',
+                      gap: 6,
+                      paddingHorizontal: 10,
+                      paddingVertical: 7,
+                      borderRadius: 9,
+                      backgroundColor: active ? '#282B26' : '#FFFFFF',
                       borderWidth: 1,
-                      borderColor: active ? '#282B26' : '#E6E7DF',
+                      borderColor: active ? '#282B26' : '#DFE3DC',
                     }}
                   >
                     <Text style={{ fontSize: 12, fontWeight: '700', color: active ? '#FFFFFF' : '#383A35' }}>{label}</Text>
-                    <View style={{ backgroundColor: active ? '#484B43' : '#FFFFFF', paddingHorizontal: 6, paddingVertical: 1, borderRadius: 6 }}>
-                      <Text style={{ fontSize: 11, fontWeight: '700', color: active ? '#FFFFFF' : '#383A35' }}>{count}</Text>
-                    </View>
+                    <Text style={{ fontSize: 11, fontWeight: '800', color: active ? '#D5DDD7' : webTokens.ops.muted }}>{count}</Text>
                   </Pressable>
                 );
               })}
             </View>
 
             {areas.map(area => (
-              <View
-                key={area.name}
-                style={{
-                  backgroundColor: webTokens.ops.floorAreaBg,
-                  borderWidth: 1,
-                  borderColor: '#E8E8DF',
-                  borderRadius: 14,
-                  padding: 12,
-                  gap: 10,
-                }}
-              >
+              <View key={area.name} style={{ gap: 8 }}>
                 <View style={ds.rowBetween}>
-                  <Text style={{ fontSize: 14, fontWeight: '700', color: webTokens.ops.ink }}>{area.name}</Text>
+                  <Text style={ds.sectionTitle}>{area.name}</Text>
                   <Text style={ds.muted}>{area.tables.length} meja</Text>
                 </View>
 
@@ -323,19 +327,21 @@ export function WaiterWorkspace({
                           width: tileWidth,
                           backgroundColor: '#FFFFFF',
                           borderWidth: 1,
-                          borderColor: '#E2E3DA',
-                          borderRadius: 14,
-                          padding: 12,
+                          borderColor: st === 'waiting' ? webTokens.ops.tableWaitBorder : '#E2E3DA',
+                          borderRadius: 13,
+                          padding: 11,
                           alignItems: 'center',
-                          gap: 4,
+                          gap: 3,
                         }}
                       >
                         <View style={[ds.rowBetween, { alignSelf: 'stretch' }]}>
                           <Text style={{ fontSize: 14, fontWeight: '700', color: webTokens.ops.ink }}>{table.name}</Text>
                           <View style={{ width: 9, height: 9, borderRadius: 4.5, backgroundColor: dotColor }} />
                         </View>
-                        <TableGraphic state={st} />
-                        <Text style={ds.muted}>{table.capacity} kursi</Text>
+                        <TableGraphic state={st} capacity={table.capacity} />
+                        <Text style={ds.muted}>
+                          {table.capacity} kursi{table.oldestActiveOrderAt ? ` · ${formatWaitMinutes(table.oldestActiveOrderAt, nowMs)}` : ''}
+                        </Text>
                         <Text style={{ fontSize: 12, fontWeight: '700', color: labelColor }}>{stateText}</Text>
                         {table.occupied && (
                           <Text style={{ fontSize: 13, fontWeight: '800', color: webTokens.ops.ink, fontVariant: ['tabular-nums'] }}>
@@ -359,7 +365,10 @@ export function WaiterWorkspace({
               openRequests.map(req => (
                 <View key={req.id} style={[ds.panel, { borderLeftWidth: 4, borderLeftColor: webTokens.ops.inboxAccent, gap: 8 }]}>
                   <View style={ds.rowBetween}>
-                    <Text style={ds.sectionTitle}>{req.tableName}</Text>
+                    <View>
+                      <Text style={ds.sectionTitle}>{req.tableName}</Text>
+                      <Text style={ds.muted}>{formatWaitMinutes(req.createdAt, nowMs)}</Text>
+                    </View>
                     <StatusPill label={req.kind === 'BILL' ? 'Minta Tagihan' : 'Bantuan Meja'} tone={req.kind === 'BILL' ? 'warning' : 'accent'} />
                   </View>
                   <Text style={ds.body}>{req.note}</Text>
@@ -403,7 +412,7 @@ export function WaiterWorkspace({
                   <Text style={ds.money}>{formatRupiah(item.lineTotal)}</Text>
                 </View>
               ))}
-              <TotalsBreakdown totals={selectedOrder.totals} />
+              <TotalsBreakdown totals={selectedOrder.totals} finalLabel="Total Tagihan" />
             </View>
             {!['PAID', 'CANCELLED'].includes(selectedOrder.status) && (
               <ActionButton label="+ Tambah Menu ke Pesanan Ini" onPress={() => setAddMenuOpen(true)} />

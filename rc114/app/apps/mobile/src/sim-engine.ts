@@ -1,6 +1,12 @@
-// Authoritative on-device SQLite simulation engine for TAVORA Product Experience Alpha (CP11-CP15).
+// Authoritative on-device SQLite simulation engine for TAVORA (CP11-CP25).
 // Pure TypeScript with injected SQLite driver so it runs identically on expo-sqlite (Android) and node:sqlite (tests).
-// Standalone QA simulation only; never used in production builds.
+// Hardened with:
+// - Non-destructive CP20 -> CP25 schema migration (preserves historical shifts, orders, payments, receipts, audit trails)
+// - Authoritative KDS item-completion guard (completeKitchenTicket requires all items READY)
+// - Closed-shift & payment SQLite immutability triggers
+// - Customer session isolation (new customer on same table cannot view previous customer's orders/receipts)
+// - Financial reporting semantics distinguishing Product Sales, Service Charges, Tax Collected, Gross Receipts, and Net Cash Movements
+// - Standalone QA simulation only; never used in production builds.
 
 import {
   SIM_RESTAURANT,
@@ -49,6 +55,8 @@ export interface SimShift {
   variance: number | null;
   closeReason: string | null;
   openedBy: SimRole;
+  operatorName: string;
+  closedBy: SimRole | null;
   openedAt: number;
   closedAt: number | null;
 }
@@ -91,6 +99,7 @@ export interface SimOrder {
   tableId: string | null;
   tableName: string | null;
   customerName: string | null;
+  customerSessionId: string | null;
   note: string;
   status: OrderStatus;
   totals: OrderTotals;
@@ -111,6 +120,9 @@ export interface SimKitchenTicket {
   status: TicketStatus;
   orderNote: string;
   items: SimOrderItem[];
+  allItemsReady: boolean;
+  readyItemCount: number;
+  totalItemCount: number;
   createdAt: number;
   startedAt: number | null;
   readyAt: number | null;
@@ -160,6 +172,8 @@ export interface SimAuditEvent {
   entityType: string;
   entityId: string;
   summary: string;
+  outcome: 'SUCCESS' | 'DENIED';
+  metadata: Record<string, unknown> | null;
   createdAt: number;
 }
 
@@ -173,6 +187,7 @@ export interface SimTableStatus {
   activeOrderCount: number;
   activeTotal: number;
   pendingRequests: number;
+  oldestActiveOrderAt: number | null;
 }
 
 export interface ManagerOverview {
@@ -188,6 +203,8 @@ export interface ManagerOverview {
   pendingApprovals: number;
   todayPaidOrders: number;
   todayCancelledOrders: number;
+  todayGrossReceipts: number;
+  /** @deprecated Alias kept for backward compatibility; represents gross receipts including service & tax. */
   todayRevenue: number;
 }
 
@@ -199,13 +216,24 @@ export interface OwnerProductMetric {
 }
 
 export interface OwnerReport {
+  /** Gross receipts collected from paid orders (product sales net + service charges + tax collected). */
+  grossReceipts: number;
+  /** @deprecated Alias for grossReceipts kept for backward compatibility. */
   totalRevenue: number;
+  /** Product sales subtotal before discount, service charge, and tax. */
   totalSubtotal: number;
   totalService: number;
   totalTax: number;
   totalDiscount: number;
+  /** Net cash movement: total cash tendered minus total change returned (= cashPaymentTotal). */
+  netCashMovement: number;
+  totalCashTendered: number;
+  totalChangeReturned: number;
   paidOrderCount: number;
   cancelledOrderCount: number;
+  closedShiftCount: number;
+  activeShiftCount: number;
+  /** Rounded average gross receipt per paid transaction. */
   averageOrderValue: number;
   cashPaymentTotal: number;
   cashPaymentCount: number;
@@ -365,12 +393,46 @@ CREATE TABLE IF NOT EXISTS sim_audit_events (
 );
 `;
 
+const IMMUTABILITY_TRIGGERS_SQL = `
+CREATE TRIGGER IF NOT EXISTS sim_shifts_immutable_closed_update
+BEFORE UPDATE ON sim_shifts
+WHEN OLD.status = 'CLOSED'
+BEGIN
+  SELECT RAISE(ABORT, 'CLOSED_SHIFT_IMMUTABLE');
+END;
+
+CREATE TRIGGER IF NOT EXISTS sim_shifts_immutable_closed_delete
+BEFORE DELETE ON sim_shifts
+WHEN OLD.status = 'CLOSED'
+BEGIN
+  SELECT RAISE(ABORT, 'CLOSED_SHIFT_IMMUTABLE');
+END;
+
+CREATE TRIGGER IF NOT EXISTS sim_payments_immutable_update
+BEFORE UPDATE ON sim_payments
+BEGIN
+  SELECT RAISE(ABORT, 'PAYMENT_IMMUTABLE');
+END;
+
+CREATE TRIGGER IF NOT EXISTS sim_payments_immutable_delete
+BEFORE DELETE ON sim_payments
+BEGIN
+  SELECT RAISE(ABORT, 'PAYMENT_IMMUTABLE');
+END;
+`;
+
 function assertRule(cond: unknown, code: string): asserts cond {
   if (!cond) throw Error(code);
 }
 
 function assertRole(actor: SimRole, allowed: readonly SimRole[], code = 'FORBIDDEN_ROLE'): void {
   if (!allowed.includes(actor)) throw Error(`${code}:${actor}`);
+}
+
+function assertMoney(value: unknown, code: string): asserts value is number {
+  if (typeof value !== 'number' || !Number.isSafeInteger(value) || value < 0 || value > 1e12) {
+    throw Error(code);
+  }
 }
 
 function padCode(prefix: string, num: number, width = 4): string {
@@ -421,10 +483,24 @@ export class RestaurantSimEngine {
     }
   }
 
+  private async ensureColumn(table: string, column: string, ddl: string): Promise<void> {
+    const cols = await this.db.getAllAsync<{ name: string }>(`PRAGMA table_info(${table})`);
+    if (!cols.some(c => c.name === column)) {
+      await this.db.execAsync(`ALTER TABLE ${table} ADD COLUMN ${column} ${ddl};`);
+    }
+  }
+
   async init(): Promise<void> {
     await this.runSerialized(async () => {
       await this.db.execAsync('PRAGMA foreign_keys=ON;');
       await this.db.execAsync(SCHEMA_SQL);
+      // Non-destructive CP20 -> CP25 migrations: preserve all existing rows, IDs, receipts, and notes.
+      await this.ensureColumn('sim_shifts', 'operator_name', "TEXT NOT NULL DEFAULT 'Kasir QA'");
+      await this.ensureColumn('sim_shifts', 'closed_by', 'TEXT');
+      await this.ensureColumn('sim_orders', 'customer_session_id', 'TEXT');
+      await this.ensureColumn('sim_audit_events', 'outcome', "TEXT NOT NULL DEFAULT 'SUCCESS'");
+      await this.ensureColumn('sim_audit_events', 'metadata_json', 'TEXT');
+      await this.db.execAsync(IMMUTABILITY_TRIGGERS_SQL);
     });
   }
 
@@ -461,14 +537,24 @@ export class RestaurantSimEngine {
     );
   }
 
-  private async audit(actorRole: SimRole, action: string, entityType: string, entityId: string, summary: string): Promise<void> {
+  private async audit(
+    actorRole: SimRole,
+    action: string,
+    entityType: string,
+    entityId: string,
+    summary: string,
+    metadata?: Record<string, unknown>,
+    outcome: 'SUCCESS' | 'DENIED' = 'SUCCESS',
+  ): Promise<void> {
     await this.db.runAsync(
-      'INSERT INTO sim_audit_events(actor_role, action, entity_type, entity_id, summary, created_at) VALUES (?, ?, ?, ?, ?, ?)',
+      'INSERT INTO sim_audit_events(actor_role, action, entity_type, entity_id, summary, outcome, metadata_json, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
       actorRole,
       action,
       entityType,
       entityId,
       summary,
+      outcome,
+      metadata ? JSON.stringify(metadata) : null,
       this.now(),
     );
   }
@@ -479,10 +565,11 @@ export class RestaurantSimEngine {
     shift_number: number;
     opening_cash: number;
     opened_by: string;
+    operator_name: string;
     opened_at: number;
   } | null> {
     return this.db.getFirstAsync(
-      "SELECT id, shift_code, shift_number, opening_cash, opened_by, opened_at FROM sim_shifts WHERE status = 'OPEN' LIMIT 1",
+      "SELECT id, shift_code, shift_number, opening_cash, opened_by, operator_name, opened_at FROM sim_shifts WHERE status = 'OPEN' LIMIT 1",
     );
   }
 
@@ -497,6 +584,7 @@ export class RestaurantSimEngine {
   async openShift(input: {
     actorRole: SimRole;
     openingCash: number;
+    operatorName?: string;
     commandId?: string;
   }): Promise<SimShift> {
     return this.runSerialized(() =>
@@ -505,10 +593,7 @@ export class RestaurantSimEngine {
         const cached = await this.checkIdempotency<SimShift>(input.commandId, 'OPEN_SHIFT');
         if (cached) return cached;
 
-        assertRule(
-          Number.isSafeInteger(input.openingCash) && input.openingCash >= 0 && input.openingCash <= 1e12,
-          'INVALID_OPENING_CASH',
-        );
+        assertMoney(input.openingCash, 'INVALID_OPENING_CASH');
         const existing = await this.getOpenShiftRow();
         assertRule(!existing, 'SHIFT_ALREADY_OPEN');
 
@@ -516,15 +601,17 @@ export class RestaurantSimEngine {
         const shiftId = this.id();
         const shiftCode = padCode('SHF', shiftNumber, 3);
         const openedAt = this.now();
+        const operatorName = (input.operatorName ?? 'Kasir QA').trim().slice(0, 60) || 'Kasir QA';
 
         await this.db.runAsync(
-          `INSERT INTO sim_shifts(id, shift_code, shift_number, status, opening_cash, opened_by, opened_at)
-           VALUES (?, ?, ?, 'OPEN', ?, ?, ?)`,
+          `INSERT INTO sim_shifts(id, shift_code, shift_number, status, opening_cash, opened_by, operator_name, opened_at)
+           VALUES (?, ?, ?, 'OPEN', ?, ?, ?, ?)`,
           shiftId,
           shiftCode,
           shiftNumber,
           input.openingCash,
           input.actorRole,
+          operatorName,
           openedAt,
         );
 
@@ -540,11 +627,20 @@ export class RestaurantSimEngine {
           variance: null,
           closeReason: null,
           openedBy: input.actorRole,
+          operatorName,
+          closedBy: null,
           openedAt,
           closedAt: null,
         };
 
-        await this.audit(input.actorRole, 'SHIFT_OPENED', 'shift', shiftCode, `Shift ${shiftCode} dibuka dengan modal ${input.openingCash}`);
+        await this.audit(
+          input.actorRole,
+          'SHIFT_OPENED',
+          'shift',
+          shiftCode,
+          `Shift ${shiftCode} dibuka oleh ${operatorName} dengan modal ${input.openingCash}`,
+          { openingCash: input.openingCash, operatorName },
+        );
         await this.saveIdempotency(input.commandId, 'OPEN_SHIFT', shift);
         return shift;
       }),
@@ -565,10 +661,8 @@ export class RestaurantSimEngine {
 
         const open = await this.getOpenShiftRow();
         assertRule(open, 'SHIFT_NOT_OPEN');
-        assertRule(
-          Number.isSafeInteger(input.actualCash) && input.actualCash >= 0 && input.actualCash <= 1e12,
-          'INVALID_ACTUAL_CASH',
-        );
+        assertMoney(input.actualCash, 'INVALID_ACTUAL_CASH');
+
         const reason = input.reason.trim();
         assertRule(reason.length >= 3, 'CLOSE_REASON_REQUIRED');
 
@@ -584,16 +678,20 @@ export class RestaurantSimEngine {
         const cashSales = await this.shiftCashSales(open.id);
         const expectedCash = open.opening_cash + cashSales;
         const variance = input.actualCash - expectedCash;
+        if (variance !== 0) {
+          assertRule(reason.length >= 5, 'VARIANCE_REASON_REQUIRED');
+        }
         const closedAt = this.now();
 
         await this.db.runAsync(
           `UPDATE sim_shifts
-           SET status = 'CLOSED', expected_cash = ?, actual_cash = ?, variance = ?, close_reason = ?, closed_at = ?
+           SET status = 'CLOSED', expected_cash = ?, actual_cash = ?, variance = ?, close_reason = ?, closed_by = ?, closed_at = ?
            WHERE id = ?`,
           expectedCash,
           input.actualCash,
           variance,
           reason,
+          input.actorRole,
           closedAt,
           open.id,
         );
@@ -610,6 +708,8 @@ export class RestaurantSimEngine {
           variance,
           closeReason: reason,
           openedBy: open.opened_by as SimRole,
+          operatorName: open.operator_name,
+          closedBy: input.actorRole,
           openedAt: open.opened_at,
           closedAt,
         };
@@ -619,7 +719,8 @@ export class RestaurantSimEngine {
           'SHIFT_CLOSED',
           'shift',
           open.shift_code,
-          `Shift ${open.shift_code} ditutup · selisih ${variance}`,
+          `Shift ${open.shift_code} ditutup · kas diharapkan ${expectedCash} · fisik ${input.actualCash} · selisih ${variance}`,
+          { expectedCash, actualCash: input.actualCash, variance, reason },
         );
         await this.saveIdempotency(input.commandId, 'CLOSE_SHIFT', shift);
         return shift;
@@ -632,6 +733,7 @@ export class RestaurantSimEngine {
     source: OrderSource;
     tableId?: string | null;
     customerName?: string | null;
+    customerSessionId?: string | null;
     note?: string;
     selections: CartSelectionInput[];
     discount?: number;
@@ -657,8 +759,13 @@ export class RestaurantSimEngine {
           assertRule(table, 'INVALID_TABLE');
         }
 
-        const priced = input.selections.map(priceSelection);
         const discount = input.discount ?? 0;
+        assertMoney(discount, 'INVALID_DISCOUNT');
+        if (discount > 0) {
+          assertRole(input.actorRole, ['manager', 'owner'], 'DISCOUNT_REQUIRES_APPROVAL');
+        }
+
+        const priced = input.selections.map(priceSelection);
         const totals = calculateOrderTotals(priced, discount, SIM_RESTAURANT.serviceBps, SIM_RESTAURANT.taxBps);
 
         const orderNum = await this.nextCounter('order');
@@ -667,8 +774,11 @@ export class RestaurantSimEngine {
         const ts = this.now();
         const note = (input.note ?? '').trim().slice(0, 200);
         const customerName = input.customerName?.trim().slice(0, 60) || null;
+        const customerSessionId =
+          input.source === 'CUSTOMER'
+            ? (input.customerSessionId?.trim().slice(0, 80) || `cust-${orderId}`)
+            : null;
 
-        // Customer self-orders wait for waiter confirmation; waiter/cashier orders go straight to kitchen (or ready for quick takeaway)
         const initialStatus: OrderStatus =
           input.source === 'CUSTOMER'
             ? 'PENDING_CONFIRMATION'
@@ -678,9 +788,9 @@ export class RestaurantSimEngine {
 
         await this.db.runAsync(
           `INSERT INTO sim_orders(
-            id, order_code, shift_id, source, table_id, table_name, customer_name, note, status,
+            id, order_code, shift_id, source, table_id, table_name, customer_name, customer_session_id, note, status,
             subtotal, discount, net, service_bps, service, tax_bps, tax, total, created_at, updated_at
-          ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+          ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
           orderId,
           orderCode,
           openShift.id,
@@ -688,6 +798,7 @@ export class RestaurantSimEngine {
           table?.id ?? null,
           table?.name ?? null,
           customerName,
+          customerSessionId,
           note,
           initialStatus,
           totals.subtotal,
@@ -745,11 +856,30 @@ export class RestaurantSimEngine {
           'order',
           orderCode,
           `Pesanan ${orderCode} (${table ? table.name : 'Bawa Pulang'}) total ${totals.total}`,
+          { subtotal: totals.subtotal, service: totals.service, tax: totals.tax, total: totals.total, source: input.source },
         );
         await this.saveIdempotency(input.commandId, 'CREATE_ORDER', order);
         return order;
       }),
     );
+  }
+
+  /**
+   * Authoritative customer-scoped order lookup: enforces customer session isolation so a new customer
+   * occupying the same table cannot view a previous customer's orders or receipts.
+   */
+  async listOrdersForCustomer(input: { tableId: string; customerSessionId: string }): Promise<SimOrder[]> {
+    return this.runSerialized(async () => {
+      assertRule(input.tableId && input.customerSessionId.trim().length > 0, 'CUSTOMER_SESSION_REQUIRED');
+      const rows = await this.db.getAllAsync<{ id: string }>(
+        "SELECT id FROM sim_orders WHERE table_id = ? AND customer_session_id = ? AND status != 'CANCELLED' ORDER BY created_at DESC",
+        input.tableId,
+        input.customerSessionId.trim(),
+      );
+      const out: SimOrder[] = [];
+      for (const r of rows) out.push(await this.loadOrder(r.id));
+      return out;
+    });
   }
 
   async confirmOrder(input: { actorRole: SimRole; orderId: string }): Promise<SimOrder> {
@@ -885,6 +1015,7 @@ export class RestaurantSimEngine {
           'order',
           order.orderCode,
           `+${added.reduce((s, l) => s + l.qty, 0)} item ditambahkan ke ${order.orderCode}`,
+          { newTotal: totals.total },
         );
         return this.loadOrder(order.id);
       }),
@@ -940,23 +1071,17 @@ export class RestaurantSimEngine {
         if (!ticket.started_at) {
           await this.db.runAsync("UPDATE sim_kitchen_tickets SET status = 'PREPARING', started_at = ? WHERE id = ?", ts, ticket.id);
         }
-
-        const remaining = await this.db.getFirstAsync<{ n: number }>(
-          "SELECT COUNT(*) AS n FROM sim_order_items WHERE order_id = ? AND kitchen_status != 'READY'",
-          item.order_id,
-        );
-        if ((remaining?.n ?? 0) === 0) {
-          await this.db.runAsync("UPDATE sim_kitchen_tickets SET status = 'READY', ready_at = ? WHERE id = ?", ts, ticket.id);
-          await this.db.runAsync("UPDATE sim_orders SET status = 'READY_TO_SERVE', updated_at = ? WHERE id = ?", ts, item.order_id);
-          await this.audit(input.actorRole, 'KITCHEN_TICKET_READY', 'ticket', ticket.ticket_code, `Semua item ${ticket.ticket_code} siap disajikan`);
-        } else {
-          await this.db.runAsync('UPDATE sim_orders SET updated_at = ? WHERE id = ?', ts, item.order_id);
-        }
+        await this.db.runAsync('UPDATE sim_orders SET updated_at = ? WHERE id = ?', ts, item.order_id);
+        await this.audit(input.actorRole, 'KITCHEN_ITEM_READY', 'ticket', ticket.ticket_code, `Item ${item.name} pada ${ticket.ticket_code} siap`);
         return this.loadTicket(ticket.id);
       }),
     );
   }
 
+  /**
+   * Authoritative CP21 KDS guard: completing a kitchen ticket requires the ticket to be PREPARING
+   * and ALL order items to be marked READY first. Never allows skipping unfinished items.
+   */
   async completeKitchenTicket(input: { actorRole: SimRole; ticketId: string }): Promise<SimKitchenTicket> {
     return this.runSerialized(() =>
       this.tx(async () => {
@@ -966,10 +1091,15 @@ export class RestaurantSimEngine {
           input.ticketId,
         );
         assertRule(row, 'TICKET_NOT_FOUND');
-        assertRule(row.status === 'QUEUED' || row.status === 'PREPARING', 'INVALID_TICKET_TRANSITION');
+        assertRule(row.status === 'PREPARING', 'INVALID_TICKET_TRANSITION');
+
+        const unfinished = await this.db.getFirstAsync<{ n: number }>(
+          "SELECT COUNT(*) AS n FROM sim_order_items WHERE order_id = ? AND kitchen_status != 'READY'",
+          row.order_id,
+        );
+        assertRule((unfinished?.n ?? 0) === 0, 'KITCHEN_ITEMS_INCOMPLETE');
 
         const ts = this.now();
-        await this.db.runAsync("UPDATE sim_order_items SET kitchen_status = 'READY' WHERE order_id = ?", row.order_id);
         await this.db.runAsync(
           "UPDATE sim_kitchen_tickets SET status = 'READY', started_at = COALESCE(started_at, ?), ready_at = ? WHERE id = ?",
           ts,
@@ -1050,7 +1180,7 @@ export class RestaurantSimEngine {
     );
   }
 
-  async requestBill(input: { actorRole: SimRole; orderId: string }): Promise<SimOrder> {
+  async requestBill(input: { actorRole: SimRole; orderId: string; customerSessionId?: string }): Promise<SimOrder> {
     return this.runSerialized(() =>
       this.tx(async () => {
         assertRole(input.actorRole, ['customer', 'waiter', 'cashier']);
@@ -1060,8 +1190,12 @@ export class RestaurantSimEngine {
           status: OrderStatus;
           table_id: string | null;
           table_name: string | null;
-        }>('SELECT id, order_code, status, table_id, table_name FROM sim_orders WHERE id = ?', input.orderId);
+          customer_session_id: string | null;
+        }>('SELECT id, order_code, status, table_id, table_name, customer_session_id FROM sim_orders WHERE id = ?', input.orderId);
         assertRule(row, 'ORDER_NOT_FOUND');
+        if (input.actorRole === 'customer' && row.customer_session_id) {
+          assertRule(input.customerSessionId === row.customer_session_id, 'CUSTOMER_SESSION_MISMATCH');
+        }
         assertRule(!['PAID', 'CANCELLED', 'PENDING_CONFIRMATION'].includes(row.status), 'INVALID_BILL_REQUEST');
 
         const ts = this.now();
@@ -1126,14 +1260,12 @@ export class RestaurantSimEngine {
 
         const openShift = await this.getOpenShiftRow();
         assertRule(openShift, 'SHIFT_NOT_OPEN');
+        assertMoney(input.cashReceived, 'INVALID_CASH_AMOUNT');
 
         const order = await this.loadOrder(input.orderId);
         assertRule(order.status !== 'PAID', 'ORDER_ALREADY_PAID');
         assertRule(order.status !== 'CANCELLED', 'ORDER_CANCELLED');
-        assertRule(
-          Number.isSafeInteger(input.cashReceived) && input.cashReceived >= order.totals.total && input.cashReceived <= 1e12,
-          'INSUFFICIENT_CASH',
-        );
+        assertRule(input.cashReceived >= order.totals.total, 'INSUFFICIENT_CASH');
 
         const existingPayment = await this.db.getFirstAsync<{ id: string }>(
           'SELECT id FROM sim_payments WHERE order_id = ?',
@@ -1177,6 +1309,13 @@ export class RestaurantSimEngine {
           'payment',
           receiptCode,
           `Pembayaran tunai ${order.orderCode} (${receiptCode}): tagihan ${order.totals.total}, terima ${input.cashReceived}, kembali ${changeAmount}`,
+          {
+            orderCode: order.orderCode,
+            shiftCode: openShift.shift_code,
+            amountDue: order.totals.total,
+            cashReceived: input.cashReceived,
+            changeAmount,
+          },
         );
         await this.saveIdempotency(input.commandId, 'PAY_ORDER', paidOrder);
         return paidOrder;
@@ -1218,7 +1357,9 @@ export class RestaurantSimEngine {
         );
 
         const cancelled = await this.loadOrder(order.id);
-        await this.audit(input.actorRole, 'ORDER_CANCELLED', 'order', order.orderCode, `Pesanan ${order.orderCode} dibatalkan: ${reason}`);
+        await this.audit(input.actorRole, 'ORDER_CANCELLED', 'order', order.orderCode, `Pesanan ${order.orderCode} dibatalkan: ${reason}`, {
+          reason,
+        });
         await this.saveIdempotency(input.commandId, 'CANCEL_ORDER', cancelled);
         return cancelled;
       }),
@@ -1239,7 +1380,8 @@ export class RestaurantSimEngine {
         assertRule(!['PAID', 'CANCELLED'].includes(order.status), 'ORDER_LOCKED');
         const reason = input.reason.trim();
         assertRule(reason.length >= 3, 'APPROVAL_REASON_REQUIRED');
-        assertRule(Number.isSafeInteger(input.amount) && input.amount >= 0 && input.amount <= order.totals.subtotal, 'INVALID_APPROVAL_AMOUNT');
+        assertMoney(input.amount, 'INVALID_APPROVAL_AMOUNT');
+        assertRule(input.amount <= order.totals.subtotal, 'INVALID_APPROVAL_AMOUNT');
 
         const id = this.id();
         const ts = this.now();
@@ -1255,7 +1397,10 @@ export class RestaurantSimEngine {
           reason,
           ts,
         );
-        await this.audit(input.actorRole, 'APPROVAL_REQUESTED', 'approval', order.orderCode, `Permintaan ${input.kind} untuk ${order.orderCode}`);
+        await this.audit(input.actorRole, 'APPROVAL_REQUESTED', 'approval', order.orderCode, `Permintaan ${input.kind} untuk ${order.orderCode}`, {
+          kind: input.kind,
+          amount: input.amount,
+        });
         return {
           id,
           orderId: order.id,
@@ -1294,6 +1439,7 @@ export class RestaurantSimEngine {
         }>('SELECT * FROM sim_approvals WHERE id = ?', input.approvalId);
         assertRule(row, 'APPROVAL_NOT_FOUND');
         assertRule(row.status === 'PENDING', 'APPROVAL_ALREADY_DECIDED');
+        assertRule(row.requested_by !== input.actorRole, 'SELF_APPROVAL_FORBIDDEN');
 
         const ts = this.now();
         const nextStatus: ApprovalStatus = input.approve ? 'APPROVED' : 'REJECTED';
@@ -1352,6 +1498,7 @@ export class RestaurantSimEngine {
           'approval',
           row.order_code,
           `${row.kind} untuk ${row.order_code} ${input.approve ? 'disetujui' : 'ditolak'}`,
+          { kind: row.kind, amount: row.amount, approve: input.approve },
         );
 
         return {
@@ -1447,6 +1594,7 @@ export class RestaurantSimEngine {
       table_id: string | null;
       table_name: string | null;
       customer_name: string | null;
+      customer_session_id: string | null;
       note: string;
       status: OrderStatus;
       subtotal: number;
@@ -1501,6 +1649,7 @@ export class RestaurantSimEngine {
       tableId: o.table_id,
       tableName: o.table_name,
       customerName: o.customer_name,
+      customerSessionId: o.customer_session_id ?? null,
       note: o.note,
       status: o.status,
       totals: {
@@ -1561,6 +1710,8 @@ export class RestaurantSimEngine {
     }>('SELECT * FROM sim_kitchen_tickets WHERE id = ?', ticketId);
     assertRule(t, 'TICKET_NOT_FOUND');
     const order = await this.loadOrder(t.order_id);
+    const readyItemCount = order.items.filter(i => i.kitchenStatus === 'READY').length;
+    const totalItemCount = order.items.length;
     return {
       id: t.id,
       ticketCode: t.ticket_code,
@@ -1571,6 +1722,9 @@ export class RestaurantSimEngine {
       status: t.status,
       orderNote: order.note,
       items: order.items,
+      allItemsReady: totalItemCount > 0 && readyItemCount === totalItemCount,
+      readyItemCount,
+      totalItemCount,
       createdAt: t.created_at,
       startedAt: t.started_at,
       readyAt: t.ready_at,
@@ -1590,6 +1744,8 @@ export class RestaurantSimEngine {
         variance: number | null;
         close_reason: string | null;
         opened_by: SimRole;
+        operator_name: string | null;
+        closed_by: SimRole | null;
         opened_at: number;
         closed_at: number | null;
       }>('SELECT * FROM sim_shifts ORDER BY shift_number DESC');
@@ -1610,6 +1766,8 @@ export class RestaurantSimEngine {
           variance: s.variance,
           closeReason: s.close_reason,
           openedBy: s.opened_by,
+          operatorName: s.operator_name ?? 'Kasir QA',
+          closedBy: s.closed_by ?? null,
           openedAt: s.opened_at,
           closedAt: s.closed_at,
         });
@@ -1662,7 +1820,7 @@ export class RestaurantSimEngine {
         status: ServiceRequestStatus;
         created_at: number;
         resolved_at: number | null;
-      }>('SELECT * FROM sim_service_requests ORDER BY CASE WHEN status = \'OPEN\' THEN 0 ELSE 1 END, created_at DESC LIMIT 100');
+      }>("SELECT * FROM sim_service_requests ORDER BY CASE WHEN status = 'OPEN' THEN 0 ELSE 1 END, created_at DESC LIMIT 100");
       const serviceRequests: SimServiceRequest[] = reqRows.map(r => ({
         id: r.id,
         tableId: r.table_id,
@@ -1688,7 +1846,7 @@ export class RestaurantSimEngine {
         decided_by: SimRole | null;
         created_at: number;
         decided_at: number | null;
-      }>('SELECT * FROM sim_approvals ORDER BY CASE WHEN status = \'PENDING\' THEN 0 ELSE 1 END, created_at DESC LIMIT 50');
+      }>("SELECT * FROM sim_approvals ORDER BY CASE WHEN status = 'PENDING' THEN 0 ELSE 1 END, created_at DESC LIMIT 50");
       const approvals: SimApproval[] = approvalRows.map(a => ({
         id: a.id,
         orderId: a.order_id,
@@ -1710,6 +1868,8 @@ export class RestaurantSimEngine {
         entity_type: string;
         entity_id: string;
         summary: string;
+        outcome: 'SUCCESS' | 'DENIED' | null;
+        metadata_json: string | null;
         created_at: number;
       }>('SELECT * FROM sim_audit_events ORDER BY id DESC LIMIT 60');
       const auditEvents: SimAuditEvent[] = auditRows.map(e => ({
@@ -1719,6 +1879,8 @@ export class RestaurantSimEngine {
         entityType: e.entity_type,
         entityId: e.entity_id,
         summary: e.summary,
+        outcome: e.outcome ?? 'SUCCESS',
+        metadata: e.metadata_json ? (JSON.parse(e.metadata_json) as Record<string, unknown>) : null,
         createdAt: e.created_at,
       }));
 
@@ -1728,22 +1890,27 @@ export class RestaurantSimEngine {
       const tables: SimTableStatus[] = SIM_TABLES.map(t => {
         const tOrders = activeOrders.filter(o => o.tableId === t.id);
         const tReqs = openReqs.filter(r => r.tableId === t.id);
+        const oldestActiveOrderAt = tOrders.length > 0 ? Math.min(...tOrders.map(o => o.createdAt)) : null;
         return {
           ...t,
           occupied: tOrders.length > 0,
           activeOrderCount: tOrders.length,
           activeTotal: tOrders.reduce((s, o) => s + o.totals.total, 0),
           pendingRequests: tReqs.length,
+          oldestActiveOrderAt,
         };
       });
 
       const paidOrders = orders.filter(o => o.status === 'PAID');
       const cancelledOrders = orders.filter(o => o.status === 'CANCELLED');
-      const totalRevenue = paidOrders.reduce((s, o) => s + o.totals.total, 0);
+      const grossReceipts = paidOrders.reduce((s, o) => s + o.totals.total, 0);
       const totalSubtotal = paidOrders.reduce((s, o) => s + o.totals.subtotal, 0);
       const totalService = paidOrders.reduce((s, o) => s + o.totals.service, 0);
       const totalTax = paidOrders.reduce((s, o) => s + o.totals.tax, 0);
       const totalDiscount = paidOrders.reduce((s, o) => s + o.totals.discount, 0);
+      const totalCashTendered = paidOrders.reduce((s, o) => s + (o.payment?.cashReceived ?? 0), 0);
+      const totalChangeReturned = paidOrders.reduce((s, o) => s + (o.payment?.changeAmount ?? 0), 0);
+      const netCashMovement = totalCashTendered - totalChangeReturned;
 
       const productMap = new Map<string, OwnerProductMetric>();
       for (const o of paidOrders) {
@@ -1776,18 +1943,25 @@ export class RestaurantSimEngine {
         pendingApprovals: approvals.filter(a => a.status === 'PENDING').length,
         todayPaidOrders: paidOrders.length,
         todayCancelledOrders: cancelledOrders.length,
-        todayRevenue: totalRevenue,
+        todayGrossReceipts: grossReceipts,
+        todayRevenue: grossReceipts,
       };
 
       const ownerReport: OwnerReport = {
-        totalRevenue,
+        grossReceipts,
+        totalRevenue: grossReceipts,
         totalSubtotal,
         totalService,
         totalTax,
         totalDiscount,
+        netCashMovement,
+        totalCashTendered,
+        totalChangeReturned,
         paidOrderCount: paidOrders.length,
         cancelledOrderCount: cancelledOrders.length,
-        averageOrderValue: paidOrders.length > 0 ? Math.round(totalRevenue / paidOrders.length) : 0,
+        closedShiftCount: shifts.filter(s => s.status === 'CLOSED').length,
+        activeShiftCount: shifts.filter(s => s.status === 'OPEN').length,
+        averageOrderValue: paidOrders.length > 0 ? Math.round(grossReceipts / paidOrders.length) : 0,
         cashPaymentTotal: paidOrders.reduce((s, o) => s + (o.payment?.amountDue ?? 0), 0),
         cashPaymentCount: paidOrders.filter(o => o.payment !== null).length,
         bestSellers,

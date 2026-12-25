@@ -1,6 +1,7 @@
-// CP19b: Faithful native reconstruction of the TAVORA Management — Manager Operational Supervision workspace.
-// Distinct operational architecture from Owner: live shift monitoring, floor occupancy, kitchen workload,
-// exception resolution, authorization approvals, and operational audit trail.
+// CP19b + CP21 + CP24: Refined TAVORA Management — Manager Operational Supervision workspace.
+// - Non-clipping 3-tab bar (Operasional / Persetujuan / Aktivitas)
+// - Active operational exceptions surfaced immediately at top
+// - Clearly separated from Owner financial reporting; focuses on live floor, kitchen, shift control, approvals & audit.
 
 import React, { useState } from 'react';
 import { ScrollView, Text, View } from 'react-native';
@@ -36,6 +37,7 @@ export function ManagerWorkspace({
   const ov = snapshot.managerOverview;
   const openReqs = snapshot.serviceRequests.filter(r => r.status === 'OPEN');
   const pendingApprovals = snapshot.approvals.filter(a => a.status === 'PENDING');
+  const attentionCount = pendingApprovals.length + openReqs.length + ov.pendingConfirmations + ov.billRequested;
 
   return (
     <View style={{ flex: 1, backgroundColor: webTokens.owner.canvas }}>
@@ -51,11 +53,11 @@ export function ManagerWorkspace({
         tabs={[
           { key: 'ops', label: 'Operasional' },
           { key: 'approvals', label: 'Persetujuan', count: pendingApprovals.length + openReqs.length },
-          { key: 'audit', label: 'Log Aktivitas', count: snapshot.auditEvents.length },
+          { key: 'audit', label: 'Aktivitas', count: snapshot.auditEvents.length },
         ]}
       />
 
-      <ScrollView contentContainerStyle={{ padding: 14, gap: 14 }}>
+      <ScrollView contentContainerStyle={{ padding: 12, gap: 12 }}>
         {!!error && (
           <View style={ds.bannerError}>
             <Text style={{ color: webTokens.semantic.danger, fontSize: 13, fontWeight: '600' }}>{error}</Text>
@@ -65,89 +67,106 @@ export function ManagerWorkspace({
 
         {tab === 'ops' && (
           <>
-            {/* Shift monitoring hero card */}
+            {/* Priority Attention Banner if any operational bottlenecks exist (CP24) */}
+            {attentionCount > 0 && (
+              <View style={[ds.bannerWarn, { gap: 4 }]}>
+                <Text style={{ color: webTokens.semantic.warning, fontSize: 13, fontWeight: '800' }}>
+                  Perlu Perhatian Operasional ({attentionCount})
+                </Text>
+                <Text style={{ color: webTokens.semantic.warning, fontSize: 12 }}>
+                  {[
+                    ov.pendingConfirmations > 0 ? `${ov.pendingConfirmations} pesanan menunggu konfirmasi pelayan` : '',
+                    ov.billRequested > 0 ? `${ov.billRequested} meja meminta tagihan` : '',
+                    openReqs.length > 0 ? `${openReqs.length} permintaan meja terbuka` : '',
+                    pendingApprovals.length > 0 ? `${pendingApprovals.length} persetujuan menunggu` : '',
+                  ]
+                    .filter(Boolean)
+                    .join(' · ')}
+                </Text>
+              </View>
+            )}
+
+            {/* Shift monitoring summary */}
             <View
               style={{
                 backgroundColor: ov.activeShift ? webTokens.owner.heroBg : '#FFFFFF',
                 borderWidth: 1,
                 borderColor: ov.activeShift ? webTokens.owner.heroBg : webTokens.owner.line,
                 borderRadius: 14,
-                padding: 18,
-                gap: 10,
+                padding: 15,
+                gap: 8,
               }}
             >
               <View style={ds.rowBetween}>
                 <View>
-                  <Text style={{ fontSize: 10, fontWeight: '700', letterSpacing: 1.3, color: ov.activeShift ? '#C6DBD0' : webTokens.owner.muted }}>
-                    MONITORING SHIFT KASIR
+                  <Text style={{ fontSize: 10, fontWeight: '700', letterSpacing: 1.2, color: ov.activeShift ? '#C6DBD0' : webTokens.owner.muted }}>
+                    STATUS SHIFT KASIR
                   </Text>
-                  <Text style={{ fontSize: 20, fontWeight: '800', color: ov.activeShift ? '#FFFFFF' : webTokens.owner.ink, marginTop: 2 }}>
-                    {ov.activeShift ? `${ov.activeShift.shiftCode} · Sedang Berjalan` : 'Belum Ada Shift Aktif'}
+                  <Text style={{ fontSize: 18, fontWeight: '800', color: ov.activeShift ? '#FFFFFF' : webTokens.owner.ink, marginTop: 1 }}>
+                    {ov.activeShift ? `${ov.activeShift.shiftCode} · ${ov.activeShift.operatorName}` : 'Belum Ada Shift Aktif'}
                   </Text>
                 </View>
-                <StatusPill label={ov.activeShift ? 'Aktif' : 'Tutup'} tone={ov.activeShift ? 'success' : 'warning'} />
+                <StatusPill label={ov.activeShift ? 'Berjalan' : 'Tutup'} tone={ov.activeShift ? 'success' : 'warning'} />
               </View>
 
               {ov.activeShift ? (
                 <View style={{ flexDirection: 'row', gap: 10 }}>
-                  <View style={{ flex: 1, backgroundColor: 'rgba(255,255,255,0.09)', borderRadius: 10, padding: 10 }}>
+                  <View style={{ flex: 1, backgroundColor: 'rgba(255,255,255,0.09)', borderRadius: 9, padding: 9 }}>
                     <Text style={{ color: '#C6DBD0', fontSize: 11 }}>Modal Awal</Text>
-                    <Text style={{ color: '#FFFFFF', fontSize: 15, fontWeight: '700', fontVariant: ['tabular-nums'], marginTop: 2 }}>
+                    <Text style={{ color: '#FFFFFF', fontSize: 14, fontWeight: '700', fontVariant: ['tabular-nums'], marginTop: 1 }}>
                       {formatRupiah(ov.activeShift.openingCash)}
                     </Text>
                   </View>
-                  <View style={{ flex: 1, backgroundColor: 'rgba(255,255,255,0.09)', borderRadius: 10, padding: 10 }}>
+                  <View style={{ flex: 1, backgroundColor: 'rgba(255,255,255,0.09)', borderRadius: 9, padding: 9 }}>
                     <Text style={{ color: '#C6DBD0', fontSize: 11 }}>Kas Diharapkan</Text>
-                    <Text style={{ color: '#FFFFFF', fontSize: 15, fontWeight: '800', fontVariant: ['tabular-nums'], marginTop: 2 }}>
+                    <Text style={{ color: '#FFFFFF', fontSize: 14, fontWeight: '800', fontVariant: ['tabular-nums'], marginTop: 1 }}>
                       {formatRupiah(ov.activeShift.expectedCash)}
                     </Text>
                   </View>
                 </View>
               ) : (
-                <Text style={ds.muted}>Instruksikan kasir membuka shift di peran Kasir untuk memulai layanan.</Text>
+                <Text style={ds.muted}>Instruksikan kasir membuka shift untuk memulai layanan operasional.</Text>
               )}
             </View>
 
-            {/* Operational workload grid (top-accented cards matching owner-lab EA18) */}
-            <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
-              {[
-                { label: 'Meja Terisi', value: `${ov.occupiedTables}/${ov.totalTables}`, accent: '#598168' },
-                { label: 'Menunggu Konfirmasi', value: String(ov.pendingConfirmations), accent: '#C6903C' },
-                { label: 'Beban Dapur', value: `${ov.kitchenQueued + ov.kitchenPreparing} tiket`, accent: '#648997' },
-                { label: 'Siap Diantar', value: String(ov.readyToServe), accent: '#537E6D' },
-                { label: 'Minta Tagihan', value: String(ov.billRequested), accent: '#BD462F' },
-                { label: 'Permintaan Meja', value: String(ov.openServiceRequests), accent: '#AD584F' },
-              ].map(card => (
+            {/* Structured operational board (avoiding repetitive oversized card grids — CP24) */}
+            <View style={[ds.panel, { gap: 10 }]}>
+              <Text style={ds.sectionTitle}>Beban Operasional Saat Ini</Text>
+              {([
+                { label: 'Okupansi Meja', value: `${ov.occupiedTables} / ${ov.totalTables} terisi`, tone: ov.occupiedTables > 0 ? 'brand' : 'neutral' },
+                { label: 'Menunggu Konfirmasi Pelayan', value: `${ov.pendingConfirmations} pesanan`, tone: ov.pendingConfirmations > 0 ? 'warning' : 'neutral' },
+                { label: 'Beban Dapur (Antre + Masak)', value: `${ov.kitchenQueued} antre · ${ov.kitchenPreparing} dimasak`, tone: ov.kitchenQueued + ov.kitchenPreparing > 0 ? 'info' : 'neutral' },
+                { label: 'Siap Diantar ke Meja', value: `${ov.readyToServe} pesanan`, tone: ov.readyToServe > 0 ? 'accent' : 'neutral' },
+                { label: 'Permintaan Tagihan', value: `${ov.billRequested} meja`, tone: ov.billRequested > 0 ? 'warning' : 'neutral' },
+              ] as { label: string; value: string; tone: 'brand' | 'warning' | 'info' | 'accent' | 'neutral' }[]).map((row, idx) => (
                 <View
-                  key={card.label}
+                  key={row.label}
                   style={[
-                    ds.panel,
-                    { width: '48.2%', borderTopWidth: 3, borderTopColor: card.accent, borderRadius: 12, padding: 14, gap: 4 },
+                    ds.rowBetween,
+                    idx > 0 && { paddingTop: 9, borderTopWidth: 1, borderColor: '#ECEEE9' },
                   ]}
                 >
-                  <Text style={ds.muted}>{card.label}</Text>
-                  <Text style={{ fontSize: 24, fontWeight: '800', color: webTokens.owner.ink, fontVariant: ['tabular-nums'] }}>
-                    {card.value}
-                  </Text>
+                  <Text style={ds.body}>{row.label}</Text>
+                  <StatusPill label={row.value} tone={row.tone} />
                 </View>
               ))}
             </View>
 
-            <View style={[ds.panel, { gap: 8 }]}>
-              <Text style={ds.sectionTitle}>Ringkasan Operasional Hari Ini</Text>
+            <View style={[ds.panel, { gap: 7 }]}>
+              <Text style={ds.sectionTitle}>Aktivitas Transaksi Hari Ini</Text>
               <View style={ds.rowBetween}>
-                <Text style={ds.muted}>Transaksi Lunas</Text>
-                <Text style={ds.money}>{ov.todayPaidOrders}</Text>
+                <Text style={ds.muted}>Pesanan Lunas</Text>
+                <Text style={ds.money}>{ov.todayPaidOrders} transaksi</Text>
               </View>
               <View style={ds.rowBetween}>
                 <Text style={ds.muted}>Pesanan Dibatalkan</Text>
                 <Text style={[ds.money, ov.todayCancelledOrders > 0 && { color: webTokens.semantic.danger }]}>
-                  {ov.todayCancelledOrders}
+                  {ov.todayCancelledOrders} pesanan
                 </Text>
               </View>
               <View style={ds.rowBetween}>
-                <Text style={ds.muted}>Total Penerimaan Kas</Text>
-                <Text style={[ds.money, { color: webTokens.owner.heroBg }]}>{formatRupiah(ov.todayRevenue)}</Text>
+                <Text style={ds.muted}>Total Penerimaan Kotor (Kas)</Text>
+                <Text style={[ds.money, { color: webTokens.owner.heroBg }]}>{formatRupiah(ov.todayGrossReceipts)}</Text>
               </View>
             </View>
           </>
@@ -227,14 +246,16 @@ export function ManagerWorkspace({
                   <View
                     key={ev.id}
                     style={{
-                      paddingVertical: 11,
+                      paddingVertical: 10,
                       borderTopWidth: idx === 0 ? 0 : 1,
                       borderColor: '#E8ECE9',
                       gap: 2,
                     }}
                   >
                     <View style={ds.rowBetween}>
-                      <Text style={{ fontSize: 12, fontWeight: '700', color: webTokens.owner.heroBg }}>{ev.entityId}</Text>
+                      <Text style={{ fontSize: 12, fontWeight: '700', color: webTokens.owner.heroBg }}>
+                        {ev.entityId} · {ev.action}
+                      </Text>
                       <Text style={[ds.muted, { fontSize: 11 }]}>
                         {ev.actorRole.toUpperCase()} · {new Date(ev.createdAt).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })}
                       </Text>

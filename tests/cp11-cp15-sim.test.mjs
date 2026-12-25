@@ -113,6 +113,11 @@ test('CP15: full 17-step integrated restaurant workflow across all 6 roles + mul
     assert.equal(ticket.status, 'QUEUED');
     const started = await engine.startKitchenPrep({ actorRole: 'kitchen', ticketId: ticket.id });
     assert.equal(started.status, 'PREPARING');
+    // CP21 guard: cannot complete ticket before all items are marked ready
+    await assert.rejects(() => engine.completeKitchenTicket({ actorRole: 'kitchen', ticketId: ticket.id }), /KITCHEN_ITEMS_INCOMPLETE/);
+    for (const item of started.items) {
+      await engine.markKitchenItemReady({ actorRole: 'kitchen', orderItemId: item.id });
+    }
     const ready = await engine.completeKitchenTicket({ actorRole: 'kitchen', ticketId: ticket.id });
     assert.equal(ready.status, 'READY');
 
@@ -122,7 +127,7 @@ test('CP15: full 17-step integrated restaurant workflow across all 6 roles + mul
 
     // 10-11. Customer sees SERVED and requests bill (and requests assistance)
     await engine.requestAssistance({ actorRole: 'customer', tableId: 't2', orderId: order.id, note: 'Minta tisu' });
-    const billReq = await engine.requestBill({ actorRole: 'customer', orderId: order.id });
+    const billReq = await engine.requestBill({ actorRole: 'customer', orderId: order.id, customerSessionId: order.customerSessionId });
     assert.equal(billReq.status, 'BILL_REQUESTED');
 
     // 12-14. Cashier completes cash payment (Rp100.000 -> change Rp42.250) and gets receipt

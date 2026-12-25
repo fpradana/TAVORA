@@ -1,12 +1,12 @@
-// CP15/CP17-CP19: Integrated Standalone Restaurant Simulation shell.
+// CP15/CP21-CP24: Integrated Standalone Restaurant Simulation shell.
 // Strictly loaded only in id.tavora.standaloneqa (EXPO_PUBLIC_STANDALONE_QA === '1').
-// Each role renders its own authentic TAVORA web-parity header; the QA role switcher is a discreet testing chip.
+// Sets proper Android StatusBar contrast per role and keeps QA role switching separated from operational alerts.
 
-import React, { useMemo, useState } from 'react';
+import React, { useState } from 'react';
 import { ActivityIndicator, Text, View } from 'react-native';
 import type { SimRole } from './sim-catalog';
 import { useSimStore } from './sim-store';
-import { ActionButton, ds, QaSwitchChip, RoleSwitcherModal, webTokens } from './design-system';
+import { ActionButton, ds, QaSwitchChip, RoleSwitcherModal, ScreenStatusBar, webTokens } from './design-system';
 import { CashierWorkspace } from './sim-cashier';
 import { CustomerWorkspace } from './sim-customer';
 import { WaiterWorkspace } from './sim-waiter';
@@ -19,25 +19,9 @@ export function StandaloneSimApp() {
   const [role, setRole] = useState<SimRole>('customer');
   const [switcherOpen, setSwitcherOpen] = useState<boolean>(false);
 
-  const roleBadges = useMemo<Partial<Record<SimRole, number>>>(() => {
-    if (!snapshot) return {};
-    const ov = snapshot.managerOverview;
-    return {
-      waiter: ov.pendingConfirmations + ov.readyToServe + ov.openServiceRequests,
-      kitchen: ov.kitchenQueued + ov.kitchenPreparing,
-      cashier: ov.billRequested,
-      manager: ov.pendingApprovals + ov.openServiceRequests,
-    };
-  }, [snapshot]);
-
-  const otherAlerts = (Object.entries(roleBadges) as [SimRole, number][])
-    .filter(([r, c]) => r !== role && c > 0)
-    .reduce((s, [, c]) => s + c, 0);
-
   const qaTrigger = (
     <QaSwitchChip
       activeRole={role}
-      otherAlerts={otherAlerts}
       dark={role !== 'customer'}
       onPress={() => setSwitcherOpen(true)}
     />
@@ -46,6 +30,7 @@ export function StandaloneSimApp() {
   if (!snapshot) {
     return (
       <View style={{ flex: 1, backgroundColor: webTokens.customer.canvas, alignItems: 'center', justifyContent: 'center', padding: 24, gap: 12 }}>
+        <ScreenStatusBar tone="light-bg" />
         {loading ? (
           <>
             <ActivityIndicator size="large" color={webTokens.customer.primary} />
@@ -64,6 +49,7 @@ export function StandaloneSimApp() {
 
   return (
     <View style={{ flex: 1 }}>
+      <ScreenStatusBar tone={role === 'customer' ? 'light-bg' : 'dark-bg'} />
       {role === 'customer' && <CustomerWorkspace snapshot={snapshot} error={error} act={act} qaTrigger={qaTrigger} />}
       {role === 'cashier' && <CashierWorkspace snapshot={snapshot} error={error} act={act} qaTrigger={qaTrigger} />}
       {role === 'waiter' && <WaiterWorkspace snapshot={snapshot} error={error} act={act} qaTrigger={qaTrigger} />}
@@ -74,7 +60,6 @@ export function StandaloneSimApp() {
       <RoleSwitcherModal
         visible={switcherOpen}
         activeRole={role}
-        badges={roleBadges}
         onSelect={setRole}
         onClose={() => setSwitcherOpen(false)}
       />
