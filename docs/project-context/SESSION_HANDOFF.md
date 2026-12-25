@@ -28,3 +28,8 @@
 - Fix (CI only, `rc114/` unchanged): `.github/gradle/worklets-stable-api.init.gradle` adds `cppFlags` to `:expo-modules-core`, reading the value from the installed `react-native-worklets` `android/CMakeLists.txt` (0.15.0: `0.14.0`).
 - Checked locally: CMake/Ninja/clang quoting with `StableApi.h`; init script with a stub Android plugin (Gradle 8.14.9).
 - `NOT_RUN`: real Android APK build (Gradle 9.4.1, NDK 27.1). Pending GitHub Actions result. Local (non-CI) builds need the same init script (`--init-script`).
+
+## 2026-12-25 — Phone-only QA backend
+- Android build at `f4267e8` succeeded; owner reports Offline QA APK installed and launched on a Samsung device.
+- Added `tools/phone-qa/start.sh` and `PHONE_QA.md` (backend runs on the phone via Termux; no APK or `rc114/` change).
+- Next: owner runs `PHONE_QA.md` on the device and reports results.
