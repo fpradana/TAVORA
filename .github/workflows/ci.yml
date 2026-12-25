@@ -99,7 +99,7 @@ jobs:
 
           # Host suite (3 tests) and CP8 negative security & financial hardening suite
           (cd "$STAGE/rc114" && node --experimental-strip-types --test qa/rc96-host.test.mjs)
-          (cd "$STAGE" && node --experimental-strip-types --test tests/cp8-security-financial-hardening.test.mjs)
+          (cd "$STAGE" && node --experimental-strip-types --test tests/cp8-security-financial-hardening.test.mjs tests/standalone-qa.test.mjs)
 
   typescript-nextjs-expo:
     name: TypeScript, Next.js Build & Expo Export
@@ -239,7 +239,7 @@ jobs:
       (github.event_name == 'workflow_dispatch' && inputs.build_android_apks) ||
       (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci-android]'))
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
@@ -282,11 +282,12 @@ jobs:
         run: |
           set -euo pipefail
           STAGE="$RUNNER_TEMP/tavora-android/app"
-          mkdir -p "$RUNNER_TEMP/tavora-android" "$RUNNER_TEMP/apk-artifacts/offline" "$RUNNER_TEMP/apk-artifacts/shared"
+          mkdir -p "$RUNNER_TEMP/tavora-android" "$RUNNER_TEMP/apk-artifacts/offline" "$RUNNER_TEMP/apk-artifacts/shared" "$RUNNER_TEMP/apk-artifacts/standalone"
           cp -a rc114/app "$STAGE"
           cd "$STAGE"
 
           # Bootstrap isolated lockfiles from official npm registry
+          TAVORA_QA_PROFILE=standalone node scripts/android-acceptance.mjs bootstrap
           TAVORA_QA_PROFILE=offline node scripts/android-acceptance.mjs bootstrap
           TAVORA_QA_PROFILE=shared node scripts/android-acceptance.mjs bootstrap
           node scripts/ea38-android-readiness.mjs --registry
@@ -296,6 +297,7 @@ jobs:
           mkdir -p "$HOME/.gradle/init.d"
           cp "$GITHUB_WORKSPACE/.github/gradle/worklets-stable-api.init.gradle" "$HOME/.gradle/init.d/"
           export ORG_GRADLE_PROJECT_reactNativeArchitectures=arm64-v8a
+          STANDALONE_OUT="$(TAVORA_QA_PROFILE=standalone node scripts/android-acceptance.mjs build | tail -n 1)"
           OFFLINE_OUT="$(TAVORA_QA_PROFILE=offline node scripts/android-acceptance.mjs build | tail -n 1)"
           SHARED_OUT="$(TAVORA_QA_PROFILE=shared node scripts/android-acceptance.mjs build | tail -n 1)"
 
@@ -303,7 +305,7 @@ jobs:
           AAPT="$ANDROID_HOME/build-tools/35.0.0/aapt"
           APKSIGNER="$ANDROID_HOME/build-tools/35.0.0/lib/apksigner.jar"
 
-          for pair in "offline:$OFFLINE_OUT:tavora-offline-qa.apk:id.tavora.offlineqa" "shared:$SHARED_OUT:tavora-shared-qa.apk:id.tavora.sharedqa"; do
+          for pair in "standalone:$STANDALONE_OUT:tavora-standalone-qa.apk:id.tavora.standaloneqa" "offline:$OFFLINE_OUT:tavora-offline-qa.apk:id.tavora.offlineqa" "shared:$SHARED_OUT:tavora-shared-qa.apk:id.tavora.sharedqa"; do
             IFS=':' read -r MODE OUT_DIR APK_FILE PKG_ID <<< "$pair"
             DEST="$RUNNER_TEMP/apk-artifacts/$MODE"
             cp "$OUT_DIR/$APK_FILE" "$OUT_DIR/build.json" "$OUT_DIR/package-lock.json" "$DEST/"
@@ -316,6 +318,13 @@ jobs:
             java -jar "$APKSIGNER" verify --verbose --print-certs "$DEST/$APK_FILE" | head -n 25
             (cd "$DEST" && sha256sum "$APK_FILE" build.json package-lock.json > SHA256SUMS.txt && cat SHA256SUMS.txt)
           done
+      - name: Upload standalone QA APK (id.tavora.standaloneqa)
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: tavora-standalone-qa-apk
+          path: ${{ runner.temp }}/apk-artifacts/standalone/
+          retention-days: 30
+          if-no-files-found: error
       - name: Upload offline QA APK (id.tavora.offlineqa)
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:

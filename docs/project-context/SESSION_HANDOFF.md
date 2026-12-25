@@ -33,3 +33,9 @@
 - Android build at `f4267e8` succeeded; owner reports Offline QA APK installed and launched on a Samsung device.
 - Added `tools/phone-qa/start.sh` and `PHONE_QA.md` (backend runs on the phone via Termux; no APK or `rc114/` change).
 - Next: owner runs `PHONE_QA.md` on the device and reports results.
+
+## 2026-12-25 — Standalone QA APK
+- Added third profile `standaloneqa`: on-device authority (`standalone-qa.ts`, `standalone-core.ts`), fixture exported from the real lab server (`tools/standalone-fixture/gen.mjs`), screen `app/qa.tsx`. Offline/Shared profiles kept.
+- `rc114-import` / tag untouched. On this branch `rc114/app` changed, so the manifest chain was re-synced: EA312 `e995f3eb…`, RC96 `8bbc8adc…`, RC102 `e4a77d38…`, RC108 `10819c8e…`, RC114 `7f6b8e4e…`.
+- Local: `npm test` 1015/1015, `tests/standalone-qa.test.mjs` 3/3, mobile `tsc`, `expo export`, prebuild manifest (`allowBackup=false`), Python QA 56/56, EA312/RC96 integrity, RC114 package check. Full runner and Playwright: NOT_RUN.
+- Next: check CI APK build; owner device QA per `PHONE_QA.md`.

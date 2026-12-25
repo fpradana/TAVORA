@@ -79,8 +79,8 @@
       "sha256": "5b0cf6fba8fa33c0270d451acec1f0f9ffdac9985d1087dc1231a9c8fb7d3973"
     },
     "RC96_PACKAGE_MANIFEST.json": {
-      "bytes": 499940,
-      "sha256": "09aebed79956d209148ebc5c558ea2c36d4a33420d241ab81070f887fe6625a9"
+      "bytes": 500727,
+      "sha256": "8bbc8adc3253cd0dd10cf50acc09e15acda2f9ff854ea949170e8f8909ef4ba3"
     },
     "README_RC102_START_HERE.txt": {
       "bytes": 1386,
@@ -487,8 +487,8 @@
       "sha256": "9c091cb646a8c9fd071b1f68fede56316232f8d992f3eb8867cc0d9141f6311a"
     },
     "app/EA312_FILE_MANIFEST.json": {
-      "bytes": 435162,
-      "sha256": "77057b814af522548e82db2d02883942514a61216d53b5a113104fdec146461e"
+      "bytes": 435929,
+      "sha256": "e995f3ebf43908df1f80b03f59e1fd59864e1ae9aa0154f94d11055830090daf"
     },
     "app/EA58_FILE_MANIFEST.json": {
       "bytes": 274776,
@@ -1551,8 +1551,8 @@
       "sha256": "d43178a2629731e919e31dca803b672979113674aeaf3dd8b41856be2650087f"
     },
     "app/apps/mobile/app.config.js": {
-      "bytes": 2387,
-      "sha256": "347fc8d4f05e9acca1f5f291780d1e60c05b2476b928707a88e432efe6ccc3ab"
+      "bytes": 3313,
+      "sha256": "1b28624c1a484226e3eb6867b6d576322e82bb59ac3748d6e76887b7999b6bc4"
     },
     "app/apps/mobile/app.json": {
       "bytes": 496,
@@ -1651,12 +1651,12 @@
       "sha256": "7efc761a9b3cfdcaa00927c54ec28fc23888b8ad1706b9afd9a582ef291e6776"
     },
     "app/apps/mobile/app/index.tsx": {
-      "bytes": 1756,
-      "sha256": "158468053964fd6b9bdea4508fe364a146c4a32338edc3f0ba98291375b95337"
+      "bytes": 1881,
+      "sha256": "4513f46f7379e7ec37e85958206558c2b23dc4ce146d6878aa9886abf26b7966"
     },
     "app/apps/mobile/app/login.tsx": {
-      "bytes": 3027,
-      "sha256": "453e6ebdcfe19203eded3ae89399563869957e6fb3c6881f571e0df892eccf9d"
+      "bytes": 3152,
+      "sha256": "e4088b948a219064db62bbb10a5261d37bfebc23a80ee03759aab7a75e9b5a61"
     },
     "app/apps/mobile/app/offline/access.tsx": {
       "bytes": 2203,
@@ -1681,6 +1681,10 @@
     "app/apps/mobile/app/offline/unlock.tsx": {
       "bytes": 1572,
       "sha256": "beecce1fc855304696991c4209d64350bc7698b74ea6af8fe3ed4585f0265f68"
+    },
+    "app/apps/mobile/app/qa.tsx": {
+      "bytes": 4191,
+      "sha256": "75a3202ee17a7c966e6e6a1fd3291732e43588b73ccaf4af87ea3677c1f50e02"
     },
     "app/apps/mobile/app/unified/cashier.tsx": {
       "bytes": 180,
@@ -1787,12 +1791,28 @@
       "sha256": "d16f930a5095bcf49e09495bc5f81bb559dc1fbd39723fcea79883084cb18138"
     },
     "app/apps/mobile/src/offline-ui.tsx": {
-      "bytes": 17307,
-      "sha256": "c63497c355a00cf9bd865ddec5d37e106d102650105eeb35b5b9f45c4c3db13b"
+      "bytes": 17541,
+      "sha256": "b37191956ecb73c3ef59e8a2cdc3d44d0f3c19e6de6b7e0a5c4d568eafe249fc"
     },
     "app/apps/mobile/src/offline.ts": {
-      "bytes": 9063,
-      "sha256": "ba13737f41c8ab721295fbbb6e431edad4eb02f1a71d1ac57d71afe99b9c349b"
+      "bytes": 9456,
+      "sha256": "8aa1406ef443f1a703302791716a4683ea95e4271638208f9372e10bc74d58d6"
+    },
+    "app/apps/mobile/src/standalone-core.ts": {
+      "bytes": 890,
+      "sha256": "34d77ff7ae8f738618a99c11f8820e960da24a30c9b594d77fb41010820a613f"
+    },
+    "app/apps/mobile/src/standalone-fixture.json": {
+      "bytes": 5003,
+      "sha256": "d0e382517ad47c6d89b4ceefbe5f2933016f6aa6301c6af079cbf9dcc795f2db"
+    },
+    "app/apps/mobile/src/standalone-profile.ts": {
+      "bytes": 371,
+      "sha256": "de3f3ed6c3ee274580c2b1172b143f47716e3f9baa882f2f56c081b54f9ed202"
+    },
+    "app/apps/mobile/src/standalone-qa.ts": {
+      "bytes": 4875,
+      "sha256": "fd0f6d983ee551cfa7c9e2baf9a66be1a72d734b00b371a0eb9e7e0cdafec126"
     },
     "app/apps/mobile/src/store.ts": {
       "bytes": 2611,
@@ -1807,8 +1827,8 @@
       "sha256": "c72cd6cc606c313e1ee4fdfd8a2c9494fca0a5aa6bad2a42b4acdbf0361971ba"
     },
     "app/apps/mobile/src/ui.tsx": {
-      "bytes": 5155,
-      "sha256": "5c1193baa72f33b48ea4ad931958a90b0344a50c6298c0db7fbcc5132955e641"
+      "bytes": 5283,
+      "sha256": "8015ce29f14e6e951e48dae757dbc29071d478c7a860cd21e3710208aee0d248"
     },
     "app/apps/mobile/src/unified-commerce.ts": {
       "bytes": 4234,
@@ -10251,8 +10271,8 @@
       "sha256": "f30976bfbee90b8bf3f74680fd9d42d3745ba8669fa82fbd2e253126d492ef0a"
     },
     "app/scripts/android-acceptance.mjs": {
-      "bytes": 15389,
-      "sha256": "adfab9bdb52de43feae47d992887e7e8cd9f0298a340c23d2bcd32ef62baa757"
+      "bytes": 15806,
+      "sha256": "189997df51a2ca75f55bc7bf69e7e56fda8baeb5dba0e9a26879fafc2d6c56c8"
     },
     "app/scripts/android-target.mjs": {
       "bytes": 2526,
@@ -11712,7 +11732,7 @@
     },
     "qa/rc102_closeout.py": {
       "bytes": 10141,
-      "sha256": "4306591bd110e45ec15299cdde9cd7923b78cdf023d8e7a8838ea14c081f4671"
+      "sha256": "f327a437353d9e8287a4996177b238c49a6ff79662251717e4dbbf0c6238b744"
     },
     "qa/rc12-browser.py": {
       "bytes": 4115,

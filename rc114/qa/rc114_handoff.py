@@ -4,7 +4,7 @@ from pathlib import Path
 from rc102_closeout import ROOT, BASE, SOURCE, AuditError, require, safe_file, verify_manifest, sha
 from rc108_readiness import preflight, collect
 from regression_v4 import atomic_json
-ANCHOR='1f1a5923a7fb436fa1b1ef9c4931630b4ed60ff94850c99ad5062e87c6181e86'
+ANCHOR='10819c8ebc61b0324dd92b7a97107c294c5ad2acb825dd8f3fcfb9f4e06c65fb'
 
 def verify(root):
     old=verify_manifest(root,'RC108_PACKAGE_MANIFEST.json',ANCHOR)
