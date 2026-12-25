@@ -963,8 +963,8 @@
       "sha256": "80a284a9c1e1e326044b500d5507157347ad16de83031215d77eb848d27ed5af"
     },
     "apps/api/package.json": {
-      "bytes": 815,
-      "sha256": "d3f30615ff5f10ffe62bca39ba05e25a0544520d85cb875f8ef3368b9f83a82b"
+      "bytes": 818,
+      "sha256": "f93c25e73c146ac46badd678e7aba0799c8e209ac00a306f04bdb6eacac5a31a"
     },
     "apps/api/prisma.config.ts": {
       "bytes": 207,
@@ -1235,8 +1235,8 @@
       "sha256": "d43178a2629731e919e31dca803b672979113674aeaf3dd8b41856be2650087f"
     },
     "apps/mobile/app.config.js": {
-      "bytes": 1100,
-      "sha256": "d56542f409ecc05a09028813fee12b74b43fb69039eb42e4a485e567ee326c2e"
+      "bytes": 2387,
+      "sha256": "347fc8d4f05e9acca1f5f291780d1e60c05b2476b928707a88e432efe6ccc3ab"
     },
     "apps/mobile/app.json": {
       "bytes": 496,
@@ -1415,8 +1415,8 @@
       "sha256": "37dda9bf34165d90009133d90568b3e231ee2d4a2cc2c01a6adacfb626048bd2"
     },
     "apps/mobile/plugins/acceptance-android.cjs": {
-      "bytes": 689,
-      "sha256": "01e8b398a82174bc19557b35cbc89c73cdaf2e999672d7c1e6c8af4ef1c8c84a"
+      "bytes": 1927,
+      "sha256": "7aa6ed34a28ca9389791f6c670253d5260ad61bebf824870e17ae89916ccaf31"
     },
     "apps/mobile/src/auth.ts": {
       "bytes": 6971,
