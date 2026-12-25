@@ -19,8 +19,8 @@
       "bytes": 350
     },
     "RC102_PACKAGE_MANIFEST.json": {
-      "sha256": "cb634773dec83d1a4336ae500baa1f7785a5c2d33a53db3b4eb6a34de60f090b",
-      "bytes": 503642
+      "sha256": "e3ba71b3b74cb9a610d412ba0da897e6621e5925e027230da61f152f272cc6d8",
+      "bytes": 505406
     },
     "RC12_PACKAGE_MANIFEST.json": {
       "sha256": "68682db2955c166c17b2fff212aef21c15236f5ca8052cb27213490bc00006e9",
@@ -91,8 +91,8 @@
       "bytes": 495595
     },
     "RC96_PACKAGE_MANIFEST.json": {
-      "sha256": "edc77636bed5e2776cebad8eb044ca644fc7fceaacbdb416a8a0ae85aa5ee0aa",
-      "bytes": 502598
+      "sha256": "e719354957b55771e6ee48b4550ae56af77677d37a399f7e6db75798e28812e3",
+      "bytes": 504362
     },
     "README_RC102_START_HERE.txt": {
       "sha256": "d330c0746c0134e103aa5dbfd68648bc8aea624b12db4c0e64f7a763b33f8bdb",
@@ -503,8 +503,8 @@
       "bytes": 431526
     },
     "app/EA312_FILE_MANIFEST.json": {
-      "sha256": "8e036bdf654221ea30d22e72c5409d01c2f91db9609bd6e048db82c2a0e59668",
-      "bytes": 437752
+      "sha256": "35f684db78f0aec50a36d41ef55e9c74afe70ce2f23f9c56a2bfb62f75d02d27",
+      "bytes": 439472
     },
     "app/EA58_FILE_MANIFEST.json": {
       "sha256": "e0fcdf85e683549065b4466a1a7274591090447dfbfc09aaa398cc645b39c8f0",
@@ -1746,6 +1746,46 @@
       "sha256": "2237d136f75ddca4a31ad0115b4a037abab8f04bbdb3dc61706683319a231163",
       "bytes": 178
     },
+    "app/apps/mobile/assets/menu/banana.webp": {
+      "sha256": "bfdc824ac8e0aa5b93ee6b70966d6b6c2f59f49c79c750939889c3627d75c703",
+      "bytes": 91272
+    },
+    "app/apps/mobile/assets/menu/coffee.webp": {
+      "sha256": "9ecf39f806bc4c9e4f21a59e76221b6e5ca84e6908525e1242e610ec2fe7d3a8",
+      "bytes": 78094
+    },
+    "app/apps/mobile/assets/menu/geprek.webp": {
+      "sha256": "495e6faf2d464eeaba7e465a94a213eb7b096a0a6e157334b51ba45a50cc99bd",
+      "bytes": 103912
+    },
+    "app/apps/mobile/assets/menu/mineral.png": {
+      "sha256": "6ec8d5d3680f3f02b4a17734436a6454f85950c105fe1f25cf8381e89e6eea15",
+      "bytes": 3379
+    },
+    "app/apps/mobile/assets/menu/noodles.webp": {
+      "sha256": "8bf11d53f91d7ae9dcc4c24aa0980dd18eac464765f254f0f2ede640d420e800",
+      "bytes": 57720
+    },
+    "app/apps/mobile/assets/menu/omelette.png": {
+      "sha256": "b352fd85f2f6f6afb6b473139bd2c9991b6dc3c6545097d4c899adf3976c9b10",
+      "bytes": 8514
+    },
+    "app/apps/mobile/assets/menu/orange.webp": {
+      "sha256": "7d2d17b95c28b9fc480c885b3c3a417927b574b0e2c530b61ab3783320733296",
+      "bytes": 27902
+    },
+    "app/apps/mobile/assets/menu/rice.webp": {
+      "sha256": "88cd4b51d9c54c56c9f53e6e12dc3c4b18923d6b78831e9b01f65f160ba53707",
+      "bytes": 62318
+    },
+    "app/apps/mobile/assets/menu/satay.webp": {
+      "sha256": "43e63605eddb127c85ebe9d936c82520417d85f760437df69ad57c24a9d54186",
+      "bytes": 90206
+    },
+    "app/apps/mobile/assets/menu/tea.webp": {
+      "sha256": "3c4b97b4485d50052ab06a21de74d599d80e70cdce5853768a2e5237666829a7",
+      "bytes": 43042
+    },
     "app/apps/mobile/package.json": {
       "sha256": "37dda9bf34165d90009133d90568b3e231ee2d4a2cc2c01a6adacfb626048bd2",
       "bytes": 954
@@ -1759,8 +1799,8 @@
       "bytes": 6971
     },
     "app/apps/mobile/src/design-system.tsx": {
-      "sha256": "09933311b0a482b83ad73c817804f6f2d955bde7f851d314cf1da31535ea4431",
-      "bytes": 20875
+      "sha256": "2185a351decf6d9a09c13ddf7110f045dc3a1aa2391a268fdc13c3975c0d59da",
+      "bytes": 29836
     },
     "app/apps/mobile/src/guard.tsx": {
       "sha256": "459f6d6f008c072ed8387fd1be7f484c3e39dd5d1ea86e93c480a9efdcac6993",
@@ -1773,6 +1813,10 @@
     "app/apps/mobile/src/lab-profile.ts": {
       "sha256": "fc1c5f2c37c790eb767d34e0ff86717c554f7ff466fb9c740e290bc4a72ed674",
       "bytes": 623
+    },
+    "app/apps/mobile/src/menu-assets.ts": {
+      "sha256": "9d53459806d9f5b24bf58508f6dbf0a8417dfd58aa86bb5344057b58c7ea432f",
+      "bytes": 1565
     },
     "app/apps/mobile/src/native-draft-tools.ts": {
       "sha256": "cb628b2658d7ec058b533e8fa89e079ad08003a105bf9ee66117b00b577244cb",
@@ -1819,48 +1863,48 @@
       "bytes": 9456
     },
     "app/apps/mobile/src/sim-app.tsx": {
-      "sha256": "b7f024bc3b4a8910e510547c72fa1a9028846a6ddc9cdf3fd5279ba1cf2310fe",
-      "bytes": 3398
+      "sha256": "2d0b647c910f07e193aa1641340c84adceff95ded0d8bfea08fe72f37bb22baa",
+      "bytes": 3499
     },
     "app/apps/mobile/src/sim-cashier.tsx": {
-      "sha256": "7a29c614695bb3b529ef9b5685ecf8af2f723ae35b397fe2d1e9acec75aad27e",
-      "bytes": 33215
+      "sha256": "223dc1ddecfd3e3da97a8fdbb661524c6fffc34ff79045a7c553a10efad9972c",
+      "bytes": 44084
     },
     "app/apps/mobile/src/sim-catalog.ts": {
       "sha256": "5d57b5621cfa194aa83057774d914d831566f108a76e71a4807aca014efe7d79",
       "bytes": 14498
     },
     "app/apps/mobile/src/sim-customer.tsx": {
-      "sha256": "6b24c93d24860026ed6fccd567f80acd176d75eee4fc232f93151488cd1610ea",
-      "bytes": 19179
+      "sha256": "62da0461a52d3b998a49fbd4b710b18fff6ba545a9549e4430c31bf10d1f18f9",
+      "bytes": 33649
     },
     "app/apps/mobile/src/sim-engine.ts": {
       "sha256": "9a70bcc60b854f7074b24c29f177427aa1d3fc9fb36c436b3c09e091c17ca083",
       "bytes": 62288
     },
     "app/apps/mobile/src/sim-item-modal.tsx": {
-      "sha256": "cb750d1c71e03ee4e92d9b9112c98bba7cf8d07a351847c23c6a47d9e2de8314",
-      "bytes": 5931
+      "sha256": "92e4b6a9db90dbe7623efc4556b55298d2a1ab32c9fcf0f90b8adb6d5062930a",
+      "bytes": 11072
     },
     "app/apps/mobile/src/sim-kitchen.tsx": {
-      "sha256": "9d09acb235649a7176a17b916670e75714c2bfdfdde69c4ded0974120516137b",
-      "bytes": 7481
+      "sha256": "b4ab6861aa087b6472bff5e9d0dfaa16e9b13089dd49f59f2c8b033d44eea2f7",
+      "bytes": 13143
     },
     "app/apps/mobile/src/sim-manager.tsx": {
-      "sha256": "820888b84468df2f6a6a04a567133d8c4544459dc3c5e693154aa1b4977a5100",
-      "bytes": 9524
+      "sha256": "fd67cb7d7c67fb1d31609da6c5014a39b865b8e81e6e8116e92c958af14bf1b9",
+      "bytes": 11373
     },
     "app/apps/mobile/src/sim-owner.tsx": {
-      "sha256": "472a411c78c8b5c698cd0b5a549d425cb0a462a2bc6403e1d02e222a88ea7e22",
-      "bytes": 8315
+      "sha256": "03d1552e9428f644b39c68167757495dc765514b2ae7bfafc6ed38d38f0fdf0d",
+      "bytes": 13774
     },
     "app/apps/mobile/src/sim-store.ts": {
       "sha256": "d24ed42dcabab560c9921e6c0a7060a41b045e9200eb810386dc2aaeb210cb7e",
       "bytes": 5317
     },
     "app/apps/mobile/src/sim-waiter.tsx": {
-      "sha256": "b133df45a80e8b117a9a32657e3f9a7031e6e4156adc0c28d57241975615f0ba",
-      "bytes": 12114
+      "sha256": "30b7f0615cd4ac45044298c9398ab2d6d8e07f818b48824c56ce9dbdfe5c5d6f",
+      "bytes": 19572
     },
     "app/apps/mobile/src/standalone-core.ts": {
       "sha256": "34d77ff7ae8f738618a99c11f8820e960da24a30c9b594d77fb41010820a613f",
@@ -11795,11 +11839,11 @@
       "bytes": 3601
     },
     "qa/rc102_closeout.py": {
-      "sha256": "a5f0903ab2dbf01609fe40f333b8a08a2589c4775a50134e6398640ab6cc7c70",
+      "sha256": "4a3e371b43e127bf4181bdfb671cdc75b595987812f4a6080c883c84aff850b6",
       "bytes": 10141
     },
     "qa/rc108_readiness.py": {
-      "sha256": "b173c186b64d801b6093d6fcfc791fddd34e782476cab8f913060e447c08918c",
+      "sha256": "d55f5164c4649e0257b890a536b1e0894b962c3735c436c7d6bfa53e89ab570f",
       "bytes": 9685
     },
     "qa/rc12-browser.py": {
