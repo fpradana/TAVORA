@@ -21,3 +21,10 @@
   - CP4 Android: JDK 17 + `platforms/android-37` installed; lockfile SHA-256 `dc863f57...`; `ea38-android-readiness.mjs --registry` **`PREFLIGHT_PASS_NOT_BUILD`** (0 blockers); both `offline` (`id.tavora.offlineqa`) and `shared` (`id.tavora.sharedqa`) passed `npm ci`, `expo install --check`, `typecheck`, `expo export`, and `expo prebuild`; **Gradle APK compile `BLOCKED` by external `repo.maven.apache.org/maven2/` `HTTP/2 429` IP rate limit**. No APK built or committed.
 - **Still `NOT_RUN`:** Physical Android/iOS device QA (`14 offline + 38 shared`), Windows Node 26, independent human UAT (`0/66`), formal PRD (`0/186`), physical printers/LAN, PG operational parity, security/accounting approval. Commercial gate: **HOLD**.
 - **Next action:** Review PR/merge plan for `work/cp1-cp5-batch` (keeping `rc114-import` immutable), optionally add a GitHub Actions CI workflow (to run Android Gradle APK builds off the rate-limited cloud egress and keep all checks automated), and proceed toward human UAT + PG parity blueprint.
+
+## 2026-12-25 — Android native compile fix (`work/cp6-cp10-batch`)
+
+- Cause: CI log for `7032ccd` shows the failing `clang++` command (`expo-modules-worklets`) has no `WORKLETS_STABLE_API_TARGET`; the `CXXFLAGS` export did not reach the AGP CMake build.
+- Fix (CI only, `rc114/` unchanged): `.github/gradle/worklets-stable-api.init.gradle` adds `cppFlags` to `:expo-modules-core`, reading the value from the installed `react-native-worklets` `android/CMakeLists.txt` (0.15.0: `0.14.0`).
+- Checked locally: CMake/Ninja/clang quoting with `StableApi.h`; init script with a stub Android plugin (Gradle 8.14.9).
+- `NOT_RUN`: real Android APK build (Gradle 9.4.1, NDK 27.1). Pending GitHub Actions result. Local (non-CI) builds need the same init script (`--init-script`).

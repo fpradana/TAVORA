@@ -1,0 +1,21 @@
+// CI-only: expo-modules-core 58.2.x includes Worklets C++ headers without defining
+// WORKLETS_STABLE_API_TARGET (CXXFLAGS does not reach the AGP CMake build).
+// The value is read from the installed react-native-worklets, never hardcoded.
+gradle.beforeProject { project ->
+    if (project.name != 'expo-modules-core') return
+    project.pluginManager.withPlugin('com.android.library') {
+        def worklets = project.rootProject.findProject(':react-native-worklets')
+        if (worklets == null) return
+        def cmake = new File(worklets.projectDir, 'CMakeLists.txt').getText('UTF-8')
+        def match = cmake =~ /WORKLETS_STABLE_API_TARGET=\\"(\d+\.\d+\.\d+)\\"/
+        if (!match.find()) {
+            if (new File(worklets.projectDir, '../Common/cpp/worklets/Compat/StableApi.h').exists()) {
+                throw new GradleException('WORKLETS_STABLE_API_TARGET not found in ' + worklets.projectDir + '/CMakeLists.txt')
+            }
+            return
+        }
+        def target = match.group(1)
+        project.android.defaultConfig.externalNativeBuild.cmake.cppFlags "-DWORKLETS_STABLE_API_TARGET=\\\"${target}\\\""
+        project.logger.lifecycle("expo-modules-core: WORKLETS_STABLE_API_TARGET=${target}")
+    }
+}
