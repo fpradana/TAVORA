@@ -79,8 +79,8 @@
       "sha256": "5b0cf6fba8fa33c0270d451acec1f0f9ffdac9985d1087dc1231a9c8fb7d3973"
     },
     "RC96_PACKAGE_MANIFEST.json": {
-      "bytes": 499939,
-      "sha256": "758fa6ec2a860d79b85dd6173df5941d15c524439227acb4cfdacd9472d4e2d3"
+      "bytes": 499940,
+      "sha256": "09aebed79956d209148ebc5c558ea2c36d4a33420d241ab81070f887fe6625a9"
     },
     "README_RC102_START_HERE.txt": {
       "bytes": 1386,
@@ -487,8 +487,8 @@
       "sha256": "9c091cb646a8c9fd071b1f68fede56316232f8d992f3eb8867cc0d9141f6311a"
     },
     "app/EA312_FILE_MANIFEST.json": {
-      "bytes": 435161,
-      "sha256": "c954c704521a934be88d2001e0d72affe1b109b0765c29cf9c01a75b0ecc953e"
+      "bytes": 435162,
+      "sha256": "77057b814af522548e82db2d02883942514a61216d53b5a113104fdec146461e"
     },
     "app/EA58_FILE_MANIFEST.json": {
       "bytes": 274776,
@@ -1279,8 +1279,8 @@
       "sha256": "80a284a9c1e1e326044b500d5507157347ad16de83031215d77eb848d27ed5af"
     },
     "app/apps/api/package.json": {
-      "bytes": 815,
-      "sha256": "d3f30615ff5f10ffe62bca39ba05e25a0544520d85cb875f8ef3368b9f83a82b"
+      "bytes": 818,
+      "sha256": "f93c25e73c146ac46badd678e7aba0799c8e209ac00a306f04bdb6eacac5a31a"
     },
     "app/apps/api/prisma.config.ts": {
       "bytes": 207,
@@ -1551,8 +1551,8 @@
       "sha256": "d43178a2629731e919e31dca803b672979113674aeaf3dd8b41856be2650087f"
     },
     "app/apps/mobile/app.config.js": {
-      "bytes": 1100,
-      "sha256": "d56542f409ecc05a09028813fee12b74b43fb69039eb42e4a485e567ee326c2e"
+      "bytes": 2387,
+      "sha256": "347fc8d4f05e9acca1f5f291780d1e60c05b2476b928707a88e432efe6ccc3ab"
     },
     "app/apps/mobile/app.json": {
       "bytes": 496,
@@ -1731,8 +1731,8 @@
       "sha256": "37dda9bf34165d90009133d90568b3e231ee2d4a2cc2c01a6adacfb626048bd2"
     },
     "app/apps/mobile/plugins/acceptance-android.cjs": {
-      "bytes": 689,
-      "sha256": "01e8b398a82174bc19557b35cbc89c73cdaf2e999672d7c1e6c8af4ef1c8c84a"
+      "bytes": 1927,
+      "sha256": "7aa6ed34a28ca9389791f6c670253d5260ad61bebf824870e17ae89916ccaf31"
     },
     "app/apps/mobile/src/auth.ts": {
       "bytes": 6971,
@@ -11712,7 +11712,7 @@
     },
     "qa/rc102_closeout.py": {
       "bytes": 10141,
-      "sha256": "aa76a160203e21d1b496ca0e075732e1674a7a1eebd5f9fee38b974fc4e2fd89"
+      "sha256": "4306591bd110e45ec15299cdde9cd7923b78cdf023d8e7a8838ea14c081f4671"
     },
     "qa/rc12-browser.py": {
       "bytes": 4115,
