@@ -1,0 +1,324 @@
+name: TAVORA CI & QA APK Builder
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_playwright:
+        description: 'Run full Playwright matrix (Chromium, Firefox, WebKit) and export RC108 evidence bundle'
+        required: false
+        default: false
+        type: boolean
+      build_android_apks:
+        description: 'Build signed non-production Android QA APKs (offline and shared profiles)'
+        required: false
+        default: false
+        type: boolean
+  pull_request:
+    types: [opened, reopened]
+  push:
+    branches:
+      - 'work/**'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tavora-ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+  CI: '1'
+  FORCE_COLOR: '0'
+
+jobs:
+  package-and-python-qa:
+    name: Package Integrity & Python QA
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      github.event_name == 'pull_request' ||
+      (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci-core]'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.12'
+      - name: Verify EA312 source manifest and RC96 package manifest
+        run: |
+          set -euo pipefail
+          node --version
+          node rc114/app/scripts/ea312-package-integrity.mjs verify
+          node rc114/qa/verify_rc96.mjs
+      - name: Run Python QA unit tests (56 tests)
+        run: python3 -B -m unittest discover -s rc114/qa -p 'test_rc*.py'
+      - name: Run RC114 handoff package-mode verification
+        run: |
+          set -euo pipefail
+          python3 -B rc114/qa/rc114_handoff.py "$RUNNER_TEMP/handoff-pkg" --mode package --confirm-synthetic
+
+  node-regression-and-security:
+    name: Node Regression & CP8 Hardening
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      github.event_name == 'pull_request' ||
+      (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci-core]'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '22'
+      - name: Stage isolated copy and run Node suites + CP8 hardening
+        run: |
+          set -euo pipefail
+          STAGE="$RUNNER_TEMP/tavora-node"
+          mkdir -p "$STAGE"
+          cp -a rc114 "$STAGE/rc114"
+          cp -a tests "$STAGE/tests"
+
+          # 122 registered full suites (1,234 tests)
+          mapfile -t FULL_SUITES < <(node -e "const s=require('$STAGE/rc114/app/scripts/beta-release-suites.json'); console.log([...s.critical,...s.media,...s.extended].join('\n'))")
+          test "${#FULL_SUITES[@]}" -eq 122
+          (cd "$STAGE/rc114/app" && node --experimental-strip-types --test --test-concurrency=4 "${FULL_SUITES[@]}")
+
+          # 10 extended RC90 suites (57 tests)
+          mapfile -t EXT_SUITES < <(node -e "const s=require('$STAGE/rc114/qa/rc90-extended-suites.json'); console.log(s.files.map(f=>'qa/'+f).join('\n'))")
+          test "${#EXT_SUITES[@]}" -eq 10
+          (cd "$STAGE/rc114" && node --experimental-strip-types --test --test-concurrency=1 "${EXT_SUITES[@]}")
+
+          # Host suite (3 tests) and CP8 negative security & financial hardening suite
+          (cd "$STAGE/rc114" && node --experimental-strip-types --test qa/rc96-host.test.mjs)
+          (cd "$STAGE" && node --experimental-strip-types --test tests/cp8-security-financial-hardening.test.mjs)
+
+  typescript-nextjs-expo:
+    name: TypeScript, Next.js Build & Expo Export
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      github.event_name == 'pull_request' ||
+      (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci-core]'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '22'
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: ~/.npm
+          key: npm-fw-${{ runner.os }}-${{ hashFiles('rc114/app/package.json', 'rc114/app/apps/*/package.json', 'rc114/app/packages/*/package.json') }}
+          restore-keys: npm-fw-${{ runner.os }}-
+      - name: Install, typecheck, build Next.js, and verify Expo bundles (isolated copy)
+        env:
+          DATABASE_URL: postgresql://unused:unused@127.0.0.1:55432/unused
+        run: |
+          set -euo pipefail
+          STAGE="$RUNNER_TEMP/tavora-fw/app"
+          mkdir -p "$RUNNER_TEMP/tavora-fw"
+          cp -a rc114/app "$STAGE"
+          cd "$STAGE"
+          npm install --no-audit --no-fund --registry=https://registry.npmjs.org
+          node scripts/validate-source.cjs
+          npm run db:generate
+          npm run typecheck
+          npm run build -w @tavora/backoffice
+          cd apps/mobile
+          npx --no-install expo install --check
+          npx --no-install expo export --platform android --output-dir .expo/ci-android
+          npx --no-install expo export --platform ios --output-dir .expo/ci-ios
+
+  postgres16-rls-api:
+    name: PostgreSQL 16 Migrations, RLS & API Smoke
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      github.event_name == 'pull_request' ||
+      (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci-core]'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: tavora_dev
+          POSTGRES_PASSWORD: tavora_dev_only
+          POSTGRES_DB: tavora_dev
+        ports:
+          - 127.0.0.1:55432:5432
+        options: >-
+          --health-cmd="pg_isready -U tavora_dev -d tavora_dev"
+          --health-interval=5s
+          --health-timeout=3s
+          --health-retries=12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '22'
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: ~/.npm
+          key: npm-fw-${{ runner.os }}-${{ hashFiles('rc114/app/package.json', 'rc114/app/apps/*/package.json', 'rc114/app/packages/*/package.json') }}
+          restore-keys: npm-fw-${{ runner.os }}-
+      - name: Run migrations, RLS positive/negative suites, and API smoke
+        run: |
+          set -euo pipefail
+          STAGE="$RUNNER_TEMP/tavora-pg/app"
+          mkdir -p "$RUNNER_TEMP/tavora-pg"
+          cp -a rc114/app "$STAGE"
+          cd "$STAGE"
+          npm install --no-audit --no-fund --registry=https://registry.npmjs.org
+          export DATABASE_URL=postgresql://tavora_dev:tavora_dev_only@127.0.0.1:55432/tavora_dev
+          npm run db:generate
+          npm run db:migrate
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f scripts/grant-runtime.sql
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f scripts/test-rls.sql
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/tests/cp8-postgres-negative-rls.sql"
+          psql postgresql://tavora_runtime:tavora_runtime_dev_only@127.0.0.1:55432/tavora_dev -v ON_ERROR_STOP=1 -f scripts/test-runtime-connection.sql
+          psql postgresql://tavora_runtime:tavora_runtime_dev_only@127.0.0.1:55432/tavora_dev -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/tests/cp8-postgres-runtime-escalation.sql"
+          AUTH_DATABASE_URL=postgresql://tavora_runtime:tavora_runtime_dev_only@127.0.0.1:55432/tavora_dev PORT=4300 npm run dev -w @tavora/api > "$RUNNER_TEMP/api.log" 2>&1 &
+          APID=$!
+          trap 'kill "$APID" >/dev/null 2>&1 || true; wait "$APID" 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do
+            curl -fsS http://127.0.0.1:4300/api/v1/health/ready >/dev/null 2>&1 && break
+            sleep 1
+          done
+          node scripts/api-smoke.mjs
+
+  playwright-browsers:
+    name: Full Playwright Matrix (Chromium/Firefox/WebKit)
+    if: >-
+      (github.event_name == 'workflow_dispatch' && inputs.run_playwright) ||
+      (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci-browsers]'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-py312-v1
+      - name: Install Pillow and Playwright browsers
+        run: |
+          set -euo pipefail
+          python3 -m pip install --disable-pip-version-check 'pillow>=10,<14' playwright
+          python3 -m playwright install --with-deps chromium firefox webkit
+      - name: Run full RC114 handoff suite (1,294 tests + 23 browser groups)
+        run: |
+          set -euo pipefail
+          python3 -B rc114/qa/rc114_handoff.py "$RUNNER_TEMP/handoff-full" --mode full --concurrency 4 --confirm-synthetic
+          python3 -B rc114/qa/rc108_readiness.py export-run "$RUNNER_TEMP/handoff-full/runner-results" "$RUNNER_TEMP/rc108-automated-qa-evidence.zip" --confirm-synthetic
+          python3 -B rc114/qa/rc108_readiness.py verify-bundle "$RUNNER_TEMP/rc108-automated-qa-evidence.zip"
+      - name: Upload sanitized RC108 evidence bundle
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: rc108-automated-qa-evidence
+          path: ${{ runner.temp }}/rc108-automated-qa-evidence.zip
+          retention-days: 14
+          if-no-files-found: error
+
+  android-qa-apks:
+    name: Build Android QA APKs (Offline & Shared)
+    if: >-
+      (github.event_name == 'workflow_dispatch' && inputs.build_android_apks) ||
+      (github.event_name == 'push' && contains(github.event.head_commit.message, '[ci-android]'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-android-${{ runner.os }}-${{ hashFiles('rc114/app/apps/mobile/package.json') }}
+          restore-keys: gradle-android-${{ runner.os }}-
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: ~/.npm
+          key: npm-android-${{ runner.os }}-${{ hashFiles('rc114/app/apps/mobile/package.json', 'rc114/app/packages/*/package.json') }}
+          restore-keys: npm-android-${{ runner.os }}-
+      - name: Configure official Android SDK (platform 37, build-tools 35.0.0)
+        run: |
+          set -euo pipefail
+          SDK_ROOT="$(realpath "${ANDROID_HOME:-/usr/local/lib/android/sdk}")"
+          echo "ANDROID_HOME=$SDK_ROOT" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$SDK_ROOT" >> "$GITHUB_ENV"
+          SDKMANAGER="$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -x "$SDKMANAGER" ]; then
+            SDKMANAGER="$(find "$SDK_ROOT" -name sdkmanager -type f | head -n 1)"
+          fi
+          yes | "$SDKMANAGER" --sdk_root="$SDK_ROOT" --licenses >/dev/null || true
+          "$SDKMANAGER" --sdk_root="$SDK_ROOT" "platform-tools" "build-tools;35.0.0" "platforms;android-36" "platforms;android-37.0"
+          if [ ! -f "$SDK_ROOT/platforms/android-37/android.jar" ]; then
+            rm -rf "$SDK_ROOT/platforms/android-37"
+            cp -a "$SDK_ROOT/platforms/android-37.0" "$SDK_ROOT/platforms/android-37"
+          fi
+          test -f "$SDK_ROOT/platforms/android-37/android.jar"
+      - name: Bootstrap, preflight, build, and verify offline & shared QA APKs
+        run: |
+          set -euo pipefail
+          STAGE="$RUNNER_TEMP/tavora-android/app"
+          mkdir -p "$RUNNER_TEMP/tavora-android" "$RUNNER_TEMP/apk-artifacts/offline" "$RUNNER_TEMP/apk-artifacts/shared"
+          cp -a rc114/app "$STAGE"
+          cd "$STAGE"
+
+          # Bootstrap isolated lockfiles from official npm registry
+          TAVORA_QA_PROFILE=offline node scripts/android-acceptance.mjs bootstrap
+          TAVORA_QA_PROFILE=shared node scripts/android-acceptance.mjs bootstrap
+          node scripts/ea38-android-readiness.mjs --registry
+
+          # Build both QA APKs (non-production signing, embedded bundle, loopback-scoped networkSecurityConfig)
+          OFFLINE_OUT="$(TAVORA_QA_PROFILE=offline node scripts/android-acceptance.mjs build | tail -n 1)"
+          SHARED_OUT="$(TAVORA_QA_PROFILE=shared node scripts/android-acceptance.mjs build | tail -n 1)"
+
+          # Verify manifest XML hardening (no blanket usesCleartextTraffic) & signing
+          AAPT="$ANDROID_HOME/build-tools/35.0.0/aapt"
+          APKSIGNER="$ANDROID_HOME/build-tools/35.0.0/lib/apksigner.jar"
+
+          for pair in "offline:$OFFLINE_OUT:tavora-offline-qa.apk:id.tavora.offlineqa" "shared:$SHARED_OUT:tavora-shared-qa.apk:id.tavora.sharedqa"; do
+            IFS=':' read -r MODE OUT_DIR APK_FILE PKG_ID <<< "$pair"
+            DEST="$RUNNER_TEMP/apk-artifacts/$MODE"
+            cp "$OUT_DIR/$APK_FILE" "$OUT_DIR/build.json" "$OUT_DIR/package-lock.json" "$DEST/"
+            echo "=== Verify $MODE ($PKG_ID) ==="
+            "$AAPT" dump badging "$DEST/$APK_FILE" | head -n 5
+            if "$AAPT" dump xmltree "$DEST/$APK_FILE" AndroidManifest.xml | grep -q "usesCleartextTraffic.*0xffffffff"; then
+              echo "FAIL: Blanket usesCleartextTraffic=true found in $APK_FILE!"
+              exit 1
+            fi
+            java -jar "$APKSIGNER" verify --verbose --print-certs "$DEST/$APK_FILE" | head -n 25
+            (cd "$DEST" && sha256sum "$APK_FILE" build.json package-lock.json > SHA256SUMS.txt && cat SHA256SUMS.txt)
+          done
+      - name: Upload offline QA APK (id.tavora.offlineqa)
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: tavora-offline-qa-apk
+          path: ${{ runner.temp }}/apk-artifacts/offline/
+          retention-days: 30
+          if-no-files-found: error
+      - name: Upload shared QA APK (id.tavora.sharedqa)
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: tavora-shared-qa-apk
+          path: ${{ runner.temp }}/apk-artifacts/shared/
+          retention-days: 30
+          if-no-files-found: error
