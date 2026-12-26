@@ -1,0 +1,2 @@
+# TAVORA agent entry point
+Read AGENTS.md and obey its project-specific safety and verification requirements. Read docs/project-context/CURRENT_STATUS.md and the latest applicable checkpoint in docs/project-context/SESSION_HANDOFF.md. Verify branch and HEAD; historical entries are not current evidence. Read .agents/skills/efficient-engineering/SKILL.md explicitly if skill discovery is unavailable. Follow the handoff protocol in docs/ai/CONTEXT_PROTOCOL.md. Do not infer permission to merge, deploy or change financial policy.
