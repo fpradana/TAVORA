@@ -547,6 +547,30 @@ export function OpsHeaderBar({
   );
 }
 
+export function SearchIcon({ color = webTokens.ops.muted }: { color?: string }) {
+  return (
+    <View
+      accessible={false}
+      importantForAccessibility="no-hide-descendants"
+      style={{ width: 16, height: 16, marginRight: 6, justifyContent: 'center', alignItems: 'center' }}
+    >
+      <View style={{ width: 11, height: 11, borderRadius: 5.5, borderWidth: 1.8, borderColor: color, position: 'absolute', top: 1, left: 1 }} />
+      <View
+        style={{
+          width: 6,
+          height: 1.8,
+          backgroundColor: color,
+          borderRadius: 1,
+          position: 'absolute',
+          bottom: 2,
+          right: 1,
+          transform: [{ rotate: '45deg' }],
+        }}
+      />
+    </View>
+  );
+}
+
 export function FoodPhoto({
   itemId,
   categoryId,

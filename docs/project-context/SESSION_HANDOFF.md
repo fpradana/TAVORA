@@ -117,3 +117,20 @@ Commercial **HOLD**, Production **NO_GO**.
 - Physical QA: upgrade over CP30/CP35 with history and legacy pending approvals; force-stop/restart and table/guest rotation; guest assistance isolation; stale approval rejection and fresh approval; retry payment, cancellation and shift close without duplicate money or incorrect shift selection. Independent UAT, hardware/LAN, accounting/tax policy and security acceptance remain open.
 
 Commercial **HOLD**, Production **NO_GO**, release_authorized false.
+
+
+## 2026-12-26 — CP36–CP38 Web–Mobile Design Parity (`work/cp36-cp40-ui-sync`)
+
+- **GitHub sync:** Verified remote `fpradana/TAVORA`, fast-forwarded `work/cp36-cp40-ui-sync` to `467b7a72bceb5f2bd017c96e69838a588117b817` (all 5 ChatGPT WIP commits preserved: `f799bd3`, `938f6dc`, `4fc3f94`, `cf2f9b3`, `467b7a7`).
+- **Parity audit & doc:** Added `docs/project-context/CP36_CP38_PARITY_MATRIX.md` grounded in `unified-lab/customer.css`, `ops-lab/style.css`, and `owner-lab/style.css`.
+- **UI & a11y changes (no logic/schema/security/idempotency edits):**
+  - `design-system.tsx`: added native geometric `SearchIcon` (replaces font-dependent `⌕` glyphs).
+  - `sim-customer.tsx`: `SearchIcon`, search `accessibilityLabel` + 44×44 clear button, category pill a11y role/state/label, quick-add `+` 38→44 dp.
+  - `sim-cashier.tsx`: `SearchIcon`, search `accessibilityLabel`, category pills `minHeight: 44` + a11y role/state/label + `showsHorizontalScrollIndicator`.
+  - `sim-waiter.tsx`: floor filter pills `minHeight: 44` + a11y state, refined top-down `TableGraphic` rim/proportion (exact capacities preserved), table tile a11y label/hint.
+  - `sim-kitchen.tsx`: item checkbox & CTA `accessibilityLabel`, item rows & CTAs `minHeight: 48`, `cf2f9b3` readiness labels preserved.
+  - `sim-manager.tsx`: explicit `Kedaluwarsa` danger pill on stale approvals alongside disabled `Setujui` guard.
+  - `sim-owner.tsx`: KPI cards wrap cleanly at narrow widths (`flexWrap: 'wrap'`, `minWidth: 136`), accessible shift chart label, `938f6dc` zero-value bars preserved.
+- **Verified locally (`PASS`):** Targeted Node tests (`cp8`, `standalone-qa`, `cp11-cp15`, `cp21-cp25`, `cp26-cp30`, `cp31-cp35`) **37/37 PASS** (`4.68s`).
+- **`NOT_RUN`:** Local mobile `tsc --noEmit` (no local `node_modules`), `expo export`, native/emulator screenshots (320/360/390/768/1024 dp), physical device QA, full Playwright.
+- **CI requested:** Push with `[ci-core] [ci-android]` (no local APK build or CI polling). Commercial **HOLD**, Production **NO_GO**.

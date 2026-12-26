@@ -51,14 +51,16 @@ function TableGraphic({ state, capacity }: { state: 'free' | 'open' | 'waiting';
   const tableWidth = capacity >= 6 ? 72 : capacity >= 4 ? 58 : 42;
 
   return (
-    <View style={{ height: 50, alignItems: 'center', justifyContent: 'center', marginVertical: 4 }}>
-      <View style={{ flexDirection: 'row', gap: 6, marginBottom: 3 }}>
+    <View accessible={false} importantForAccessibility="no-hide-descendants" style={{ height: 54, alignItems: 'center', justifyContent: 'center', marginVertical: 4 }}>
+      <View style={{ flexDirection: 'row', gap: 6, marginBottom: 4 }}>
         {Array.from({ length: chairsPerSide }).map((_, i) => (
           <View key={`t-${i}`} style={{ width: 16, height: 6, borderRadius: 3, backgroundColor: border }} />
         ))}
       </View>
-      <View style={{ width: tableWidth, height: 26, borderRadius: 8, backgroundColor: fill, borderWidth: 1, borderColor: border }} />
-      <View style={{ flexDirection: 'row', gap: 6, marginTop: 3 }}>
+      <View style={{ width: tableWidth, height: 28, borderRadius: 9, backgroundColor: fill, borderWidth: 1.5, borderColor: border, alignItems: 'center', justifyContent: 'center' }}>
+        <View style={{ width: tableWidth - 14, height: 2, borderRadius: 1, backgroundColor: border, opacity: 0.45 }} />
+      </View>
+      <View style={{ flexDirection: 'row', gap: 6, marginTop: 4 }}>
         {Array.from({ length: chairsPerSide }).map((_, i) => (
           <View key={`b-${i}`} style={{ width: 16, height: 6, borderRadius: 3, backgroundColor: border }} />
         ))}
@@ -277,13 +279,16 @@ export function WaiterWorkspace({
                 return (
                   <Pressable
                     key={key}
+                    accessibilityRole="button"
+                    accessibilityState={{ selected: active }}
+                    accessibilityLabel={`${label}, ${count} meja`}
                     onPress={() => setFloorFilter(key)}
                     style={{
                       flexDirection: 'row',
                       alignItems: 'center',
                       gap: 6,
-                      paddingHorizontal: 10,
-                      paddingVertical: 7,
+                      paddingHorizontal: 12,
+                      minHeight: 44,
                       borderRadius: 9,
                       backgroundColor: active ? '#282B26' : '#FFFFFF',
                       borderWidth: 1,
@@ -320,6 +325,9 @@ export function WaiterWorkspace({
                     return (
                       <Pressable
                         key={table.id}
+                        accessibilityRole="button"
+                        accessibilityLabel={`${table.name}, ${table.capacity} kursi, ${stateText}${table.occupied ? `, ${formatRupiah(table.activeTotal)}` : ''}`}
+                        accessibilityHint={tableOrder ? 'Ketuk untuk membuka detail pesanan meja' : undefined}
                         onPress={() => {
                           if (tableOrder) setSelectedOrderId(tableOrder.id);
                         }}

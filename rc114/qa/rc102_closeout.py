@@ -4,8 +4,8 @@ from pathlib import Path
 from regression_v4 import sha,counters,valid
 from rc96_report import validate_browser_report
 ROOT=Path(__file__).resolve().parent.parent
-BASE='9dbbe7b6398cb97dd8bd4c345de4782851656e8dd96f2c8cca82a3284c956d95'
-SOURCE='af6917c17f6ea1813824517e92ad7d72ce9369226d66bd502bf7a6d20f142106'
+BASE='d5a68441f48e5760077fe9a62eb6ea8f7c1e7d4ded88c3045e0d9ac2149383d3'
+SOURCE='ade9380061a42a748eaa1a76ca3f3a8421ad28d1f7e9c52fee6ed180718252a1'
 HIST='77aefab4313ffd0efb26d4d70e50d944f75056b45292a0ee4ce0de6f58bf9913'
 HIST_SOURCE='f8e9833f97cce16b25e18443fa12c4366dd109593a058bdf211949095f85721d'
 TAP={'EXTENDED':57,'HOST':3,'FULL':1234}

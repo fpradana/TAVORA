@@ -146,6 +146,7 @@ export function KitchenWorkspace({
                 key={item.id}
                 disabled={!canTap}
                 accessibilityRole="checkbox"
+                accessibilityLabel={`${item.qty} ${item.name}, ${ready ? 'siap' : 'belum siap'}`}
                 accessibilityState={{ checked: ready, disabled: !canTap }}
                 onPress={() => {
                   void act(e => e.markKitchenItemReady({ actorRole: 'kitchen', orderItemId: item.id })).then(updated => {
@@ -160,7 +161,7 @@ export function KitchenWorkspace({
                 }}
                 style={{
                   paddingVertical: 10,
-                  minHeight: 46,
+                  minHeight: 48,
                   borderTopWidth: idx === 0 ? 0 : 1,
                   borderColor: '#DCE2DA',
                   flexDirection: 'row',
@@ -208,6 +209,8 @@ export function KitchenWorkspace({
 
         {isQueued && (
           <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={`Mulai memasak tiket ${ticket.ticketCode}`}
             onPress={() => {
               void act(e => e.startKitchenPrep({ actorRole: 'kitchen', ticketId: ticket.id })).then(t => {
                 if (t) setToast(`Mulai memasak ${t.ticketCode}.`);
@@ -215,7 +218,7 @@ export function KitchenWorkspace({
             }}
             style={{
               backgroundColor: webTokens.kds.btnStart,
-              minHeight: 46,
+              minHeight: 48,
               borderRadius: 10,
               alignItems: 'center',
               justifyContent: 'center',
@@ -228,6 +231,8 @@ export function KitchenWorkspace({
         {isPreparing && (
           <Pressable
             disabled={!ticket.allItemsReady}
+            accessibilityRole="button"
+            accessibilityLabel={ticket.allItemsReady ? `Tandai tiket ${ticket.ticketCode} siap disajikan` : `Belum semua item siap (${ticket.readyItemCount}/${ticket.totalItemCount})`}
             accessibilityState={{ disabled: !ticket.allItemsReady }}
             onPress={() => {
               void act(e => e.completeKitchenTicket({ actorRole: 'kitchen', ticketId: ticket.id })).then(t => {
@@ -236,7 +241,7 @@ export function KitchenWorkspace({
             }}
             style={{
               backgroundColor: ticket.allItemsReady ? webTokens.kds.btnReady : '#C7C4BA',
-              minHeight: 46,
+              minHeight: 48,
               borderRadius: 10,
               alignItems: 'center',
               justifyContent: 'center',

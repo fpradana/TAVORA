@@ -30,6 +30,7 @@ import {
   orderStatusMeta,
   ReceiptPreview,
   SafeBottomSpacer,
+  SearchIcon,
   SheetModal,
   StatusPill,
   StickyFooter,
@@ -550,14 +551,25 @@ export function CustomerWorkspace({
               minHeight: 42,
             }}
           >
-            <Text style={{ color: webTokens.customer.muted, marginRight: 6, fontSize: 14 }}>⌕</Text>
+            <SearchIcon color={webTokens.customer.muted} />
             <TextInput
               value={query}
               onChangeText={setQuery}
               placeholder="Cari hidangan"
               placeholderTextColor="#7F8A83"
+              accessibilityLabel="Cari hidangan"
               style={{ flex: 1, fontSize: 13, color: webTokens.customer.ink, paddingVertical: 6 }}
             />
+            {query.length > 0 && (
+              <Pressable
+                onPress={() => setQuery('')}
+                accessibilityRole="button"
+                accessibilityLabel="Hapus pencarian"
+                style={{ width: 44, height: 44, marginRight: -11, alignItems: 'center', justifyContent: 'center' }}
+              >
+                <Text style={{ color: webTokens.customer.muted, fontSize: 16, fontWeight: '700' }}>×</Text>
+              </Pressable>
+            )}
           </View>
         </View>
 
@@ -569,6 +581,9 @@ export function CustomerWorkspace({
             return (
               <Pressable
                 key={cat.id}
+                accessibilityRole="button"
+                accessibilityState={{ selected: active }}
+                accessibilityLabel={`${cat.name}, ${categoryCounts[cat.id] ?? 0} menu`}
                 onPress={() => setCategoryId(cat.id)}
                 style={{
                   flexDirection: 'row',
@@ -712,9 +727,9 @@ export function CustomerWorkspace({
                       }}
                       accessibilityLabel={`Tambah ${item.name}`}
                       style={{
-                        width: 38,
-                        height: 38,
-                        borderRadius: 19,
+                        width: 44,
+                        height: 44,
+                        borderRadius: 22,
                         backgroundColor: webTokens.customer.primary,
                         alignItems: 'center',
                         justifyContent: 'center',

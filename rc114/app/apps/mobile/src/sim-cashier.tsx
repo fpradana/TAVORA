@@ -36,6 +36,7 @@ import {
   orderStatusMeta,
   ReceiptPreview,
   SafeBottomSpacer,
+  SearchIcon,
   SegmentedTabs,
   SheetModal,
   StatusPill,
@@ -467,26 +468,31 @@ export function CashierWorkspace({
                       minHeight: 42,
                     }}
                   >
-                    <Text style={{ color: webTokens.ops.muted, marginRight: 6 }}>⌕</Text>
+                    <SearchIcon color={webTokens.ops.muted} />
                     <TextInput
                       value={query}
                       onChangeText={setQuery}
                       placeholder="Cari menu atau SKU…"
                       placeholderTextColor="#7A847E"
+                      accessibilityLabel="Cari menu atau SKU"
                       style={{ flex: 1, fontSize: 13, color: webTokens.ops.ink, paddingVertical: 6 }}
                     />
                   </View>
 
-                  <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 6 }}>
+                  <ScrollView horizontal showsHorizontalScrollIndicator contentContainerStyle={{ gap: 6 }}>
                     {[{ id: 'all', name: 'Semua' }, ...SIM_CATEGORIES].map(cat => {
                       const sel = categoryId === cat.id;
                       return (
                         <Pressable
                           key={cat.id}
+                          accessibilityRole="button"
+                          accessibilityState={{ selected: sel }}
+                          accessibilityLabel={`Kategori ${cat.name}`}
                           onPress={() => setCategoryId(cat.id)}
                           style={{
                             paddingHorizontal: 12,
-                            paddingVertical: 6,
+                            minHeight: 44,
+                            justifyContent: 'center',
                             borderRadius: 8,
                             backgroundColor: sel ? webTokens.ops.primary : '#F5F5F1',
                             borderWidth: 1,

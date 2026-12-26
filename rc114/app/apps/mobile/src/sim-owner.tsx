@@ -97,14 +97,14 @@ export function OwnerWorkspace({
               />
             ) : (
               <>
-                <View style={{ flexDirection: 'row', gap: 10 }}>
-                  <View style={[ds.panel, { flex: 1, borderTopWidth: 3, borderTopColor: '#C7D5CE', gap: 3 }]}>
+                <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
+                  <View style={[ds.panel, { flex: 1, minWidth: 136, borderTopWidth: 3, borderTopColor: '#C7D5CE', gap: 3 }]}>
                     <Text style={ds.muted}>Rata-rata Transaksi</Text>
                     <Text style={{ fontSize: 19, fontWeight: '800', color: webTokens.owner.ink, fontVariant: ['tabular-nums'] }}>
                       {formatRupiah(rep.averageOrderValue)}
                     </Text>
                   </View>
-                  <View style={[ds.panel, { flex: 1, borderTopWidth: 3, borderTopColor: '#C7D5CE', gap: 3 }]}>
+                  <View style={[ds.panel, { flex: 1, minWidth: 136, borderTopWidth: 3, borderTopColor: '#C7D5CE', gap: 3 }]}>
                     <Text style={ds.muted}>Pergerakan Kas Bersih</Text>
                     <Text style={{ fontSize: 19, fontWeight: '800', color: webTokens.owner.ink, fontVariant: ['tabular-nums'] }}>
                       {formatRupiah(rep.netCashMovement)}
@@ -157,6 +157,8 @@ export function OwnerWorkspace({
                       </View>
                     </View>
                     <View
+                      accessibilityRole="image"
+                      accessibilityLabel={`Grafik penerimaan tunai ${shiftSeries.length} shift, maksimum ${formatRupiah(maxShiftSales)}`}
                       style={{
                         flexDirection: 'row',
                         alignItems: 'flex-end',

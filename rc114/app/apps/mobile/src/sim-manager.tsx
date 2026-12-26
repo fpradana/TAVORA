@@ -188,10 +188,10 @@ export function ManagerWorkspace({
                 return (
                 <View key={a.id} style={[ds.panel, { borderLeftWidth: 4, borderLeftColor: '#C6903C', gap: 8 }]}>
                   <View style={ds.rowBetween}>
-                    <Text style={ds.sectionTitle}>
+                    <Text style={[ds.sectionTitle, { flex: 1 }]}>
                       {a.kind === 'VOID_ORDER' ? 'Pembatalan Pesanan' : 'Diskon Khusus'} · {a.orderCode}
                     </Text>
-                    <StatusPill label="Menunggu" tone="warning" />
+                    <StatusPill label={stale ? 'Kedaluwarsa' : 'Menunggu'} tone={stale ? 'danger' : 'warning'} />
                   </View>
                   <Text style={ds.body}>Alasan: {a.reason}</Text>
                   {stale && (

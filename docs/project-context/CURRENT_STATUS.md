@@ -36,3 +36,11 @@
 - Fresh local Windows results: **26/26 targeted Node tests**, **56/56 Python QA**, mobile strict TypeScript **PASS** (isolated dependency stage), EA312/RC114 manifest integrity **PASS**, RC114 `PACKAGE_CHECK_ONLY`. Local Node v26.14.0; framework Node 22 engine warning recorded. See SESSION_HANDOFF.md for exact manifest hashes and coverage.
 - Legacy commands lacking a fingerprint reject replay. Older pending approvals lacking a snapshot require rejection and a fresh approval. Existing financial and audit history is preserved.
 - CI core/Android requested on push. CI outcome, APK, physical device upgrade/functional QA, emulator visual QA, independent UAT and formal acceptance remain unverified. No full local regression or APK build performed for this checkpoint. Commercial **HOLD**, Production **NO_GO**.
+
+
+## CP36–CP38 web–mobile design parity & a11y hardening — 2026-12-26
+
+- **Branch:** `work/cp36-cp40-ui-sync` (base WIP `467b7a72bceb5f2bd017c96e69838a588117b817` preserved intact, including all 5 ChatGPT WIP commits: `f799bd3`, `938f6dc`, `4fc3f94`, `cf2f9b3`, `467b7a7`).
+- **Scope:** Parity matrix (`docs/project-context/CP36_CP38_PARITY_MATRIX.md`), native `SearchIcon` replacing `⌕` glyphs (`design-system.tsx`), Customer/Cashier/Waiter/Kitchen 44–48 dp touch targets & `accessibilityLabel`/`accessibilityState`, refined top-down `TableGraphic`, Manager explicit `Kedaluwarsa` stale-approval badge, Owner narrow-width KPI wrap & accessible shift chart label. No financial, schema, session-security, approval-policy, or idempotency logic modified.
+- **Verified locally (`PASS`):** Targeted Node regression (`cp8`, `standalone-qa`, `cp11-cp15`, `cp21-cp25`, `cp26-cp30`, `cp31-cp35`) **37/37 PASS** (`4.68s`).
+- **`NOT_RUN`:** Mobile `tsc --noEmit` (no `node_modules` installed locally in `rc114/app`), `expo export`, emulator/browser screenshots at 320–1024 dp, physical device QA, CI runs. Commercial **HOLD**, Production **NO_GO**.
