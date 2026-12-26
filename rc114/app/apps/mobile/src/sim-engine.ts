@@ -569,6 +569,7 @@ export class RestaurantSimEngine {
       await this.ensureColumn('sim_shifts', 'closed_by', 'TEXT');
       await this.ensureColumn('sim_orders', 'customer_session_id', 'TEXT');
       await this.ensureColumn('sim_service_requests', 'customer_session_id', 'TEXT');
+      await this.ensureColumn('sim_approvals', 'order_snapshot', 'TEXT');
       await this.ensureColumn('sim_audit_events', 'outcome', "TEXT NOT NULL DEFAULT 'SUCCESS'");
       await this.ensureColumn('sim_audit_events', 'metadata_json', 'TEXT');
       await this.db.execAsync(IMMUTABILITY_TRIGGERS_SQL);
@@ -1605,6 +1606,17 @@ export class RestaurantSimEngine {
     );
   }
 
+  private approvalSnapshot(order: SimOrder): string {
+    return JSON.stringify({
+      totals: order.totals,
+      items: order.items.map(i => ({
+        itemId: i.itemId, variantId: i.variantId, optionIds: i.optionIds,
+        qty: i.qty, unitPrice: i.unitPrice, modifierPrice: i.modifierPrice,
+        lineTotal: i.lineTotal, note: i.note,
+      })),
+    });
+  }
+
   async requestApproval(input: {
     actorRole: SimRole;
     orderId: string;
@@ -1632,8 +1644,8 @@ export class RestaurantSimEngine {
         const id = this.id();
         const ts = this.now();
         await this.db.runAsync(
-          `INSERT INTO sim_approvals(id, order_id, order_code, kind, requested_by, amount, reason, status, created_at)
-           VALUES (?, ?, ?, ?, ?, ?, ?, 'PENDING', ?)`,
+          `INSERT INTO sim_approvals(id, order_id, order_code, kind, requested_by, amount, reason, status, created_at, order_snapshot)
+           VALUES (?, ?, ?, ?, ?, ?, ?, 'PENDING', ?, ?)`,
           id,
           order.id,
           order.orderCode,
@@ -1642,6 +1654,7 @@ export class RestaurantSimEngine {
           input.amount,
           reason,
           ts,
+          this.approvalSnapshot(order),
         );
         await this.audit(input.actorRole, 'APPROVAL_REQUESTED', 'approval', order.orderCode, `Permintaan ${input.kind} untuk ${order.orderCode}`, {
           approvalId: id,
@@ -1685,6 +1698,7 @@ export class RestaurantSimEngine {
           reason: string;
           status: ApprovalStatus;
           created_at: number;
+          order_snapshot: string | null;
         }>('SELECT * FROM sim_approvals WHERE id = ?', input.approvalId);
         assertRule(row, 'APPROVAL_NOT_FOUND');
         assertRule(row.status === 'PENDING', 'APPROVAL_ALREADY_DECIDED');
@@ -1694,6 +1708,10 @@ export class RestaurantSimEngine {
         // CP28: Never mark an approval as APPROVED if the underlying order is already PAID or CANCELLED.
         if (input.approve) {
           assertRule(!['PAID', 'CANCELLED'].includes(order.status), 'ORDER_LOCKED');
+          assertRule(row.order_snapshot === this.approvalSnapshot(order), 'APPROVAL_STALE');
+          assertMoney(row.amount, 'INVALID_APPROVAL_AMOUNT');
+          assertRule(row.amount <= order.totals.subtotal, 'INVALID_APPROVAL_AMOUNT');
+          assertRule(row.kind !== 'DISCOUNT' || row.amount > 0, 'INVALID_APPROVAL_AMOUNT');
         }
 
         const ts = this.now();
