@@ -476,7 +476,7 @@
     },
     "app/EA312_FILE_MANIFEST.json": {
       "bytes": 439472,
-      "sha256": "ca80c94426b52a43244b3b2e50ba7f4cca6d381b9dfe446830553f68a7b8c944"
+      "sha256": "af6917c17f6ea1813824517e92ad7d72ce9369226d66bd502bf7a6d20f142106"
     },
     "app/EA58_FILE_MANIFEST.json": {
       "bytes": 274776,
@@ -1851,8 +1851,8 @@
       "sha256": "a9724ca4cc1a26568ea6f6b81ac53060a7b0cc36e04dd6d307877fd54fe3dc1f"
     },
     "app/apps/mobile/src/sim-engine.ts": {
-      "bytes": 82325,
-      "sha256": "1a2ed789348c0be998269cbf5ec7052b6c47466e2341cc94ec14c0587e1fe60b"
+      "bytes": 86053,
+      "sha256": "85ba7bbb3dfe7a49c87c624cda49ea3ce37ad0cd36eb44cc264b42ad03735255"
     },
     "app/apps/mobile/src/sim-item-modal.tsx": {
       "bytes": 11072,
@@ -1871,8 +1871,8 @@
       "sha256": "a881fe419bac89405603a41c43f327da7424268d89d6275860d5b753301c9b64"
     },
     "app/apps/mobile/src/sim-store.ts": {
-      "bytes": 6974,
-      "sha256": "7d1c734fdef97fa2b0ea47be2c894bf7b6a06159d522f5c794f46bedc23f84b5"
+      "bytes": 7180,
+      "sha256": "20920bbf66fbad5bd9c987ea66a3b2d6ed18faacf18e678ff3ab1d8e9df091cd"
     },
     "app/apps/mobile/src/sim-waiter.tsx": {
       "bytes": 19944,

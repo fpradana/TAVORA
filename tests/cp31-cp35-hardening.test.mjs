@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 // CP31-CP33 negative regressions: stale sessions, replayed commands, approval integrity, QA financial config.
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -8,7 +9,7 @@ import { SIM_RESTAURANT } from '../rc114/app/apps/mobile/src/sim-catalog.ts';
 
 async function setup() {
   const raw = new DatabaseSync(':memory:');
-  const engine = new RestaurantSimEngine({
+  const engine = new RestaurantSimEngine({ hash: async value => createHash('sha256').update(value).digest('hex'),
     db: {
       execAsync: async sql => raw.exec(sql),
       runAsync: async (sql, ...p) => raw.prepare(sql).run(...p),
@@ -168,4 +169,120 @@ test('CP35.1: legacy approval without snapshot cannot mutate money', async () =>
   assert.deepEqual(raw.prepare('SELECT * FROM sim_orders WHERE id = ?').get(order.id), before);
   assert.equal(raw.prepare('SELECT status FROM sim_approvals WHERE id = ?').get(req.id).status, 'PENDING');
   await engine.decideApproval({ actorRole: 'manager', approvalId: req.id, approve: false });
+});
+
+test('CP35.1: stale and fabricated sessions cannot read orders or request bills', async () => {
+  const { engine, raw } = await setup();
+  const first = await engine.getCustomerSession();
+  const order = await guestOrder(engine, first, 'read');
+  await engine.confirmOrder({ actorRole: 'waiter', orderId: order.id });
+  for (const customerSessionId of [undefined, 'fabricated']) {
+    await assert.rejects(() => engine.requestBill({ actorRole: 'customer', orderId: order.id, customerSessionId }), /CUSTOMER_SESSION_MISMATCH/);
+  }
+  await engine.updateCustomerSession({ startNewSession: true });
+  assert.deepEqual(await engine.listOrdersForCustomer({ tableId: first.tableId, customerSessionId: first.sessionId }), []);
+  await assert.rejects(() => engine.requestBill({ actorRole: 'customer', orderId: order.id, customerSessionId: first.sessionId }), /CUSTOMER_SESSION_STALE/);
+  assert.equal(raw.prepare('SELECT COUNT(*) AS n FROM sim_service_requests').get().n, 0);
+});
+
+test('CP35.1: snapshot detects added items; fresh approval applies once and stale approval can be rejected', async () => {
+  const { engine, raw } = await setup();
+  const order = await engine.createOrder({ actorRole: 'waiter', source: 'WAITER', tableId: 't3', selections: rice });
+  const ask = () => engine.requestApproval({ actorRole: 'cashier', orderId: order.id, kind: 'DISCOUNT', amount: 1000, reason: 'alasan uji' });
+  const old = await ask();
+  await engine.addItemsToOrder({ actorRole: 'waiter', orderId: order.id, selections: rice });
+  const row = () => raw.prepare('SELECT * FROM sim_orders WHERE id = ?').get(order.id);
+  const before = row();
+  await assert.rejects(() => engine.decideApproval({ actorRole: 'manager', approvalId: old.id, approve: true }), /APPROVAL_STALE/);
+  assert.deepEqual(row(), before);
+  assert.equal(raw.prepare('SELECT status FROM sim_approvals WHERE id = ?').get(old.id).status, 'PENDING');
+  await engine.decideApproval({ actorRole: 'manager', approvalId: old.id, approve: false });
+  assert.deepEqual(row(), before);
+  const fresh = await ask();
+  const decide = () => engine.decideApproval({ actorRole: 'manager', approvalId: fresh.id, approve: true });
+  const results = await Promise.allSettled([decide(), decide()]);
+  assert.equal(results.filter(r => r.status === 'fulfilled').length, 1);
+  assert.match(results.find(r => r.status === 'rejected').reason.message, /APPROVAL_ALREADY_DECIDED/);
+  assert.equal(row().discount, 1000);
+  assert.equal(raw.prepare('SELECT COUNT(*) AS n FROM sim_payments').get().n, 0);
+});
+
+test('CP35.1: all command fingerprints reject altered and legacy retries; historical retries cannot mutate a new shift', async () => {
+  const { engine, raw } = await setup();
+  await engine.closeShift({ actorRole: 'cashier', actualCash: 100000, reason: 'initial close' });
+  const open = { actorRole: 'cashier', openingCash: 100000, operatorName: 'Operator QA', commandId: 'open' };
+  const first = await engine.openShift(open);
+  assert.equal((await engine.openShift({ ...open, operatorName: ' Operator QA ' })).id, first.id);
+  await assert.rejects(() => engine.openShift({ ...open, openingCash: 200000 }), /IDEMPOTENCY_PAYLOAD_MISMATCH/);
+  await assert.rejects(() => engine.openShift({ ...open, operatorName: 'Other' }), /IDEMPOTENCY_PAYLOAD_MISMATCH/);
+
+  const create = { actorRole: 'cashier', source: 'CASHIER', selections: rice, commandId: 'create', note: 'synthetic private note' };
+  const order = await engine.createOrder(create);
+  assert.equal((await engine.createOrder({ ...create, note: ' synthetic private note ' })).id, order.id);
+  await assert.rejects(() => engine.createOrder({ ...create, note: 'different' }), /IDEMPOTENCY_PAYLOAD_MISMATCH/);
+  const pay = { actorRole: 'cashier', orderId: order.id, cashReceived: 100000, commandId: 'pay' };
+  const paid = await engine.payOrder(pay);
+  assert.equal((await engine.payOrder(pay)).payment.id, paid.payment.id);
+  await assert.rejects(() => engine.payOrder({ ...pay, cashReceived: 90000 }), /IDEMPOTENCY_PAYLOAD_MISMATCH/);
+
+  const other = await engine.createOrder({ ...create, commandId: 'other' });
+  const cancel = { actorRole: 'manager', orderId: other.id, reason: 'batal uji', commandId: 'cancel' };
+  await engine.cancelOrder(cancel);
+  assert.equal((await engine.cancelOrder({ ...cancel, reason: ' batal uji ' })).id, other.id);
+  await assert.rejects(() => engine.cancelOrder({ ...cancel, reason: 'different' }), /IDEMPOTENCY_PAYLOAD_MISMATCH/);
+  await assert.rejects(() => engine.cancelOrder({ ...cancel, actorRole: 'owner' }), /IDEMPOTENCY_PAYLOAD_MISMATCH/);
+  const close = { actorRole: 'cashier', actualCash: 100000 + paid.totals.total, reason: 'tutup uji', commandId: 'close' };
+  assert.equal((await engine.closeShift(close)).id, first.id);
+  assert.equal((await engine.closeShift({ ...close, reason: ' tutup uji ' })).id, first.id);
+  await assert.rejects(() => engine.closeShift({ ...close, reason: 'different' }), /IDEMPOTENCY_PAYLOAD_MISMATCH/);
+
+  const next = await engine.openShift({ ...open, commandId: 'next' });
+  for (const replay of [() => engine.openShift(open), () => engine.closeShift(close), () => engine.createOrder(create)]) {
+    await assert.rejects(replay, /IDEMPOTENCY_PAYLOAD_MISMATCH/);
+  }
+  assert.equal((await engine.payOrder(pay)).payment.id, paid.payment.id);
+  assert.equal((await engine.cancelOrder(cancel)).id, other.id);
+  assert.equal((await engine.snapshot()).activeShift.id, next.id);
+  assert.equal(raw.prepare('SELECT COUNT(*) AS n FROM sim_payments').get().n, 1);
+
+  for (const row of raw.prepare('SELECT payload_fingerprint FROM sim_idempotency').all()) {
+    assert.match(row.payload_fingerprint, /^[0-9a-f]{64}$/);
+  }
+  raw.prepare('UPDATE sim_idempotency SET payload_fingerprint = NULL').run();
+  for (const replay of [() => engine.openShift(open), () => engine.closeShift(close), () => engine.createOrder(create), () => engine.payOrder(pay), () => engine.cancelOrder(cancel)]) {
+    await assert.rejects(replay, /IDEMPOTENCY_PAYLOAD_MISMATCH/);
+  }
+  assert.equal((await engine.snapshot()).activeShift.id, next.id);
+  assert.equal(raw.prepare('SELECT COUNT(*) AS n FROM sim_payments').get().n, 1);
+});
+
+test('CP35.1: canonical option order replays, changed options reject', async () => {
+  const { engine } = await setup();
+  const session = await engine.getCustomerSession();
+  const input = { actorRole: 'customer', source: 'CUSTOMER', tableId: session.tableId, customerSessionId: session.sessionId, commandId: 'canonical' };
+  const create = (optionIds, note = 'catatan') => engine.createOrder({ ...input, selections: [{ itemId: 'rice', qty: 1, optionIds, note }] });
+  const order = await create(['egg', 'sate-extra']);
+  assert.equal((await create(['sate-extra', 'egg'], ' catatan ')).id, order.id);
+  await assert.rejects(() => create(['egg']), /IDEMPOTENCY_PAYLOAD_MISMATCH/);
+});
+
+test('CP35.1: failed approval audit rolls back void and approval decision', async () => {
+  const { engine, raw } = await setup();
+  const order = await engine.createOrder({ actorRole: 'waiter', source: 'WAITER', tableId: 't3', selections: rice });
+  const request = await engine.requestApproval({ actorRole: 'cashier', orderId: order.id, kind: 'VOID_ORDER', amount: 0, reason: 'alasan uji' });
+  const decide = () => engine.decideApproval({ actorRole: 'manager', approvalId: request.id, approve: true });
+  const state = () => [
+    raw.prepare('SELECT * FROM sim_orders WHERE id = ?').get(order.id),
+    raw.prepare('SELECT * FROM sim_approvals WHERE id = ?').get(request.id),
+    raw.prepare('SELECT * FROM sim_kitchen_tickets WHERE order_id = ?').all(order.id),
+  ];
+  const before = state();
+  raw.exec("CREATE TRIGGER fail_approval_audit BEFORE INSERT ON sim_audit_events WHEN NEW.action = 'APPROVAL_APPROVED' BEGIN SELECT RAISE(ABORT, 'TEST_AUDIT_FAILURE'); END");
+  await assert.rejects(decide, /TEST_AUDIT_FAILURE/);
+  assert.deepEqual(state(), before);
+  raw.exec('DROP TRIGGER fail_approval_audit');
+  assert.equal((await decide()).status, 'APPROVED');
+  assert.equal(state()[0].status, 'CANCELLED');
+  assert.equal(state()[2][0].status, 'CANCELLED');
+  assert.equal(raw.prepare('SELECT COUNT(*) AS n FROM sim_payments').get().n, 0);
 });

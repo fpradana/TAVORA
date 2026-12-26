@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 // CP26-CP30 Regression Test Suite:
 // - CP26: Durable customer session lifecycle (survives role switching & force-stop/restart, isolates table switch & new guest)
 // - CP27: Order/kitchen/bill/idempotency lifecycle consistency
@@ -45,7 +46,7 @@ test('CP26: customer session survives role switching & restart, rotates on table
   const { dir, dbPath } = makeTempDb('tavora-cp26-sess-');
   try {
     let driver = openFileDriver(dbPath);
-    let engine = new RestaurantSimEngine({ db: driver, id: () => crypto.randomUUID() });
+    let engine = new RestaurantSimEngine({ hash: async value => createHash('sha256').update(value).digest('hex'), db: driver, id: () => crypto.randomUUID() });
     await engine.init();
     await engine.openShift({ actorRole: 'cashier', openingCash: 500000, operatorName: 'Kasir CP26' });
 
@@ -74,7 +75,7 @@ test('CP26: customer session survives role switching & restart, rotates on table
     await driver.closeAsync();
 
     driver = openFileDriver(dbPath);
-    engine = new RestaurantSimEngine({ db: driver, id: () => crypto.randomUUID() });
+    engine = new RestaurantSimEngine({ hash: async value => createHash('sha256').update(value).digest('hex'), db: driver, id: () => crypto.randomUUID() });
     await engine.init();
 
     const snapAfterRestart = await engine.snapshot();
@@ -128,11 +129,11 @@ test('CP27 & CP28: customer bill/assistance session ownership (incl. legacy NULL
   const { dir, dbPath } = makeTempDb('tavora-cp27-28-');
   try {
     const driver = openFileDriver(dbPath);
-    const engine = new RestaurantSimEngine({ db: driver, id: () => crypto.randomUUID() });
+    const engine = new RestaurantSimEngine({ hash: async value => createHash('sha256').update(value).digest('hex'), db: driver, id: () => crypto.randomUUID() });
     await engine.init();
     await engine.openShift({ actorRole: 'cashier', openingCash: 300000 });
 
-    const sessA = await engine.getCustomerSession();
+    const sessA = await engine.updateCustomerSession({ tableId: 't2' });
     const orderA = await engine.createOrder({
       actorRole: 'customer',
       source: 'CUSTOMER',
@@ -164,7 +165,7 @@ test('CP27 & CP28: customer bill/assistance session ownership (incl. legacy NULL
     const staffOrder = await engine.createOrder({
       actorRole: 'waiter',
       source: 'WAITER',
-      tableId: 't3',
+      tableId: 't2',
       selections: [{ itemId: 'tea', qty: 1, variantId: null, optionIds: [] }],
       commandId: 'cp28-legacy-null',
     });
@@ -174,7 +175,7 @@ test('CP27 & CP28: customer bill/assistance session ownership (incl. legacy NULL
       /CUSTOMER_SESSION_MISMATCH/,
     );
     await assert.rejects(
-      () => engine.requestAssistance({ actorRole: 'customer', tableId: 't3', orderId: staffOrder.id, customerSessionId: sessA.sessionId, note: 'Test' }),
+      () => engine.requestAssistance({ actorRole: 'customer', tableId: 't2', orderId: staffOrder.id, customerSessionId: sessA.sessionId, note: 'Test' }),
       /CUSTOMER_SESSION_MISMATCH/,
     );
 
@@ -237,7 +238,7 @@ test('CP28: Owner financial totals are NOT truncated beyond 200 orders & Manager
     const day1 = new Date(2026, 11, 24, 14, 0, 0, 0).getTime(); // Dec 24, 2026
     const day2 = new Date(2026, 11, 25, 11, 0, 0, 0).getTime(); // Dec 25, 2026
     let clock = day1;
-    const engine = new RestaurantSimEngine({
+    const engine = new RestaurantSimEngine({ hash: async value => createHash('sha256').update(value).digest('hex'),
       db: driver,
       id: () => crypto.randomUUID(),
       now: () => clock,

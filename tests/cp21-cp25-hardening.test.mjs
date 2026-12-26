@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { DatabaseSync } from 'node:sqlite';
@@ -19,7 +20,7 @@ function openSim(file, startMs = 1_766_649_600_000) {
     closeAsync: async () => db.close(),
   };
   let tick = startMs;
-  const engine = new RestaurantSimEngine({
+  const engine = new RestaurantSimEngine({ hash: async value => createHash('sha256').update(value).digest('hex'),
     db: driver,
     id: randomUUID,
     now: () => (tick += 1000),
@@ -38,11 +39,12 @@ test('CP22: owner-confirmed 2-transaction physical QA fixture produces exact com
     const sh1 = await engine.openShift({ actorRole: 'cashier', openingCash: 500_000, operatorName: 'Kasir Pagi' });
     assert.equal(sh1.shiftCode, 'SHF-001');
 
+    const session1 = await engine.updateCustomerSession({ tableId: 't2' });
     const o1 = await engine.createOrder({
       actorRole: 'customer',
       source: 'CUSTOMER',
       tableId: 't2',
-      customerSessionId: 'sess-tx1',
+      customerSessionId: session1.sessionId,
       selections: [
         { itemId: 'rice', qty: 1 },
         { itemId: 'tea', qty: 1 },
@@ -66,7 +68,7 @@ test('CP22: owner-confirmed 2-transaction physical QA fixture produces exact com
     }
     await engine.completeKitchenTicket({ actorRole: 'kitchen', ticketId: t1.id });
     await engine.markOrderServed({ actorRole: 'waiter', orderId: o1.id });
-    await engine.requestBill({ actorRole: 'customer', orderId: o1.id, customerSessionId: 'sess-tx1' });
+    await engine.requestBill({ actorRole: 'customer', orderId: o1.id, customerSessionId: session1.sessionId });
 
     const paid1 = await engine.payOrder({ actorRole: 'cashier', orderId: o1.id, cashReceived: 100_000 });
     assert.equal(paid1.payment?.receiptCode, 'STR-0001');
@@ -153,22 +155,24 @@ test('CP23: customer session isolation, SQLite immutability triggers, numeric bo
     const sh = await engine.openShift({ actorRole: 'cashier', openingCash: 100_000 });
 
     // Customer A submits order at Meja 02
+    const sessionA = await engine.updateCustomerSession({ tableId: 't2' });
     const oA = await engine.createOrder({
       actorRole: 'customer',
       source: 'CUSTOMER',
       tableId: 't2',
-      customerSessionId: 'sess-A',
+      customerSessionId: sessionA.sessionId,
       selections: [{ itemId: 'tea', qty: 1 }],
     });
     await engine.confirmOrder({ actorRole: 'waiter', orderId: oA.id });
 
     // Customer B arrives at Meja 02 with a different session -> sees 0 orders & cannot request bill on Customer A's order
-    const visibleToA = await engine.listOrdersForCustomer({ tableId: 't2', customerSessionId: 'sess-A' });
-    const visibleToB = await engine.listOrdersForCustomer({ tableId: 't2', customerSessionId: 'sess-B' });
+    const visibleToA = await engine.listOrdersForCustomer({ tableId: 't2', customerSessionId: sessionA.sessionId });
+    const sessionB = await engine.updateCustomerSession({ startNewSession: true });
+    const visibleToB = await engine.listOrdersForCustomer({ tableId: 't2', customerSessionId: sessionB.sessionId });
     assert.equal(visibleToA.length, 1);
     assert.equal(visibleToB.length, 0);
     await assert.rejects(
-      () => engine.requestBill({ actorRole: 'customer', orderId: oA.id, customerSessionId: 'sess-B' }),
+      () => engine.requestBill({ actorRole: 'customer', orderId: oA.id, customerSessionId: sessionB.sessionId }),
       /CUSTOMER_SESSION_MISMATCH/,
     );
 

@@ -481,6 +481,7 @@ function businessDateWindow(nowMs: number): { businessDate: string; dayStartMs: 
 export interface SimEngineOptions {
   db: SimSqlDriver;
   id: () => string;
+  hash: (value: string) => Promise<string>;
   now?: () => number;
   guard?: () => void;
 }
@@ -488,6 +489,7 @@ export interface SimEngineOptions {
 export class RestaurantSimEngine {
   private readonly db: SimSqlDriver;
   private readonly id: () => string;
+  private readonly hash: (value: string) => Promise<string>;
   private readonly now: () => number;
   private readonly guard: () => void;
   private queue: Promise<unknown> = Promise.resolve();
@@ -495,6 +497,7 @@ export class RestaurantSimEngine {
   constructor(opts: SimEngineOptions) {
     this.db = opts.db;
     this.id = opts.id;
+    this.hash = opts.hash;
     this.now = opts.now ?? (() => Date.now());
     this.guard = opts.guard ?? (() => {});
   }
@@ -684,8 +687,13 @@ export class RestaurantSimEngine {
     );
     if (!row) return null;
     assertRule(row.action === action, 'IDEMPOTENCY_ACTION_MISMATCH');
-    assertRule(row.payload_fingerprint === payload, 'IDEMPOTENCY_PAYLOAD_MISMATCH');
+    assertRule(row.payload_fingerprint === await this.hash(payload), 'IDEMPOTENCY_PAYLOAD_MISMATCH');
     return JSON.parse(row.result_json) as T;
+  }
+
+  private async assertReplayShift(shiftId: string): Promise<void> {
+    const active = await this.getOpenShiftRow();
+    assertRule(!active || active.id === shiftId, 'IDEMPOTENCY_PAYLOAD_MISMATCH');
   }
 
   private async saveIdempotency(commandId: string | undefined, action: string, result: unknown, payload: string): Promise<void> {
@@ -696,7 +704,7 @@ export class RestaurantSimEngine {
       action,
       JSON.stringify(result),
       this.now(),
-      payload,
+      await this.hash(payload),
     );
   }
 
@@ -753,11 +761,14 @@ export class RestaurantSimEngine {
     return this.runSerialized(() =>
       this.tx(async () => {
         assertRole(input.actorRole, ['cashier']);
+        assertMoney(input.openingCash, 'INVALID_OPENING_CASH');
         const payload = JSON.stringify([input.actorRole, input.openingCash, (input.operatorName ?? 'Kasir QA').trim().slice(0, 60) || 'Kasir QA']);
         const cached = await this.checkIdempotency<SimShift>(input.commandId, 'OPEN_SHIFT', payload);
-        if (cached) return cached;
+        if (cached) {
+          await this.assertReplayShift(cached.id);
+          return cached;
+        }
 
-        assertMoney(input.openingCash, 'INVALID_OPENING_CASH');
         const existing = await this.getOpenShiftRow();
         assertRule(!existing, 'SHIFT_ALREADY_OPEN');
 
@@ -820,16 +831,17 @@ export class RestaurantSimEngine {
     return this.runSerialized(() =>
       this.tx(async () => {
         assertRole(input.actorRole, ['cashier']);
+        assertMoney(input.actualCash, 'INVALID_ACTUAL_CASH');
         const payload = JSON.stringify([input.actorRole, input.actualCash, input.reason.trim()]);
         const cached = await this.checkIdempotency<SimShift>(input.commandId, 'CLOSE_SHIFT', payload);
         if (cached) {
+          await this.assertReplayShift(cached.id);
           assertRule(cached.actualCash === input.actualCash, 'IDEMPOTENCY_PAYLOAD_MISMATCH');
           return cached;
         }
 
         const open = await this.getOpenShiftRow();
         assertRule(open, 'SHIFT_NOT_OPEN');
-        assertMoney(input.actualCash, 'INVALID_ACTUAL_CASH');
 
         const reason = input.reason.trim();
         assertRule(reason.length >= 3, 'CLOSE_REASON_REQUIRED');
@@ -917,9 +929,12 @@ export class RestaurantSimEngine {
         const providedSession = input.source === 'CUSTOMER' ? (input.customerSessionId?.trim().slice(0, 80) ?? '') : '';
         if (input.source === 'CUSTOMER') await this.assertActiveCustomerSession(providedSession, input.tableId ?? null);
 
-        const payload = JSON.stringify([input.actorRole, input.source, input.tableId ?? null, providedSession, input.customerName?.trim().slice(0, 60) || null, (input.note ?? '').trim().slice(0, 200), input.selections.map(priceSelection), input.discount ?? 0, input.sendToKitchen !== false]);
+        assertMoney(input.discount ?? 0, 'INVALID_DISCOUNT');
+        const priced = input.selections.map(priceSelection);
+        const payload = JSON.stringify([input.actorRole, input.source, input.tableId ?? null, providedSession, input.customerName?.trim().slice(0, 60) || null, (input.note ?? '').trim().slice(0, 200), input.selections.map(i => [i.itemId, i.qty, i.variantId || null, [...(i.optionIds ?? [])].sort(), (i.note ?? '').trim().slice(0, 140)]), input.discount ?? 0, input.sendToKitchen !== false]);
         const cached = await this.checkIdempotency<SimOrder>(input.commandId, 'CREATE_ORDER', payload);
         if (cached) {
+          await this.assertReplayShift(cached.shiftId);
           // A replayed commandId must never hand back another guest's / table's order.
           assertRule(
             cached.source === input.source &&
@@ -946,7 +961,6 @@ export class RestaurantSimEngine {
           assertRole(input.actorRole, ['manager', 'owner'], 'DISCOUNT_REQUIRES_APPROVAL');
         }
 
-        const priced = input.selections.map(priceSelection);
         const totals = calculateOrderTotals(priced, discount, SIM_RESTAURANT.serviceBps, SIM_RESTAURANT.taxBps);
 
         const orderNum = await this.nextCounter('order');
@@ -1052,6 +1066,8 @@ export class RestaurantSimEngine {
   async listOrdersForCustomer(input: { tableId: string; customerSessionId: string }): Promise<SimOrder[]> {
     return this.runSerialized(async () => {
       assertRule(input.tableId && input.customerSessionId.trim().length > 0, 'CUSTOMER_SESSION_REQUIRED');
+      const active = await this.ensureCustomerSessionRow();
+      if (active.sessionId !== input.customerSessionId.trim() || active.tableId !== input.tableId) return [];
       const rows = await this.db.getAllAsync<{ id: string }>(
         "SELECT id FROM sim_orders WHERE table_id = ? AND customer_session_id = ? AND status != 'CANCELLED' ORDER BY created_at DESC",
         input.tableId,
@@ -1488,6 +1504,7 @@ export class RestaurantSimEngine {
     return this.runSerialized(() =>
       this.tx(async () => {
         assertRole(input.actorRole, ['cashier']);
+        assertMoney(input.cashReceived, 'INVALID_CASH_AMOUNT');
         const payload = JSON.stringify([input.actorRole, input.orderId, input.cashReceived]);
         const cached = await this.checkIdempotency<SimOrder>(input.commandId, 'PAY_ORDER', payload);
         if (cached) {
@@ -1500,11 +1517,11 @@ export class RestaurantSimEngine {
 
         const openShift = await this.getOpenShiftRow();
         assertRule(openShift, 'SHIFT_NOT_OPEN');
-        assertMoney(input.cashReceived, 'INVALID_CASH_AMOUNT');
 
         const order = await this.loadOrder(input.orderId);
         assertRule(order.status !== 'PAID', 'ORDER_ALREADY_PAID');
         assertRule(order.status !== 'CANCELLED', 'ORDER_CANCELLED');
+        assertRule(order.shiftId === openShift.id, 'SHIFT_NOT_OPEN');
         assertRule(input.cashReceived >= order.totals.total, 'INSUFFICIENT_CASH');
 
         const existingPayment = await this.db.getFirstAsync<{ id: string }>(

@@ -30,6 +30,7 @@ export function getSimEngine(): Promise<RestaurantSimEngine> {
           closeAsync: () => raw.closeAsync(),
         },
         id: () => Crypto.randomUUID(),
+        hash: value => Crypto.digestStringAsync(Crypto.CryptoDigestAlgorithm.SHA256, value),
         guard: assertStandalone,
       });
       await engine.init();
@@ -170,6 +171,8 @@ export function translateSimError(err: unknown): string {
       return 'Sesi tamu ini sudah berakhir. Muat ulang untuk melanjutkan dengan sesi aktif.';
     case 'IDEMPOTENCY_PAYLOAD_MISMATCH':
       return 'Perintah ulang tidak sama dengan perintah awal. Muat ulang lalu coba lagi.';
+    case 'APPROVAL_STALE':
+      return 'Pesanan telah berubah. Tolak permintaan ini dan buat permintaan baru.';
     case 'APPROVAL_ALREADY_PENDING':
       return 'Permintaan persetujuan untuk pesanan ini masih menunggu keputusan Manajer.';
     case 'APPROVAL_ALREADY_DECIDED':

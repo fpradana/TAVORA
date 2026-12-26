@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { DatabaseSync } from 'node:sqlite';
@@ -29,7 +30,7 @@ function openSim(file) {
     closeAsync: async () => db.close(),
   };
   let tick = 1_766_649_600_000;
-  const engine = new RestaurantSimEngine({
+  const engine = new RestaurantSimEngine({ hash: async value => createHash('sha256').update(value).digest('hex'),
     db: driver,
     id: randomUUID,
     now: () => (tick += 1000),
@@ -76,10 +77,12 @@ test('CP15: full 17-step integrated restaurant workflow across all 6 roles + mul
     assert.equal(shift1.status, 'OPEN');
 
     // 2-5. Customer selects Meja 02 and submits Nasi Goreng + Es Teh
-    const order = await engine.createOrder({
+    const session = await engine.updateCustomerSession({ tableId: 't2' });
+    const request = {
       actorRole: 'customer',
       source: 'CUSTOMER',
       tableId: 't2',
+      customerSessionId: session.sessionId,
       customerName: 'Fauzan',
       note: 'Minuman duluan',
       selections: [
@@ -87,19 +90,14 @@ test('CP15: full 17-step integrated restaurant workflow across all 6 roles + mul
         { itemId: 'tea', qty: 1, variantId: 'tea-iced', optionIds: ['sugar-less'] },
       ],
       commandId: 'cmd-order-1',
-    });
+    };
+    const order = await engine.createOrder(request);
     assert.equal(order.orderCode, 'TVR-0001');
     assert.equal(order.status, 'PENDING_CONFIRMATION');
     assert.equal(order.totals.total, 57_750);
 
     // Duplicate order submission with same commandId is idempotent
-    const dupOrder = await engine.createOrder({
-      actorRole: 'customer',
-      source: 'CUSTOMER',
-      tableId: 't2',
-      selections: [{ itemId: 'rice', qty: 1 }],
-      commandId: 'cmd-order-1',
-    });
+    const dupOrder = await engine.createOrder(request);
     assert.equal(dupOrder.id, order.id);
 
     // 6-7. Waiter confirms order -> sends to kitchen
