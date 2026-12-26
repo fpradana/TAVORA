@@ -568,6 +568,7 @@ export class RestaurantSimEngine {
       await this.ensureColumn('sim_shifts', 'operator_name', "TEXT NOT NULL DEFAULT 'Kasir QA'");
       await this.ensureColumn('sim_shifts', 'closed_by', 'TEXT');
       await this.ensureColumn('sim_orders', 'customer_session_id', 'TEXT');
+      await this.ensureColumn('sim_service_requests', 'customer_session_id', 'TEXT');
       await this.ensureColumn('sim_audit_events', 'outcome', "TEXT NOT NULL DEFAULT 'SUCCESS'");
       await this.ensureColumn('sim_audit_events', 'metadata_json', 'TEXT');
       await this.db.execAsync(IMMUTABILITY_TRIGGERS_SQL);
@@ -1346,11 +1347,13 @@ export class RestaurantSimEngine {
         const id = this.id();
         const ts = this.now();
         const note = (input.note ?? 'Membutuhkan bantuan pelayan').trim().slice(0, 140);
+        const sessionScope = input.actorRole === 'customer' ? input.customerSessionId!.trim() : null;
         const open = await this.db.getFirstAsync<{ id: string; created_at: number }>(
-          "SELECT id, created_at FROM sim_service_requests WHERE table_id = ? AND order_id IS ? AND kind = 'ASSISTANCE' AND note = ? AND status = 'OPEN'",
+          "SELECT id, created_at FROM sim_service_requests WHERE table_id = ? AND order_id IS ? AND kind = 'ASSISTANCE' AND note = ? AND status = 'OPEN' AND customer_session_id IS ?",
           table.id,
           input.orderId ?? null,
           note,
+          sessionScope,
         );
         if (open) {
           return {
@@ -1367,8 +1370,8 @@ export class RestaurantSimEngine {
           };
         }
         await this.db.runAsync(
-          `INSERT INTO sim_service_requests(id, table_id, table_name, order_id, order_code, kind, note, status, created_at)
-           VALUES (?, ?, ?, ?, ?, 'ASSISTANCE', ?, 'OPEN', ?)`,
+          `INSERT INTO sim_service_requests(id, table_id, table_name, order_id, order_code, kind, note, status, created_at, customer_session_id)
+           VALUES (?, ?, ?, ?, ?, 'ASSISTANCE', ?, 'OPEN', ?, ?)`,
           id,
           table.id,
           table.name,
@@ -1376,6 +1379,7 @@ export class RestaurantSimEngine {
           orderCode,
           note,
           ts,
+          sessionScope,
         );
         await this.audit(input.actorRole, 'ASSISTANCE_REQUESTED', 'table', table.name, `${table.name} meminta bantuan: ${note}`);
         return {
