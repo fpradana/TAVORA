@@ -654,6 +654,14 @@ export class RestaurantSimEngine {
     assertRule(!row, 'CUSTOMER_SESSION_STALE');
   }
 
+  private async assertActiveCustomerSession(sessionId: string, tableId?: string | null): Promise<void> {
+    assertRule(Boolean(sessionId), 'CUSTOMER_SESSION_MISMATCH');
+    await this.assertSessionNotRetired(sessionId);
+    const active = await this.ensureCustomerSessionRow();
+    assertRule(active.sessionId === sessionId, 'CUSTOMER_SESSION_MISMATCH');
+    if (tableId !== undefined) assertRule(active.tableId === tableId, 'CUSTOMER_SESSION_MISMATCH');
+  }
+
   private async nextCounter(name: string): Promise<number> {
     const row = await this.db.getFirstAsync<{ val: number }>('SELECT val FROM sim_counters WHERE name = ?', name);
     const next = (row?.val ?? 0) + 1;
@@ -900,7 +908,7 @@ export class RestaurantSimEngine {
         else assertRole(input.actorRole, ['cashier']);
 
         const providedSession = input.source === 'CUSTOMER' ? (input.customerSessionId?.trim().slice(0, 80) ?? '') : '';
-        if (providedSession) await this.assertSessionNotRetired(providedSession);
+        if (input.source === 'CUSTOMER') await this.assertActiveCustomerSession(providedSession, input.tableId ?? null);
 
         const cached = await this.checkIdempotency<SimOrder>(input.commandId, 'CREATE_ORDER');
         if (cached) {
@@ -941,7 +949,7 @@ export class RestaurantSimEngine {
         const customerName = input.customerName?.trim().slice(0, 60) || null;
         const customerSessionId =
           input.source === 'CUSTOMER'
-            ? (input.customerSessionId?.trim().slice(0, 80) || `cust-${orderId}`)
+            ? providedSession
             : null;
 
         const initialStatus: OrderStatus =
@@ -1315,8 +1323,8 @@ export class RestaurantSimEngine {
         assertRole(input.actorRole, ['customer', 'waiter']);
         const table = SIM_TABLES.find(t => t.id === input.tableId);
         assertRule(table, 'INVALID_TABLE');
-        if (input.actorRole === 'customer' && input.customerSessionId) {
-          await this.assertSessionNotRetired(input.customerSessionId.trim());
+        if (input.actorRole === 'customer') {
+          await this.assertActiveCustomerSession(input.customerSessionId?.trim() ?? '', table.id);
         }
         let orderCode: string | null = null;
         if (input.orderId) {
@@ -1390,8 +1398,8 @@ export class RestaurantSimEngine {
     return this.runSerialized(() =>
       this.tx(async () => {
         assertRole(input.actorRole, ['customer', 'waiter', 'cashier']);
-        if (input.actorRole === 'customer' && input.customerSessionId) {
-          await this.assertSessionNotRetired(input.customerSessionId.trim());
+        if (input.actorRole === 'customer') {
+          await this.assertActiveCustomerSession(input.customerSessionId?.trim() ?? '');
         }
         const row = await this.db.getFirstAsync<{
           id: string;
@@ -1405,6 +1413,7 @@ export class RestaurantSimEngine {
         if (input.actorRole === 'customer') {
           const provided = input.customerSessionId?.trim() ?? '';
           assertRule(Boolean(row.customer_session_id) && provided === row.customer_session_id, 'CUSTOMER_SESSION_MISMATCH');
+          await this.assertActiveCustomerSession(provided, row.table_id);
         }
         assertRule(!['PAID', 'CANCELLED', 'PENDING_CONFIRMATION'].includes(row.status), 'INVALID_BILL_REQUEST');
         if (row.status === 'BILL_REQUESTED') {
