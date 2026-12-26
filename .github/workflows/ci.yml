@@ -99,7 +99,7 @@ jobs:
 
           # Host suite (3 tests) and CP8 negative security & financial hardening suite
           (cd "$STAGE/rc114" && node --experimental-strip-types --test qa/rc96-host.test.mjs)
-          (cd "$STAGE" && node --experimental-strip-types --test tests/cp8-security-financial-hardening.test.mjs tests/standalone-qa.test.mjs tests/cp11-cp15-sim.test.mjs tests/cp21-cp25-hardening.test.mjs tests/cp26-cp30-sprint.test.mjs)
+          (cd "$STAGE" && node --experimental-strip-types --test tests/cp8-security-financial-hardening.test.mjs tests/standalone-qa.test.mjs tests/cp11-cp15-sim.test.mjs tests/cp21-cp25-hardening.test.mjs tests/cp26-cp30-sprint.test.mjs tests/cp31-cp35-hardening.test.mjs)
 
   typescript-nextjs-expo:
     name: TypeScript, Next.js Build & Expo Export

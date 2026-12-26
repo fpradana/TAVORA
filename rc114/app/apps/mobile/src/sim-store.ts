@@ -166,6 +166,16 @@ export function translateSimError(err: unknown): string {
       return 'Persetujuan tidak dapat diberikan oleh peran yang mengajukan.';
     case 'VOID_REQUIRES_APPROVAL':
       return 'Pesanan yang sudah masuk dapur/layanan memerlukan persetujuan Manajer untuk dibatalkan.';
+    case 'CUSTOMER_SESSION_STALE':
+      return 'Sesi tamu ini sudah berakhir. Muat ulang untuk melanjutkan dengan sesi aktif.';
+    case 'IDEMPOTENCY_PAYLOAD_MISMATCH':
+      return 'Perintah ulang tidak sama dengan perintah awal. Muat ulang lalu coba lagi.';
+    case 'APPROVAL_ALREADY_PENDING':
+      return 'Permintaan persetujuan untuk pesanan ini masih menunggu keputusan Manajer.';
+    case 'APPROVAL_ALREADY_DECIDED':
+      return 'Permintaan persetujuan ini sudah diputuskan.';
+    case 'INVALID_APPROVAL_AMOUNT':
+      return 'Nominal persetujuan tidak valid.';
     case 'ORDER_LOCKED':
       return 'Pesanan sudah lunas atau dibatalkan sehingga tidak dapat diubah lagi.';
     case 'INVALID_BILL_REQUEST':

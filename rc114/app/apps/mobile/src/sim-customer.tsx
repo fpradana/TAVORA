@@ -126,18 +126,19 @@ export function CustomerWorkspace({
   const selectedTable = snapshot.tables.find(t => t.id === tableId) ?? snapshot.tables[0]!;
 
   // Strictly scoped to this durable customer session on the selected table (CP23/CP26 session isolation).
+  // Cancelled orders stay listed so the guest sees the outcome (web parity), but are never "active".
   const myOrders = useMemo(
     () =>
       snapshot.orders.filter(
         o =>
           o.tableId === selectedTable.id &&
-          o.customerSessionId === customerSessionId &&
-          o.status !== 'CANCELLED',
+          o.customerSessionId === customerSessionId,
       ),
     [snapshot.orders, selectedTable.id, customerSessionId],
   );
-  const activeOrders = myOrders.filter(o => o.status !== 'PAID');
-  const latestOrder = myOrders[0] ?? null;
+  const activeOrders = myOrders.filter(o => o.status !== 'PAID' && o.status !== 'CANCELLED');
+  // Newest unfinished order: a newer paid order must not hide an older one still in service.
+  const latestOrder = activeOrders[0] ?? null;
 
   const filteredMenu = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -459,7 +460,7 @@ export function CustomerWorkspace({
         <ToastBanner message={toast} />
 
         {/* Live Order Status Card for this customer session */}
-        {latestOrder && latestOrder.status !== 'PAID' && (
+        {latestOrder && (
           <View
             style={{
               backgroundColor: '#FFFFFF',
@@ -941,7 +942,7 @@ export function CustomerWorkspace({
                   <Text style={ds.muted}>{formatRupiah(i.lineTotal)}</Text>
                 </View>
               ))}
-              <TotalsBreakdown totals={order.totals} finalLabel={order.payment ? 'Total Pembayaran' : 'Total Tagihan'} />
+              <TotalsBreakdown totals={order.totals} finalLabel={order.payment ? 'Total Pembayaran' : order.status === 'CANCELLED' ? 'Total Dibatalkan' : 'Total Tagihan'} />
               {['IN_KITCHEN', 'READY_TO_SERVE', 'SERVED'].includes(order.status) && (
                 <ActionButton
                   label={busyAction === `bill-${order.id}` ? 'Mengirim Tagihan…' : 'Minta Tagihan'}

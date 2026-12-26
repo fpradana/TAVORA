@@ -87,3 +87,19 @@
 - **Verified locally (`PASS`):** `tests/cp26-cp30-sprint.test.mjs` + `cp21-cp25-hardening.test.mjs` + `cp11-cp15-sim.test.mjs` + `standalone-qa.test.mjs` + `cp8-security-financial-hardening.test.mjs` **24/24 PASS**; mobile/native regression **29/29 PASS**; mobile strict `tsc --noEmit` PASS (0 errors; no mobile lint script configured); `expo export --platform android` PASS (`standalone=1`, `prod=0` sim DB refs); `test_rc*.py` **56/56 PASS**; `rc114_handoff.py --mode package` `PACKAGE_CHECK_ONLY`.
 - **Still `NOT_RUN`:** Physical-device QA on CP30 APK, emulator visual QA, Windows Node 26, independent UAT, formal PRD. Commercial **HOLD**, Production **NO_GO**.
 
+
+## 2026-12-26 — CP31–CP35 Incremental Operational Hardening (`work/cp31-cp35-operational-hardening`)
+
+Source: `eb2e44b`. Skills loaded natively: `token-efficiency`, `caveman`, `ponytail`, `financial-security` (no repo fallback). RTK not used.
+
+- **CP31:** rotated guest sessions are recorded in `sim_retired_sessions` (additive table) and rejected on order, bill and assistance (`CUSTOMER_SESSION_STALE`). Replayed `commandId` with a different guest, order or amount is rejected (`IDEMPOTENCY_PAYLOAD_MISMATCH`: create, pay, cancel, close shift). Identical open assistance requests collapse into one. A newer paid order no longer hides an older unfinished one; cancelled orders stay visible to their owner.
+- **CP32:** one pending approval per order and kind; zero discount rejected; approval audit metadata carries request/order IDs, requester and before/after total. Manager UI disables approve for paid/cancelled orders.
+- **CP33:** QA-only rate comment; aggregate Owner labels no longer hardcode 5%/10% (history may mix rates); per-order labels no longer round fractional rates. No calculation change.
+- **CP34:** cancelled-order visibility (above) and error wording. No redesign.
+- **Verified locally (`PASS`):** root tests `cp8`, `standalone-qa`, `cp11-cp15`, `cp21-cp25`, `cp26-cp30`, `cp31-cp35` **28/28**; mobile `tsc --noEmit`; EA312 and RC96 package verify; `test_rc*.py` **56/56**; `rc114_handoff.py --mode package`.
+- **Manifest DAG:** EA312 `ca80c944…`, RC96 `fbc9e037…`, RC102 `65def2bb…`, RC108 `e07bcbe4…`, RC114 `66384bd2…`.
+- **Open / deferred:** service charge accounting; PBJT/PB1 jurisdiction, rate and base; cash-variance approval thresholds; READY vs CLEANING after payment; whether a pending void should block payment; pending approval amount is not revalidated after items are added; sessions rotated before this build are not in the retired list; native UI redesign, multi-device sync, hardware.
+- **`NOT_RUN`:** UI interaction tests, `expo export`, Android/emulator build (CI), physical QA.
+- **Physical QA needed:** upgrade over CP30 keeps history; session persists after force-stop; new guest/table switch hides prior orders; cancelled order shows as cancelled; duplicate void request shows a message; stale approval can only be rejected.
+
+Commercial **HOLD**, Production **NO_GO**.

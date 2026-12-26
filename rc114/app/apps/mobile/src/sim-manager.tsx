@@ -181,7 +181,11 @@ export function ManagerWorkspace({
             {pendingApprovals.length === 0 ? (
               <EmptyState title="Tidak Ada Permintaan Persetujuan" subtitle="Permintaan void atau diskon khusus dari kasir/pelayan akan muncul di sini." />
             ) : (
-              pendingApprovals.map(a => (
+              pendingApprovals.map(a => {
+                const orderStatus = snapshot.orders.find(o => o.id === a.orderId)?.status;
+                // Engine rejects approval of paid/cancelled orders (ORDER_LOCKED); only rejection can clear it.
+                const stale = orderStatus === 'PAID' || orderStatus === 'CANCELLED';
+                return (
                 <View key={a.id} style={[ds.panel, { borderLeftWidth: 4, borderLeftColor: '#C6903C', gap: 8 }]}>
                   <View style={ds.rowBetween}>
                     <Text style={ds.sectionTitle}>
@@ -190,6 +194,11 @@ export function ManagerWorkspace({
                     <StatusPill label="Menunggu" tone="warning" />
                   </View>
                   <Text style={ds.body}>Alasan: {a.reason}</Text>
+                  {stale && (
+                    <Text style={ds.muted}>
+                      Pesanan sudah {orderStatus === 'PAID' ? 'lunas' : 'dibatalkan'}. Permintaan ini hanya dapat ditolak.
+                    </Text>
+                  )}
                   {a.amount > 0 && <Text style={ds.muted}>Nominal: {formatRupiah(a.amount)}</Text>}
                   <View style={ds.rowBetween}>
                     <ActionButton
@@ -203,6 +212,7 @@ export function ManagerWorkspace({
                       label="Setujui"
                       variant="primary"
                       compact
+                      disabled={stale}
                       onPress={() =>
                         void act(e => e.decideApproval({ actorRole: 'manager', approvalId: a.id, approve: true })).then(res => {
                           if (res) setToast(`Persetujuan ${res.orderCode} disetujui.`);
@@ -212,7 +222,8 @@ export function ManagerWorkspace({
                     />
                   </View>
                 </View>
-              ))
+                );
+              })
             )}
 
             <Text style={[ds.sectionTitle, { marginTop: 4 }]}>Pengecualian & Panggilan Meja ({openReqs.length})</Text>

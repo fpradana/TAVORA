@@ -280,6 +280,11 @@ CREATE TABLE IF NOT EXISTS sim_customer_session (
   updated_at INTEGER NOT NULL
 );
 
+CREATE TABLE IF NOT EXISTS sim_retired_sessions (
+  session_id TEXT PRIMARY KEY,
+  retired_at INTEGER NOT NULL
+);
+
 CREATE TABLE IF NOT EXISTS sim_idempotency (
   command_id TEXT PRIMARY KEY,
   action TEXT NOT NULL,
@@ -616,6 +621,11 @@ export class RestaurantSimEngine {
         );
 
         if (rotateSession) {
+          await this.db.runAsync(
+            'INSERT OR IGNORE INTO sim_retired_sessions(session_id, retired_at) VALUES (?, ?)',
+            current.sessionId,
+            ts,
+          );
           const tableName = SIM_TABLES.find(t => t.id === nextTableId)?.name ?? nextTableId;
           await this.audit(
             'customer',
@@ -636,6 +646,12 @@ export class RestaurantSimEngine {
         };
       }),
     );
+  }
+
+  /** A session ended by table switch / new guest can never act again, even with a stale UI or retry. */
+  private async assertSessionNotRetired(sessionId: string): Promise<void> {
+    const row = await this.db.getFirstAsync('SELECT session_id FROM sim_retired_sessions WHERE session_id = ?', sessionId);
+    assertRule(!row, 'CUSTOMER_SESSION_STALE');
   }
 
   private async nextCounter(name: string): Promise<number> {
@@ -791,7 +807,10 @@ export class RestaurantSimEngine {
       this.tx(async () => {
         assertRole(input.actorRole, ['cashier']);
         const cached = await this.checkIdempotency<SimShift>(input.commandId, 'CLOSE_SHIFT');
-        if (cached) return cached;
+        if (cached) {
+          assertRule(cached.actualCash === input.actualCash, 'IDEMPOTENCY_PAYLOAD_MISMATCH');
+          return cached;
+        }
 
         const open = await this.getOpenShiftRow();
         assertRule(open, 'SHIFT_NOT_OPEN');
@@ -880,8 +899,20 @@ export class RestaurantSimEngine {
         else if (input.source === 'WAITER') assertRole(input.actorRole, ['waiter', 'manager']);
         else assertRole(input.actorRole, ['cashier']);
 
+        const providedSession = input.source === 'CUSTOMER' ? (input.customerSessionId?.trim().slice(0, 80) ?? '') : '';
+        if (providedSession) await this.assertSessionNotRetired(providedSession);
+
         const cached = await this.checkIdempotency<SimOrder>(input.commandId, 'CREATE_ORDER');
-        if (cached) return cached;
+        if (cached) {
+          // A replayed commandId must never hand back another guest's / table's order.
+          assertRule(
+            cached.source === input.source &&
+              cached.tableId === (input.tableId ?? null) &&
+              (!providedSession || cached.customerSessionId === providedSession),
+            'IDEMPOTENCY_PAYLOAD_MISMATCH',
+          );
+          return cached;
+        }
 
         const openShift = await this.getOpenShiftRow();
         assertRule(openShift, 'SHIFT_NOT_OPEN');
@@ -1284,6 +1315,9 @@ export class RestaurantSimEngine {
         assertRole(input.actorRole, ['customer', 'waiter']);
         const table = SIM_TABLES.find(t => t.id === input.tableId);
         assertRule(table, 'INVALID_TABLE');
+        if (input.actorRole === 'customer' && input.customerSessionId) {
+          await this.assertSessionNotRetired(input.customerSessionId.trim());
+        }
         let orderCode: string | null = null;
         if (input.orderId) {
           const o = await this.db.getFirstAsync<{
@@ -1304,6 +1338,26 @@ export class RestaurantSimEngine {
         const id = this.id();
         const ts = this.now();
         const note = (input.note ?? 'Membutuhkan bantuan pelayan').trim().slice(0, 140);
+        const open = await this.db.getFirstAsync<{ id: string; created_at: number }>(
+          "SELECT id, created_at FROM sim_service_requests WHERE table_id = ? AND order_id IS ? AND kind = 'ASSISTANCE' AND note = ? AND status = 'OPEN'",
+          table.id,
+          input.orderId ?? null,
+          note,
+        );
+        if (open) {
+          return {
+            id: open.id,
+            tableId: table.id,
+            tableName: table.name,
+            orderId: input.orderId ?? null,
+            orderCode,
+            kind: 'ASSISTANCE',
+            note,
+            status: 'OPEN',
+            createdAt: open.created_at,
+            resolvedAt: null,
+          };
+        }
         await this.db.runAsync(
           `INSERT INTO sim_service_requests(id, table_id, table_name, order_id, order_code, kind, note, status, created_at)
            VALUES (?, ?, ?, ?, ?, 'ASSISTANCE', ?, 'OPEN', ?)`,
@@ -1336,6 +1390,9 @@ export class RestaurantSimEngine {
     return this.runSerialized(() =>
       this.tx(async () => {
         assertRole(input.actorRole, ['customer', 'waiter', 'cashier']);
+        if (input.actorRole === 'customer' && input.customerSessionId) {
+          await this.assertSessionNotRetired(input.customerSessionId.trim());
+        }
         const row = await this.db.getFirstAsync<{
           id: string;
           order_code: string;
@@ -1412,7 +1469,13 @@ export class RestaurantSimEngine {
       this.tx(async () => {
         assertRole(input.actorRole, ['cashier']);
         const cached = await this.checkIdempotency<SimOrder>(input.commandId, 'PAY_ORDER');
-        if (cached) return cached;
+        if (cached) {
+          assertRule(
+            cached.id === input.orderId && cached.payment?.cashReceived === input.cashReceived,
+            'IDEMPOTENCY_PAYLOAD_MISMATCH',
+          );
+          return cached;
+        }
 
         const openShift = await this.getOpenShiftRow();
         assertRule(openShift, 'SHIFT_NOT_OPEN');
@@ -1489,7 +1552,10 @@ export class RestaurantSimEngine {
       this.tx(async () => {
         assertRole(input.actorRole, ['cashier', 'manager', 'owner']);
         const cached = await this.checkIdempotency<SimOrder>(input.commandId, 'CANCEL_ORDER');
-        if (cached) return cached;
+        if (cached) {
+          assertRule(cached.id === input.orderId, 'IDEMPOTENCY_PAYLOAD_MISMATCH');
+          return cached;
+        }
 
         const reason = input.reason.trim();
         assertRule(reason.length >= 3, 'CANCEL_REASON_REQUIRED');
@@ -1542,6 +1608,13 @@ export class RestaurantSimEngine {
         assertRule(reason.length >= 3, 'APPROVAL_REASON_REQUIRED');
         assertMoney(input.amount, 'INVALID_APPROVAL_AMOUNT');
         assertRule(input.amount <= order.totals.subtotal, 'INVALID_APPROVAL_AMOUNT');
+        assertRule(input.kind !== 'DISCOUNT' || input.amount > 0, 'INVALID_APPROVAL_AMOUNT');
+        const pending = await this.db.getFirstAsync(
+          "SELECT id FROM sim_approvals WHERE order_id = ? AND kind = ? AND status = 'PENDING'",
+          order.id,
+          input.kind,
+        );
+        assertRule(!pending, 'APPROVAL_ALREADY_PENDING');
 
         const id = this.id();
         const ts = this.now();
@@ -1558,8 +1631,11 @@ export class RestaurantSimEngine {
           ts,
         );
         await this.audit(input.actorRole, 'APPROVAL_REQUESTED', 'approval', order.orderCode, `Permintaan ${input.kind} untuk ${order.orderCode}`, {
+          approvalId: id,
+          orderId: order.id,
           kind: input.kind,
           amount: input.amount,
+          reason,
         });
         return {
           id,
@@ -1666,7 +1742,17 @@ export class RestaurantSimEngine {
           'approval',
           row.order_code,
           `${row.kind} untuk ${row.order_code} ${input.approve ? 'disetujui' : 'ditolak'}`,
-          { kind: row.kind, amount: row.amount, approve: input.approve },
+          {
+            approvalId: row.id,
+            orderId: row.order_id,
+            requestedBy: row.requested_by,
+            kind: row.kind,
+            amount: row.amount,
+            approve: input.approve,
+            orderStatusBefore: order.status,
+            totalBefore: order.totals.total,
+            totalAfter: (await this.loadOrder(row.order_id)).totals.total,
+          },
         );
 
         return {

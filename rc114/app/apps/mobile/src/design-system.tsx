@@ -717,8 +717,8 @@ export function TotalsBreakdown({
   darkGrand?: boolean;
   finalLabel?: string;
 }) {
-  const servicePct = (totals.serviceBps / 100).toFixed(0);
-  const taxPct = (totals.taxBps / 100).toFixed(0);
+  const servicePct = String(totals.serviceBps / 100);
+  const taxPct = String(totals.taxBps / 100);
   return (
     <View style={{ gap: 7 }}>
       <View style={ds.rowBetween}>

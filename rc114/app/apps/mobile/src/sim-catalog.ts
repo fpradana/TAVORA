@@ -76,6 +76,7 @@ export const SIM_RESTAURANT: SimRestaurantInfo = {
   name: 'TAVORA Bistro',
   branch: 'Kemang · QA Mandiri',
   address: 'Jl. Kemang Raya No. 18, Jakarta Selatan (Data Sintetis)',
+  // QA-ONLY synthetic rates, not a production or regulatory policy. Orders snapshot their own bps.
   serviceBps: 500, // 5%
   taxBps: 1000, // 10% PB1 on (net + service), matching @tavora/poc-core
   largeOpeningWarningIdr: 50_000_000,
