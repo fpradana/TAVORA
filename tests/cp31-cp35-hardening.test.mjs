@@ -127,3 +127,45 @@ test('CP33: QA financial rates are integer basis points and are snapshotted per 
   assert.equal(order.totals.serviceBps, SIM_RESTAURANT.serviceBps);
   assert.equal(order.totals.taxBps, SIM_RESTAURANT.taxBps);
 });
+
+test('CP35.1: missing, fabricated and wrong-table customer sessions fail closed', async () => {
+  const { engine, raw } = await setup();
+  const session = await engine.getCustomerSession();
+  for (const [customerSessionId, tableId] of [[undefined, session.tableId], ['fabricated', session.tableId], [session.sessionId, 't2']]) {
+    await assert.rejects(() => engine.createOrder({ actorRole: 'customer', source: 'CUSTOMER', tableId, customerSessionId, selections: rice }), /CUSTOMER_SESSION_MISMATCH/);
+    await assert.rejects(() => engine.requestAssistance({ actorRole: 'customer', tableId, customerSessionId }), /CUSTOMER_SESSION_MISMATCH/);
+  }
+  assert.equal(raw.prepare('SELECT COUNT(*) AS n FROM sim_orders').get().n, 0);
+});
+
+test('CP35.1: assistance retries are isolated across guest rotation', async () => {
+  const { engine } = await setup();
+  const first = await engine.getCustomerSession();
+  const call = session => engine.requestAssistance({ actorRole: 'customer', tableId: session.tableId, customerSessionId: session.sessionId });
+  const a = await call(first);
+  assert.equal((await call(first)).id, a.id);
+  const second = await engine.updateCustomerSession({ startNewSession: true });
+  const b = await call(second);
+  assert.notEqual(a.id, b.id);
+  assert.equal((await call(second)).id, b.id);
+});
+
+test('CP35.1: changed order payload cannot replay a command', async () => {
+  const { engine } = await setup();
+  const session = await engine.getCustomerSession();
+  const a = await guestOrder(engine, session, 'payload');
+  assert.equal((await guestOrder(engine, session, 'payload')).id, a.id);
+  await assert.rejects(() => engine.createOrder({ actorRole: 'customer', source: 'CUSTOMER', tableId: session.tableId, customerSessionId: session.sessionId, selections: [{ ...rice[0], qty: 2 }], commandId: 'payload' }), /IDEMPOTENCY_PAYLOAD_MISMATCH/);
+});
+
+test('CP35.1: legacy approval without snapshot cannot mutate money', async () => {
+  const { engine, raw } = await setup();
+  const order = await engine.createOrder({ actorRole: 'waiter', source: 'WAITER', tableId: 't3', selections: rice });
+  const req = await engine.requestApproval({ actorRole: 'cashier', orderId: order.id, kind: 'DISCOUNT', amount: 1000, reason: 'alasan uji' });
+  raw.prepare('UPDATE sim_approvals SET order_snapshot = NULL WHERE id = ?').run(req.id);
+  const before = raw.prepare('SELECT * FROM sim_orders WHERE id = ?').get(order.id);
+  await assert.rejects(() => engine.decideApproval({ actorRole: 'manager', approvalId: req.id, approve: true }), /APPROVAL_STALE/);
+  assert.deepEqual(raw.prepare('SELECT * FROM sim_orders WHERE id = ?').get(order.id), before);
+  assert.equal(raw.prepare('SELECT status FROM sim_approvals WHERE id = ?').get(req.id).status, 'PENDING');
+  await engine.decideApproval({ actorRole: 'manager', approvalId: req.id, approve: false });
+});
