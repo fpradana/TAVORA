@@ -570,6 +570,7 @@ export class RestaurantSimEngine {
       await this.ensureColumn('sim_orders', 'customer_session_id', 'TEXT');
       await this.ensureColumn('sim_service_requests', 'customer_session_id', 'TEXT');
       await this.ensureColumn('sim_approvals', 'order_snapshot', 'TEXT');
+      await this.ensureColumn('sim_idempotency', 'payload_fingerprint', 'TEXT');
       await this.ensureColumn('sim_audit_events', 'outcome', "TEXT NOT NULL DEFAULT 'SUCCESS'");
       await this.ensureColumn('sim_audit_events', 'metadata_json', 'TEXT');
       await this.db.execAsync(IMMUTABILITY_TRIGGERS_SQL);
@@ -675,25 +676,27 @@ export class RestaurantSimEngine {
     return next;
   }
 
-  private async checkIdempotency<T>(commandId: string | undefined, action: string): Promise<T | null> {
+  private async checkIdempotency<T>(commandId: string | undefined, action: string, payload: string): Promise<T | null> {
     if (!commandId) return null;
-    const row = await this.db.getFirstAsync<{ action: string; result_json: string }>(
-      'SELECT action, result_json FROM sim_idempotency WHERE command_id = ?',
+    const row = await this.db.getFirstAsync<{ action: string; result_json: string; payload_fingerprint: string | null }>(
+      'SELECT action, result_json, payload_fingerprint FROM sim_idempotency WHERE command_id = ?',
       commandId,
     );
     if (!row) return null;
     assertRule(row.action === action, 'IDEMPOTENCY_ACTION_MISMATCH');
+    assertRule(row.payload_fingerprint === payload, 'IDEMPOTENCY_PAYLOAD_MISMATCH');
     return JSON.parse(row.result_json) as T;
   }
 
-  private async saveIdempotency(commandId: string | undefined, action: string, result: unknown): Promise<void> {
+  private async saveIdempotency(commandId: string | undefined, action: string, result: unknown, payload: string): Promise<void> {
     if (!commandId) return;
     await this.db.runAsync(
-      'INSERT INTO sim_idempotency(command_id, action, result_json, created_at) VALUES (?, ?, ?, ?)',
+      'INSERT INTO sim_idempotency(command_id, action, result_json, created_at, payload_fingerprint) VALUES (?, ?, ?, ?, ?)',
       commandId,
       action,
       JSON.stringify(result),
       this.now(),
+      payload,
     );
   }
 
@@ -750,7 +753,8 @@ export class RestaurantSimEngine {
     return this.runSerialized(() =>
       this.tx(async () => {
         assertRole(input.actorRole, ['cashier']);
-        const cached = await this.checkIdempotency<SimShift>(input.commandId, 'OPEN_SHIFT');
+        const payload = JSON.stringify([input.actorRole, input.openingCash, (input.operatorName ?? 'Kasir QA').trim().slice(0, 60) || 'Kasir QA']);
+        const cached = await this.checkIdempotency<SimShift>(input.commandId, 'OPEN_SHIFT', payload);
         if (cached) return cached;
 
         assertMoney(input.openingCash, 'INVALID_OPENING_CASH');
@@ -801,7 +805,7 @@ export class RestaurantSimEngine {
           `Shift ${shiftCode} dibuka oleh ${operatorName} dengan modal ${input.openingCash}`,
           { openingCash: input.openingCash, operatorName },
         );
-        await this.saveIdempotency(input.commandId, 'OPEN_SHIFT', shift);
+        await this.saveIdempotency(input.commandId, 'OPEN_SHIFT', shift, payload);
         return shift;
       }),
     );
@@ -816,7 +820,8 @@ export class RestaurantSimEngine {
     return this.runSerialized(() =>
       this.tx(async () => {
         assertRole(input.actorRole, ['cashier']);
-        const cached = await this.checkIdempotency<SimShift>(input.commandId, 'CLOSE_SHIFT');
+        const payload = JSON.stringify([input.actorRole, input.actualCash, input.reason.trim()]);
+        const cached = await this.checkIdempotency<SimShift>(input.commandId, 'CLOSE_SHIFT', payload);
         if (cached) {
           assertRule(cached.actualCash === input.actualCash, 'IDEMPOTENCY_PAYLOAD_MISMATCH');
           return cached;
@@ -885,7 +890,7 @@ export class RestaurantSimEngine {
           `Shift ${open.shift_code} ditutup · kas diharapkan ${expectedCash} · fisik ${input.actualCash} · selisih ${variance}`,
           { expectedCash, actualCash: input.actualCash, variance, reason },
         );
-        await this.saveIdempotency(input.commandId, 'CLOSE_SHIFT', shift);
+        await this.saveIdempotency(input.commandId, 'CLOSE_SHIFT', shift, payload);
         return shift;
       }),
     );
@@ -912,7 +917,8 @@ export class RestaurantSimEngine {
         const providedSession = input.source === 'CUSTOMER' ? (input.customerSessionId?.trim().slice(0, 80) ?? '') : '';
         if (input.source === 'CUSTOMER') await this.assertActiveCustomerSession(providedSession, input.tableId ?? null);
 
-        const cached = await this.checkIdempotency<SimOrder>(input.commandId, 'CREATE_ORDER');
+        const payload = JSON.stringify([input.actorRole, input.source, input.tableId ?? null, providedSession, input.customerName?.trim().slice(0, 60) || null, (input.note ?? '').trim().slice(0, 200), input.selections.map(priceSelection), input.discount ?? 0, input.sendToKitchen !== false]);
+        const cached = await this.checkIdempotency<SimOrder>(input.commandId, 'CREATE_ORDER', payload);
         if (cached) {
           // A replayed commandId must never hand back another guest's / table's order.
           assertRule(
@@ -1033,7 +1039,7 @@ export class RestaurantSimEngine {
           `Pesanan ${orderCode} (${table ? table.name : 'Bawa Pulang'}) total ${totals.total}`,
           { subtotal: totals.subtotal, service: totals.service, tax: totals.tax, total: totals.total, source: input.source },
         );
-        await this.saveIdempotency(input.commandId, 'CREATE_ORDER', order);
+        await this.saveIdempotency(input.commandId, 'CREATE_ORDER', order, payload);
         return order;
       }),
     );
@@ -1482,7 +1488,8 @@ export class RestaurantSimEngine {
     return this.runSerialized(() =>
       this.tx(async () => {
         assertRole(input.actorRole, ['cashier']);
-        const cached = await this.checkIdempotency<SimOrder>(input.commandId, 'PAY_ORDER');
+        const payload = JSON.stringify([input.actorRole, input.orderId, input.cashReceived]);
+        const cached = await this.checkIdempotency<SimOrder>(input.commandId, 'PAY_ORDER', payload);
         if (cached) {
           assertRule(
             cached.id === input.orderId && cached.payment?.cashReceived === input.cashReceived,
@@ -1550,7 +1557,7 @@ export class RestaurantSimEngine {
             changeAmount,
           },
         );
-        await this.saveIdempotency(input.commandId, 'PAY_ORDER', paidOrder);
+        await this.saveIdempotency(input.commandId, 'PAY_ORDER', paidOrder, payload);
         return paidOrder;
       }),
     );
@@ -1565,7 +1572,8 @@ export class RestaurantSimEngine {
     return this.runSerialized(() =>
       this.tx(async () => {
         assertRole(input.actorRole, ['cashier', 'manager', 'owner']);
-        const cached = await this.checkIdempotency<SimOrder>(input.commandId, 'CANCEL_ORDER');
+        const payload = JSON.stringify([input.actorRole, input.orderId, input.reason.trim()]);
+        const cached = await this.checkIdempotency<SimOrder>(input.commandId, 'CANCEL_ORDER', payload);
         if (cached) {
           assertRule(cached.id === input.orderId, 'IDEMPOTENCY_PAYLOAD_MISMATCH');
           return cached;
@@ -1600,7 +1608,7 @@ export class RestaurantSimEngine {
         await this.audit(input.actorRole, 'ORDER_CANCELLED', 'order', order.orderCode, `Pesanan ${order.orderCode} dibatalkan: ${reason}`, {
           reason,
         });
-        await this.saveIdempotency(input.commandId, 'CANCEL_ORDER', cancelled);
+        await this.saveIdempotency(input.commandId, 'CANCEL_ORDER', cancelled, payload);
         return cancelled;
       }),
     );
