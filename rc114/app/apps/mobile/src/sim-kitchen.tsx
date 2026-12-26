@@ -123,7 +123,7 @@ export function KitchenWorkspace({
 
         <View style={ds.rowBetween}>
           <StatusPill
-            label={isQueued ? 'Antrean' : isPreparing ? `Dimasak (${ticket.readyItemCount}/${ticket.totalItemCount})` : ticket.status === 'READY' ? 'Siap Disajikan' : 'Disajikan'}
+            label={isQueued ? 'Antrean' : isPreparing ? (ticket.allItemsReady ? 'Semua item siap' : `Item siap (${ticket.readyItemCount}/${ticket.totalItemCount})`) : ticket.status === 'READY' ? 'Siap Disajikan' : 'Disajikan'}
             tone={isQueued ? 'accent' : isPreparing ? 'warning' : 'success'}
           />
           {isPreparing && !ticket.allItemsReady && (
