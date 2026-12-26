@@ -39,6 +39,16 @@ import {
 } from './design-system';
 import { ItemConfigModal } from './sim-item-modal';
 
+// Decorative bag mark; the enclosing controls provide accessible labels.
+function CartBagIcon({ color }: { color: string }) {
+  return (
+    <View accessible={false} importantForAccessibility="no-hide-descendants" style={{ width: 20, height: 22, alignItems: 'center', justifyContent: 'flex-end' }}>
+      <View style={{ position: 'absolute', top: 1, width: 9, height: 9, borderWidth: 1.5, borderColor: color, borderRadius: 5 }} />
+      <View style={{ width: 18, height: 15, borderWidth: 1.5, borderColor: color, borderRadius: 3 }} />
+    </View>
+  );
+}
+
 const ORDER_STEPS = [
   { key: 'PENDING_CONFIRMATION', label: 'Menunggu konfirmasi' },
   { key: 'IN_KITCHEN', label: 'Dimasak' },
@@ -333,10 +343,10 @@ export function CustomerWorkspace({
               borderRadius: 40,
               paddingVertical: 5,
               paddingHorizontal: 10,
-              minHeight: 40,
+              minHeight: 44,
             }}
           >
-            <Text style={{ fontSize: 13 }}>🛍</Text>
+            <CartBagIcon color={webTokens.customer.ink} />
             {isTablet && (
               <Text style={{ fontSize: 13, fontWeight: '600', color: webTokens.customer.ink }}>Pesanan</Text>
             )}
@@ -753,7 +763,7 @@ export function CustomerWorkspace({
                   justifyContent: 'center',
                 }}
               >
-                <Text style={{ fontSize: 16 }}>🛍</Text>
+                <CartBagIcon color="#FFFFFF" />
               </View>
               <View>
                 <Text style={{ color: '#D7E5DC', fontSize: 11, fontWeight: '600' }}>Keranjang · {cartQty} item</Text>
