@@ -126,7 +126,7 @@ export function OwnerWorkspace({
                         <Text style={ds.money}>{formatRupiah(row.value)}</Text>
                       </View>
                       <View style={{ height: 7, backgroundColor: webTokens.owner.barTrack, borderRadius: 4, overflow: 'hidden' }}>
-                        <View style={{ height: 7, width: `${Math.max(4, Math.min(100, row.pct))}%`, backgroundColor: webTokens.owner.barPrimary, borderRadius: 4 }} />
+                        <View style={{ height: 7, width: `${row.pct > 0 ? Math.max(4, Math.min(100, row.pct)) : 0}%`, backgroundColor: webTokens.owner.barPrimary, borderRadius: 4 }} />
                       </View>
                     </View>
                   ))}
@@ -169,7 +169,7 @@ export function OwnerWorkspace({
                     >
                       {shiftSeries.map((sh, idx) => {
                         const isLatest = idx === shiftSeries.length - 1;
-                        const hPct = sh.cashSales > 0 ? Math.max(12, Math.round((sh.cashSales / maxShiftSales) * 100)) : 4;
+                        const hPct = sh.cashSales > 0 ? Math.max(12, Math.round((sh.cashSales / maxShiftSales) * 100)) : 0;
                         return (
                           <View key={sh.id} style={{ flex: 1, alignItems: 'center', height: '100%', justifyContent: 'flex-end', gap: 5 }}>
                             <Text style={{ fontSize: 10, fontWeight: '700', color: webTokens.owner.ink, fontVariant: ['tabular-nums'] }} numberOfLines={1}>
