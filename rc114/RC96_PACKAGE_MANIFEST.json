@@ -476,7 +476,7 @@
     },
     "app/EA312_FILE_MANIFEST.json": {
       "bytes": 439472,
-      "sha256": "ade9380061a42a748eaa1a76ca3f3a8421ad28d1f7e9c52fee6ed180718252a1"
+      "sha256": "d67b036ce862e4a06d236de7f04ce7ccbbd88fea2ad8fd9ac64960427f92d9f2"
     },
     "app/EA58_FILE_MANIFEST.json": {
       "bytes": 274776,
@@ -11647,8 +11647,8 @@
       "sha256": "577bf8fc2098adf2a007f99e018c8e1ff0dc91b52d88880cc355deefd04186cb"
     },
     "app/tests/native-unified.test.mjs": {
-      "bytes": 14068,
-      "sha256": "5ba9010e76291fdf3ac75bc10ec918e833215f5f2e0a5e7ed439ca916cffcdf5"
+      "bytes": 14906,
+      "sha256": "1199a73f0230224a78186388694090fb21b7280a134241189f4d619ec31aaf10"
     },
     "app/tests/offline-allocation.test.mjs": {
       "bytes": 9859,

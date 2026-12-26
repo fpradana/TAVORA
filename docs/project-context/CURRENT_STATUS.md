@@ -44,3 +44,9 @@
 - **Scope:** Parity matrix (`docs/project-context/CP36_CP38_PARITY_MATRIX.md`), native `SearchIcon` replacing `⌕` glyphs (`design-system.tsx`), Customer/Cashier/Waiter/Kitchen 44–48 dp touch targets & `accessibilityLabel`/`accessibilityState`, refined top-down `TableGraphic`, Manager explicit `Kedaluwarsa` stale-approval badge, Owner narrow-width KPI wrap & accessible shift chart label. No financial, schema, session-security, approval-policy, or idempotency logic modified.
 - **Verified locally (`PASS`):** Targeted Node regression (`cp8`, `standalone-qa`, `cp11-cp15`, `cp21-cp25`, `cp26-cp30`, `cp31-cp35`) **37/37 PASS** (`4.68s`).
 - **`NOT_RUN`:** Mobile `tsc --noEmit` (no `node_modules` installed locally in `rc114/app`), `expo export`, emulator/browser screenshots at 320–1024 dp, physical device QA, CI runs. Commercial **HOLD**, Production **NO_GO**.
+
+## CP39–CP40 shared authority regression — 2026-12-26
+
+- Fresh local Windows QA on base `079af86ee8a08e5e266572f961fb5623f802619a`: eight requested suites **90/90 PASS**; additional native/financial/offline run **92/92 PASS** (164 distinct tests). New in-flight session change regression proves real HTTP commit and SQLite exact replay leave one request. No runtime defects demonstrated. Mobile strict TypeScript **PASS** in isolated dependency stage.
+- EA312 through RC114 five manifests **MATCH**; RC114 handoff **PACKAGE_CHECK_ONLY**, runner PASS, exit 0, diagnostic only. See CP39_SYNC_FOUNDATION.md for acceptance mapping and SESSION_HANDOFF.md for hashes.
+- CP37 premium visual parity and CP38 physical responsive acceptance remain partial. CP40 CI requested, APK and physical/LAN/printer acceptance NOT_RUN for this checkpoint. Commercial **HOLD**, Production **NO_GO**.

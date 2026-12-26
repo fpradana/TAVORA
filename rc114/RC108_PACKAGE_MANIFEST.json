@@ -20,7 +20,7 @@
     },
     "RC102_PACKAGE_MANIFEST.json": {
       "bytes": 505406,
-      "sha256": "225ccd664a10e9d7292087ed1b1479f0b16d20cdd82ddc72f7f14cc5d7cbca70"
+      "sha256": "c2b5eb0faf93bf39c9b3b0d2ba16fe7167a95df4190abb27cbaab6f6b8ed4637"
     },
     "RC12_PACKAGE_MANIFEST.json": {
       "bytes": 455462,
@@ -92,7 +92,7 @@
     },
     "RC96_PACKAGE_MANIFEST.json": {
       "bytes": 504362,
-      "sha256": "d5a68441f48e5760077fe9a62eb6ea8f7c1e7d4ded88c3045e0d9ac2149383d3"
+      "sha256": "7a96c295065e986433cdf95c6226bd52da524d9224258be16ec266bfc0aa7089"
     },
     "README_RC102_START_HERE.txt": {
       "bytes": 1386,
@@ -504,7 +504,7 @@
     },
     "app/EA312_FILE_MANIFEST.json": {
       "bytes": 439472,
-      "sha256": "ade9380061a42a748eaa1a76ca3f3a8421ad28d1f7e9c52fee6ed180718252a1"
+      "sha256": "d67b036ce862e4a06d236de7f04ce7ccbbd88fea2ad8fd9ac64960427f92d9f2"
     },
     "app/EA58_FILE_MANIFEST.json": {
       "bytes": 274776,
@@ -11675,8 +11675,8 @@
       "sha256": "577bf8fc2098adf2a007f99e018c8e1ff0dc91b52d88880cc355deefd04186cb"
     },
     "app/tests/native-unified.test.mjs": {
-      "bytes": 14068,
-      "sha256": "5ba9010e76291fdf3ac75bc10ec918e833215f5f2e0a5e7ed439ca916cffcdf5"
+      "bytes": 14906,
+      "sha256": "1199a73f0230224a78186388694090fb21b7280a134241189f4d619ec31aaf10"
     },
     "app/tests/offline-allocation.test.mjs": {
       "bytes": 9859,
@@ -11840,11 +11840,11 @@
     },
     "qa/rc102_closeout.py": {
       "bytes": 10141,
-      "sha256": "074bc2ec93f1d1a74a5f5148835ff4afb88c634850fcd2e394647557e7e98bfd"
+      "sha256": "b64fd0ccc6dd4163ebc3431f0b1909798cdfda81029c6de83aeb57067ec648e3"
     },
     "qa/rc108_readiness.py": {
       "bytes": 9685,
-      "sha256": "a6bd27ed96b1e31c971720dec74ecbb72de707abd6b2692287abf943fd2ba374"
+      "sha256": "ac0a0774a428f9afe1daacf3cbb5fbc9f0c9d645754af2d80ae807cd726cd12b"
     },
     "qa/rc12-browser.py": {
       "bytes": 4115,
