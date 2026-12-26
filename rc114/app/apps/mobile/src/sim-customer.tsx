@@ -40,7 +40,7 @@ import {
 import { ItemConfigModal } from './sim-item-modal';
 
 const ORDER_STEPS = [
-  { key: 'PENDING_CONFIRMATION', label: 'Diterima' },
+  { key: 'PENDING_CONFIRMATION', label: 'Menunggu konfirmasi' },
   { key: 'IN_KITCHEN', label: 'Dimasak' },
   { key: 'READY_TO_SERVE', label: 'Siap' },
   { key: 'SERVED', label: 'Disajikan' },
@@ -552,7 +552,7 @@ export function CustomerWorkspace({
         </View>
 
         {/* Pill Category Tabs with circular food thumbnails */}
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 7, paddingVertical: 2, paddingRight: 16 }}>
+        <ScrollView horizontal showsHorizontalScrollIndicator contentContainerStyle={{ gap: 7, paddingVertical: 2, paddingRight: 16 }}>
           {[{ id: 'all', name: 'Semua' }, ...SIM_CATEGORIES].map(cat => {
             const active = categoryId === cat.id;
             const thumb = cat.id === 'all' ? null : CATEGORY_IMAGES[cat.id];
