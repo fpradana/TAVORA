@@ -607,11 +607,13 @@ export function SegmentedTabs<T extends string>({
           <Pressable
             key={tab.key}
             accessibilityRole="tab"
+            accessibilityLabel={tab.count !== undefined && tab.count > 0 ? `${tab.label}, ${tab.count}` : tab.label}
             accessibilityState={{ selected }}
             onPress={() => onChange(tab.key)}
             style={{
               flex: 1,
-              minHeight: 40,
+              minHeight: 48,
+              minWidth: 0,
               paddingHorizontal: 6,
               paddingVertical: 7,
               borderRadius: 9,
@@ -641,6 +643,7 @@ export function SegmentedTabs<T extends string>({
               adjustsFontSizeToFit
               minimumFontScale={0.82}
               style={{
+                flexShrink: 1,
                 fontSize: 12,
                 fontWeight: '700',
                 color: dark ? (selected ? '#FFFFFF' : webTokens.kds.muted) : selected ? '#8E2E1B' : '#383A35',
