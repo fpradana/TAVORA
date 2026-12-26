@@ -2,7 +2,7 @@
 import argparse, hashlib, http.server, json, os, platform, re, shutil, subprocess, sys, tempfile, threading, uuid, zipfile
 from pathlib import Path
 from rc102_closeout import ROOT, BASE, SOURCE, HIST, require, safe_file, verify_manifest, audit_run, plan, readj, sha, AuditError
-ANCHOR='aadfa291591e317da01f881b3bd3e60a66b4535ffff8d79996806a0f4a7ec521'
+ANCHOR='225ccd664a10e9d7292087ed1b1479f0b16d20cdd82ddc72f7f14cc5d7cbca70'
 LIMIT=128*1024*1024
 
 def package(root):

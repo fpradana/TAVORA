@@ -134,3 +134,17 @@ Commercial **HOLD**, Production **NO_GO**, release_authorized false.
 - **Verified locally (`PASS`):** Targeted Node tests (`cp8`, `standalone-qa`, `cp11-cp15`, `cp21-cp25`, `cp26-cp30`, `cp31-cp35`) **37/37 PASS** (`4.68s`).
 - **`NOT_RUN`:** Local mobile `tsc --noEmit` (no local `node_modules`), `expo export`, native/emulator screenshots (320/360/390/768/1024 dp), physical device QA, full Playwright.
 - **CI requested:** Push with `[ci-core] [ci-android]` (no local APK build or CI polling). Commercial **HOLD**, Production **NO_GO**.
+
+
+## 2026-12-26 — CP38.1 Package Integrity Remediation (`work/cp36-cp40-ui-sync`)
+
+- **CI failure investigated:** Run `51962951699` / job `160660165442` on `c510ca5885184aec3e806e51aa5c9112b66211ed` (`EA312` 2,868 MATCH, `RC96` 3,218 MATCH, Python `56/56 PASS`, `RC114` package handoff failed with `file mismatch: qa/rc102_closeout.py`).
+- **Root cause:** Dependency-ordering bug in CP36–CP38 — anchor constants in `qa/rc102_closeout.py`, `qa/rc108_readiness.py`, and `qa/rc114_handoff.py` were updated *after* writing `RC102`/`RC108`/`RC114` manifests. No CRLF difference (`git_crlf=False`, `wt_crlf=False`).
+- **Fix (strict dependency order, zero app/logic/UI/fixture changes):**
+  1. Re-hashed `qa/rc102_closeout.py` into `RC102_PACKAGE_MANIFEST.json` (`225ccd664a10e9d7292087ed1b1479f0b16d20cdd82ddc72f7f14cc5d7cbca70`).
+  2. Updated `qa/rc108_readiness.py` `ANCHOR`, then re-hashed `RC102`, `qa/rc102_closeout.py`, and `qa/rc108_readiness.py` into `RC108_PACKAGE_MANIFEST.json` (`b7a07e0cc358a43109ac7495edac99cba7c1051c6edbff2ba98b3659c345b38b`).
+  3. Updated `qa/rc114_handoff.py` `ANCHOR`, then re-hashed `RC102`, `RC108`, `qa/rc102_closeout.py`, `qa/rc108_readiness.py`, and `qa/rc114_handoff.py` into `RC114_PACKAGE_MANIFEST.json` (`a507a81fe20fa5bbbac4b2026bcf75874358ea03e5423c19f57ae65b7d35d055`).
+- **Verified locally:**
+  - All 5 manifests (`EA312` 2,868, `RC96` 3,218, `RC102` 3,225, `RC108` 3,234, `RC114` 3,250): **0 missing, 0 real mismatches**.
+  - Exact package gate on canonical LF temp stage outside repo (`rc114_handoff.py <tmp> --mode package --confirm-synthetic`): **EXIT `0`**, `PACKAGE_CHECK_ONLY`, `runner_state: PASS`, `blocked_prerequisites: []`, `package_files: 3250`, `classification: DIAGNOSTIC_ONLY`, `summary_sha256: 6f6d437e45e019f304dbd452dea0fd5234bd4bd118e064a225c5516ab864af63`.
+- **CI requested:** Push with `[ci-core]` (no CI polling, no local APK build). Commercial **HOLD**, Production **NO_GO**.
