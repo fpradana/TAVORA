@@ -53,6 +53,15 @@
 - [x] KDS queue exposes a polite live region for assistive technology.
 - [x] Responsive KDS layout and visible keyboard focus states refined.
 
+## Iteration 16–18 — Demo persistence, analytics and onboarding
+- [x] Demo orders, catalog availability, stock quantities, shift values and order counters restore from browser localStorage.
+- [x] Demo interactions persist after click/change and page exit.
+- [x] Reset demo control clears only the showcase's versioned localStorage key after confirmation.
+- [x] Owner analytics derive paid revenue, average paid ticket, unpaid count, top-selling items and kitchen status from persisted demo orders.
+- [x] Analytics avoid fabricated time trends where timestamp history is insufficient.
+- [x] Guided onboarding modal explains the end-to-end customer, kitchen and owner workflow.
+- [x] JavaScript syntax checked after each implementation iteration.
+
 ## Static verification
 - [x] Inline JavaScript parses successfully with V8 `new Function` syntax check.
 - [x] Three primary screen roots and key workflow elements present.
