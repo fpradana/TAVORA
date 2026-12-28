@@ -26,3 +26,7 @@ D01 Customer catalog/cart/progress; D02 Waiter floor plan/queue; D03 Kitchen act
 D07 System bars, long labels, keyboard/modal, large font, touch targets. Record viewport and font scale. Tablet and other unavailable configurations NOT_RUN.
 
 For each case record status PASS/FAIL/BLOCKED/NOT_RUN, actual observation, screenshot/video filename, expected result and defect ID. Stop on data loss, duplicate payment or session leak. Never infer unseen behavior from static screenshots. Commercial HOLD / Production NO_GO.
+
+## Latest verified QA candidate — 2026-12-28
+
+Use the standalone artifact from [CI 52278206305](https://github.com/fpradana/TAVORA/actions/runs/52278206305/artifacts/18044117048), build source `b502cf40b6a980aa1a7633f8c8275300507b7dcb`, APK SHA-256 `216281c6076d95dd6e6b4d777034b8cfd61dae1c37db2ef6f46810b8b35bc1c3`, version 0.90.27. The final Prisma-only source commit `a45435c0df4fc1b01588d72758522edf63d38b28` retains the exact native source marker; core CI 52279826967 passed. The earlier CP40 artifact remains historical evidence. All physical cases remain NOT_RUN and the no-uninstall/no-data-clear instructions above apply. Actual upgrade signature compatibility is unverified; stop on installer failure and record the exact error. Commercial HOLD / Production NO_GO.

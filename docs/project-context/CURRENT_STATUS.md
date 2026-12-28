@@ -66,3 +66,8 @@
 ### CP43/CP46 approved Prisma override follow-up
 
 - Full framework dependency audit initially found four high entries on effect/mysql2/Prisma; approved scoped effect 3.22.1 and mysql2 3.27.0 override reduces audit to zero findings. Prisma 7.10.1 retained. Node 22 validate/generate/API strict TS/read-only schema diff PASS. Mobile marker unchanged, targeted 43/43 and Python 56/56 PASS, five manifests MATCH. New core CI required for exact source. Physical and production gates remain open.
+
+### Final CP41–CP50 verified delivery
+
+- Run 52278206305 at `b502cf40b6a980aa1a7633f8c8275300507b7dcb`: all 8 jobs SUCCESS. Independently verified RC108 bundle FULL_RUN_ARTIFACTS_CONSISTENT (1,296 tests, 23/23 browser groups, 142/142 entries, 55 files) and three signed QA APK reports, artifact checksums and source marker. Actual artifact lock audit zero findings, install NOT_RUN.
+- Run 52279826967 at `a45435c0df4fc1b01588d72758522edf63d38b28`: all 4 core jobs SUCCESS. Latest marker byte-identical to prior Android builds. Targeted actual Chrome visual 7/7 PASS (320–1440 px); CP48 2,000-row benchmark PASS. Android physical/upgrade, CP37/CP38 native visual parity, LAN/printer, independent security/accounting and UAT/PRD remain open. See CP41_CP50_EXECUTION.md for exact evidence and artifact identifiers. Commercial HOLD / Production NO_GO.
