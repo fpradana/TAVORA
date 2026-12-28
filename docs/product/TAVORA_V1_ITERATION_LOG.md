@@ -1,0 +1,62 @@
+# TAVORA V1 — Iteration Control Log
+
+This file is the operational control point for the V1 roadmap. Update it at the end of every iteration.
+
+## Current state
+
+| Field | Value |
+|---|---|
+| Roadmap phase | Phase 0 — Product and architecture freeze |
+| Current iteration | Iteration 1 — PRD and roadmap consolidation |
+| Status | IN PROGRESS |
+| Baseline branch | `work/cp36-cp40-ui-sync` |
+| Baseline SHA | `2fc5c0e0a9fe023a8e7b8ec2e1d483d6e8dafefa` |
+| Commercial gate | HOLD |
+| Production gate | NO_GO |
+| Release authorized | false |
+
+## Iteration 1 checklist
+
+- [x] Verify repository and working branch head.
+- [x] Read current architecture, business rules, product scope, release gates and CP41–CP50 evidence.
+- [x] Establish V1 product charter draft.
+- [x] Establish gated V1 roadmap draft.
+- [ ] Reconcile canonical 67 requirement JSON against CSV evidence row-by-row.
+- [ ] Reconcile all 186 formal acceptance cases to requirement IDs and acceptance evidence.
+- [ ] Create normalized requirement master with separate implementation/automation/UAT/physical evidence states.
+- [ ] Resolve owner decisions: deployment topology, Android/iOS launch scope, payment/tax policy and minimum inventory scope.
+- [ ] Approve and freeze V1 scope.
+
+## Known facts — do not overstate
+
+- Canonical baseline is 67 requirements (42 P0, 14 P1, 11 P2) and 186 formal QA cases.
+- Current CP49 evidence matrix records implementation as PARTIAL and formal acceptance as NOT_RUN; this does not prove every feature is absent.
+- CP41–CP50 report records 1,296 automated tests and browser evidence on cited candidate commits; this is not formal PRD acceptance.
+- Current architecture notes identify the local Node/SQLite runtime as the fuller operational beta and NestJS/PostgreSQL as an early scaffold with 11 RLS tables.
+- Android QA artifacts exist, but physical device install/upgrade acceptance remains incomplete.
+- LAN/printer/drawer, independent security/privacy/accounting review, Windows host acceptance and production deployment verification remain open.
+
+## Decision register
+
+| ID | Decision | Status | Owner / next action |
+|---|---|---|---|
+| V1-D01 | V1 production authority: local-first SQLite hub vs PostgreSQL/cloud | OPEN | Owner approval required |
+| V1-D02 | V1 Android required; iOS launch requirement | PROPOSED | Owner confirmation |
+| V1-D03 | Cash-first settlement; whether any real PSP is mandatory | PROPOSED | Owner/accounting/provider decision |
+| V1-D04 | Outlet-specific PBJT/PB1/service-charge policy | OPEN | Owner/accountant approval |
+| V1-D05 | Minimum inventory/recipe depletion required for launch | PROPOSED | Owner confirmation |
+| V1-D06 | Single-outlet initial commercial pilot vs multi-outlet | PROPOSED | Owner confirmation |
+
+## Iteration closeout template
+
+- Iteration:
+- Goal:
+- Requirement IDs:
+- Changes:
+- Targeted verification:
+- Full regression rationale/result:
+- Physical/external tests:
+- Commit SHA / CI:
+- Requirements accepted:
+- Remaining blockers:
+- Next iteration:
