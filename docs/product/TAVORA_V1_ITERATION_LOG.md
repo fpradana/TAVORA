@@ -25,7 +25,9 @@ This file is the operational control point for the V1 roadmap. Update it at the 
 - [x] Reconcile all 186 formal acceptance cases to canonical requirement IDs; all cases are baseline NOT_RUN and mapped to at least one requirement.
 - [x] Create normalized requirement master with separate implementation, related automated-test references, formal acceptance, independent UAT and physical/external evidence states.
 - [x] Decide V1 deployment topology: local-first, single Local Hub authority with SQLite (ADR-001). Remaining owner decisions: Android/iOS launch scope, payment/tax policy, minimum inventory and commercial pilot scope.
-- [ ] Approve and freeze V1 scope.
+- [x] Freeze default engineering scope for subsequent iterations; owner/accountant approval remains mandatory for live tax/payment policy and final commercial release.
+
+| V1-D07 | Kitchen workflow | DECIDED — digital KDS required; physical kitchen printer optional | Real printer path must pass hardware tests |
 
 ## Architecture decision
 
@@ -48,11 +50,11 @@ This file is the operational control point for the V1 roadmap. Update it at the 
 | ID | Decision | Status | Owner / next action |
 |---|---|---|---|
 | V1-D01 | V1 production authority: local-first SQLite hub vs PostgreSQL/cloud | DECIDED — ADR-001 | Single Local Hub authority; production security/physical acceptance still open |
-| V1-D02 | V1 Android required; iOS launch requirement | PROPOSED | Owner confirmation |
-| V1-D03 | Cash-first settlement; whether any real PSP is mandatory | PROPOSED | Owner/accounting/provider decision |
-| V1-D04 | Outlet-specific PBJT/PB1/service-charge policy | OPEN | Owner/accountant approval |
-| V1-D05 | Minimum inventory/recipe depletion required for launch | PROPOSED | Owner confirmation |
-| V1-D06 | Single-outlet initial commercial pilot vs multi-outlet | PROPOSED | Owner confirmation |
+| V1-D02 | Client platform scope | DECIDED — Web + Android; iOS deferred | `TAVORA_V1_SCOPE_DECISIONS.md`
+| V1-D03 | Payment scope | DECIDED — cash-first; controlled human-confirmed external tender only; real PSP deferred | Owner/accountant sign-off before live external tender
+| V1-D04 | Outlet-specific tax/service profile | DECIDED — configurable/effective-dated, no hard-coded rate | Owner/accountant approval before live activation
+| V1-D05 | Minimum inventory/recipe depletion | DECIDED — integrated minimum inventory required | Advanced procurement/production costing deferred
+| V1-D06 | Commercial pilot size | DECIDED — one outlet / one Local Hub | Multi-outlet/SaaS deferred
 
 ## Iteration closeout template
 
