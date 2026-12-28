@@ -5,8 +5,8 @@ from regression_v4 import sha,counters,valid
 from rc96_report import validate_browser_report
 from run_rc96 import FULL_EXPECTED
 ROOT=Path(__file__).resolve().parent.parent
-BASE='4f8d8e19b9a6d950158dabe6aa7fad9b4f9b250a3fa66a43b33495a3f03fa594'
-SOURCE='fb13ef272c0c2b72f8fc81f88b56ab436d30651733eca051e3c1606cc12f2b95'
+BASE='286011c275cb10b164a32b9dcf4cb85ce35e4c03c144ee4dd1b27dcefbb9ce8b'
+SOURCE='56942eca293ce54d4780c50cfcad75cb908c2c1b7a58a9965eef993552117f0d'
 HIST='77aefab4313ffd0efb26d4d70e50d944f75056b45292a0ee4ce0de6f58bf9913'
 HIST_SOURCE='f8e9833f97cce16b25e18443fa12c4366dd109593a058bdf211949095f85721d'
 HIST_TAP={'EXTENDED':57,'HOST':3,'FULL':1234}

@@ -80,7 +80,7 @@
     },
     "RC96_PACKAGE_MANIFEST.json": {
       "bytes": 504362,
-      "sha256": "4f8d8e19b9a6d950158dabe6aa7fad9b4f9b250a3fa66a43b33495a3f03fa594"
+      "sha256": "286011c275cb10b164a32b9dcf4cb85ce35e4c03c144ee4dd1b27dcefbb9ce8b"
     },
     "README_RC102_START_HERE.txt": {
       "bytes": 1386,
@@ -488,7 +488,7 @@
     },
     "app/EA312_FILE_MANIFEST.json": {
       "bytes": 439472,
-      "sha256": "fb13ef272c0c2b72f8fc81f88b56ab436d30651733eca051e3c1606cc12f2b95"
+      "sha256": "56942eca293ce54d4780c50cfcad75cb908c2c1b7a58a9965eef993552117f0d"
     },
     "app/EA58_FILE_MANIFEST.json": {
       "bytes": 274776,
@@ -10119,8 +10119,8 @@
       "sha256": "1b8cc48e91601257fe8e8f63af5d1ce6e67a2899a86a5bf4090ed7fd5b9ac7e5"
     },
     "app/package.json": {
-      "bytes": 3661,
-      "sha256": "e6b0fc573d7b0c4383b4524fd640e6b1084c3b271965ceafdb38a4c28b11eaee"
+      "bytes": 3765,
+      "sha256": "8055daae722e3a429e51b10a74be4448a7fe0f84c3eeb61d66d054a4ffda0c14"
     },
     "app/packages/auth-core/index.d.ts": {
       "bytes": 1886,
@@ -10719,8 +10719,8 @@
       "sha256": "cf0529917f45a501ef0d9051fcf696fe90f9af42838bd3c91105f23eeaea0eae"
     },
     "app/scripts/native-stage.mjs": {
-      "bytes": 5646,
-      "sha256": "c75c03684a1aa3374f2a1642403d4cbc16b3900996fc923ca17dc68491e74ed7"
+      "bytes": 5741,
+      "sha256": "6efae282fffd00d0a9b170eceb2e175f5829c5fd68a6161c4aa79875d97051f3"
     },
     "app/scripts/offline-mobile-demo-setup.mjs": {
       "bytes": 2983,
@@ -11655,8 +11655,8 @@
       "sha256": "5cf9139732e3f40fe1f2f929e9e66bbc07b74a5e74b6e1d375fde7b0f4d6d433"
     },
     "app/tests/native-stage.test.mjs": {
-      "bytes": 5104,
-      "sha256": "da9d884d50dc424b262e57105d96658e5b963bea5f109989372d68d62cb1ab5b"
+      "bytes": 5173,
+      "sha256": "9d54d2621cd39eadfa1987a5463e71c52a4be41c25052f1e1afa3a6149685117"
     },
     "app/tests/native-unified.test.mjs": {
       "bytes": 14906,
@@ -11824,7 +11824,7 @@
     },
     "qa/rc102_closeout.py": {
       "bytes": 10389,
-      "sha256": "124eb32ba978e6942e7face9084170a2fd1cf668dc5405e0983d654f72345335"
+      "sha256": "a00bdc12f9fca76f764c62fd35017742374985401490659e40506578690209e2"
     },
     "qa/rc12-browser.py": {
       "bytes": 4115,
