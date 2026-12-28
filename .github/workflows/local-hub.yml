@@ -1,0 +1,32 @@
+name: Local Hub verification
+on:
+  workflow_dispatch:
+  push:
+    branches: ['work/**']
+    paths:
+      - 'apps/production-local-hub/**'
+      - '.github/workflows/local-hub.yml'
+  pull_request:
+    paths:
+      - 'apps/production-local-hub/**'
+      - '.github/workflows/local-hub.yml'
+permissions:
+  contents: read
+jobs:
+  local-hub:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: apps/production-local-hub
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444
+        with:
+          node-version: '22'
+      - run: npm run check
+      - run: npm test
