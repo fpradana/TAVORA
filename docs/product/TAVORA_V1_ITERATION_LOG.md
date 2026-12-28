@@ -7,8 +7,8 @@ This file is the operational control point for the V1 roadmap. Update it at the 
 | Field | Value |
 |---|---|
 | Roadmap phase | Phase 0 — Product and architecture freeze |
-| Current iteration | Iteration 1 — PRD and roadmap consolidation |
-| Status | IN PROGRESS |
+| Current iteration | Iteration 1 — COMPLETE; next: Iteration 2 — Production Local Hub foundation |
+| Status | COMPLETE — planning baseline frozen; Iteration 2 handoff ready |
 | Baseline branch | `work/cp36-cp40-ui-sync` |
 | Baseline SHA | `2fc5c0e0a9fe023a8e7b8ec2e1d483d6e8dafefa` |
 | Commercial gate | HOLD |
@@ -68,4 +68,4 @@ This file is the operational control point for the V1 roadmap. Update it at the 
 - Commit SHA / CI:
 - Requirements accepted:
 - Remaining blockers:
-- Next iteration:
+- Next iteration: Iteration 2 — production Local Hub runtime foundation; see `handoffs/ITERATION_02_PRODUCTION_LOCAL_HUB.md`.
