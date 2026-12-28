@@ -29,6 +29,9 @@
 - [x] Cashier workspace remains available.
 - [x] Receipt history search and status filter.
 - [x] Cashier-created demo orders appear in receipt history as unpaid.
+- [x] Customer and cashier checkout reject unavailable catalog items.
+- [x] Customer checkout validates guest count between 1 and 20.
+- [x] Visual hierarchy, responsive spacing, hover/focus states and card surfaces polished.
 - [x] Shift open/close simulation with cash variance note validation.
 - [x] Serving board with local status action.
 - [x] Recovery inspection is read-only; no replay/refund/ledger mutation.
@@ -38,7 +41,7 @@
 - [x] Inline JavaScript parses successfully with V8 `new Function` syntax check.
 - [x] Three primary screen roots and key workflow elements present.
 - [x] Mobile breakpoint rules present.
-- [ ] Full browser interaction / visual regression test.
+- [ ] Full browser interaction / visual regression test (not available in this execution environment).
 - [ ] Print dialog acceptance test.
 - [ ] Accessibility keyboard / screen-reader acceptance.
 - [ ] Replace emoji placeholders with approved food photography.
