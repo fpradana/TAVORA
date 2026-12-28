@@ -15,15 +15,18 @@ TAVORA has two materially different tracks:
 
 The Android app has dedicated offline cash-lane code, signed lease concepts and a synchronization path. This is a bounded offline workflow, not evidence that arbitrary shared operations can safely run independently on every device.
 
+**Important implementation boundary discovered during source inspection:** the current `scripts/beta-local.mjs` explicitly describes a closed synthetic pilot and binds the staff listener to `127.0.0.1`; `beta-launch.mjs` explicitly prints that staff access is localhost-only. Its optional LAN listener is a separate customer-only surface, not a staff/owner operational API. The architecture documentation also describes the existing `apps/local-hub/` as an early unauthenticated POC. Therefore the current beta launcher must never simply be exposed to the restaurant LAN or internet and must not be relabelled as the production Local Hub.
+
 The product's defining need is reliable restaurant operations during local internet outages. Moving all operational domains to PostgreSQL before establishing production acceptance would add a large porting effort and create risk of two competing implementations.
 
 ## Decision
 
 Adopt a **local-first, single-authority architecture** for the initial V1 restaurant deployment.
 
-- One managed Local Hub process owns the authoritative operational database for a restaurant deployment.
+- One **new, production-hardened Local Hub service** (not the current closed synthetic beta launcher) owns the authoritative operational database for a restaurant deployment.
 - SQLite is the initial V1 transactional store, accessed only by the Local Hub process.
-- Web clients and online Android clients use authenticated, scoped APIs; no client mounts or directly edits the SQLite database file.
+- Web clients and online Android clients use authenticated, scoped APIs on the production Local Hub; no client mounts or directly edits the SQLite database file.
+- The production staff/owner API listener is a distinct, deliberately designed surface with authenticated enrollment, session lifecycle, authorization, transport protection, rate limiting and audit. It must not be created by exposing the synthetic beta's loopback listener.
 - The hub may serve approved local-network clients. LAN discovery/pairing, device identity, transport security, revocation and network partition behavior are mandatory acceptance items, not assumed complete.
 - Android maintains a bounded, durable offline command/event journal under an explicitly granted signed lease. It does not become a general-purpose second authority.
 - Offline commands are constrained by device, user, outlet, role, catalog revision, expiry, transaction count/value and supported operation type. Commands outside that policy fail closed.
@@ -60,6 +63,12 @@ Print jobs are durable records with explicit queued/sent/confirmed/uncertain/fai
 10. Tested encrypted backup, restore, corruption recovery, disk-full handling, hub restart, host reboot and software upgrade/rollback.
 11. WAL/checkpoint and backup strategy must be documented and tested; do not copy a live SQLite file naïvely.
 12. Production observability must redact credentials, tokens, personal data and financial secrets.
+
+## Current implementation gap — critical
+
+The existing synthetic beta is useful as a domain/UX and regression foundation, but it is not the production Local Hub service. Its staff listener is loopback-only by design. Its optional customer LAN listener is isolated to customer menu/order flows. The existing local-hub POC is not accepted as a production security boundary. The production Local Hub must be implemented and tested as a distinct runtime/deployment target, reusing domain services only after verifying their environment/configuration assumptions.
+
+Do not change `beta-local.mjs` to bind staff routes to `0.0.0.0` or a private IP as a shortcut. Do not reuse demo credentials, operator-derived signing keys, synthetic seed flows or customer LAN tokens as staff authentication.
 
 ## Why not cloud-first PostgreSQL for V1?
 
@@ -104,7 +113,7 @@ Revisit this ADR only when a concrete business requirement demands central multi
 ## Acceptance gate
 
 This ADR records a product/architecture direction, not production readiness. The Local Hub design is accepted for pilot only after:
-- authenticated API and secure device enrollment are verified;
+- a separate production Local Hub runtime exists; its staff/owner API is distinct from the closed synthetic beta and secure device enrollment is verified;
 - LAN multi-device concurrency and partition recovery pass;
 - Android offline lease/replay/reconciliation cases pass on physical devices;
 - backup/restore and upgrade/rollback pass;
