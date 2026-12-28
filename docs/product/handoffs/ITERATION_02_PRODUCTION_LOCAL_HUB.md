@@ -3,7 +3,7 @@
 **Agent:** Codex (preferred for repository-wide implementation and test execution)  
 **Repository:** `fpradana/TAVORA`  
 **Planning branch:** `planning/v1-production-roadmap`  
-**Planning head at handoff:** `069140886c434fc4c36080e3166536a7873d80be`  
+**Planning head at handoff:** `329f50a4f0aa169d322be60e5e6366990ae103b3`  
 **Immutable code baseline:** `work/cp36-cp40-ui-sync` @ `2fc5c0e0a9fe023a8e7b8ec2e1d483d6e8dafefa`  
 **Architecture authority:** `docs/product/ADR-001-LOCAL-FIRST-SINGLE-AUTHORITY.md`
 **V1 scope decisions:** `docs/product/TAVORA_V1_SCOPE_DECISIONS.md`  
