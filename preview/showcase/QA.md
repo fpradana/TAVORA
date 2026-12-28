@@ -45,6 +45,14 @@
 - [x] Payment reconciliation reads shared orders and updates the same local payment state.
 - [x] Receipt history count reflects the current demo session.
 
+## Iteration 13–15 — KDS and owner workspace refinement
+- [x] Kitchen board split into Baru, Disiapkan, Siap and Diantar lanes.
+- [x] New customer/cashier orders carry local creation timestamps for elapsed-time display.
+- [x] Kitchen tickets show source, table, order items, elapsed time and next action.
+- [x] Owner dashboard includes shortcuts to kitchen performance, stock and payment reconciliation.
+- [x] KDS queue exposes a polite live region for assistive technology.
+- [x] Responsive KDS layout and visible keyboard focus states refined.
+
 ## Static verification
 - [x] Inline JavaScript parses successfully with V8 `new Function` syntax check.
 - [x] Three primary screen roots and key workflow elements present.
