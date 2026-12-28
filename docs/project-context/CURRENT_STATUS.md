@@ -50,3 +50,10 @@
 - Fresh local Windows QA on base `079af86ee8a08e5e266572f961fb5623f802619a`: eight requested suites **90/90 PASS**; additional native/financial/offline run **92/92 PASS** (164 distinct tests). New in-flight session change regression proves real HTTP commit and SQLite exact replay leave one request. No runtime defects demonstrated. Mobile strict TypeScript **PASS** in isolated dependency stage.
 - EA312 through RC114 five manifests **MATCH**; RC114 handoff **PACKAGE_CHECK_ONLY**, runner PASS, exit 0, diagnostic only. See CP39_SYNC_FOUNDATION.md for acceptance mapping and SESSION_HANDOFF.md for hashes.
 - CP37 premium visual parity and CP38 physical responsive acceptance remain partial. CP40 CI requested, APK and physical/LAN/printer acceptance NOT_RUN for this checkpoint. Commercial **HOLD**, Production **NO_GO**.
+
+## CP41–CP50 engineering verification — 2026-12-28
+
+- Base `5605daec6cfdf52a3be65e12180415049d1c083f`. Fresh Windows regression: 1,235/1,235 registered Node, 60/60 extended/host, 37/37 root, 56/56 Python PASS. Four initial image failures resolved via external Pillow environment; full rerun passed. EA312/RC114 package handoff PASS. No runtime or test edits.
+- Current GitHub CI 52275410016 four core jobs SUCCESS; full Playwright dispatched and pending at inspection. CP40 CI 51970019998 seven jobs SUCCESS, 3 APKs downloaded, all nine artifact checksums verified; physical/emulator upgrade unverified.
+- Android dependency audit exit 1 (3 moderate, Expo/fingerprint/minimatch). Owner approval required for compatible dependency changes. All 67 requirements and 186 cases mapped in CP49_REQUIREMENT_EVIDENCE.csv; 0/186 formal and 0/66 independent accepted. See CP41_CP50_EXECUTION.md for evidence/checkpoint blockers and rollback plan.
+- CP37/CP38 remain PARTIAL. Commercial HOLD, Production NO_GO.
