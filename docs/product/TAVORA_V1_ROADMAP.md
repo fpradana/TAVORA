@@ -70,20 +70,19 @@ Deliver end-to-end, integrated workflows:
 
 **Iterations 5–6 (estimate; depends on topology decision)**
 
-If local-first is approved:
-- Harden the local authority/hub as the production source of truth.
+For the selected local-first architecture (ADR-001):
+- Build a **separate production Local Hub runtime** with a deliberately designed authenticated staff/owner API. The existing `scripts/beta-local.mjs` is a closed synthetic localhost-only pilot; its optional LAN listener is customer-only. Do not expose it to staff LAN or the internet.
+- Reuse the existing domain services selectively after proving production configuration, identity and data-isolation assumptions; do not reuse synthetic demo credentials or seed flows.
+- Make the production Local Hub the single source of truth.
 - Implement authenticated LAN pairing, device identity, transport security, fencing, multi-device concurrency and WAN/LAN partition recovery.
 - Define encrypted backup, restore, device replacement, key rotation, upgrade and rollback.
 - Ensure web management and Android clients use the same authoritative API/contracts.
 
-If PostgreSQL/cloud is approved for V1:
-- Build the missing operational schema and APIs for POS, KDS, shifts, inventory, finance, reservations (if in scope) and required reporting.
-- Port domain invariants and RLS to the operational paths; prove transactional parity and migration/rollback.
-- Do not operate SQLite and PostgreSQL as competing authorities for the same live records.
+PostgreSQL/cloud remains deferred for V1. If a future approved ADR reverses this decision, build the missing operational schema and APIs, port domain invariants/RLS and prove transactional parity before migration. Never operate SQLite and PostgreSQL as competing authorities for the same live records.
 
 Both paths require a single documented authority model, durable commands, exact replay, conflict handling and tested disaster recovery.
 
-**Exit gate:** architecture-specific production parity is demonstrated; no dual-write ambiguity; backup/restore and upgrade are verified on isolated environments.
+**Exit gate:** production Local Hub is distinct from the synthetic beta; authenticated multi-device operations are demonstrated; no dual-write ambiguity; backup/restore and upgrade are verified on isolated environments.
 
 ## Phase 4 — Native device, hardware and security acceptance
 
