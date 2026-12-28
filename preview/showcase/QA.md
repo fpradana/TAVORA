@@ -62,6 +62,15 @@
 - [x] Guided onboarding modal explains the end-to-end customer, kitchen and owner workflow.
 - [x] JavaScript syntax checked after each implementation iteration.
 
+## Iteration 19–21 — Customer checkout and sales-ready scenarios
+- [x] Customer menu cards expose an item detail dialog with price and add-to-order action.
+- [x] Customer checkout now provides an order review before confirmation.
+- [x] Confirmed customer orders enter the shared kitchen/order ledger; cancelled review leaves the cart unchanged.
+- [x] Three demo presets are available: lunch rush, coffee shop and family dining.
+- [x] Scenario loading clearly confirms that current demo orders will be replaced.
+- [x] Scenario data is synthetic and persisted through the existing browser-local demo store.
+- [x] JavaScript syntax checked after each iteration.
+
 ## Static verification
 - [x] Inline JavaScript parses successfully with V8 `new Function` syntax check.
 - [x] Three primary screen roots and key workflow elements present.
