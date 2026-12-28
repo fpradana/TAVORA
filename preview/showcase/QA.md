@@ -71,6 +71,16 @@
 - [x] Scenario data is synthetic and persisted through the existing browser-local demo store.
 - [x] JavaScript syntax checked after each iteration.
 
+## Iteration 22–24 — Cashier and shift closeout
+- [x] Cashier menu search and category filters show explicit empty-state feedback and available-item count.
+- [x] Cashier menu actions expose keyboard-visible focus states and usable touch targets.
+- [x] Cashier order submission rejects missing, fractional, zero, negative and over-limit guest counts.
+- [x] Cashier submission rejects unavailable products and persists accepted orders.
+- [x] Shift cash summary derives cash sales from paid cash transactions instead of a hardcoded sales figure.
+- [x] Shift closeout validates physical cash input and requires a minimum five-character variance explanation when counted cash differs from expected cash.
+- [x] Demo shift and cash count persist locally.
+- [x] Static source assertions and JavaScript syntax check passed; browser/device E2E remains NOT_RUN.
+
 ## Static verification
 - [x] Inline JavaScript parses successfully with V8 `new Function` syntax check.
 - [x] Three primary screen roots and key workflow elements present.
