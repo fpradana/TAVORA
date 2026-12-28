@@ -24,8 +24,13 @@ This file is the operational control point for the V1 roadmap. Update it at the 
 - [x] Reconcile canonical 67 requirement JSON against CP49 evidence row-by-row; all 67 IDs map to a CP49 row.
 - [x] Reconcile all 186 formal acceptance cases to canonical requirement IDs; all cases are baseline NOT_RUN and mapped to at least one requirement.
 - [x] Create normalized requirement master with separate implementation, related automated-test references, formal acceptance, independent UAT and physical/external evidence states.
-- [ ] Resolve owner decisions: deployment topology, Android/iOS launch scope, payment/tax policy and minimum inventory scope.
+- [x] Decide V1 deployment topology: local-first, single Local Hub authority with SQLite (ADR-001). Remaining owner decisions: Android/iOS launch scope, payment/tax policy, minimum inventory and commercial pilot scope.
 - [ ] Approve and freeze V1 scope.
+
+## Architecture decision
+
+- [x] ADR-001 accepted as the V1 architecture direction: one Local Hub authority, SQLite accessed only by that process, web/online Android through authenticated API, bounded signed Android offline journal, PostgreSQL/cloud deferred.
+- [ ] Validate Local Hub production security, LAN pairing/transport, device revocation, physical resilience, backup/restore and upgrade/rollback before pilot acceptance.
 
 ## Known facts — do not overstate
 
@@ -40,7 +45,7 @@ This file is the operational control point for the V1 roadmap. Update it at the 
 
 | ID | Decision | Status | Owner / next action |
 |---|---|---|---|
-| V1-D01 | V1 production authority: local-first SQLite hub vs PostgreSQL/cloud | OPEN | Owner approval required |
+| V1-D01 | V1 production authority: local-first SQLite hub vs PostgreSQL/cloud | DECIDED — ADR-001 | Single Local Hub authority; production security/physical acceptance still open |
 | V1-D02 | V1 Android required; iOS launch requirement | PROPOSED | Owner confirmation |
 | V1-D03 | Cash-first settlement; whether any real PSP is mandatory | PROPOSED | Owner/accounting/provider decision |
 | V1-D04 | Outlet-specific PBJT/PB1/service-charge policy | OPEN | Owner/accountant approval |
