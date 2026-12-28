@@ -37,6 +37,14 @@
 - [x] Recovery inspection is read-only; no replay/refund/ledger mutation.
 - [x] All displayed actions remain local demo state only.
 
+## Iteration 10–12 — Shared owner / kitchen / payment flow
+- [x] Customer menu checkout creates an order in the shared demo order stream.
+- [x] Cashier checkout creates an order with item detail and source metadata.
+- [x] Kitchen serving board derives from shared orders and advances local preparation states.
+- [x] Owner dashboard KPIs derive from current order and stock demo state.
+- [x] Payment reconciliation reads shared orders and updates the same local payment state.
+- [x] Receipt history count reflects the current demo session.
+
 ## Static verification
 - [x] Inline JavaScript parses successfully with V8 `new Function` syntax check.
 - [x] Three primary screen roots and key workflow elements present.
