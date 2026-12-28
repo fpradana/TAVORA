@@ -1,6 +1,6 @@
 # TAVORA V1 — Gated Production Roadmap
 
-**Status:** Planning baseline draft; owner decisions and acceptance evidence remain outstanding.  
+**Status:** Planning baseline draft; ADR-001 selects local-first single authority. Owner approval of remaining commercial scope and all acceptance evidence remain outstanding.  
 **Branch baseline:** `work/cp36-cp40-ui-sync` @ `2fc5c0e0a9fe023a8e7b8ec2e1d483d6e8dafefa`.
 
 ## Operating rule
@@ -33,10 +33,10 @@ Every iteration must state:
 1. Establish this charter and roadmap.
 2. Reconcile the 67 requirement IDs and 186 formal cases with the canonical JSON, current CSV evidence and release gate register.
 3. Produce a requirement master with separate fields for implementation, automated coverage, formal acceptance, physical/external acceptance and release criticality.
-4. Resolve the V1 deployment topology and payment/tax/inventory launch decisions with the owner.
+4. Record ADR-001: local-first single Local Hub authority with SQLite for V1. Resolve remaining payment/tax/inventory and commercial launch decisions with the owner.
 5. Freeze the scope and identify the production source of truth.
 
-**Exit gate:** approved V1 scope, deployment architecture decision record, no ambiguous in-scope requirements, traceability from every in-scope requirement to acceptance cases.
+**Exit gate:** ADR-001 recorded; approved V1 scope, remaining launch decisions resolved, no ambiguous in-scope requirements, traceability from every in-scope requirement to acceptance cases.
 
 **Do not:** change runtime code, bump dependencies, migrate databases or run broad regression solely to create activity.
 
