@@ -1,6 +1,6 @@
 # TAVORA V1 — Product Charter (Draft for Owner Approval)
 
-**Status:** DRAFT — not a release authorization  
+**Status:** DRAFT — architecture direction accepted in ADR-001; not a release authorization  
 **Planning baseline:** `work/cp36-cp40-ui-sync` at `2fc5c0e0a9fe023a8e7b8ec2e1d483d6e8dafefa`  
 **Canonical requirement baseline:** `rc114/app/docs/prd-baseline/requirements.json` (67 requirements) and `qa_cases.json` (186 formal cases).  
 **Evidence baseline:** `docs/project-context/CP41_CP50_EXECUTION.md`, `CP49_REQUIREMENT_EVIDENCE.csv`, `PRODUCT_SCOPE.md`, `ARCHITECTURE.md`, and `RELEASE_GATES.md`.
@@ -105,7 +105,7 @@ Commercial launch remains HOLD and production remains NO_GO until the owner auth
 
 | Decision | Recommended default | Why it blocks final architecture |
 |---|---|---|
-| Deployment topology | Single-outlet local-first deployment with a trusted local authority; cloud/SaaS later | Determines whether SQLite local authority is the V1 production design or PostgreSQL must become authoritative now |
+| Deployment topology | **DECIDED: local-first single Local Hub authority using SQLite for initial V1**; see ADR-001. Production security/physical acceptance remains open. | Reuses operational domain while preserving a single transactional authority.
 | Multi-device connectivity | Local LAN for same-outlet terminals, with explicit internet outage behavior | Determines hub pairing, TLS/trust, device identity and sync contracts |
 | Web hosting | Management/remote access only after a hardened public deployment design; LAN/local web first | Current web runtime is not equivalent to the Next.js scaffold |
 | Android support | Android required for V1; iOS separately gated | Determines physical device matrix and release scope |
