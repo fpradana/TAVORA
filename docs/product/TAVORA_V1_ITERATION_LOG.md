@@ -21,9 +21,9 @@ This file is the operational control point for the V1 roadmap. Update it at the 
 - [x] Read current architecture, business rules, product scope, release gates and CP41–CP50 evidence.
 - [x] Establish V1 product charter draft.
 - [x] Establish gated V1 roadmap draft.
-- [ ] Reconcile canonical 67 requirement JSON against CSV evidence row-by-row.
-- [ ] Reconcile all 186 formal acceptance cases to requirement IDs and acceptance evidence.
-- [ ] Create normalized requirement master with separate implementation/automation/UAT/physical evidence states.
+- [x] Reconcile canonical 67 requirement JSON against CP49 evidence row-by-row; all 67 IDs map to a CP49 row.
+- [x] Reconcile all 186 formal acceptance cases to canonical requirement IDs; all cases are baseline NOT_RUN and mapped to at least one requirement.
+- [x] Create normalized requirement master with separate implementation, related automated-test references, formal acceptance, independent UAT and physical/external evidence states.
 - [ ] Resolve owner decisions: deployment topology, Android/iOS launch scope, payment/tax policy and minimum inventory scope.
 - [ ] Approve and freeze V1 scope.
 
