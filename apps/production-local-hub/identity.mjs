@@ -41,9 +41,11 @@ export function createIdentity(store, now) {
   }
 
   // A device session needs proof of its enrolled device on every request, not a client-selected actor.
-  async function authorize(tenantId, outletId, token, proof) {
+  async function withScope(tenantId, outletId, token, proof, fn) {
     await requireScope(tenantId, outletId);
     return auth.authorized(tenantId, token, async (q, session) => {
+      const current=await profile(q);
+      require(current.tenant_id===tenantId && current.outlet_id===outletId,'SCOPE_DENIED',403);
       require(session.outletId === outletId, 'SCOPE_DENIED', 403);
       if (session.deviceId) {
         require(proof.id === session.deviceId && tokenPattern.test(proof.secret ?? ''), 'DEVICE_PROOF_REQUIRED', 401);
@@ -52,9 +54,10 @@ export function createIdentity(store, now) {
       } else {
         require(proof.id === undefined && proof.secret === undefined, 'DEVICE_SCOPE_DENIED', 403);
       }
-      return session;
+      return fn(q,session);
     });
   }
+  const authorize=(tenantId,outletId,token,proof)=>withScope(tenantId,outletId,token,proof,(_q,session)=>session);
 
   async function bootstrap(input) {
     require(input.password.trim().length > 0, 'INVALID_PASSWORD');
@@ -94,6 +97,8 @@ export function createIdentity(store, now) {
     bootstrap,
     login,
     authorize,
+    withScope,
+    auditMutation: (q,session,action,target) => auth.audit(q,session.tenantId,session.userId,action,target,session.outletId),
     enroll,
     logout: (tenant, token) => auth.logout(tenant, token),
     devices: (tenant, outlet, token) => auth.devices(tenant, token, outlet),

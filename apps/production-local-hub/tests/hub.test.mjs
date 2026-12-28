@@ -436,3 +436,123 @@ test('ACL predicates reject mismatched owner, inherited parent, untrusted princi
   assert.throws(()=>validateWindowsAcl(user,[{...entry,allow:[...entry.allow,'S-1-1-0']}]),/ACL_UNVERIFIED_PRINCIPAL/);
   assert.throws(()=>validateWindowsAcl(user,[{...entry,fixed:false}]),/ACL_UNVERIFIED_DRIVE/);
 });
+const menuFixture=()=>({
+  categories:[{id:'food',name:'Food',active:true,parentId:null,sortOrder:2},{id:'drinks',name:'Drinks',active:true,parentId:null,sortOrder:1}],
+  items:[{id:'rice',name:'Rice',active:true,sku:'RICE',categoryId:'food',price:35000,groupIds:['topping'],taxClass:'fixture-draft'}],
+  variants:[{id:'large',name:'Large',active:true,itemId:'rice',price:42000}],
+  groups:[{id:'topping',name:'Topping',active:true,min:1,max:1,defaultOptionIds:['egg']}],
+  options:[{id:'egg',name:'Egg',active:true,groupId:'topping',price:5000}],
+});
+const outletFixture=()=>({expectedVersion:1,name:'Updated outlet',code:'MAIN2',timezone:'Asia/Makassar',mode:'FULL',address:'Synthetic address',businessHours:'Mon-Sun 09:00-18:00'});
+const financialFixture=now=>({expectedVersion:0,name:'Draft only',taxBps:800,serviceBps:300,inclusive:false,basePolicy:'Pending owner and accountant review',roundingPolicy:'Pending review',effectiveAt:now+60_000});
+
+test('outlet configuration is scope-bound, versioned and preserves unconfigured policy',async t=>{
+  const f=await fixture(t);const s=await f.bootstrap();const route=path(s);const owner=await f.owner();
+  const initial=await f.call(route+'/outlet',{headers:auth(owner)});assert.equal(initial.status,200);assert.equal(initial.data.version,1);assert.equal(initial.data.stockPolicy,'UNCONFIGURED');
+  const draft=outletFixture();
+  denied(await f.post(route+'/outlet',{...draft,timezone:'Invalid'},auth(owner)),400,'INVALID_OUTLET');
+  const race=await Promise.all([f.post(route+'/outlet',draft,auth(owner)),f.post(route+'/outlet',{...draft,name:'Competing'},auth(owner))]);assert.deepEqual(race.map(x=>x.status).sort(),[200,409]);
+  const saved=race.find(x=>x.status===200).data;assert.equal(saved.version,2);assert.equal(saved.currency,'IDR');assert.equal(saved.operationalReady,false);assert.equal(saved.stockPolicy,'UNCONFIGURED');
+  const manager=await f.staff(owner,'MGR');const login=await f.login('staff-test',staffPassword);assert.equal(login.status,200);
+  denied(await f.post(route+'/outlet',{...draft,expectedVersion:2,timezone:'Asia/Jakarta'},auth(login.data.token)),403,'FORBIDDEN');
+  assert.equal((await f.post(route+'/outlet',{...draft,expectedVersion:2,name:'Manager update'},auth(login.data.token))).status,200);
+  denied(await f.call(path({...s,outletId:randomUUID()})+'/outlet',{headers:auth(owner)}),403,'SCOPE_DENIED');
+  const audit=await f.call(route+'/audit',{headers:auth(owner)});assert.equal(audit.data.identity.filter(x=>x.action==='OUTLET_CONFIG_UPDATED').length,2);assert(manager.id);
+});
+
+test('catalog snapshots validate references/defaults/integer prices, archive instead of delete, and quote authoritative prices',async t=>{
+  const f=await fixture(t);await f.bootstrap();const route=path(f.scope);const owner=await f.owner();const headers=auth(owner);
+  const initial=await f.call(route+'/catalog',{headers});assert.deepEqual(initial.data,{version:0,catalog:{categories:[],items:[],variants:[],groups:[],options:[]},publishedAt:null});
+  let menu=menuFixture();menu.items[0].price=35000.5;denied(await f.post(route+'/catalog',{expectedVersion:0,catalog:menu},headers),400,'INVALID_NUMBER');
+  menu=menuFixture();menu.categories[0].parentId='food';denied(await f.post(route+'/catalog',{expectedVersion:0,catalog:menu},headers),400,'CATEGORY_CYCLE');
+  menu=menuFixture();menu.groups[0].defaultOptionIds=['not-found'];denied(await f.post(route+'/catalog',{expectedVersion:0,catalog:menu},headers),400,'INVALID_DEFAULT_OPTIONS');
+  menu=menuFixture();menu.items[0].categoryId='missing';denied(await f.post(route+'/catalog',{expectedVersion:0,catalog:menu},headers),400,'INVALID_REFERENCE');
+  menu=menuFixture();const first=await f.post(route+'/catalog',{expectedVersion:0,catalog:menu},headers);assert.equal(first.status,200);assert.equal(first.data.version,1);assert.deepEqual(first.data.catalog.categories.map(x=>x.id),['drinks','food']);assert(!Object.hasOwn(first.data.catalog,'tax'));
+  denied(await f.post(route+'/catalog/quote',{expectedVersion:1,itemId:'rice',qty:2,optionIds:[],variantId:'large'},headers),400,'MODIFIER_LIMIT');
+  denied(await f.post(route+'/catalog/quote',{expectedVersion:1,itemId:'rice',qty:2,optionIds:['egg'],price:1},headers),400,'INVALID_FIELDS');
+  const q=await f.post(route+'/catalog/quote',{expectedVersion:1,itemId:'rice',qty:2,variantId:'large',optionIds:['egg']},headers);assert.equal(q.status,200);assert.equal(q.data.price,42000);assert.equal(q.data.modifier,5000);assert.equal(q.data.subtotalIdr,94000);assert.equal(q.data.operationalReady,false);
+  const competing=menuFixture();competing.items[0].price=37000;const other=menuFixture();other.items[0].price=39000;
+  const race=await Promise.all([f.post(route+'/catalog',{expectedVersion:1,catalog:competing},headers),f.post(route+'/catalog',{expectedVersion:1,catalog:other},headers)]);assert.deepEqual(race.map(x=>x.status).sort(),[200,409]);
+  const current=race.find(x=>x.status===200).data.catalog;
+  denied(await f.post(route+'/catalog/quote',{expectedVersion:1,itemId:'rice',qty:1,optionIds:['egg']},headers),409,'VERSION_CONFLICT');
+  const historical=await f.call(route+'/catalog/versions/1',{headers});assert.equal(historical.status,200);assert.equal(historical.data.catalog.items[0].price,35000);
+  const deleted=structuredClone(current);deleted.variants=[];denied(await f.post(route+'/catalog',{expectedVersion:2,catalog:deleted},headers),409,'ARCHIVE_REQUIRED');
+  const archived=structuredClone(current);archived.variants[0].active=false;assert.equal((await f.post(route+'/catalog',{expectedVersion:2,catalog:archived},headers)).status,200);
+  denied(await f.post(route+'/catalog/quote',{expectedVersion:3,itemId:'rice',qty:1,variantId:'large',optionIds:['egg']},headers),400,'INVALID_VARIANT');
+  const huge=structuredClone(archived);huge.items[0].price=1e12;assert.equal((await f.post(route+'/catalog',{expectedVersion:3,catalog:huge},headers)).status,200);
+  denied(await f.post(route+'/catalog/quote',{expectedVersion:4,itemId:'rice',qty:10000,optionIds:['egg']},headers),400,'INVALID_NUMBER');
+});
+
+test('catalog domain device proof, tenant scope, permissions and live revocation',async t=>{
+  const f=await fixture(t);const s=await f.bootstrap();const route=path(s);const owner=await f.owner();
+  assert.equal((await f.post(route+'/catalog',{expectedVersion:0,catalog:menuFixture()},auth(owner))).status,200);
+  await f.staff(owner);const a=await f.enroll(owner,'A');const b=await f.enroll(owner,'B');const login=await f.login('staff-test',staffPassword,a);assert.equal(login.status,200);
+  const headers={...auth(login.data.token),...proof(a)};
+  assert.equal((await f.call(route+'/catalog',{headers})).status,200);
+  denied(await f.call(route+'/catalog',{headers:{...auth(login.data.token),...proof(b)}}),401,'DEVICE_PROOF_REQUIRED');
+  denied(await f.call(path({...s,tenantId:randomUUID()})+'/catalog',{headers}),403,'SCOPE_DENIED');
+  denied(await f.post(route+'/catalog',{expectedVersion:1,catalog:menuFixture()},headers),403,'FORBIDDEN');
+  denied(await f.call(route+'/catalog/versions/1',{headers}),403,'FORBIDDEN');
+  denied(await f.call(route+'/financial-config',{headers}),403,'FORBIDDEN');
+  const q=await f.post(route+'/catalog/quote',{expectedVersion:1,itemId:'rice',qty:1,optionIds:['egg']},headers);assert.equal(q.data.subtotalIdr,40000);
+  assert.equal((await f.post(route+`/devices/${a.id}/revoke`,{},auth(owner))).status,200);
+  denied(await f.post(route+'/catalog/quote',{expectedVersion:1,itemId:'rice',qty:1,optionIds:['egg']},headers),401,'UNAUTHENTICATED');
+});
+
+test('financial profiles are explicit immutable effective-dated drafts, with no approval bypass',async t=>{
+  const f=await fixture(t);await f.bootstrap();const route=path(f.scope);const owner=await f.owner();const headers=auth(owner);
+  assert.deepEqual((await f.call(route+'/financial-config',{headers})).data,{version:0,draft:null,operationalReady:false});
+  denied(await f.post(route+'/financial-config/activate',{expectedVersion:0},headers),409,'FINANCIAL_CONFIGURATION_REQUIRED');
+  const draft=financialFixture(f.now());denied(await f.post(route+'/financial-config',{...draft,taxBps:-1},headers),400,'INVALID_NUMBER');
+  denied(await f.post(route+'/financial-config',{...draft,effectiveAt:f.now()-1},headers),400,'INVALID_NUMBER');
+  denied(await f.post(route+'/financial-config',{...draft,approved:true},headers),400,'INVALID_FIELDS');
+  const first=await f.post(route+'/financial-config',draft,headers);assert.equal(first.status,200);assert.equal(first.data.version,1);assert.equal(first.data.draft.effectiveAt,draft.effectiveAt);
+  denied(await f.post(route+'/financial-config',draft,headers),409,'VERSION_CONFLICT');
+  const second=await f.post(route+'/financial-config',{...draft,expectedVersion:1,effectiveAt:draft.effectiveAt+60_000,taxBps:900},headers);assert.equal(second.status,200);assert.equal(second.data.version,2);
+  assert.equal((await f.call(route+'/financial-config/versions/1',{headers})).data.draft.taxBps,800);
+  denied(await f.post(route+'/financial-config/activate',{expectedVersion:2,approved:true},headers),400,'INVALID_FIELDS');
+  denied(await f.post(route+'/financial-config/activate',{expectedVersion:2},headers),409,'FINANCIAL_APPROVAL_REQUIRED');
+  await f.staff(owner,'MGR');const mgr=await f.login('staff-test',staffPassword);denied(await f.post(route+'/financial-config/activate',{expectedVersion:2},auth(mgr.data.token)),403,'FORBIDDEN');
+  f.advance(120_000);denied(await f.post(route+'/financial-config/activate',{expectedVersion:2},headers),409,'FINANCIAL_APPROVAL_REQUIRED');
+  assert.equal((await f.call('/api/v1/ready')).data.operationalReady,false);
+  const audit=await f.call(route+'/audit',{headers});assert.equal(audit.data.identity.filter(x=>x.action==='FINANCIAL_DRAFT_CREATED').length,2);
+});
+
+test('v1 identity migration is additive, transactional and preserves credentials, scope and audit',async t=>{
+  const f=await fixture(t);const s=await f.bootstrap();const owner=await f.owner();const device=await f.enroll(owner);await f.stop();
+  const file=join(f.dir,'hub.sqlite');const db=new DatabaseSync(file);
+  try{
+    // Recreate the exact v1 table inventory in this synthetic fixture. No user/pilot data is involved.
+    db.exec('DROP TABLE hub_outlet_details; DROP TABLE hub_catalog_versions; DROP TABLE hub_financial_drafts; PRAGMA user_version=1; CREATE TABLE hub_financial_drafts(conflict TEXT)');
+    const before=db.prepare('SELECT password_hash FROM auth_users').get().password_hash;
+    db.close();
+    await assert.rejects(startHub({dataDir:f.dir,port:0,now:f.now}));
+    const check=new DatabaseSync(file);try{assert.equal(check.prepare('PRAGMA user_version').get().user_version,1);assert.equal(check.prepare("SELECT count(*) n FROM sqlite_master WHERE name='hub_outlet_details'").get().n,0);assert.equal(check.prepare('SELECT password_hash FROM auth_users').get().password_hash,before);check.exec('DROP TABLE hub_financial_drafts');}finally{check.close();}
+  }catch(error){try{db.close();}catch{}throw error;}
+  await f.start();denied(await f.call(path(s)+'/me',{headers:auth(owner)}),401,'UNAUTHENTICATED');const fresh=await f.owner();
+  assert.equal((await f.call(path(s)+'/devices',{headers:auth(fresh)})).data[0].id,device.id);
+  assert.equal((await f.call(path(s)+'/catalog',{headers:auth(fresh)})).data.version,0);
+  assert((await f.call(path(s)+'/audit',{headers:auth(fresh)})).data.identity.some(x=>x.action==='DEVICE_ENROLLED'));
+  await f.stop();const migrated=f.db();try{assert.equal(migrated.prepare('PRAGMA user_version').get().user_version,2);assert.equal(migrated.prepare('SELECT count(*) n FROM tenants').get().n,1);}finally{migrated.close();}
+});
+
+test('outlet, catalog and financial writes roll back when atomic audit insert fails',async t=>{
+  const f=await fixture(t);await f.bootstrap();await f.stop();const file=join(f.dir,'hub.sqlite');const db=new DatabaseSync(file);db.exec("CREATE TRIGGER fixture_catalog_audit_failure BEFORE INSERT ON auth_audit WHEN NEW.action IN ('CATALOG_PUBLISHED','OUTLET_CONFIG_UPDATED','FINANCIAL_DRAFT_CREATED') BEGIN SELECT RAISE(ABORT,'FIXTURE_FAILURE'); END");db.close();
+  await f.start();const owner=await f.owner();denied(await f.post(path(f.scope)+'/catalog',{expectedVersion:0,catalog:menuFixture()},auth(owner)),503,'HUB_UNAVAILABLE');
+  assert.equal((await f.call(path(f.scope)+'/catalog',{headers:auth(owner)})).data.version,0);
+  denied(await f.post(path(f.scope)+'/outlet',outletFixture(),auth(owner)),503,'HUB_UNAVAILABLE');
+  assert.equal((await f.call(path(f.scope)+'/outlet',{headers:auth(owner)})).data.version,1);
+  denied(await f.post(path(f.scope)+'/financial-config',financialFixture(f.now()),auth(owner)),503,'HUB_UNAVAILABLE');
+  assert.equal((await f.call(path(f.scope)+'/financial-config',{headers:auth(owner)})).data.version,0);
+});
+
+test('catalog and financial revision timestamps reject retroactive publication after host clock rollback',async t=>{
+  const f=await fixture(t);await f.bootstrap();const route=path(f.scope);let token=await f.owner();
+  assert.equal((await f.post(route+'/catalog',{expectedVersion:0,catalog:menuFixture()},auth(token))).status,200);
+  assert.equal((await f.post(route+'/financial-config',financialFixture(f.now()),auth(token))).status,200);
+  await f.stop();f.advance(-1000);await f.start();token=await f.owner();
+  denied(await f.post(route+'/catalog',{expectedVersion:1,catalog:menuFixture()},auth(token)),409,'CLOCK_CONFLICT');
+  denied(await f.post(route+'/financial-config',{...financialFixture(f.now()),expectedVersion:1},auth(token)),409,'CLOCK_CONFLICT');
+  assert.equal((await f.call(route+'/catalog',{headers:auth(token)})).data.version,1);
+  assert.equal((await f.call(route+'/financial-config',{headers:auth(token)})).data.version,1);
+});

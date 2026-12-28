@@ -3,6 +3,7 @@ import { TextDecoder } from 'node:util';
 import { AuthError } from './auth.mjs';
 import { assertSupportedNode, clockFrom, openHubStore } from './store.mjs';
 import { createIdentity } from './identity.mjs';
+import { createConfiguration } from './configuration.mjs';
 
 const loopback = '127.0.0.1';
 const maxBody = 8192;
@@ -96,6 +97,7 @@ export async function startHub({ dataDir, port = 4320, host = loopback, lan = fa
   const clock = clockFrom(now);
   const store = openHubStore(dataDir);
   const identity = createIdentity(store, clock);
+  const configuration = createConfiguration(clock,identity.auditMutation);
   const requests = rateLimiter(120, clock);
   const credentials = rateLimiter(12, clock);
   const inFlight = new Set();
@@ -141,12 +143,26 @@ export async function startHub({ dataDir, port = 4320, host = loopback, lan = fa
       const proof = { id: req.headers['x-tavora-device-id'], secret: req.headers['x-tavora-device-secret'] };
       const session = await identity.authorize(tenant, outlet, token, proof);
       actor = session.userId;
+      const scoped = fn => identity.withScope(tenant,outlet,token,proof,fn);
       if (req.method === 'GET') {
+        if(action==='outlet')return respond(res,200,await scoped((q,s)=>configuration.readOutlet(q,s)));
+        if(action==='catalog')return respond(res,200,await scoped((q,s)=>configuration.readCatalog(q,s)));
+        if(action==='financial-config')return respond(res,200,await scoped((q,s)=>configuration.readFinancial(q,s)));
+        const revision=/^(catalog|financial-config)\/versions\/([1-9][0-9]{0,15})$/.exec(action);
+        if(revision){
+          const version=Number(revision[2]);require(Number.isSafeInteger(version),'INVALID_VERSION');
+          return respond(res,200,await scoped((q,s)=>revision[1]==='catalog'?configuration.readCatalog(q,s,version):configuration.readFinancial(q,s,version)));
+        }
         if (action === 'me') return respond(res, 200, session);
         if (action === 'devices') return respond(res, 200, await identity.devices(tenant, outlet, token));
         if (action === 'audit') return respond(res, 200, await identity.audit(tenant, outlet, token));
       }
       if (req.method === 'POST') {
+        const mutations={outlet:configuration.saveOutlet,catalog:configuration.saveCatalog,'catalog/quote':configuration.quoteCatalog,'financial-config':configuration.saveFinancial,'financial-config/activate':configuration.activateFinancial};
+        if(Object.hasOwn(mutations,action)){
+          const body=await readJson(req);
+          return respond(res,200,await scoped((q,s)=>mutations[action](q,s,body)));
+        }
         if (action === 'logout') {
           fields(await readJson(req), []);
           return respond(res, 200, await identity.logout(tenant, token));
