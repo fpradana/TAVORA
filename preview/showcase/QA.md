@@ -2,27 +2,53 @@
 
 ## Scope and safety
 - [x] Standalone static HTML/CSS/JS under `preview/showcase/`.
-- [x] Uses synthetic demonstration values only.
+- [x] Synthetic demonstration values only.
 - [x] No production API, database, payment, or customer-data integration.
-- [x] Kept separate from native app source, production branch, and RC114 baseline.
+- [x] Separate from native app source, production branch, and RC114 baseline.
 
-## Static checks
-- [x] HTML document shell and viewport metadata present.
-- [x] Three primary screens present: Menu Resto, Back Office, Ops.
-- [x] Responsive breakpoints for tablet and mobile present.
-- [x] Inline JavaScript parses successfully with the V8 parser.
-- [x] Menu search and category filters are wired.
-- [x] Customer cart supports quantity changes and validates table selection.
-- [x] Cashier supports menu filtering, item quantity changes, and table selection.
-- [x] Both customer and cashier flows show a printable simulated order confirmation.
-- [x] Back Office finance screen exports its displayed illustrative ledger as CSV.
+## Iteration 1–3 — Core showcase
+- [x] Three primary screens: Menu Resto, Back Office, Ops.
+- [x] Responsive desktop/tablet/mobile breakpoints.
+- [x] Menu search and category filters.
+- [x] Customer cart quantity controls, table and guest validation.
+- [x] Cashier menu filtering, item quantity controls and table selection.
+- [x] Customer and cashier order confirmation with printable demo receipt.
+- [x] Illustrative finance ledger CSV export.
 
-## Browser acceptance still pending
-- [ ] Verify desktop layout in a real browser.
-- [ ] Verify mobile layout at narrow viewport widths.
-- [ ] Verify print dialog output for the simulated receipt.
-- [ ] Replace food emoji placeholders with approved food photography before external sales demos.
-- [ ] Connect a public preview deployment and run end-to-end acceptance.
+## Iteration 4 — Back Office workspaces
+- [x] Performance overview with illustrative service indicators.
+- [x] Catalog availability toggle.
+- [x] Stock quantity adjustment with minimum-stock warning.
+- [x] Recipe / food-cost overview (explicitly illustrative).
+- [x] Purchase receiving action.
+- [x] Payment reconciliation example view (no payment gateway).
+- [x] Purchase receiving updates matching demo stock quantity.
+- [x] Catalog availability is reflected in customer and cashier menu lists.
+
+## Iteration 5–6 — Ops workspaces and shared demo state
+- [x] Cashier workspace remains available.
+- [x] Receipt history search and status filter.
+- [x] Cashier-created demo orders appear in receipt history as unpaid.
+- [x] Shift open/close simulation with cash variance note validation.
+- [x] Serving board with local status action.
+- [x] Recovery inspection is read-only; no replay/refund/ledger mutation.
+- [x] All displayed actions remain local demo state only.
+
+## Static verification
+- [x] Inline JavaScript parses successfully with V8 `new Function` syntax check.
+- [x] Three primary screen roots and key workflow elements present.
+- [x] Mobile breakpoint rules present.
+- [ ] Full browser interaction / visual regression test.
+- [ ] Print dialog acceptance test.
+- [ ] Accessibility keyboard / screen-reader acceptance.
+- [ ] Replace emoji placeholders with approved food photography.
+- [ ] Validate all finance and tax semantics against the production policy before using real figures.
+
+## Known limitations
+- Data is synthetic and resets on page reload.
+- This is not connected to TAVORA backend, database, inventory ledger, POS, payment provider, or native app.
+- Financial values and recipe costs are illustrative, not authoritative financial statements or tax calculations.
+- No browser-based end-to-end test has been run in this environment.
 
 ## Deployment blocker
-Vercel returned `Deployment rate limited — retry in 24 hours` for the linked showcase project and the existing `tavora-web-preview` project. This is a platform quota restriction, not a build failure. Do not merge this preview PR or change production settings to work around it.
+Vercel previously returned `Deployment rate limited — retry in 24 hours` for the showcase project and existing web preview project. The deployment status must be rechecked before a public demo URL is claimed. Do not merge this preview PR or change production settings to work around the quota.
