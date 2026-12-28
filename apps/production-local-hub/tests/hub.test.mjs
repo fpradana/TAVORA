@@ -10,6 +10,7 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { initializeHub, rotateBootstrap, readHubScope, bootstrapTtl } from '../store.mjs';
 import { startHub } from '../server.mjs';
+import { validateWindowsAcl } from '../windows-acl.mjs';
 import { digest } from '../../../rc114/app/packages/auth-core/index.js';
 
 const pw = 'Synthetic-Only-Owner-93!';
@@ -28,6 +29,7 @@ $ErrorActionPreference='Stop'
 $path=[Console]::In.ReadToEnd()
 $sid=[Security.Principal.WindowsIdentity]::GetCurrent().User
 $acl=[IO.Directory]::GetAccessControl($path)
+$acl.SetOwner($sid)
 $acl.SetAccessRuleProtection($true,$false)
 foreach($rule in $acl.GetAccessRules($true,$true,[Security.Principal.SecurityIdentifier])){$acl.RemoveAccessRuleAll($rule)}
 foreach($identity in @($sid,[Security.Principal.SecurityIdentifier]::new('S-1-5-18'),[Security.Principal.SecurityIdentifier]::new('S-1-5-32-544'))){
@@ -423,4 +425,14 @@ test('cold local scope recovery after a lost bootstrap response returns IDs only
   await f.stop();
   const scope=readHubScope(f.dir);assert.deepEqual(scope,{identityReady:true,tenantId:response.data.tenantId,outletId:response.data.outletId});
   f.scope=scope;await f.start();assert.equal((await f.login()).status,200);
+});
+
+test('ACL predicates reject mismatched owner, inherited parent, untrusted principals and non-fixed drives', () => {
+  const user='S-1-5-21-123-456-789-1001';
+  const entry={fixed:true,owner:user,protected:true,allow:[user,'S-1-5-18','S-1-5-32-544']};
+  assert.doesNotThrow(()=>validateWindowsAcl(user,[entry,{...entry,protected:false}]));
+  assert.throws(()=>validateWindowsAcl(user,[{...entry,owner:'S-1-5-32-544'}]),/ACL_UNVERIFIED_OWNER/);
+  assert.throws(()=>validateWindowsAcl(user,[{...entry,protected:false}]),/ACL_UNVERIFIED_INHERITANCE/);
+  assert.throws(()=>validateWindowsAcl(user,[{...entry,allow:[...entry.allow,'S-1-1-0']}]),/ACL_UNVERIFIED_PRINCIPAL/);
+  assert.throws(()=>validateWindowsAcl(user,[{...entry,fixed:false}]),/ACL_UNVERIFIED_DRIVE/);
 });

@@ -1,5 +1,5 @@
 import { DatabaseSync } from 'node:sqlite';
-import { spawnSync } from 'node:child_process';
+import { privateWindowsPaths, claimNewWindowsPaths } from './windows-acl.mjs';
 import { randomBytes, randomUUID } from 'node:crypto';
 import { closeSync, existsSync, fstatSync, lstatSync, mkdirSync, openSync, readFileSync, readdirSync, statfsSync, unlinkSync } from 'node:fs';
 import { dirname, isAbsolute, join, relative, resolve, sep } from 'node:path';
@@ -74,7 +74,7 @@ function dataPath(dir, create = false) {
   }
   if (create) {
     if (process.platform === 'win32') privateWindowsPaths([dirname(path)]);
-    try { mkdirSync(path, { mode: 0o700 }); }
+    try { mkdirSync(path, { mode: 0o700 }); claimNewWindowsPaths([path]); }
     catch (error) { if (error.code !== 'EEXIST') throw error; }
   }
   const stat = lstatSync(path);
@@ -85,32 +85,6 @@ function dataPath(dir, create = false) {
     if (!local.has(statfsSync(path).type >>> 0)) throw Error('HUB_LOCAL_FILESYSTEM_REQUIRED');
   } else if (process.platform !== 'win32') throw Error('HUB_HOST_UNSUPPORTED');
   return path;
-}
-
-// Windows chmod does not enforce owner-only DACLs. Check real ACLs on every cold open.
-function privateWindowsPaths(paths) {
-  const script = `
-$ErrorActionPreference='Stop'
-[Console]::InputEncoding=[Text.UTF8Encoding]::new($false)
-$paths=([Console]::In.ReadToEnd()).Split([char]10)
-$identity=[Security.Principal.WindowsIdentity]::GetCurrent().User.Value
-$allowed=@($identity,'S-1-5-18','S-1-5-32-544')
-foreach($path in @($paths)){
- if([IO.DriveInfo]::new([IO.Path]::GetPathRoot($path)).DriveType -ne 'Fixed'){exit 1}
- if([IO.Directory]::Exists($path)){$acl=[IO.Directory]::GetAccessControl($path)}else{$acl=[IO.File]::GetAccessControl($path)}
- if($acl.GetOwner([Security.Principal.SecurityIdentifier]).Value -ne $identity){exit 1}
- if($path -eq $paths[0] -and -not $acl.AreAccessRulesProtected){exit 1}
- foreach($rule in $acl.GetAccessRules($true,$true,[Security.Principal.SecurityIdentifier])){
-  if($rule.AccessControlType -eq 'Allow' -and $allowed -notcontains $rule.IdentityReference.Value){exit 1}
- }
-}
-exit 0`;
-  const windows = process.env.SystemRoot;
-  if (!windows || !isAbsolute(windows)) throw Error('HUB_PRIVATE_ACL_UNVERIFIED');
-  const result = spawnSync(join(windows, 'System32', 'WindowsPowerShell', 'v1.0', 'powershell.exe'), ['-NoProfile','-NonInteractive','-Command',script], {
-    input: paths.join('\n'), encoding: 'utf8', windowsHide: true, timeout: 10_000,
-  });
-  if (result.status !== 0 || result.error) throw Error('HUB_PRIVATE_ACL_UNVERIFIED');
 }
 
 function inspectFiles(dir) {
@@ -133,6 +107,7 @@ function acquire(dir) {
   try { fd = openSync(path, 'wx', 0o600); }
   catch (error) { if (error.code === 'EEXIST') throw Error('HUB_ALREADY_RUNNING_OR_STALE_LOCK'); throw error; }
   const owned = fstatSync(fd);
+  try { claimNewWindowsPaths([path]); } catch (error) { closeSync(fd); throw error; }
   return () => {
     closeSync(fd);
     const current = lstatSync(path);
@@ -162,7 +137,7 @@ function verifyProfile(db) {
   if (db.prepare('PRAGMA quick_check').get().quick_check !== 'ok' || db.prepare('PRAGMA foreign_key_check').get()) throw Error('HUB_DATABASE_INTEGRITY_FAILED');
 }
 
-function transactionAdapter(db) {
+function transactionAdapter(db, claimSidecars) {
   let tail = Promise.resolve();
   const bind = values => values.map(value => typeof value === 'boolean' ? Number(value) : value);
   const q = {
@@ -174,7 +149,7 @@ function transactionAdapter(db) {
     tx(_tenant, fn) {
       const task = tail.then(async () => {
         db.exec('BEGIN IMMEDIATE');
-        try { const result = await fn(q); db.exec('COMMIT'); return result; }
+        try { claimSidecars(); const result = await fn(q); db.exec('COMMIT'); return result; }
         catch (error) { db.exec('ROLLBACK'); throw error; }
       });
       tail = task.catch(() => {});
@@ -202,6 +177,17 @@ export async function profile(q) {
   return q.get('SELECT * FROM hub_profile WHERE singleton=1');
 }
 
+function sidecarOwner(root) {
+  const names = [databaseName+'-wal', databaseName+'-shm', databaseName+'-journal'];
+  let existing = new Set(names.filter(name=>existsSync(join(root,name))));
+  return () => {
+    if (process.platform !== 'win32') return;
+    const present = names.filter(name=>existsSync(join(root,name)));
+    claimNewWindowsPaths(present.filter(name=>!existing.has(name)).map(name=>join(root,name)));
+    existing = new Set(present);
+  };
+}
+
 function newBootstrap(now) {
   const token = randomBytes(32).toString('hex');
   const issued = now();
@@ -218,17 +204,21 @@ export async function initializeHub(dir, { now = Date.now } = {}) {
     if (readdirSync(root).some(name => name !== lockName)) throw Error('HUB_INITIALIZATION_REQUIRES_EMPTY_DIRECTORY');
     const path = join(root, databaseName);
     closeSync(openSync(path, 'wx', 0o600));
+    claimNewWindowsPaths([path]);
+    const claimSidecars = sidecarOwner(root);
     db = new DatabaseSync(path);
     configure(db);
     const clock = clockFrom(now);
     const boot = newBootstrap(clock);
     db.exec('BEGIN IMMEDIATE');
     try {
+      claimSidecars();
       db.exec(identitySchema + schema + `PRAGMA application_id=${applicationId}; PRAGMA user_version=${version};`);
       db.prepare('INSERT INTO hub_profile(singleton,bootstrap_hash,issued_ms,expires_ms) VALUES(1,?,?,?)').run(digest(boot.token), boot.issued, boot.expiresAt);
       db.prepare('INSERT INTO hub_security_audit(id,at_ms,event) VALUES(?,?,?)').run(randomUUID(), clock(), 'BOOTSTRAP_ISSUED');
       db.exec('COMMIT');
     } catch (error) { db.exec('ROLLBACK'); throw error; }
+    claimSidecars();
     return { token: boot.token, expiresAt: boot.expiresAt };
   } finally { try { db?.close(); } finally { release(); } }
 }
@@ -240,11 +230,13 @@ export function openHubStore(dir) {
   let db;
   try {
     const path = join(root, databaseName);
+    const claimSidecars = sidecarOwner(root);
     const check = new DatabaseSync(path, { readOnly: true });
-    try { verifyProfile(check); } finally { check.close(); }
+    try { verifyProfile(check); claimSidecars(); } finally { check.close(); }
     db = new DatabaseSync(path);
     configure(db);
-    const store = transactionAdapter(db);
+    claimSidecars();
+    const store = transactionAdapter(db, claimSidecars);
     return { tx: store.tx, async close() { await store.close(); release(); } };
   } catch (error) { try { db?.close(); } finally { release(); } throw error; }
 }
