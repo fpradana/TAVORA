@@ -9,4 +9,4 @@ A standalone, responsive, interactive product showcase for the three TAVORA work
 - Not a production release and not a replacement for the native/local beta runtime.
 
 ## Deploy
-This folder is intended as the root directory of a separate Vercel preview project. It is a static HTML/CSS/JS application; no build step or install step is required.
+The Vercel project root is this directory. It is a static HTML/CSS/JS application; no build step or install step is required.
