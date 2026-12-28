@@ -57,3 +57,8 @@
 - Current GitHub CI 52275410016 four core jobs SUCCESS; full Playwright dispatched and pending at inspection. CP40 CI 51970019998 seven jobs SUCCESS, 3 APKs downloaded, all nine artifact checksums verified; physical/emulator upgrade unverified.
 - Android dependency audit exit 1 (3 moderate, Expo/fingerprint/minimatch). Owner approval required for compatible dependency changes. All 67 requirements and 186 cases mapped in CP49_REQUIREMENT_EVIDENCE.csv; 0/186 formal and 0/66 independent accepted. See CP41_CP50_EXECUTION.md for evidence/checkpoint blockers and rollback plan.
 - CP37/CP38 remain PARTIAL. Commercial HOLD, Production NO_GO.
+
+### CP46/CP50 approved dependency and QA gate follow-up
+
+- Owner-approved scoped `@expo/fingerprint` minimatch 11.0.10 override preserves Expo 58.1.5. Android candidate and fresh stage lock audits zero findings. Local typecheck/Expo alignment/fingerprint/Android export PASS; 5,220 matcher comparisons PASS. Outside vendor semver; new CI and APK acceptance pending. Stale imported lock rejected.
+- Browser run 52275410016 FRESH_CLOUD_FAIL, core 4/4 success. Current count and source inventory validator mismatch corrected; historical evidence preserved. Sanitized diagnostics now export even on non-pass. Targeted 43/43, full Node 1,236/1,236, Python 56/56 PASS; five regenerated manifests MATCH. Commercial HOLD / Production NO_GO.

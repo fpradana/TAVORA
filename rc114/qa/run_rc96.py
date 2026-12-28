@@ -6,6 +6,7 @@ from regression_v4 import run_logged,counters,valid,sha,atomic_json
 ROOT=Path(__file__).resolve().parent.parent
 BROWSER_RCS=[12,15,42,48,54,60,66,72,78,90]
 CORE_BROWSER_GROUPS=['shift','workflow','negative','recovery','management','visual']
+FULL_EXPECTED=1236
 def main():
  p=argparse.ArgumentParser();p.add_argument('--package-only',action='store_true');p.add_argument('--full',action='store_true');p.add_argument('--browser',action='store_true');p.add_argument('--concurrency',type=int,choices=[1,2,3,4],default=2);a=p.parse_args();
  if a.package_only and (a.full or a.browser):p.error('--package-only cannot be combined with --full or --browser')
@@ -44,7 +45,7 @@ def main():
     if a.full:
      suites=json.loads((copy/'app/scripts/beta-release-suites.json').read_text(encoding='utf8'));plan=[r for s in ['critical','media','extended'] for r in suites[s]];actual=sorted('tests/'+f.name for f in (copy/'app/tests').glob('*.test.mjs'))
      if sorted(plan)!=actual or len(set(plan))!=len(plan) or len(plan)!=122:raise RuntimeError('Suite list mismatch')
-     run('FULL',cmd+[f'--test-concurrency={a.concurrency}']+plan,copy/'app',1234,900)
+     run('FULL',cmd+[f'--test-concurrency={a.concurrency}']+plan,copy/'app',FULL_EXPECTED,900)
     if a.browser:
      bplan=json.loads((copy/'qa/rc96-browser-plan.json').read_text(encoding='utf8'))
      for label,item in bplan.items():

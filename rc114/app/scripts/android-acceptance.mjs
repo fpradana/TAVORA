@@ -19,6 +19,23 @@ const sha=p=>createHash('sha256').update(readFileSync(p)).digest('hex');
 function verifiedRegistryUrl(value){if(typeof value!=='string'||/[\\\s]/.test(value)||!value.startsWith('https://registry.npmjs.org/'))return false;try{const u=new URL(value);return u.origin==='https://registry.npmjs.org'&&!u.username&&!u.password&&!u.search&&!u.hash&&u.pathname.endsWith('.tgz');}catch{return false;}}
 export function verifyLock(stage,path=join(stage,'package-lock.json')){if(!existsSync(path))throw Error('LOCKFILE_MISSING: run bootstrap explicitly');if(!lstatSync(path).isFile()||lstatSync(path).isSymbolicLink())throw Error('LOCKFILE_NOT_REGULAR');const lock=JSON.parse(readFileSync(path,'utf8'));if(lock.lockfileVersion!==3||!lock.packages)throw Error('LOCKFILE_FORMAT');for(const scope of ['',...JSON.parse(readFileSync(join(stage,'package.json'),'utf8')).workspaces]){const actual=JSON.parse(readFileSync(join(stage,scope,'package.json'),'utf8')),entry=lock.packages[scope];if(!entry||entry.name!==actual.name||entry.version!==actual.version)throw Error('LOCKFILE_WORKSPACE_MISMATCH:'+scope);for(const k of ['dependencies','devDependencies','optionalDependencies','peerDependencies']){const normalize=o=>JSON.stringify(Object.entries(o??{}).sort(([a],[b])=>a.localeCompare(b)));if(normalize(actual[k])!==normalize(entry[k]))throw Error('LOCKFILE_MANIFEST_MISMATCH:'+scope+':'+k);}}
 for(const [p,v] of Object.entries(lock.packages)){if(!p.startsWith('node_modules/')&&!p.includes('/node_modules/'))continue;if(v.link){if(!JSON.parse(readFileSync(join(stage,'package.json'),'utf8')).workspaces.includes(v.resolved))throw Error('LOCKFILE_EXTERNAL_LINK:'+p);}else if(!verifiedRegistryUrl(v.resolved)||!/^sha(256|384|512)-[A-Za-z0-9+/=]+$/.test(v.integrity??''))throw Error('LOCKFILE_UNVERIFIED_DEPENDENCY:'+p);}
+// Imported locks must also honor the approved fingerprint dependency override.
+const pinned=JSON.parse(readFileSync(join(stage,'package.json'),'utf8')).overrides?.['@expo/fingerprint']?.minimatch;
+if(pinned){
+ const fingerprints=Object.keys(lock.packages).filter(p=>p==='node_modules/@expo/fingerprint'||p.endsWith('/node_modules/@expo/fingerprint'));
+ if(!fingerprints.length)throw Error('LOCKFILE_FINGERPRINT_OVERRIDE_MISMATCH');
+ for(const path of fingerprints){
+  let scope=path,entry;
+  while(scope){
+   entry=lock.packages[scope+'/node_modules/minimatch'];
+   if(entry)break;
+   const parent=scope.lastIndexOf('/node_modules/');
+   scope=parent<0?'':scope.slice(0,parent);
+  }
+  entry??=lock.packages['node_modules/minimatch'];
+  if(entry?.version!==pinned)throw Error('LOCKFILE_FINGERPRINT_OVERRIDE_MISMATCH');
+ }
+}
 return sha(path);}
 // Lock recovery accepts only an explicitly pinned artifact from the same manifests.
 export function importLock(stage,source,expected){const target=join(stage,'package-lock.json');if(existsSync(target))throw Error('LOCK_ALREADY_EXISTS');if(!/^[a-f0-9]{64}$/.test(expected??''))throw Error('LOCK_SHA256_REQUIRED');const bytes=readFileSync(source);if(createHash('sha256').update(bytes).digest('hex')!==expected)throw Error('LOCK_SHA256_MISMATCH');const temp=mkdtempSync(join(stage,'.lock-import-'));try{const candidate=join(temp,'package-lock.json');writeFileSync(candidate,bytes,{flag:'wx'});if(verifyLock(stage,candidate)!==expected)throw Error('LOCK_SHA256_MISMATCH');writeFileSync(target,bytes,{flag:'wx'});return expected;}finally{rmSync(temp,{recursive:true,force:true});}}

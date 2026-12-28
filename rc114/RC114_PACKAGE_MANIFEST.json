@@ -20,11 +20,11 @@
     },
     "RC102_PACKAGE_MANIFEST.json": {
       "bytes": 505406,
-      "sha256": "c2b5eb0faf93bf39c9b3b0d2ba16fe7167a95df4190abb27cbaab6f6b8ed4637"
+      "sha256": "d9b4f34c3c2e30dfd4a9bdf4baaae19c928c0d6ab145edd5ae84df9bc3e837c8"
     },
     "RC108_PACKAGE_MANIFEST.json": {
       "bytes": 506751,
-      "sha256": "b78e00c224d8c4ebe84abfa0ab7d969d489a8c6f4db05460d5cf0f5252bea110"
+      "sha256": "83a44639ac08b4a536e3238d4bd1ced0731053d09f12258fd650ca090005cd6f"
     },
     "RC12_PACKAGE_MANIFEST.json": {
       "bytes": 455462,
@@ -96,7 +96,7 @@
     },
     "RC96_PACKAGE_MANIFEST.json": {
       "bytes": 504362,
-      "sha256": "7a96c295065e986433cdf95c6226bd52da524d9224258be16ec266bfc0aa7089"
+      "sha256": "4f8d8e19b9a6d950158dabe6aa7fad9b4f9b250a3fa66a43b33495a3f03fa594"
     },
     "README_RC102_START_HERE.txt": {
       "bytes": 1386,
@@ -516,7 +516,7 @@
     },
     "app/EA312_FILE_MANIFEST.json": {
       "bytes": 439472,
-      "sha256": "d67b036ce862e4a06d236de7f04ce7ccbbd88fea2ad8fd9ac64960427f92d9f2"
+      "sha256": "fb13ef272c0c2b72f8fc81f88b56ab436d30651733eca051e3c1606cc12f2b95"
     },
     "app/EA58_FILE_MANIFEST.json": {
       "bytes": 274776,
@@ -10147,8 +10147,8 @@
       "sha256": "1b8cc48e91601257fe8e8f63af5d1ce6e67a2899a86a5bf4090ed7fd5b9ac7e5"
     },
     "app/package.json": {
-      "bytes": 3577,
-      "sha256": "a8a8e2ac708e183cc3b687a2f15599c05eff5c592c5c21afc52a4504f3750931"
+      "bytes": 3661,
+      "sha256": "e6b0fc573d7b0c4383b4524fd640e6b1084c3b271965ceafdb38a4c28b11eaee"
     },
     "app/packages/auth-core/index.d.ts": {
       "bytes": 1886,
@@ -10391,8 +10391,8 @@
       "sha256": "f30976bfbee90b8bf3f74680fd9d42d3745ba8669fa82fbd2e253126d492ef0a"
     },
     "app/scripts/android-acceptance.mjs": {
-      "bytes": 15806,
-      "sha256": "189997df51a2ca75f55bc7bf69e7e56fda8baeb5dba0e9a26879fafc2d6c56c8"
+      "bytes": 16630,
+      "sha256": "23baabf1511400c2ec957879cfa8f0b62cdecfc12d9b5e7f630bcb5ea5a793f3"
     },
     "app/scripts/android-target.mjs": {
       "bytes": 2526,
@@ -10747,8 +10747,8 @@
       "sha256": "cf0529917f45a501ef0d9051fcf696fe90f9af42838bd3c91105f23eeaea0eae"
     },
     "app/scripts/native-stage.mjs": {
-      "bytes": 5617,
-      "sha256": "07740568db6e771e4c793c8ac44e2ef11b5355bbdb0e71850cdf6de4dda110be"
+      "bytes": 5646,
+      "sha256": "c75c03684a1aa3374f2a1642403d4cbc16b3900996fc923ca17dc68491e74ed7"
     },
     "app/scripts/offline-mobile-demo-setup.mjs": {
       "bytes": 2983,
@@ -10819,8 +10819,8 @@
       "sha256": "4638100fc8b79f08da56dc5a2ba282471da9e0ef77dfa8f4658f263c8209d8e6"
     },
     "app/tests/android-acceptance.test.mjs": {
-      "bytes": 8353,
-      "sha256": "70199250b7ae0ad63d1a910e65763a77ab5d867eaa4e4eefc0aa26b0a3ad226b"
+      "bytes": 9433,
+      "sha256": "5ed3bd8eecbb81724d4d7fff5231c387d96c10edbcc12d5544507754d659aa19"
     },
     "app/tests/android-toolchain.test.mjs": {
       "bytes": 3735,
@@ -11307,8 +11307,8 @@
       "sha256": "2359f459a5189bf35d8c9b217bd37744edab13e8845ae1c9d9a7ad1d28d9607e"
     },
     "app/tests/ea254-native-gates.test.mjs": {
-      "bytes": 4349,
-      "sha256": "3c489c7189ebc6aad763d0e2675dd007f4bea0f96b41d010aef20132e33f9535"
+      "bytes": 4509,
+      "sha256": "d5c514d635f07e8f3a7f8d46f721a3c73b788da5024f48c4a69e170ebc222b7d"
     },
     "app/tests/ea26-checkout-browser-qa.py": {
       "bytes": 8471,
@@ -11683,8 +11683,8 @@
       "sha256": "5cf9139732e3f40fe1f2f929e9e66bbc07b74a5e74b6e1d375fde7b0f4d6d433"
     },
     "app/tests/native-stage.test.mjs": {
-      "bytes": 4945,
-      "sha256": "577bf8fc2098adf2a007f99e018c8e1ff0dc91b52d88880cc355deefd04186cb"
+      "bytes": 5104,
+      "sha256": "da9d884d50dc424b262e57105d96658e5b963bea5f109989372d68d62cb1ab5b"
     },
     "app/tests/native-unified.test.mjs": {
       "bytes": 14906,
@@ -11851,16 +11851,16 @@
       "sha256": "94f3fa121d2b8258f30109e7b98b95e5d22dfbf8bac8e962efc1c671cd3ce9a8"
     },
     "qa/rc102_closeout.py": {
-      "bytes": 10141,
-      "sha256": "b64fd0ccc6dd4163ebc3431f0b1909798cdfda81029c6de83aeb57067ec648e3"
+      "bytes": 10389,
+      "sha256": "124eb32ba978e6942e7face9084170a2fd1cf668dc5405e0983d654f72345335"
     },
     "qa/rc108_readiness.py": {
       "bytes": 9685,
-      "sha256": "ac0a0774a428f9afe1daacf3cbb5fbc9f0c9d645754af2d80ae807cd726cd12b"
+      "sha256": "cde58f65e702ae940dad4845a93b4c0fc1e9a154b07305a7b464e7a0cbcfdef6"
     },
     "qa/rc114_handoff.py": {
       "bytes": 6975,
-      "sha256": "2ac6fb3dae48117666743dd7023be9acb92e333219de09f5c4ad9549cf020aa7"
+      "sha256": "59976c23b85bf056dc13ecc4abd17559439e072bc9808a5a3d42670cb32026f1"
     },
     "qa/rc12-browser.py": {
       "bytes": 4115,
@@ -12055,8 +12055,8 @@
       "sha256": "8727a5b7b7b97958cf7e440f3de53093b24a2de10b09389f7130e2417b9ceae0"
     },
     "qa/run_rc96.py": {
-      "bytes": 5869,
-      "sha256": "64c549827bc1a318c76e3019791196902a4e49ecbee179e3332740b7ae4e88d8"
+      "bytes": 5897,
+      "sha256": "c0e8c35e3124714c5352e312f43db93f94243a2fd165c69d796787dc69296cd7"
     },
     "qa/scenarios_v12.py": {
       "bytes": 29572,
@@ -12067,8 +12067,8 @@
       "sha256": "85fc4c0e4daa107c7ff7d131c8974d1f78a8339ba19fec5877be6de525e89bae"
     },
     "qa/test_rc108_readiness.py": {
-      "bytes": 4876,
-      "sha256": "dd973261168520b1ac8ff47b07df6c6dfc5f7d4063eab503d1f11931505cd210"
+      "bytes": 5743,
+      "sha256": "b6fe9c9d6729fbd727a7d34c3c9fd288a45ce835f6291a4f3d6f59e577de98d0"
     },
     "qa/test_rc114_handoff.py": {
       "bytes": 3636,

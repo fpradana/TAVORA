@@ -1,6 +1,7 @@
 import json, tempfile, unittest, zipfile, hashlib, shutil
 from pathlib import Path
 from rc108_readiness import ROOT,BASE,SOURCE,AuditError,collect,export,verify_bundle,sha
+from rc102_closeout import TAP,HIST_TAP
 class Readiness(unittest.TestCase):
     def setUp(self):
         self.tmp=tempfile.TemporaryDirectory();self.d=Path(self.tmp.name);self.run=self.d/'run';self.run.mkdir();self.dest=self.d/'diagnostic.zip'
@@ -18,6 +19,19 @@ class Readiness(unittest.TestCase):
         for row in s['results']:
             if row['group'] in ('PACKAGE','COPY'):
                 log=self.run/row['log'];log.write_text(f'RC96 PACKAGE MATCH: {count} listed files; new source baseline. Byte integrity, not signature.\n');row['sha256']=sha(log)
+        p.write_text(json.dumps(s))
+        with self.assertRaises(AuditError):collect(ROOT,self.run)
+        source_count=len(json.loads((ROOT/'app/EA312_FILE_MANIFEST.json').read_text())['files'])
+        for row in s['results']:
+            log=self.run/row['log']
+            if row['group'] in ('SOURCE','SOURCE-AFTER'):
+                body=json.loads(log.read_text());body['files']=source_count;log.write_text(json.dumps(body));row['sha256']=sha(log)
+            elif row['group']=='FULL':
+                old=HIST_TAP['FULL'];current=TAP['FULL'];raw=log.read_text()
+                for key in ('tests','pass'):
+                    raw=raw.replace(f'# {key} {old}\n',f'# {key} {current}\n');row[key]=current
+                log.write_text(raw);row['sha256']=sha(log)
+        s['individual_tests_pass']=sum(TAP.values())
         p.write_text(json.dumps(s));r=export(ROOT,self.run,self.dest)
         self.assertEqual(r['classification'],'FULL_RUN_ARTIFACTS_CONSISTENT');self.assertFalse(r['release_authorized']);self.assertEqual(verify_bundle(ROOT,self.dest)['classification'],r['classification'])
     def test_old_package(self):

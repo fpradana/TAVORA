@@ -9803,8 +9803,8 @@
       "sha256": "1b8cc48e91601257fe8e8f63af5d1ce6e67a2899a86a5bf4090ed7fd5b9ac7e5"
     },
     "package.json": {
-      "bytes": 3577,
-      "sha256": "a8a8e2ac708e183cc3b687a2f15599c05eff5c592c5c21afc52a4504f3750931"
+      "bytes": 3661,
+      "sha256": "e6b0fc573d7b0c4383b4524fd640e6b1084c3b271965ceafdb38a4c28b11eaee"
     },
     "packages/auth-core/index.d.ts": {
       "bytes": 1886,
@@ -10047,8 +10047,8 @@
       "sha256": "f30976bfbee90b8bf3f74680fd9d42d3745ba8669fa82fbd2e253126d492ef0a"
     },
     "scripts/android-acceptance.mjs": {
-      "bytes": 15806,
-      "sha256": "189997df51a2ca75f55bc7bf69e7e56fda8baeb5dba0e9a26879fafc2d6c56c8"
+      "bytes": 16630,
+      "sha256": "23baabf1511400c2ec957879cfa8f0b62cdecfc12d9b5e7f630bcb5ea5a793f3"
     },
     "scripts/android-target.mjs": {
       "bytes": 2526,
@@ -10403,8 +10403,8 @@
       "sha256": "cf0529917f45a501ef0d9051fcf696fe90f9af42838bd3c91105f23eeaea0eae"
     },
     "scripts/native-stage.mjs": {
-      "bytes": 5617,
-      "sha256": "07740568db6e771e4c793c8ac44e2ef11b5355bbdb0e71850cdf6de4dda110be"
+      "bytes": 5646,
+      "sha256": "c75c03684a1aa3374f2a1642403d4cbc16b3900996fc923ca17dc68491e74ed7"
     },
     "scripts/offline-mobile-demo-setup.mjs": {
       "bytes": 2983,
@@ -10475,8 +10475,8 @@
       "sha256": "4638100fc8b79f08da56dc5a2ba282471da9e0ef77dfa8f4658f263c8209d8e6"
     },
     "tests/android-acceptance.test.mjs": {
-      "bytes": 8353,
-      "sha256": "70199250b7ae0ad63d1a910e65763a77ab5d867eaa4e4eefc0aa26b0a3ad226b"
+      "bytes": 9433,
+      "sha256": "5ed3bd8eecbb81724d4d7fff5231c387d96c10edbcc12d5544507754d659aa19"
     },
     "tests/android-toolchain.test.mjs": {
       "bytes": 3735,
@@ -10963,8 +10963,8 @@
       "sha256": "2359f459a5189bf35d8c9b217bd37744edab13e8845ae1c9d9a7ad1d28d9607e"
     },
     "tests/ea254-native-gates.test.mjs": {
-      "bytes": 4349,
-      "sha256": "3c489c7189ebc6aad763d0e2675dd007f4bea0f96b41d010aef20132e33f9535"
+      "bytes": 4509,
+      "sha256": "d5c514d635f07e8f3a7f8d46f721a3c73b788da5024f48c4a69e170ebc222b7d"
     },
     "tests/ea26-checkout-browser-qa.py": {
       "bytes": 8471,
@@ -11339,8 +11339,8 @@
       "sha256": "5cf9139732e3f40fe1f2f929e9e66bbc07b74a5e74b6e1d375fde7b0f4d6d433"
     },
     "tests/native-stage.test.mjs": {
-      "bytes": 4945,
-      "sha256": "577bf8fc2098adf2a007f99e018c8e1ff0dc91b52d88880cc355deefd04186cb"
+      "bytes": 5104,
+      "sha256": "da9d884d50dc424b262e57105d96658e5b963bea5f109989372d68d62cb1ab5b"
     },
     "tests/native-unified.test.mjs": {
       "bytes": 14906,

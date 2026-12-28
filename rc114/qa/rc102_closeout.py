@@ -3,12 +3,14 @@ import argparse,csv,datetime,json,re,sys
 from pathlib import Path
 from regression_v4 import sha,counters,valid
 from rc96_report import validate_browser_report
+from run_rc96 import FULL_EXPECTED
 ROOT=Path(__file__).resolve().parent.parent
-BASE='7a96c295065e986433cdf95c6226bd52da524d9224258be16ec266bfc0aa7089'
-SOURCE='d67b036ce862e4a06d236de7f04ce7ccbbd88fea2ad8fd9ac64960427f92d9f2'
+BASE='4f8d8e19b9a6d950158dabe6aa7fad9b4f9b250a3fa66a43b33495a3f03fa594'
+SOURCE='fb13ef272c0c2b72f8fc81f88b56ab436d30651733eca051e3c1606cc12f2b95'
 HIST='77aefab4313ffd0efb26d4d70e50d944f75056b45292a0ee4ce0de6f58bf9913'
 HIST_SOURCE='f8e9833f97cce16b25e18443fa12c4366dd109593a058bdf211949095f85721d'
-TAP={'EXTENDED':57,'HOST':3,'FULL':1234}
+HIST_TAP={'EXTENDED':57,'HOST':3,'FULL':1234}
+TAP={**HIST_TAP,'FULL':FULL_EXPECTED}
 FIELDS=['id','role','scenario','expected','local_web_scope','status','actual','severity','browser_os','tester','date','evidence_file','evidence_sha256']
 class AuditError(ValueError): pass
 
@@ -50,28 +52,31 @@ def audit_run(root,run,history=False):
     rows=s['results'];require(isinstance(rows,list) and [r['group'] for r in rows]==expected,'missing, duplicate, extra or misordered result groups')
     manifest=readj(root/('release/rc96/evidence/tested-manifest.json' if history else 'RC96_PACKAGE_MANIFEST.json'))
     count=len(manifest['files']);browser_count=0
+    tap=HIST_TAP if history else TAP
+    source_count=2840 if history else len(readj(root/'app/EA312_FILE_MANIFEST.json')['files'])
+    total=sum(tap.values())
     for r in rows:
         g=r['group'];require(r['status']=='PASS' and type(r['exit']) is int and r['exit']==0,'non-pass group: '+g)
-        name=g+('.tap' if g in TAP else '.log');require(r['log']==name,'unexpected log name: '+g)
+        name=g+('.tap' if g in tap else '.log');require(r['log']==name,'unexpected log name: '+g)
         p=safe_file(run,name);require(sha(p)==r['sha256'],'log hash mismatch: '+g);raw=p.read_text(encoding='utf-8')
-        if g in TAP:
-            c=counters(raw);require(valid(c) and c['tests']==TAP[g] and all(type(r.get(k)) is int and r[k]==v for k,v in c.items()),'TAP counters mismatch: '+g)
+        if g in tap:
+            c=counters(raw);require(valid(c) and c['tests']==tap[g] and all(type(r.get(k)) is int and r[k]==v for k,v in c.items()),'TAP counters mismatch: '+g)
             require(all(len(re.findall(r'^# '+k+r' \d+\s*$',raw,re.M))==1 for k in c),'ambiguous TAP totals: '+g)
             require(raw.startswith('TAP version 13'),'not TAP: '+g)
         elif g in ('PACKAGE','COPY'):
             require(raw.strip()==f'RC96 PACKAGE MATCH: {count} listed files; new source baseline. Byte integrity, not signature.','package log mismatch: '+g)
         elif g in ('SOURCE','SOURCE-AFTER'):
-            j=json.loads(raw);require(j=={'status':'MATCH','files':2840,'missing':[],'changed':[],'extra':[]},'source log mismatch: '+g)
+            j=json.loads(raw);require(j=={'status':'MATCH','files':source_count,'missing':[],'changed':[],'extra':[]},'source log mismatch: '+g)
         elif g=='REPORT-VALIDATOR':
             require(re.search(r'^Ran 7 tests in [\d.]+s\s*$',raw,re.M) and raw.rstrip().endswith('\nOK'),'report validator log mismatch')
         elif g.startswith('BROWSER-'):
             label=g[8:]; report=safe_file(run,'browser/'+label+'/summary.json');require(sha(report)==r['browser_report_sha256'],'browser report hash mismatch: '+label)
             br=readj(report)['results'];cv=validate_browser_report(br,bplan[label]['ids']);require(cv['all_pass'] and cv==r['browser_coverage'],'browser coverage mismatch: '+label)
             require(r['browser_counts']=={'PASS':len(br),'FAIL':0,'BLOCKED':0},'browser count mismatch: '+label);browser_count+=len(br)
-    require(s['individual_tests_pass']==1294,'aggregate test count mismatch')
+    require(s['individual_tests_pass']==total,'aggregate test count mismatch')
     require(s['formal_acceptance']=='NOT_RUN' and s['independent_uat']=='NOT_RUN' and s['commercial_gate']=='HOLD','unexpected release claim')
     windows=s['platform'].startswith('Windows-') and bool(re.fullmatch(r'v26\.\d+\.\d+',s['node']))
-    return {'artifact_consistent':True,'historical':history,'tests':1294,'browser_entries':browser_count,'windows_node26_reported':windows,'local_browser_complete':s['browser_requested'],'summary_sha256':sha(run/'summary.json')}
+    return {'artifact_consistent':True,'historical':history,'tests':total,'browser_entries':browser_count,'windows_node26_reported':windows,'local_browser_complete':s['browser_requested'],'summary_sha256':sha(run/'summary.json')}
 
 def pilot_rows(root):
     with (root/'release/pilot_acceptance_66.csv').open(encoding='utf-8-sig',newline='') as f: rows=list(csv.DictReader(f))

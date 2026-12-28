@@ -43,6 +43,11 @@
     "dev:unified": "node apps/unified-lab/run.mjs",
     "dev:beta": "node scripts/beta-local.mjs"
   },
+  "overrides": {
+    "@expo/fingerprint": {
+      "minimatch": "11.0.10"
+    }
+  },
   "devDependencies": {
     "typescript": "~5.9.3"
   }

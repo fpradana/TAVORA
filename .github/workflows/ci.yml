@@ -87,7 +87,7 @@ jobs:
           cp -a rc114 "$STAGE/rc114"
           cp -a tests "$STAGE/tests"
 
-          # 122 registered full suites (1,234 tests)
+          # 122 registered full suites (1,236 tests)
           mapfile -t FULL_SUITES < <(node -e "const s=require('$STAGE/rc114/app/scripts/beta-release-suites.json'); console.log([...s.critical,...s.media,...s.extended].join('\n'))")
           test "${#FULL_SUITES[@]}" -eq 122
           (cd "$STAGE/rc114/app" && node --experimental-strip-types --test --test-concurrency=4 "${FULL_SUITES[@]}")
@@ -219,13 +219,20 @@ jobs:
           set -euo pipefail
           python3 -m pip install --disable-pip-version-check 'pillow>=10,<14' playwright
           python3 -m playwright install --with-deps chromium firefox webkit
-      - name: Run full RC114 handoff suite (1,294 tests + 23 browser groups)
+      - name: Run full RC114 handoff suite (1,296 tests + 23 browser groups)
         run: |
           set -euo pipefail
-          python3 -B rc114/qa/rc114_handoff.py "$RUNNER_TEMP/handoff-full" --mode full --concurrency 4 --confirm-synthetic
-          python3 -B rc114/qa/rc108_readiness.py export-run "$RUNNER_TEMP/handoff-full/runner-results" "$RUNNER_TEMP/rc108-automated-qa-evidence.zip" --confirm-synthetic
-          python3 -B rc114/qa/rc108_readiness.py verify-bundle "$RUNNER_TEMP/rc108-automated-qa-evidence.zip"
+          handoff_exit=0
+          python3 -B rc114/qa/rc114_handoff.py "$RUNNER_TEMP/handoff-full" --mode full --concurrency 4 --confirm-synthetic || handoff_exit=$?
+          if [[ -d "$RUNNER_TEMP/handoff-full/runner-results" ]]; then
+            python3 -B rc114/qa/rc108_readiness.py export-run "$RUNNER_TEMP/handoff-full/runner-results" "$RUNNER_TEMP/rc108-automated-qa-evidence.zip" --confirm-synthetic
+            python3 -B rc114/qa/rc108_readiness.py verify-bundle "$RUNNER_TEMP/rc108-automated-qa-evidence.zip"
+          elif [[ "$handoff_exit" -eq 0 ]]; then
+            exit 1
+          fi
+          exit "$handoff_exit"
       - name: Upload sanitized RC108 evidence bundle
+        if: ${{ !cancelled() }}
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
           name: rc108-automated-qa-evidence

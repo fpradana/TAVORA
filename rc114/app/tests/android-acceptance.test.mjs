@@ -22,3 +22,15 @@ test('installed APK hash must exactly match verified artifact',()=>{const digest
 test('shared acceptance package is isolated from offline package and uses shared profile',()=>withEnv(sharedProfileEnv,()=>{const a=config({config:base});assert.equal(a.android.package,'id.tavora.sharedqa');assert.equal(a.extra.tavoraAcceptanceKind,'shared');assert.equal(a.scheme,'tavora-shared-qa');assert(a.plugins.includes('./plugins/acceptance-android.cjs'));process.env.EXPO_PUBLIC_OFFLINE_LAB='1';assert.throws(()=>config({config:base}),/FIXED_LOOPBACK/);}));
 test('offline acceptance refuses shared environment and unknown profiles fail closed',()=>withEnv(profileEnv,()=>{assert.equal(config({config:base}).extra.tavoraAcceptanceKind,'offline');process.env.EXPO_PUBLIC_OFFLINE_LAB='0';assert.throws(()=>config({config:base}),/FIXED_LOOPBACK/);process.env.TAVORA_ACCEPTANCE_BUILD='invalid';assert.throws(()=>config({config:base}),/UNKNOWN_PROFILE/);}));
 test('shared APK gate rejects offline and dev binaries, debug, wrong version, missing bundle',()=>{const shared=badging.replace('offlineqa','sharedqa'),bundle='assets/index.android.bundle';assert(verifyApkDescription(shared,bundle,'id.tavora.sharedqa'));assert.throws(()=>verifyApkDescription(badging,bundle,'id.tavora.sharedqa'),/WRONG_ID/);assert.throws(()=>verifyApkDescription(shared,bundle),/WRONG_ID/);assert.throws(()=>verifyApkDescription(shared+'application-debuggable\n',bundle,'id.tavora.sharedqa'),/DEBUGGABLE/);assert.throws(()=>verifyApkDescription(shared.replace('0.90.27','0.90.20'),bundle,'id.tavora.sharedqa'),/WRONG_ID/);assert.throws(()=>verifyApkDescription(shared,'AndroidManifest.xml','id.tavora.sharedqa'),/BUNDLE_MISSING/);});
+
+test('fingerprint override rejects stale and shadowed minimatch locks',t=>{
+ const f=fixture(t),manifest=join(f.dir,'package.json'),p=JSON.parse(readFileSync(manifest));
+ p.overrides={'@expo/fingerprint':{minimatch:'11.0.10'}};writeFileSync(manifest,JSON.stringify(p));
+ const packages=f.lock.packages;
+ const registry=(name,version)=>({version,resolved:`https://registry.npmjs.org/${name}/-/${name.split('/').at(-1)}-${version}.tgz`,integrity:'sha512-YQ=='});
+ f.save();assert.throws(()=>verifyLock(f.dir),/FINGERPRINT_OVERRIDE_MISMATCH/);
+ packages['node_modules/@expo/fingerprint']=registry('@expo/fingerprint','0.22.0');
+ packages['node_modules/minimatch']=registry('minimatch','10.2.6');f.save();assert.throws(()=>verifyLock(f.dir),/FINGERPRINT_OVERRIDE_MISMATCH/);
+ packages['node_modules/minimatch']=registry('minimatch','11.0.10');f.save();assert.match(verifyLock(f.dir),/^[a-f0-9]{64}$/);
+ packages['node_modules/@expo/fingerprint/node_modules/minimatch']=registry('minimatch','10.2.6');f.save();assert.throws(()=>verifyLock(f.dir),/FINGERPRINT_OVERRIDE_MISMATCH/);
+});
