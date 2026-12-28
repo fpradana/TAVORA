@@ -30,7 +30,8 @@ This file is the operational control point for the V1 roadmap. Update it at the 
 ## Architecture decision
 
 - [x] ADR-001 accepted as the V1 architecture direction: one Local Hub authority, SQLite accessed only by that process, web/online Android through authenticated API, bounded signed Android offline journal, PostgreSQL/cloud deferred.
-- [ ] Validate Local Hub production security, LAN pairing/transport, device revocation, physical resilience, backup/restore and upgrade/rollback before pilot acceptance.
+- [ ] Build a separate production Local Hub runtime. Current `scripts/beta-local.mjs` is closed synthetic and staff-loopback-only; its optional LAN listener is customer-only. Do not expose it as the production staff API.
+- [ ] Validate production identity, LAN pairing/transport, device revocation, physical resilience, backup/restore and upgrade/rollback before pilot acceptance.
 
 ## Known facts — do not overstate
 
@@ -38,6 +39,7 @@ This file is the operational control point for the V1 roadmap. Update it at the 
 - Current CP49 evidence matrix records implementation as PARTIAL and formal acceptance as NOT_RUN; this does not prove every feature is absent.
 - CP41–CP50 report records 1,296 automated tests and browser evidence on cited candidate commits; this is not formal PRD acceptance.
 - Current architecture notes identify the local Node/SQLite runtime as the fuller operational beta and NestJS/PostgreSQL as an early scaffold with 11 RLS tables.
+- Source inspection confirms `scripts/beta-local.mjs` is explicitly a closed synthetic pilot bound to `127.0.0.1`; optional LAN is a separate customer-only listener. It is not a production Local Hub and must not be exposed to staff LAN.
 - Android QA artifacts exist, but physical device install/upgrade acceptance remains incomplete.
 - LAN/printer/drawer, independent security/privacy/accounting review, Windows host acceptance and production deployment verification remain open.
 
