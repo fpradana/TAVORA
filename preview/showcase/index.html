@@ -163,5 +163,5 @@ restoreDemoState();
 const demoTools=document.createElement('div');demoTools.id='demoTools';demoTools.innerHTML='<span><b>DEMO INTERAKTIF</b><small>Data tersimpan di browser ini</small></span><button type="button" id="demoGuide">Panduan</button><button type="button" id="demoReset">Reset demo</button>';document.body.appendChild(demoTools);
 document.querySelector('#demoReset').addEventListener('click',()=>{if(!confirm('Reset seluruh data demo di browser ini?'))return;localStorage.removeItem('tavora-showcase-demo-v1');location.reload();});
 document.querySelector('#demoGuide').addEventListener('click',()=>alert('Coba alur demo: 1) Buat pesanan dari Menu Resto atau Ops. 2) Buka Ops > Penyajian untuk memproses pesanan. 3) Buka Back Office > Dashboard untuk melihat ringkasan. 4) Konfirmasi pembayaran di Back Office > Pembayaran pelanggan. Data demo tersimpan di browser ini.'));
-renderFood();renderCustomerCart();renderOpsMenu();renderOpsCart();
+document.addEventListener('click',()=>saveDemoState());document.addEventListener('change',()=>saveDemoState());window.addEventListener('pagehide',saveDemoState);renderFood();renderCustomerCart();renderOpsMenu();renderOpsCart();
 </script></body></html>
