@@ -66,7 +66,7 @@ Print jobs are durable records with explicit queued/sent/confirmed/uncertain/fai
 
 ## Current implementation gap — critical
 
-The existing synthetic beta is useful as a domain/UX and regression foundation, but it is not the production Local Hub service. Its staff listener is loopback-only by design. Its optional customer LAN listener is isolated to customer menu/order flows. The existing local-hub POC is not accepted as a production security boundary. The production Local Hub must be implemented and tested as a distinct runtime/deployment target, reusing domain services only after verifying their environment/configuration assumptions.
+The existing synthetic beta is useful as a domain/UX and regression foundation, but it is not the production Local Hub service. Its staff listener is loopback-only by design. Its optional customer LAN listener is isolated to customer menu/order flows. The existing `apps/local-hub/server.mjs` is explicitly a demo POC using hard-coded demo bearer tokens; `run.mjs` opts into `0.0.0.0` with `POC_LAN=1`. It is not accepted as a production security boundary. The production Local Hub must be implemented and tested as a distinct runtime/deployment target, reusing domain services only after verifying their environment/configuration assumptions.
 
 Do not change `beta-local.mjs` to bind staff routes to `0.0.0.0` or a private IP as a shortcut. Do not reuse demo credentials, operator-derived signing keys, synthetic seed flows or customer LAN tokens as staff authentication.
 
