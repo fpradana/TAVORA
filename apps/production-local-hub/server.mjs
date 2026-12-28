@@ -1,0 +1,222 @@
+import { createServer } from 'node:http';
+import { TextDecoder } from 'node:util';
+import { AuthError } from './auth.mjs';
+import { assertSupportedNode, clockFrom, openHubStore } from './store.mjs';
+import { createIdentity } from './identity.mjs';
+
+const loopback = '127.0.0.1';
+const maxBody = 8192;
+const windowMs = 60_000;
+const uuid = '[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}';
+const scopedRoute = new RegExp(`^/api/v1/tenants/(${uuid})/outlets/(${uuid})/(.+)$`);
+const revokeDeviceRoute = new RegExp(`^devices/(${uuid})/revoke$`);
+const revokeUserRoute = new RegExp(`^users/(${uuid})/revoke-access$`);
+const tokenPattern = /^[a-f0-9]{64}$/;
+const require = (condition, code, status = 400) => { if (!condition) throw new AuthError(code, status); };
+
+function respond(res, status, body) {
+  if (res.destroyed || res.writableEnded) return;
+  res.writeHead(status, {
+    'Content-Type': 'application/json; charset=utf-8',
+    'Cache-Control': 'no-store',
+    'X-Content-Type-Options': 'nosniff',
+    'Content-Security-Policy': "default-src 'none'; frame-ancestors 'none'",
+    'Connection': 'close',
+    ...(status === 429 ? { 'Retry-After': '60' } : {}),
+  });
+  res.end(JSON.stringify(body));
+}
+
+function requestBoundary(req, port) {
+  const headers = req.headersDistinct;
+  require(req.socket.remoteAddress === loopback && req.socket.localAddress === loopback &&
+    headers.host?.length === 1 && headers.host[0] === `${loopback}:${port}`, 'HOST_DENIED', 403);
+  require(!Object.keys(headers).some(key => key === 'origin' || key === 'forwarded' || key.startsWith('x-forwarded-') || key === 'sec-fetch-site' || key === 'cookie'), 'ORIGIN_DENIED', 403);
+  for (const name of ['authorization', 'x-tavora-device-id', 'x-tavora-device-secret', 'content-type']) {
+    require(!headers[name] || headers[name].length === 1, 'INVALID_HEADERS');
+  }
+  if (req.method === 'GET') require(!req.headers['transfer-encoding'] && (!req.headers['content-length'] || req.headers['content-length'] === '0'), 'UNEXPECTED_BODY');
+}
+
+function readJson(req) {
+  require(/^application\/json(?:;\s*charset=utf-8)?$/i.test(req.headers['content-type'] ?? '') && !req.headers['content-encoding'], 'JSON_REQUIRED', 415);
+  const length = req.headers['content-length'];
+  require(length === undefined || /^\d+$/.test(length) && Number(length) <= maxBody, 'BODY_TOO_LARGE', 413);
+  return new Promise((resolve, reject) => {
+    let bytes = 0;
+    const chunks = [];
+    const cleanup = () => { req.off('data', data); req.off('end', end); req.off('aborted', aborted); req.off('error', aborted); };
+    const aborted = () => { cleanup(); reject(new AuthError('REQUEST_ABORTED')); };
+    const data = chunk => {
+      bytes += chunk.length;
+      if (bytes > maxBody) {
+        cleanup(); req.pause(); reject(new AuthError('BODY_TOO_LARGE', 413)); return;
+      }
+      chunks.push(chunk);
+    };
+    const end = () => {
+      cleanup();
+      try {
+        const body = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(Buffer.concat(chunks)));
+        require(body !== null && typeof body === 'object' && !Array.isArray(body), 'INVALID_JSON');
+        resolve(body);
+      } catch { reject(new AuthError('INVALID_JSON')); }
+    };
+    req.on('data', data); req.once('end', end); req.once('aborted', aborted); req.once('error', aborted);
+  });
+}
+
+function fields(body, required, optional = []) {
+  require(required.every(name => Object.hasOwn(body, name)) && Object.keys(body).every(name => (required.includes(name) || optional.includes(name)) && typeof body[name] === 'string'), 'INVALID_FIELDS');
+  return body;
+}
+
+function rateLimiter(limit, now) {
+  let start = null, count = 0;
+  return () => {
+    const time = now();
+    if (start === null || time >= start + windowMs) { start = time; count = 0; }
+    count++;
+    return { allowed: count <= limit, firstDenied: count === limit + 1 };
+  };
+}
+
+function tokenOf(req) {
+  const auth = req.headers.authorization ?? '';
+  require(auth.startsWith('Bearer ') && tokenPattern.test(auth.slice(7)), 'UNAUTHENTICATED', 401);
+  return auth.slice(7);
+}
+
+/** @param {{dataDir?:string,port?:number,host?:string,lan?:boolean,now?:()=>number}} options */
+export async function startHub({ dataDir, port = 4320, host = loopback, lan = false, now = Date.now } = {}) {
+  // Certificates, trust provisioning and secure LAN discovery are not implemented in this iteration.
+  if (host !== loopback || lan !== false) throw Error('HUB_LAN_DISABLED');
+  if (!Number.isInteger(port) || port < 0 || port > 65535) throw Error('HUB_INVALID_PORT');
+  assertSupportedNode();
+  const clock = clockFrom(now);
+  const store = openHubStore(dataDir);
+  const identity = createIdentity(store, clock);
+  const requests = rateLimiter(120, clock);
+  const credentials = rateLimiter(12, clock);
+  const inFlight = new Set();
+  let server;
+  let boundPort = port;
+
+  async function enforceLimit(limit, res) {
+    const result = limit();
+    if (result.allowed) return true;
+    if (result.firstDenied) await identity.record('RATE_LIMITED');
+    respond(res, 429, { code: 'RATE_LIMITED' });
+    return false;
+  }
+
+  async function handle(req, res) {
+    let denial = 'REQUEST_DENIED', actor = null;
+    try {
+      if (!await enforceLimit(requests, res)) return;
+      requestBoundary(req, boundPort);
+      if (req.method === 'GET' && ['/api/v1/health', '/api/v1/ready'].includes(req.url)) {
+        const ready = (await identity.currentScope()).tenant_id !== null;
+        return respond(res, req.url.endsWith('/ready') && !ready ? 503 : 200, {
+          service: 'tavora-production-local-hub', identityReady: ready, operationalReady: false, transport: 'LOOPBACK_ONLY',
+        });
+      }
+      if (req.url === '/api/v1/bootstrap' && req.method === 'POST') {
+        denial = 'BOOTSTRAP_DENIED';
+        if (!await enforceLimit(credentials, res)) return;
+        const body = fields(await readJson(req), ['token','name','outletName','username','displayName','password','timezone','mode']);
+        return respond(res, 201, await identity.bootstrap(body));
+      }
+      const route = scopedRoute.exec(req.url ?? '');
+      if (!route) throw new AuthError('NOT_FOUND', 404);
+      const [, tenant, outlet, action] = route;
+      if (action === 'login' && req.method === 'POST') {
+        denial = 'LOGIN_DENIED';
+        if (!await enforceLimit(credentials, res)) return;
+        const body = fields(await readJson(req), ['username','password'], ['deviceId','deviceSecret']);
+        return respond(res, 200, await identity.login(tenant, outlet, body));
+      }
+      denial = 'AUTHORIZATION_DENIED';
+      const token = tokenOf(req);
+      const proof = { id: req.headers['x-tavora-device-id'], secret: req.headers['x-tavora-device-secret'] };
+      const session = await identity.authorize(tenant, outlet, token, proof);
+      actor = session.userId;
+      if (req.method === 'GET') {
+        if (action === 'me') return respond(res, 200, session);
+        if (action === 'devices') return respond(res, 200, await identity.devices(tenant, outlet, token));
+        if (action === 'audit') return respond(res, 200, await identity.audit(tenant, outlet, token));
+      }
+      if (req.method === 'POST') {
+        if (action === 'logout') {
+          fields(await readJson(req), []);
+          return respond(res, 200, await identity.logout(tenant, token));
+        }
+        if (action === 'devices/enroll') {
+          const body = fields(await readJson(req), ['name','kind']);
+          return respond(res, 201, await identity.enroll(tenant, outlet, token, body));
+        }
+        if (action === 'users') {
+          const body = fields(await readJson(req), ['username','name','password','role']);
+          return respond(res, 201, await identity.createUser(tenant, outlet, token, body));
+        }
+        const device = revokeDeviceRoute.exec(action)?.[1];
+        if (device) {
+          fields(await readJson(req), []);
+          return respond(res, 200, await identity.revokeDevice(tenant, outlet, token, device));
+        }
+        const user = revokeUserRoute.exec(action)?.[1];
+        if (user) {
+          fields(await readJson(req), []);
+          return respond(res, 200, await identity.revokeAccess(tenant, outlet, token, user));
+        }
+      }
+      denial = 'REQUEST_DENIED';
+      throw new AuthError('NOT_FOUND', 404);
+    } catch (error) {
+      // The response and audit never echo input, tokens, request URLs, credentials or stack traces.
+      if (error instanceof AuthError) {
+        try { await identity.record(denial, actor); }
+        catch { return respond(res, 503, { code: 'HUB_UNAVAILABLE' }); }
+        return respond(res, error.status, { code: error.code });
+      }
+      return respond(res, 503, { code: 'HUB_UNAVAILABLE' });
+    }
+  }
+
+  try {
+    await identity.invalidateRestartSessions();
+    server = createServer({ maxHeaderSize: 8192, headersTimeout: 5000, requestTimeout: 10_000, connectionsCheckingInterval: 1000 }, (req, res) => {
+      // Client disconnects may emit errors even after the body reader has finished.
+      req.on('error', () => {});
+      res.on('error', () => {});
+      const task = handle(req, res);
+      inFlight.add(task);
+      task.then(() => inFlight.delete(task), () => { inFlight.delete(task); res.destroy(); });
+    });
+    server.maxConnections = 32;
+    server.keepAliveTimeout = 1000;
+    await new Promise((resolve, reject) => {
+      server.once('error', reject);
+      server.listen(port, loopback, () => { server.off('error', reject); resolve(); });
+    });
+    const address = server.address();
+    if (!address || typeof address === 'string') throw Error('HUB_BIND_FAILED');
+    boundPort = address.port;
+    let closing;
+    return {
+      base: `http://${loopback}:${boundPort}`,
+      close() {
+        closing ??= (async () => {
+          await new Promise((resolve, reject) => server.close(error => error ? reject(error) : resolve()));
+          await Promise.allSettled([...inFlight]);
+          await store.close();
+        })();
+        return closing;
+      },
+    };
+  } catch (error) {
+    if (server?.listening) await new Promise(resolve => server.close(resolve));
+    await store.close();
+    throw error;
+  }
+}

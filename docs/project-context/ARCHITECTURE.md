@@ -2,6 +2,12 @@
 
 Repository root wraps the frozen distribution under `rc114/`. Application source lives in `rc114/app/` (Node ES-module npm workspace, `engines.node`: `>=22.13.0 <23`).
 
+## V1 Local Hub identity foundation (Iteration 2)
+
+`apps/production-local-hub` is a separate Node 22 runtime outside the immutable RC114 distribution. The ADR-001 direction is a single Local Hub authority per outlet. This iteration implements only identity bootstrap, online device credentials, scoped authenticated sessions, audit, a dedicated SQLite profile, exclusive writer lock and private storage validation. It reuses the reviewed `auth-core` implementation and identity schema from RC114 without altering them. All production operational routes and signing/lease policies are still absent. TLS/pairing is not implemented, so the listener accepts only exact IPv4 loopback and rejects LAN configuration before touching data. Readiness is explicitly identity-only with operational readiness false. This new foundation is distinct from both runtime tracks below; neither legacy lab is exposed through it.
+
+Planning source `planning/v1-production-roadmap` at `012b390391275f7a2c7ee66649c2aa91b91ccc31`; implementation from `2fc5c0e0a9fe023a8e7b8ec2e1d483d6e8dafefa`. See `docs/product/iterations/ITERATION_02_IMPLEMENTATION.md` and `docs/product/runbooks/LOCAL_HUB_IDENTITY_FOUNDATION.md`. No change to RC114 manifest inventories, baseline authorities or existing DB schema. Commercial HOLD / Production NO_GO.
+
 ## Two distinct runtime tracks (do not conflate)
 
 ### 1. Authoritative Beta 0.1 RC114 Local Runtime (dependency-free Node 22 + `node:sqlite`)

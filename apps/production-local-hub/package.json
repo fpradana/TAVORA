@@ -1,0 +1,12 @@
+{
+  "name": "@tavora/production-local-hub",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.13.0 <23" },
+  "scripts": {
+    "start": "node run.mjs start",
+    "check": "node --check auth.mjs && node --check store.mjs && node --check identity.mjs && node --check server.mjs && node --check run.mjs",
+    "test": "node --test tests/hub.test.mjs"
+  }
+}
