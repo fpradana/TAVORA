@@ -111,6 +111,11 @@ export function createConfiguration(now,audit) {
       return outlet(q,s);
     },
     async readCatalog(q,s,revision){if(revision===undefined)catalogReader(s);else manager(s);return latestCatalog(q,s,revision);},
+    async listCatalogVersions(q,s){
+      manager(s);
+      const rows=await q.all('SELECT version,created_by,at_ms FROM hub_catalog_versions WHERE tenant_id=? AND outlet_id=? ORDER BY version DESC',...scope(s));
+      return rows.map(r=>({version:r.version,createdBy:r.created_by,publishedAt:r.at_ms}));
+    },
     async saveCatalog(q,s,input){
       manager(s);exact(input,['expectedVersion','catalog']);const previous=await latestCatalog(q,s);versionGuard(input.expectedVersion,previous.version);
       const catalog=validatedCatalog(input.catalog);

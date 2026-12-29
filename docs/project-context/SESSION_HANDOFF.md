@@ -205,3 +205,18 @@ Commercial **HOLD**, Production **NO_GO**, release_authorized false.
   - Execution F (`tests/core.test.mjs`): Full 19-step integrated restaurant vertical slice + adversarial security, concurrency, replay, stale approval, refund duplication, closed-shift, overflow, and partial-failure rollback tests.
 - **Verification:** `npm run check` + `npm test` (`tests/hub.test.mjs` 29 + `tests/core.test.mjs` 4 = **33 distinct tests PASS** on Windows Node v26.14.0). Linux/Windows GitHub Actions CI triggered on push (not polled).
 - **Remaining blockers:** Production accountant-signed financial policy activation, LAN TLS/pairing certificates (currently `LOOPBACK_ONLY`), encrypted-at-rest backup/restore, physical Android/printer/LAN QA, independent security/accounting review, UAT. Commercial **HOLD**, Production **NO_GO**.
+
+
+## 2026-12-29 — Mega-Sprint 2: Product Integration & Resilience (`work/v1-iteration-02-local-hub`)
+
+- **Base:** `36596cbadf9dbe8565aec6b109689c4999f768fc` (Mega-Sprint 1 CI `52528989976`: `windows-latest` **SUCCESS**). Frozen `rc114/` untouched.
+- **Delivered:**
+  - **Execution A:** Operational discovery & filters (`GET /orders`, `GET /shifts`, `GET /approvals`, `GET /receipts`, `GET /receipts/:orderId`, `GET /catalog/versions`, report `fromMs`/`toMs`).
+  - **Execution B (`apps/production-web/`):** Live Production Web BFF + RC114-token UI (no `localStorage` business DB, explicit error/disconnected states).
+  - **Execution C (`apps/production-mobile-adapter/`):** Production React Native adapter with `assertProductionBuild` QA-flag guard, persistent `credentialStore`, role-scoped endpoint guards, integer IDR formatter.
+  - **Execution D (`lan.mjs`, `client.mjs`, `server.mjs`):** TLS 1.3 LAN transport with SHA-256 cert pinning, expiring single-use pairing codes, atomic device replacement, safe idempotent retries (plaintext LAN still fails closed).
+  - **Execution E (`printing.mjs`):** Durable print queue, `commandId` dedupe, `UNCERTAIN` delivery tracking, authorized reprint & cash drawer, simulated adapter (`hardwareVerified: false`).
+  - **Execution F (`backup.mjs`):** Consistent `VACUUM INTO` + AES-256-GCM encrypted backup, AAD/wrong-key/tamper preflight rejection, isolated restore with SQLite integrity & count verification.
+  - **Execution G (`tests/sprint2.test.mjs`):** Full 21-step E2E product proof across TLS Hub + Web BFF + Mobile Adapter + Print Queue + Encrypted Backup/Restore.
+- **Verification:** 16 runtime `.mjs` syntax checks PASS; **35/35 distinct tests PASS** (`tests/hub.test.mjs` 29 + `tests/core.test.mjs` 4 + `tests/sprint2.test.mjs` 2) on Windows Node v26.14.0.
+- **Remaining blockers (Mega-Sprint 3 release consolidation):** Production accountant-signed financial policy activation, real CA/LAN certificate provisioning UX, physical Android APK/device QA, physical ESC/POS thermal printer & cash drawer hardware acceptance, physical LAN partition testing, independent security/accounting/privacy sign-off, human UAT. Commercial **HOLD**, Production **NO_GO**.

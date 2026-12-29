@@ -92,3 +92,15 @@
 - **Execution C & D (`operations.mjs`):** Additive schema v3, durable SHA-256 idempotency (`hub_idempotency`), tables, dine-in/takeaway orders with catalog & financial policy snapshots, hold/recall, station-split KDS tickets with `KITCHEN_ITEMS_INCOMPLETE` guard, discount/void/refund approvals with anti-self-approval + `STALE_APPROVAL_SNAPSHOT`, split/merge, shifts, cash movements, handover, split-tender payment settlement (`CASH`/`MANUAL_CARD`/`MANUAL_QRIS`), immutable receipts, controlled refunds, closed-shift immutability triggers.
 - **Execution E (`inventory.mjs`):** Ingredients, item/modifier recipes, append-only stock movements (`OPENING`/`SALE_DEDUCTION`/`REFUND_REVERSAL`/`WASTE`/`STOCK_COUNT_ADJUSTMENT`/`REVERSAL`), and authoritative Manager/Owner reports (`sales`, `payments`, `shifts`, `cash-reconciliation`, `inventory`, `audit`).
 - **Frozen RC114 baseline:** Untouched (`git diff --exit-code HEAD -- rc114` clean). Commercial **HOLD**, Production **NO_GO**.
+
+
+## Mega-Sprint 2 — Product Integration & Resilience (`work/v1-iteration-02-local-hub`, 2026-12-29)
+
+- **Mega-Sprint 1 CI (`52528989976`):** `local-hub (windows-latest)` completed **SUCCESS** (Node 22).
+- **Execution A (Contract Closure):** Added `GET /orders`, `GET /shifts`, `GET /approvals`, `GET /receipts`, `GET /receipts/:orderId`, `GET /catalog/versions`, and `?fromMs=`/`?toMs=` report filters.
+- **Execution B (`apps/production-web/`):** Loopback BFF (`server.mjs`) + RC114-styled UI (`index.html`, `style.css`, `app.js`) bound 100% live to Production Local Hub (zero `localStorage` business DB, explicit loading/empty/error/unauthorized/disconnected states).
+- **Execution C (`apps/production-mobile-adapter/`):** Production React Native adapter (`index.mjs`) enforcing `assertProductionBuild` (blocks `EXPO_PUBLIC_STANDALONE_QA` / `TAVORA_QA_AUTO_CASH`), persistent `credentialStore`, role-scoped endpoint guards, integer IDR formatting.
+- **Execution D (`lan.mjs`, `client.mjs`, `server.mjs`):** TLS 1.3 LAN listener (`https.createServer`, plaintext LAN still blocked), SHA-256 certificate pinning + `TLS_PIN_MISMATCH` rejection, single-use expiring pairing codes (`POST /pairing/issue`, `POST /pairing/claim`), atomic device replacement (`POST /devices/:id/replace`), safe retry only on GET or durable `commandId`.
+- **Execution E (`printing.mjs`):** Durable `hub_printers` & `hub_print_jobs` queues, `commandId` deduplication, `DELIVERED`/`UNCERTAIN`/`FAILED` states, authorized `REPRINT`, `CASH_DRAWER` control, simulated printer adapter (physical printers `NOT_RUN`).
+- **Execution F (`backup.mjs`):** Consistent `VACUUM INTO` snapshot, AES-256-GCM + scrypt encryption with AAD manifest integrity, preflight wrong-key/tamper rejection (`BACKUP_AUTH_FAILED`), isolated empty-directory restore with SQLite integrity & count reconciliation.
+- **Frozen RC114 baseline:** Untouched (`git diff --exit-code HEAD -- rc114` clean). Commercial **HOLD**, Production **NO_GO**.

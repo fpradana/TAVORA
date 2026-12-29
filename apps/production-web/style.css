@@ -1,0 +1,22 @@
+/* Preserves authoritative RC114 TAVORA design tokens (ops-lab / owner-lab / KDS). */
+:root{--canvas:#F5F6F4;--surface:#FFFFFF;--bar:#202829;--primary:#243B34;--accent:#B93E29;--ink:#232A2B;--muted:#62696B;--line:#E2E5E5;--kds-bg:#182325;--owner-hero:#203D35}
+*{box-sizing:border-box}
+body{margin:0;background:var(--canvas);color:var(--ink);font:14px/1.45 system-ui,-apple-system,'Segoe UI',sans-serif;font-variant-numeric:tabular-nums}
+.opsbar{background:var(--bar);color:#fff;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand strong{font-size:22px;letter-spacing:-1px;display:block}.brand small{font-size:10px;letter-spacing:1.4px;color:#BBC6C5}
+.opsnav{display:flex;gap:6px;flex-wrap:wrap}
+.opsnav button{min-height:44px;padding:8px 14px;border-radius:8px;border:1px solid #374244;background:transparent;color:#E0E1DC;font-weight:600;cursor:pointer}
+.opsnav button[aria-current=page]{background:#FCEAE3;color:#8E2E1B;border-color:#FCEAE3}
+.pill{padding:6px 10px;border-radius:999px;font-size:12px;font-weight:700;background:#243B34;color:#DCE9E0}
+.pill[data-state=error]{background:#FAE7E7;color:#8B2929}
+main{max-width:1280px;margin:0 auto;padding:20px}
+.banner{padding:12px 14px;border-radius:8px;border-left:4px solid var(--accent);background:#FFF1EF;color:#8B2929;margin-bottom:14px;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px}
+.panel h2{margin:0 0 10px;font-size:16px}
+.kds-surface{background:var(--kds-bg);color:#EDF2EF;border-radius:14px;padding:16px}
+.hero{background:var(--owner-hero);color:#fff;border-radius:14px;padding:18px}
+.btn{min-height:44px;padding:10px 16px;border-radius:10px;border:0;background:var(--primary);color:#fff;font-weight:700;cursor:pointer}
+.btn.accent{background:var(--accent)}
+input,select{width:100%;min-height:44px;padding:9px 12px;border:1px solid #CDD3D3;border-radius:8px;margin-bottom:10px;font:inherit}
+.empty{padding:24px;text-align:center;color:var(--muted);border:1px dashed #CBD4CE;border-radius:12px}

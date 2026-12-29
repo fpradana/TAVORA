@@ -536,7 +536,7 @@ test('v1 identity migration is additive, transactional and preserves credentials
   const file=join(f.dir,'hub.sqlite');const db=openFixtureDb(f.dir);
   try{
     // Recreate the exact v1 table inventory in this synthetic fixture. No user/pilot data is involved.
-    db.exec('DROP TABLE hub_refunds; DROP TABLE hub_receipts; DROP TABLE hub_payments; DROP TABLE hub_approvals; DROP TABLE hub_kitchen_tickets; DROP TABLE hub_order_items; DROP TABLE hub_orders; DROP TABLE hub_cash_movements; DROP TABLE hub_shifts; DROP TABLE hub_tables; DROP TABLE hub_idempotency; DROP TABLE hub_stock_movements; DROP TABLE hub_recipes; DROP TABLE hub_ingredients; DROP TABLE hub_financial_activations; DROP TABLE hub_financial_approvals; DROP TABLE hub_outlet_details; DROP TABLE hub_catalog_versions; DROP TABLE hub_financial_drafts; PRAGMA user_version=1; CREATE TABLE hub_financial_drafts(conflict TEXT)');
+    db.exec('DROP TABLE hub_print_jobs; DROP TABLE hub_printers; DROP TABLE hub_pairing_codes; DROP TABLE hub_refunds; DROP TABLE hub_receipts; DROP TABLE hub_payments; DROP TABLE hub_approvals; DROP TABLE hub_kitchen_tickets; DROP TABLE hub_order_items; DROP TABLE hub_orders; DROP TABLE hub_cash_movements; DROP TABLE hub_shifts; DROP TABLE hub_tables; DROP TABLE hub_idempotency; DROP TABLE hub_stock_movements; DROP TABLE hub_recipes; DROP TABLE hub_ingredients; DROP TABLE hub_financial_activations; DROP TABLE hub_financial_approvals; DROP TABLE hub_outlet_details; DROP TABLE hub_catalog_versions; DROP TABLE hub_financial_drafts; PRAGMA user_version=1; CREATE TABLE hub_financial_drafts(conflict TEXT)');
     const before=db.prepare('SELECT password_hash FROM auth_users').get().password_hash;
     db.close();
     await assert.rejects(startHub({dataDir:f.dir,port:0,now:f.now}));
@@ -546,7 +546,7 @@ test('v1 identity migration is additive, transactional and preserves credentials
   assert.equal((await f.call(path(s)+'/devices',{headers:auth(fresh)})).data[0].id,device.id);
   assert.equal((await f.call(path(s)+'/catalog',{headers:auth(fresh)})).data.version,0);
   assert((await f.call(path(s)+'/audit',{headers:auth(fresh)})).data.identity.some(x=>x.action==='DEVICE_ENROLLED'));
-  await f.stop();const migrated=f.db();try{assert.equal(migrated.prepare('PRAGMA user_version').get().user_version,3);assert.equal(migrated.prepare('SELECT count(*) n FROM tenants').get().n,1);}finally{migrated.close();}
+  await f.stop();const migrated=f.db();try{assert.equal(migrated.prepare('PRAGMA user_version').get().user_version,4);assert.equal(migrated.prepare('SELECT count(*) n FROM tenants').get().n,1);}finally{migrated.close();}
 });
 
 test('outlet, catalog and financial writes roll back when atomic audit insert fails',async t=>{

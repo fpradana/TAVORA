@@ -1,4 +1,5 @@
 import { createServer } from 'node:http';
+import { createServer as createHttpsServer } from 'node:https';
 import { TextDecoder } from 'node:util';
 import { AuthError } from './auth.mjs';
 import { assertSupportedNode, clockFrom, openHubStore } from './store.mjs';
@@ -7,6 +8,8 @@ import { createConfiguration } from './configuration.mjs';
 import { createFinancialGovernance } from './financial.mjs';
 import { createOperations } from './operations.mjs';
 import { createInventoryAndReports } from './inventory.mjs';
+import { certFingerprintSha256, createLanPairing } from './lan.mjs';
+import { createPrinting } from './printing.mjs';
 
 const loopback = '127.0.0.1';
 const maxBody = 8192;
@@ -31,10 +34,14 @@ function respond(res, status, body) {
   res.end(JSON.stringify(body));
 }
 
-function requestBoundary(req, port) {
+function requestBoundary(req, port, { tlsEnabled = false, allowedHosts = null } = {}) {
   const headers = req.headersDistinct;
-  require(req.socket.remoteAddress === loopback && req.socket.localAddress === loopback &&
-    headers.host?.length === 1 && headers.host[0] === `${loopback}:${port}`, 'HOST_DENIED', 403);
+  if (!tlsEnabled) {
+    require(req.socket.remoteAddress === loopback && req.socket.localAddress === loopback &&
+      headers.host?.length === 1 && headers.host[0] === `${loopback}:${port}`, 'HOST_DENIED', 403);
+  } else {
+    require(headers.host?.length === 1 && allowedHosts.has(headers.host[0]), 'HOST_DENIED', 403);
+  }
   require(!Object.keys(headers).some(key => key === 'origin' || key === 'forwarded' || key.startsWith('x-forwarded-') || key === 'sec-fetch-site' || key === 'cookie'), 'ORIGIN_DENIED', 403);
   for (const name of ['authorization', 'x-tavora-device-id', 'x-tavora-device-secret', 'content-type']) {
     require(!headers[name] || headers[name].length === 1, 'INVALID_HEADERS');
@@ -91,11 +98,13 @@ function tokenOf(req) {
   return auth.slice(7);
 }
 
-/** @param {{dataDir?:string,port?:number,host?:string,lan?:boolean,now?:()=>number,allowSyntheticPolicyActivation?:boolean}} options */
-export async function startHub({ dataDir, port = 4320, host = loopback, lan = false, now = Date.now, allowSyntheticPolicyActivation = false } = {}) {
-  // Certificates, trust provisioning and secure LAN discovery are not implemented in this iteration.
-  if (host !== loopback || lan !== false) throw Error('HUB_LAN_DISABLED');
+/** @param {{dataDir?:string,port?:number,host?:string,lan?:boolean,now?:()=>number,allowSyntheticPolicyActivation?:boolean,tls?:{keyPem:string,certPem:string},printerAdapter?:object}} options */
+export async function startHub({ dataDir, port = 4320, host = loopback, lan = false, now = Date.now, allowSyntheticPolicyActivation = false, tls = null, printerAdapter = undefined } = {}) {
+  const tlsEnabled = Boolean(tls && typeof tls.keyPem === 'string' && typeof tls.certPem === 'string');
+  // Plaintext LAN is never allowed; non-loopback or lan:true requires explicit TLS key/cert.
+  if ((host !== loopback || lan !== false) && !tlsEnabled) throw Error('HUB_LAN_DISABLED');
   if (!Number.isInteger(port) || port < 0 || port > 65535) throw Error('HUB_INVALID_PORT');
+  const fingerprintSha256 = tlsEnabled ? certFingerprintSha256(tls.certPem) : null;
   assertSupportedNode();
   const clock = clockFrom(now);
   const store = openHubStore(dataDir);
@@ -104,6 +113,8 @@ export async function startHub({ dataDir, port = 4320, host = loopback, lan = fa
   const financial = createFinancialGovernance(clock, identity.auditMutation, { allowSyntheticPolicyActivation });
   const operations = createOperations(clock, identity.auditMutation);
   const inventory = createInventoryAndReports(clock, identity.auditMutation);
+  const lanPairing = createLanPairing(clock, identity.auditMutation, fingerprintSha256);
+  const printing = createPrinting(clock, identity.auditMutation, printerAdapter);
   const requests = rateLimiter(120, clock);
   const credentials = rateLimiter(12, clock);
   const inFlight = new Set();
@@ -122,11 +133,13 @@ export async function startHub({ dataDir, port = 4320, host = loopback, lan = fa
     let denial = 'REQUEST_DENIED', actor = null;
     try {
       if (!await enforceLimit(requests, res)) return;
-      requestBoundary(req, boundPort);
+      const allowedHosts = new Set([`${loopback}:${boundPort}`, `${host}:${boundPort}`]);
+      requestBoundary(req, boundPort, { tlsEnabled, allowedHosts });
       if (req.method === 'GET' && ['/api/v1/health', '/api/v1/ready'].includes(req.url)) {
         const ready = (await identity.currentScope()).tenant_id !== null;
         return respond(res, req.url.endsWith('/ready') && !ready ? 503 : 200, {
-          service: 'tavora-production-local-hub', identityReady: ready, operationalReady: false, transport: 'LOOPBACK_ONLY',
+          service: 'tavora-production-local-hub', identityReady: ready, operationalReady: false, transport: tlsEnabled ? 'LAN_TLS' : 'LOOPBACK_ONLY',
+          ...(fingerprintSha256 ? { hubFingerprintSha256: fingerprintSha256 } : {}),
         });
       }
       if (req.url === '/api/v1/bootstrap' && req.method === 'POST') {
@@ -146,6 +159,12 @@ export async function startHub({ dataDir, port = 4320, host = loopback, lan = fa
         const body = fields(await readJson(req), ['username','password'], ['deviceId','deviceSecret']);
         return respond(res, 200, await identity.login(tenant, outlet, body));
       }
+      if (action === 'pairing/claim' && req.method === 'POST') {
+        denial = 'AUTHORIZATION_DENIED';
+        if (!await enforceLimit(credentials, res)) return;
+        const body = fields(await readJson(req), ['code']);
+        return respond(res, 201, await store.tx(tenant, q => lanPairing.claimPairing(q, tenant, outlet, body)));
+      }
       denial = 'AUTHORIZATION_DENIED';
       const token = tokenOf(req);
       const proof = { id: req.headers['x-tavora-device-id'], secret: req.headers['x-tavora-device-secret'] };
@@ -164,13 +183,25 @@ export async function startHub({ dataDir, port = 4320, host = loopback, lan = fa
         if (action === 'me') return respond(res, 200, session);
         if (action === 'devices') return respond(res, 200, await identity.devices(tenant, outlet, token));
         if (action === 'audit') return respond(res, 200, await identity.audit(tenant, outlet, token));
+        if (action === 'catalog/versions') return respond(res, 200, await scoped((q, s) => configuration.listCatalogVersions(q, s)));
         if (action === 'tables') return respond(res, 200, await scoped((q, s) => operations.listTables(q, s)));
+        if (action === 'orders') return respond(res, 200, await scoped((q, s) => operations.listOrders(q, s, { status: queryParams.get('status'), tableId: queryParams.get('tableId') })));
+        if (action === 'shifts') return respond(res, 200, await scoped((q, s) => operations.listShifts(q, s, { status: queryParams.get('status') })));
+        if (action === 'approvals') return respond(res, 200, await scoped((q, s) => operations.listApprovals(q, s, { status: queryParams.get('status') })));
+        if (action === 'receipts') return respond(res, 200, await scoped((q, s) => operations.listReceipts(q, s)));
+        if (action === 'printers') return respond(res, 200, await scoped((q, s) => printing.listPrinters(q, s)));
+        if (action === 'print-jobs') return respond(res, 200, await scoped((q, s) => printing.listJobs(q, s, { status: queryParams.get('status'), printerId: queryParams.get('printerId') })));
         if (action === 'kitchen/tickets') return respond(res, 200, await scoped((q, s) => operations.listKitchenTickets(q, s, queryParams.get('station'))));
         if (action === 'inventory/ingredients') return respond(res, 200, await scoped((q, s) => inventory.listIngredients(q, s)));
+        const receiptRead = new RegExp(`^receipts/(${uuid})$`).exec(action);
+        if (receiptRead) return respond(res, 200, await scoped((q, s) => operations.readReceipt(q, s, receiptRead[1])));
         const orderRead = new RegExp(`^orders/(${uuid})$`).exec(action);
         if (orderRead) return respond(res, 200, await scoped((q, s) => operations.readOrder(q, s, orderRead[1])));
         const reportRead = /^reports\/([a-z-]+)$/.exec(action);
-        if (reportRead) return respond(res, 200, await scoped((q, s) => inventory.report(q, s, reportRead[1])));
+        if (reportRead) {
+          const parseOptMs = k => { const v = queryParams.get(k); if (v === null) return null; require(/^\d+$/.test(v), 'INVALID_NUMBER'); return Number(v); };
+          return respond(res, 200, await scoped((q, s) => inventory.report(q, s, reportRead[1], { fromMs: parseOptMs('fromMs'), toMs: parseOptMs('toMs') })));
+        }
       }
       if (req.method === 'POST') {
         const mutations = {
@@ -188,6 +219,9 @@ export async function startHub({ dataDir, port = 4320, host = loopback, lan = fa
           'inventory/recipes': inventory.saveRecipe,
           'inventory/waste': inventory.recordWaste,
           'inventory/stock-count': inventory.recordStockCount,
+          'pairing/issue': lanPairing.issuePairing,
+          printers: printing.savePrinter,
+          'print-jobs': printing.queueJob,
         };
         if (Object.hasOwn(mutations, action)) {
           const body = await readJson(req);
@@ -238,6 +272,23 @@ export async function startHub({ dataDir, port = 4320, host = loopback, lan = fa
           const body = await readJson(req);
           return respond(res, 200, await scoped((q, s) => inventory.reverseMovement(q, s, invRev[1], body)));
         }
+        const devReplace = new RegExp(`^devices/(${uuid})/replace$`).exec(action);
+        if (devReplace) {
+          const body = await readJson(req);
+          return respond(res, 200, await scoped((q, s) => lanPairing.replaceDevice(q, s, devReplace[1], body)));
+        }
+        const printerOp = /^printers\/([a-zA-Z0-9_-]+)\/(diagnose|cash-drawer)$/.exec(action);
+        if (printerOp) {
+          const body = await readJson(req);
+          const fn = printerOp[2] === 'diagnose' ? (q, s) => printing.diagnosePrinter(q, s, printerOp[1]) : (q, s) => printing.openCashDrawer(q, s, printerOp[1], body);
+          return respond(res, 200, await scoped(fn));
+        }
+        const printJobOp = new RegExp(`^print-jobs/(${uuid})/(dispatch|reprint)$`).exec(action);
+        if (printJobOp) {
+          const body = await readJson(req);
+          const fn = printJobOp[2] === 'dispatch' ? (q, s) => printing.dispatchJob(q, s, printJobOp[1]) : (q, s) => printing.authorizeReprint(q, s, printJobOp[1], body);
+          return respond(res, 200, await scoped(fn));
+        }
         if (action === 'logout') {
           fields(await readJson(req), []);
           return respond(res, 200, await identity.logout(tenant, token));
@@ -276,26 +327,31 @@ export async function startHub({ dataDir, port = 4320, host = loopback, lan = fa
 
   try {
     await identity.invalidateRestartSessions();
-    server = createServer({ maxHeaderSize: 8192, headersTimeout: 5000, requestTimeout: 10_000, connectionsCheckingInterval: 1000 }, (req, res) => {
+    const serverOpts = { maxHeaderSize: 8192, headersTimeout: 5000, requestTimeout: 10_000, connectionsCheckingInterval: 1000 };
+    const onRequest = (req, res) => {
       // Client disconnects may emit errors even after the body reader has finished.
       req.on('error', () => {});
       res.on('error', () => {});
       const task = handle(req, res);
       inFlight.add(task);
       task.then(() => inFlight.delete(task), () => { inFlight.delete(task); res.destroy(); });
-    });
+    };
+    server = tlsEnabled
+      ? createHttpsServer({ ...serverOpts, key: tls.keyPem, cert: tls.certPem, minVersion: 'TLSv1.3' }, onRequest)
+      : createServer(serverOpts, onRequest);
     server.maxConnections = 32;
     server.keepAliveTimeout = 1000;
     await new Promise((resolve, reject) => {
       server.once('error', reject);
-      server.listen(port, loopback, () => { server.off('error', reject); resolve(); });
+      server.listen(port, host, () => { server.off('error', reject); resolve(); });
     });
     const address = server.address();
     if (!address || typeof address === 'string') throw Error('HUB_BIND_FAILED');
     boundPort = address.port;
     let closing;
     return {
-      base: `http://${loopback}:${boundPort}`,
+      base: `${tlsEnabled ? 'https' : 'http'}://${host === '0.0.0.0' ? loopback : host}:${boundPort}`,
+      fingerprintSha256,
       close() {
         closing ??= (async () => {
           await new Promise((resolve, reject) => server.close(error => error ? reject(error) : resolve()));

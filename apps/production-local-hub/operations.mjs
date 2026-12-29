@@ -456,6 +456,47 @@ export function createOperations(now, audit) {
       return loadOrder(q, s, orderId);
     },
 
+    async listOrders(q, s, { status = null, tableId = null } = {}) {
+      canOrder(s);
+      let sql = 'SELECT id,order_code,order_type,table_id,owner_user_id,status,version,grand_total_idr,created_at_ms,updated_at_ms FROM hub_orders WHERE tenant_id=? AND outlet_id=?';
+      const args = [...scope(s)];
+      if (status) { sql += ' AND status=?'; args.push(status); }
+      if (tableId) { sql += ' AND table_id=?'; args.push(tableId); }
+      sql += ' ORDER BY created_at_ms DESC, id DESC LIMIT 200';
+      return q.all(sql, ...args);
+    },
+
+    async listShifts(q, s, { status = null } = {}) {
+      canCashier(s);
+      let sql = 'SELECT id,operator_id,status,opening_float_idr,expected_cash_idr,actual_cash_idr,variance_idr,opened_at_ms,closed_at_ms FROM hub_shifts WHERE tenant_id=? AND outlet_id=?';
+      const args = [...scope(s)];
+      if (status) { sql += ' AND status=?'; args.push(status); }
+      sql += ' ORDER BY opened_at_ms DESC LIMIT 100';
+      return q.all(sql, ...args);
+    },
+
+    async listApprovals(q, s, { status = null } = {}) {
+      canManage(s);
+      let sql = 'SELECT id,order_id,kind,requested_by,amount_idr,reason,status,decided_by,decided_at_ms,created_at_ms FROM hub_approvals WHERE tenant_id=? AND outlet_id=?';
+      const args = [...scope(s)];
+      if (status) { sql += ' AND status=?'; args.push(status); }
+      sql += ' ORDER BY created_at_ms DESC LIMIT 100';
+      return q.all(sql, ...args);
+    },
+
+    async listReceipts(q, s) {
+      canCashier(s);
+      const rows = await q.all('SELECT id,order_id,receipt_number,issued_by,issued_at_ms FROM hub_receipts WHERE tenant_id=? AND outlet_id=? ORDER BY issued_at_ms DESC LIMIT 200', ...scope(s));
+      return rows.map(r => ({ id: r.id, orderId: r.order_id, receiptNumber: r.receipt_number, issuedBy: r.issued_by, issuedAt: r.issued_at_ms }));
+    },
+
+    async readReceipt(q, s, orderId) {
+      canCashier(s);
+      const r = await q.get('SELECT * FROM hub_receipts WHERE tenant_id=? AND outlet_id=? AND order_id=?', ...scope(s), orderId);
+      require(r, 'NOT_FOUND', 404);
+      return { id: r.id, orderId: r.order_id, receiptNumber: r.receipt_number, snapshot: JSON.parse(r.snapshot_json), issuedBy: r.issued_by, issuedAt: r.issued_at_ms };
+    },
+
     async addOrderItems(q, s, orderId, input) {
       canOrder(s);
       require(input && typeof input === 'object' && !Array.isArray(input), 'INVALID_FIELDS');

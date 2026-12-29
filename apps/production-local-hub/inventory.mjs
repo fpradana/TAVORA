@@ -226,10 +226,17 @@ export function createInventoryAndReports(now, audit) {
       return { reversalId: id, reversedMovementId: movementId, qtyDelta: -orig.qty_delta, balance: await ingredientBalance(q, s.tenantId, s.outletId, orig.ingredient_id) };
     },
 
-    async report(q, s, kind) {
+    async report(q, s, kind, { fromMs = null, toMs = null } = {}) {
       manager(s);
       const sc = [s.tenantId, s.outletId];
+      const timeClause = (col, args) => {
+        let clause = '';
+        if (fromMs !== null) { clause += ` AND ${col}>=?`; args.push(fromMs); }
+        if (toMs !== null) { clause += ` AND ${col}<=?`; args.push(toMs); }
+        return clause;
+      };
       if (kind === 'sales') {
+        const oa = [...sc];
         const orders = await q.get(
           `SELECT COUNT(*) AS paid_count,
                   COALESCE(SUM(subtotal_idr),0) AS product_sales_idr,
@@ -238,16 +245,18 @@ export function createInventoryAndReports(now, audit) {
                   COALESCE(SUM(service_idr),0) AS service_charge_idr,
                   COALESCE(SUM(tax_idr),0) AS tax_idr,
                   COALESCE(SUM(grand_total_idr),0) AS gross_receipts_idr
-             FROM hub_orders WHERE tenant_id=? AND outlet_id=? AND status='PAID'`,
-          ...sc,
+             FROM hub_orders WHERE tenant_id=? AND outlet_id=? AND status='PAID'${timeClause('updated_at_ms', oa)}`,
+          ...oa,
         );
+        const ra = [...sc];
         const refunds = await q.get(
-          'SELECT COUNT(*) AS refund_count, COALESCE(SUM(amount_idr),0) AS refunds_idr FROM hub_refunds WHERE tenant_id=? AND outlet_id=?',
-          ...sc,
+          `SELECT COUNT(*) AS refund_count, COALESCE(SUM(amount_idr),0) AS refunds_idr FROM hub_refunds WHERE tenant_id=? AND outlet_id=?${timeClause('at_ms', ra)}`,
+          ...ra,
         );
+        const ca = [...sc];
         const cancelled = await q.get(
-          "SELECT COUNT(*) AS void_count FROM hub_orders WHERE tenant_id=? AND outlet_id=? AND status='VOIDED'",
-          ...sc,
+          `SELECT COUNT(*) AS void_count FROM hub_orders WHERE tenant_id=? AND outlet_id=? AND status='VOIDED'${timeClause('updated_at_ms', ca)}`,
+          ...ca,
         );
         return {
           report: 'sales',

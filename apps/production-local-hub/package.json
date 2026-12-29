@@ -6,7 +6,7 @@
   "engines": { "node": ">=22.13.0 <23" },
   "scripts": {
     "start": "node run.mjs start",
-    "check": "node --check configuration.mjs && node --check financial.mjs && node --check inventory.mjs && node --check operations.mjs && node --check windows-acl.mjs && node --check auth.mjs && node --check store.mjs && node --check identity.mjs && node --check server.mjs && node --check run.mjs",
-    "test": "node --test tests/hub.test.mjs tests/core.test.mjs"
+    "check": "node --check configuration.mjs && node --check financial.mjs && node --check inventory.mjs && node --check operations.mjs && node --check lan.mjs && node --check printing.mjs && node --check backup.mjs && node --check client.mjs && node --check windows-acl.mjs && node --check auth.mjs && node --check store.mjs && node --check identity.mjs && node --check server.mjs && node --check run.mjs",
+    "test": "node --test tests/hub.test.mjs tests/core.test.mjs tests/sprint2.test.mjs"
   }
 }
