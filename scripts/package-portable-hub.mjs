@@ -28,6 +28,10 @@ export function buildPortablePackage(outputDir) {
     ['apps/production-mobile-adapter', 'apps/production-mobile-adapter'],
     ['rc114/app/packages/auth-core', 'rc114/app/packages/auth-core'],
     ['rc114/app/packages/catalog-core', 'rc114/app/packages/catalog-core'],
+    ['rc114/app/apps/unified-lab/customer.css', 'rc114/app/apps/unified-lab/customer.css'],
+    ['rc114/app/apps/unified-lab/menu-images', 'rc114/app/apps/unified-lab/menu-images'],
+    ['rc114/app/apps/ops-lab/style.css', 'rc114/app/apps/ops-lab/style.css'],
+    ['rc114/app/apps/owner-lab/style.css', 'rc114/app/apps/owner-lab/style.css'],
   ];
 
   for (const [srcRel, dstRel] of copyList) {
@@ -37,20 +41,25 @@ export function buildPortablePackage(outputDir) {
     });
   }
 
-  // Windows operator helper scripts (no hardcoded credentials or paths).
+  // Windows operator helper scripts (no hardcoded credentials; dedicated protected Private\Data path).
+  writeFileSync(
+    join(out, 'TAVORA-POS.cmd'),
+    '@echo off\r\nwhere node >nul 2>nul || (echo Node.js 22+ diperlukan. Unduh dari https://nodejs.org & pause & exit /b 1)\r\nnode "%~dp0apps\\production-web\\launch.mjs" "%LOCALAPPDATA%\\TAVORA-LocalHub-Private\\Data" %*\r\n',
+    'utf8',
+  );
   writeFileSync(
     join(out, 'start-hub.cmd'),
-    '@echo off\r\nIF "%~1"=="" (echo Usage: start-hub.cmd ^<absolute-private-data-dir^> [port] [host] & exit /b 1)\r\nnode "%~dp0apps\\production-local-hub\\run.mjs" start %*\r\n',
+    '@echo off\r\nset DATA=%~1\r\nif "%DATA%"=="" set DATA=%LOCALAPPDATA%\\TAVORA-LocalHub-Private\\Data\r\nnode "%~dp0apps\\production-local-hub\\run.mjs" start "%DATA%" %2 %3\r\n',
     'utf8',
   );
   writeFileSync(
     join(out, 'diagnose-hub.cmd'),
-    '@echo off\r\nIF "%~1"=="" (echo Usage: diagnose-hub.cmd ^<absolute-private-data-dir^> & exit /b 1)\r\nnode "%~dp0apps\\production-local-hub\\run.mjs" diagnose %*\r\n',
+    '@echo off\r\nset DATA=%~1\r\nif "%DATA%"=="" set DATA=%LOCALAPPDATA%\\TAVORA-LocalHub-Private\\Data\r\nnode "%~dp0apps\\production-local-hub\\run.mjs" diagnose "%DATA%"\r\n',
     'utf8',
   );
   writeFileSync(
     join(out, 'backup-hub.cmd'),
-    '@echo off\r\nIF "%~2"=="" (echo Set TAVORA_BACKUP_PASSPHRASE env var. Usage: backup-hub.cmd ^<data-dir^> ^<backup-file^> & exit /b 1)\r\nnode "%~dp0apps\\production-local-hub\\run.mjs" backup %*\r\n',
+    '@echo off\r\nIF "%~1"=="" (echo Set TAVORA_BACKUP_PASSPHRASE env var. Usage: backup-hub.cmd ^<backup-file^> [data-dir] & exit /b 1)\r\nset DATA=%~2\r\nif "%DATA%"=="" set DATA=%LOCALAPPDATA%\\TAVORA-LocalHub-Private\\Data\r\nnode "%~dp0apps\\production-local-hub\\run.mjs" backup "%DATA%" "%~1"\r\n',
     'utf8',
   );
 

@@ -240,3 +240,18 @@ Commercial **HOLD**, Production **NO_GO**, release_authorized false.
   - `.github/workflows/production-release.yml`: Automated CI workflow uploading unsigned Windows installer, portable package, Production Android APK, and QA Android APK with SHA-256 checksums.
 - **Verified locally:** `apps/production-mobile/tests/mobile.test.mjs` **3/3 PASS**; Windows installer build + clean install + non-destructive upgrade **PASS**; full Playwright Chromium Web POS E2E (Bootstrap→Shift→Order→KDS→Serve→Bill→Pay→Receipt→Close→Owner Report) **PASS** (`console_errors: 0`, screenshots at `1280x800`, `768x1024`, `360x800`). Local Hub backend suite **38/38 PASS** (unchanged since `3f91e21`).
 - **Remaining external release gates (`NOT_RUN` / `PENDING`):** CI Android APK compile outcome (triggered on push, not polled), Windows code-signing certificate, physical Android device QA & native TLS pin test, physical ESC/POS thermal printer & cash drawer hardware QA, physical multi-device LAN partition test, accountant-signed financial policy (`ACCOUNTANT_SIGNED`), independent security/accounting/privacy sign-off, 66-case human UAT. Commercial **HOLD**, Production **NO_GO**.
+
+
+## V1 Mandatory Product Restoration & Physical QA Remediation — 2026-12-29
+
+- **Branch:** `work/v1-iteration-02-local-hub` (base `8357d7a928eed40da0825a8d23a3a636d6ffdd04`; frozen `rc114/` untouched).
+- **Reused RC114 Reference Paths (read-only source):**
+  - `rc114/app/apps/unified-lab/menu-images/*` (8 `.webp` food photos + 3 `.svg` placeholders served at `/assets/menu/*`)
+  - `rc114/app/apps/unified-lab/customer.css`, `rc114/app/apps/ops-lab/style.css`, `rc114/app/apps/owner-lab/style.css` (visual identity, layout, floor plan, KDS, owner hero)
+  - `rc114/app/apps/mobile/src/design-system.tsx` & `rc114/app/apps/mobile/assets/menu/*` (10 mobile food images copied to `apps/production-mobile/assets/menu/`)
+- **Key Fixes Delivered:**
+  - **P0 Installer ACL:** Dedicated protected sibling parent `%LOCALAPPDATA%\TAVORA-LocalHub-Private` + nested `Data` directory; `%LOCALAPPDATA%` untouched; ACL checks preserved intact. Verified clean install, auto-init, controlled shutdown, scope persistence, and non-destructive upgrade.
+  - **P1 One-Click Startup & Guided Onboarding:** `apps/production-web/launch.mjs` + `TAVORA-POS.cmd` + Start Menu/Desktop shortcuts; in-memory bootstrap token (never printed); masked password with 12-char rules; auto-login directly to Owner Business Dashboard; zero raw UUIDs or internal jargon.
+  - **P1 Restored Web & Native UI:** Full RC114 visual parity wired 100% live to Local Hub APIs, strict `style-src 'self'` CSP with 0 console errors, 0 overflow across desktop/tablet/phone.
+- **Verification:** Local Hub **38/38 PASS**, Mobile **3/3 PASS**, Installer clean-install/upgrade **PASS**, Playwright live E2E **PASS** (13 side-by-side screenshots captured for owner review).
+- **Gate Status:** Commercial **HOLD** · Production **NO_GO** (pending owner visual review, physical Android/printer/LAN QA, unsigned installer code-signing decision, accountant financial policy approval, independent security review, and independent UAT).

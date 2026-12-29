@@ -1,15 +1,40 @@
-// Priority 1: Production React Native multi-role POS client bound strictly to Local Hub APIs.
+// Restored RC114 Production React Native multi-role POS application bound strictly to Local Hub APIs.
 // Zero QA role switcher, zero auto-cash fill, zero synthetic local business DB.
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { StatusBar } from 'expo-status-bar';
 import Constants from 'expo-constants';
 import * as Crypto from 'expo-crypto';
-import { formatIdr, tokens } from '../src/tokens';
+import { tokens, webTokens } from '../src/tokens';
 import { createMobileTransport, MobileTransportError, type DeviceCredentials } from '../src/transport';
 import { clearDeviceCredentials, loadDeviceCredentials, saveDeviceCredentials } from '../src/secure-storage';
+import { OpsHeaderBar, SegmentedTabs } from '../src/components';
+import {
+  CashierWorkspace,
+  CustomerCatalogWorkspace,
+  KitchenKdsWorkspace,
+  ManagerOwnerWorkspace,
+  WaiterFloorWorkspace,
+  type ApprovalRow,
+  type CatalogItem,
+  type KitchenTicket,
+  type OrderRow,
+  type SalesReport,
+  type ShiftRow,
+  type TableRow,
+} from '../src/workspaces';
 
-type Tab = 'ops' | 'kds' | 'cashier' | 'mgmt';
+type WorkspaceTab = 'catalog' | 'waiter' | 'kds' | 'cashier' | 'mgmt';
+
+const ROLE_LABELS: Record<string, string> = {
+  CUSTOMER: 'Tamu',
+  WAIT: 'Pelayan',
+  KIT: 'Dapur',
+  CASH: 'Kasir',
+  MGR: 'Manajer',
+  OWN: 'Pemilik',
+};
 
 export default function ProductionPosScreen() {
   const extra = (Constants.expoConfig?.extra ?? {}) as { isProduction?: boolean; hubUrl?: string };
@@ -24,12 +49,19 @@ export default function ProductionPosScreen() {
   const [password, setPassword] = useState('');
   const [token, setToken] = useState<string | null>(null);
   const [role, setRole] = useState<string | null>(null);
-  const [tab, setTab] = useState<Tab>('ops');
+  const [tab, setTab] = useState<WorkspaceTab>('catalog');
   const [statusMsg, setStatusMsg] = useState('');
   const [errorMsg, setErrorMsg] = useState('');
-  const [orders, setOrders] = useState<Array<{ id: string; order_code: string; status: string; grand_total_idr: number }>>([]);
-  const [tickets, setTickets] = useState<Array<{ id: string; station: string; status: string; items: Array<{ id: string; name: string; qty: number; kitchen_status: string }> }>>([]);
-  const [sales, setSales] = useState<{ grossReceiptsIdr: number; paidOrderCount: number } | null>(null);
+
+  const [catalog, setCatalog] = useState<CatalogItem[]>([]);
+  const [tables, setTables] = useState<TableRow[]>([]);
+  const [orders, setOrders] = useState<OrderRow[]>([]);
+  const [tickets, setTickets] = useState<KitchenTicket[]>([]);
+  const [shifts, setShifts] = useState<ShiftRow[]>([]);
+  const [sales, setSales] = useState<SalesReport | null>(null);
+  const [approvals, setApprovals] = useState<ApprovalRow[]>([]);
+  const [selectedTableId, setSelectedTableId] = useState<string | null>(null);
+  const [cart, setCart] = useState<Record<string, number>>({});
 
   useEffect(() => {
     void loadDeviceCredentials().then(saved => {
@@ -44,9 +76,20 @@ export default function ProductionPosScreen() {
 
   const prefix = `/api/v1/tenants/${tenantId}/outlets/${outletId}`;
 
-  function client() {
+  const allowedTabs = useMemo<Array<{ key: WorkspaceTab; label: string }>>(() => {
+    if (!role) return [];
+    const list: Array<{ key: WorkspaceTab; label: string }> = [];
+    if (['OWN', 'MGR', 'WAIT', 'CASH', 'CUSTOMER'].includes(role)) list.push({ key: 'catalog', label: 'Katalog' });
+    if (['OWN', 'MGR', 'WAIT'].includes(role)) list.push({ key: 'waiter', label: 'Meja & Pesanan' });
+    if (['OWN', 'MGR', 'KIT'].includes(role)) list.push({ key: 'kds', label: 'Dapur KDS' });
+    if (['OWN', 'MGR', 'CASH'].includes(role)) list.push({ key: 'cashier', label: 'Kasir' });
+    if (['OWN', 'MGR'].includes(role)) list.push({ key: 'mgmt', label: 'Laporan & Persetujuan' });
+    return list;
+  }, [role]);
+
+  function client(overrideToken = token, overrideRole = role) {
     const t = createMobileTransport({ hubUrl, isProduction });
-    t.setSession(token, role, device);
+    t.setSession(overrideToken, overrideRole, device);
     return t;
   }
 
@@ -71,9 +114,53 @@ export default function ProductionPosScreen() {
       await saveDeviceCredentials(creds);
       setDevice(creds);
       setPairingCode('');
-      setStatusMsg(`Perangkat ${res.kind} berhasil dipasangkan.`);
+      setStatusMsg('Perangkat berhasil dipasangkan ke Local Hub.');
     } catch (e) {
       setErrorMsg(e instanceof MobileTransportError ? e.code : 'PAIRING_FAILED');
+    }
+  }
+
+  async function loadTab(nextTab: WorkspaceTab, tok = token, rl = role) {
+    setTab(nextTab);
+    setErrorMsg('');
+    try {
+      const t = client(tok, rl);
+      if (nextTab === 'catalog') {
+        t.assertAllowed('catalog');
+        const res = await t.request<{ items?: CatalogItem[] } | CatalogItem[]>('GET', `${prefix}/catalog/active`);
+        setCatalog(Array.isArray(res) ? res : res.items ?? []);
+      } else if (nextTab === 'waiter') {
+        t.assertAllowed('orders');
+        const [tbls, ords] = await Promise.all([
+          t.request<TableRow[]>('GET', `${prefix}/tables`),
+          t.request<OrderRow[]>('GET', `${prefix}/orders`),
+        ]);
+        setTables(tbls);
+        setOrders(ords);
+      } else if (nextTab === 'kds') {
+        t.assertAllowed('kitchen');
+        setTickets(await t.request<KitchenTicket[]>('GET', `${prefix}/kitchen/tickets`));
+      } else if (nextTab === 'cashier') {
+        t.assertAllowed('orders');
+        const [ords, shf] = await Promise.all([
+          t.request<OrderRow[]>('GET', `${prefix}/orders`),
+          t.request<ShiftRow[]>('GET', `${prefix}/shifts`),
+        ]);
+        setOrders(ords);
+        setShifts(shf);
+      } else if (nextTab === 'mgmt') {
+        t.assertAllowed('reports');
+        const [rep, appr] = await Promise.all([
+          t.request<SalesReport>('GET', `${prefix}/reports/sales`),
+          t.request<ApprovalRow[]>('GET', `${prefix}/approvals`),
+        ]);
+        setSales(rep);
+        setApprovals(appr);
+      }
+    } catch (e) {
+      const code = e instanceof MobileTransportError ? e.code : 'HUB_DISCONNECTED';
+      if (code === 'UNAUTHENTICATED') { setToken(null); setRole(null); }
+      setErrorMsg(code);
     }
   }
 
@@ -87,156 +174,165 @@ export default function ProductionPosScreen() {
       setToken(res.token);
       setRole(res.session.role);
       setPassword('');
-      setStatusMsg(`Masuk sebagai ${res.session.role}.`);
+      const initial: WorkspaceTab = res.session.role === 'KIT' ? 'kds' : res.session.role === 'CASH' ? 'cashier' : res.session.role === 'OWN' || res.session.role === 'MGR' ? 'mgmt' : 'waiter';
+      setStatusMsg(`Masuk sebagai ${ROLE_LABELS[res.session.role] || res.session.role}.`);
+      await loadTab(initial, res.token, res.session.role);
     } catch (e) {
       setErrorMsg(e instanceof MobileTransportError ? e.code : 'LOGIN_FAILED');
     }
   }
 
-  async function refreshTab(nextTab: Tab) {
-    setTab(nextTab);
+  async function runCmd(action: () => Promise<void>, okText: string, reloadTab: WorkspaceTab) {
     setErrorMsg('');
     try {
-      const t = client();
-      if (nextTab === 'ops' || nextTab === 'cashier') {
-        t.assertAllowed('orders');
-        setOrders(await t.request('GET', `${prefix}/orders`));
-      } else if (nextTab === 'kds') {
-        t.assertAllowed('kitchen');
-        setTickets(await t.request('GET', `${prefix}/kitchen/tickets`));
-      } else if (nextTab === 'mgmt') {
-        t.assertAllowed('reports');
-        setSales(await t.request('GET', `${prefix}/reports/sales`));
-      }
+      await action();
+      setStatusMsg(okText);
+      await loadTab(reloadTab);
     } catch (e) {
-      const code = e instanceof MobileTransportError ? e.code : 'HUB_DISCONNECTED';
-      if (code === 'UNAUTHENTICATED') setToken(null);
-      setErrorMsg(code);
+      setErrorMsg(e instanceof MobileTransportError ? e.code : 'ACTION_FAILED');
     }
   }
 
-  async function handlePayOrder(orderId: string, amountIdr: number) {
-    setErrorMsg('');
-    try {
-      const t = client();
-      t.assertAllowed('pay');
-      const commandId = `mob-pay-${Crypto.randomUUID()}`;
-      await t.request('POST', `${prefix}/orders/${orderId}/pay`, { commandId, tenders: [{ method: 'CASH', amountIdr }] });
-      setStatusMsg('Pembayaran dicatat.');
-      await refreshTab('cashier');
-    } catch (e) {
-      setErrorMsg(e instanceof MobileTransportError ? e.code : 'PAY_FAILED');
-    }
-  }
+  const activeShift = shifts.find(sh => sh.status === 'OPEN') ?? null;
 
   return (
-    <SafeAreaView style={styles.screen} edges={['top', 'bottom']}>
-      <View style={styles.header}>
-        <Text style={styles.brand}>tavora</Text>
-        <Text style={styles.sub}>{isProduction ? 'PRODUCTION POS' : 'QA PROFILE'} · {role ?? 'BELUM MASUK'}</Text>
-      </View>
+    <SafeAreaView style={[s.screen, tab === 'kds' && token ? { backgroundColor: webTokens.kds.canvas } : null]} edges={['top', 'bottom']}>
+      <StatusBar style={token ? 'light' : 'dark'} />
+      {token ? (
+        <OpsHeaderBar
+          outletName="Dapur by TAVORA"
+          roleLabel={ROLE_LABELS[role || ''] || role || 'Staf'}
+          isProduction={isProduction}
+          onLogout={() => { setToken(null); setRole(null); setStatusMsg('Sesi diakhiri.'); }}
+        />
+      ) : (
+        <View style={s.loginHero}>
+          <Text style={s.brand}>tavora</Text>
+          <Text style={s.loginSub}>Satu meja. Banyak cerita. Hubungkan perangkat ke Local Hub outlet Anda.</Text>
+        </View>
+      )}
 
-      {!!errorMsg && <View style={styles.errBox}><Text style={styles.errTxt}>{errorMsg}</Text></View>}
-      {!!statusMsg && <View style={styles.okBox}><Text style={styles.okTxt}>{statusMsg}</Text></View>}
+      {!!errorMsg && <View style={s.errBox}><Text style={s.errTxt}>{errorMsg}</Text></View>}
+      {!!statusMsg && <View style={s.okBox}><Text style={s.okTxt}>{statusMsg}</Text></View>}
 
       {!token ? (
-        <ScrollView contentContainerStyle={styles.pad}>
-          <View style={styles.card}>
-            <Text style={styles.h2}>Koneksi & Pairing Local Hub</Text>
-            <TextInput style={styles.input} placeholder="https://192.168.x.x:4320" value={hubUrl} onChangeText={setHubUrl} autoCapitalize="none" />
-            <TextInput style={styles.input} placeholder="Tenant UUID" value={tenantId} onChangeText={setTenantId} autoCapitalize="none" />
-            <TextInput style={styles.input} placeholder="Outlet UUID" value={outletId} onChangeText={setOutletId} autoCapitalize="none" />
+        <ScrollView contentContainerStyle={s.pad}>
+          <View style={s.card}>
+            <Text style={s.h2}>{device ? 'Perangkat Terpasang' : 'Pasangkan Perangkat'}</Text>
             {!device ? (
               <>
-                <TextInput style={styles.input} placeholder="Kode Pairing Sekali Pakai" value={pairingCode} onChangeText={setPairingCode} autoCapitalize="none" />
-                <Pressable style={styles.btn} onPress={handlePair} accessibilityRole="button"><Text style={styles.btnTxt}>Pasangkan Perangkat</Text></Pressable>
+                <TextInput style={s.input} placeholder="Alamat Local Hub (https://192.168.x.x:4320)" value={hubUrl} onChangeText={setHubUrl} autoCapitalize="none" />
+                <TextInput style={s.input} placeholder="ID Bisnis (dari Pemilik)" value={tenantId} onChangeText={setTenantId} autoCapitalize="none" />
+                <TextInput style={s.input} placeholder="ID Outlet (dari Pemilik)" value={outletId} onChangeText={setOutletId} autoCapitalize="none" />
+                <TextInput style={s.input} placeholder="Kode Pairing Sekali Pakai" value={pairingCode} onChangeText={setPairingCode} autoCapitalize="none" />
+                <Pressable style={s.btnPrimary} onPress={handlePair} accessibilityRole="button">
+                  <Text style={s.btnWhiteTxt}>Pasangkan Perangkat</Text>
+                </Pressable>
               </>
             ) : (
-              <Pressable style={styles.btnSec} onPress={async () => { await clearDeviceCredentials(); setDevice(null); }} accessibilityRole="button">
-                <Text style={styles.btnSecTxt}>Lepas Perangkat ({device.kind})</Text>
-              </Pressable>
+              <View style={s.pairedRow}>
+                <Text style={s.muted}>Terhubung ke {device.hubUrl}</Text>
+                <Pressable style={s.btnGhost} onPress={async () => { await clearDeviceCredentials(); setDevice(null); }}>
+                  <Text style={s.btnGhostTxt}>Ganti Perangkat</Text>
+                </Pressable>
+              </View>
             )}
           </View>
-          <View style={styles.card}>
-            <Text style={styles.h2}>Masuk Staf / Pemilik</Text>
-            <TextInput style={styles.input} placeholder="Username" value={username} onChangeText={setUsername} autoCapitalize="none" />
-            <TextInput style={styles.input} placeholder="Password" value={password} onChangeText={setPassword} secureTextEntry />
-            <Pressable style={styles.btn} onPress={handleLogin} accessibilityRole="button"><Text style={styles.btnTxt}>Masuk</Text></Pressable>
+
+          <View style={s.card}>
+            <Text style={s.h2}>Masuk Akun Staf</Text>
+            <TextInput style={s.input} placeholder="Nama pengguna" value={username} onChangeText={setUsername} autoCapitalize="none" />
+            <TextInput style={s.input} placeholder="Kata sandi" value={password} onChangeText={setPassword} secureTextEntry />
+            <Pressable style={s.btnPrimary} onPress={handleLogin} accessibilityRole="button">
+              <Text style={s.btnWhiteTxt}>Masuk</Text>
+            </Pressable>
           </View>
         </ScrollView>
       ) : (
         <>
-          <View style={styles.tabs}>
-            {(['ops', 'kds', 'cashier', 'mgmt'] as Tab[]).map(k => (
-              <Pressable key={k} style={[styles.tab, tab === k && styles.tabActive]} onPress={() => void refreshTab(k)} accessibilityRole="tab">
-                <Text style={[styles.tabTxt, tab === k && styles.tabTxtActive]} numberOfLines={1}>{k.toUpperCase()}</Text>
-              </Pressable>
-            ))}
-          </View>
-          <ScrollView contentContainerStyle={styles.pad}>
-            {(tab === 'ops' || tab === 'cashier') && (
-              <View style={styles.card}>
-                <Text style={styles.h2}>Pesanan ({orders.length})</Text>
-                {orders.map(o => (
-                  <View key={o.id} style={styles.row}>
-                    <Text style={styles.rowTxt}>{o.order_code} · {o.status} · {formatIdr(o.grand_total_idr)}</Text>
-                    {tab === 'cashier' && o.status !== 'PAID' && o.status !== 'VOIDED' && (
-                      <Pressable style={styles.btn} onPress={() => void handlePayOrder(o.id, o.grand_total_idr)}>
-                        <Text style={styles.btnTxt}>Bayar Pas</Text>
-                      </Pressable>
-                    )}
-                  </View>
-                ))}
-              </View>
-            )}
-            {tab === 'kds' && (
-              <View style={[styles.card, { backgroundColor: tokens.kdsBg }]}>
-                <Text style={[styles.h2, { color: '#FFFFFF' }]}>Kitchen Display ({tickets.length})</Text>
-                {tickets.map(tk => (
-                  <View key={tk.id} style={styles.ticket}>
-                    <Text style={styles.h2}>{tk.station} · {tk.status}</Text>
-                    {tk.items.map(it => <Text key={it.id}>{it.qty}x {it.name} ({it.kitchen_status})</Text>)}
-                  </View>
-                ))}
-              </View>
-            )}
-            {tab === 'mgmt' && sales && (
-              <View style={[styles.card, { backgroundColor: tokens.ownerHero }]}>
-                <Text style={{ color: '#D4E6DC', fontSize: 12 }}>PENERIMAAN KOTOR</Text>
-                <Text style={{ color: '#FFFFFF', fontSize: 28, fontWeight: '800' }}>{formatIdr(sales.grossReceiptsIdr)}</Text>
-                <Text style={{ color: '#D4E6DC', fontSize: 12 }}>{sales.paidOrderCount} transaksi lunas</Text>
-              </View>
-            )}
-          </ScrollView>
+          <SegmentedTabs items={allowedTabs} active={tab} onSelect={t => void loadTab(t)} dark={tab === 'kds'} />
+          {tab === 'catalog' && (
+            <CustomerCatalogWorkspace
+              catalog={catalog}
+              cart={cart}
+              outletName="Dapur by TAVORA"
+              canOrder={role !== 'CUSTOMER'}
+              onAdd={id => setCart(prev => ({ ...prev, [id]: (prev[id] || 0) + 1 }))}
+              onDec={id => setCart(prev => ({ ...prev, [id]: Math.max(0, (prev[id] || 0) - 1) }))}
+              onSubmitOrder={() => {
+                const items = Object.entries(cart).filter(([, q]) => q > 0).map(([itemId, qty]) => ({ itemId, qty }));
+                void runCmd(async () => {
+                  const t = client();
+                  t.assertAllowed('orders');
+                  await t.request('POST', `${prefix}/orders`, {
+                    commandId: `mob-ord-${Crypto.randomUUID()}`,
+                    orderType: selectedTableId ? 'DINE_IN' : 'TAKEAWAY',
+                    tableId: selectedTableId,
+                    items,
+                  });
+                  setCart({});
+                }, 'Pesanan berhasil dibuat.', 'waiter');
+              }}
+            />
+          )}
+          {tab === 'waiter' && (
+            <WaiterFloorWorkspace
+              tables={tables}
+              orders={orders}
+              selectedTableId={selectedTableId}
+              onSelectTable={setSelectedTableId}
+              onSendKitchen={id => void runCmd(() => client().request('POST', `${prefix}/orders/${id}/send-to-kitchen`, { commandId: `mob-kds-${Crypto.randomUUID()}` }).then(() => {}), 'Dikirim ke dapur.', 'waiter')}
+              onServe={id => void runCmd(() => client().request('POST', `${prefix}/orders/${id}/serve`, { commandId: `mob-srv-${Crypto.randomUUID()}` }).then(() => {}), 'Pesanan ditandai disajikan.', 'waiter')}
+              onRequestBill={id => void runCmd(() => client().request('POST', `${prefix}/orders/${id}/request-bill`, { commandId: `mob-bill-${Crypto.randomUUID()}` }).then(() => {}), 'Tagihan diminta.', 'waiter')}
+            />
+          )}
+          {tab === 'kds' && (
+            <KitchenKdsWorkspace
+              tickets={tickets}
+              onStartTicket={id => void runCmd(() => client().request('POST', `${prefix}/kitchen/tickets/${id}/status`, { commandId: `mob-ks-${Crypto.randomUUID()}`, status: 'PREPARING' }).then(() => {}), 'Tiket dimulai.', 'kds')}
+              onCompleteTicket={id => void runCmd(() => client().request('POST', `${prefix}/kitchen/tickets/${id}/status`, { commandId: `mob-kr-${Crypto.randomUUID()}`, status: 'READY' }).then(() => {}), 'Tiket siap disajikan.', 'kds')}
+            />
+          )}
+          {tab === 'cashier' && (
+            <CashierWorkspace
+              activeShift={activeShift}
+              orders={orders}
+              onOpenShift={openingFloatIdr => void runCmd(() => client().request('POST', `${prefix}/shifts/open`, { commandId: `mob-so-${Crypto.randomUUID()}`, openingFloatIdr }).then(() => {}), 'Shift kasir dibuka.', 'cashier')}
+              onCloseShift={countedCashIdr => activeShift && void runCmd(() => client().request('POST', `${prefix}/shifts/${activeShift.id}/close`, { commandId: `mob-sc-${Crypto.randomUUID()}`, countedCashIdr }).then(() => {}), 'Shift ditutup.', 'cashier')}
+              onPayCash={(orderId, amountIdr) => void runCmd(() => client().request('POST', `${prefix}/orders/${orderId}/pay`, { commandId: `mob-pay-${Crypto.randomUUID()}`, tenders: [{ method: 'CASH', amountIdr }] }).then(() => {}), 'Pembayaran tunai dicatat.', 'cashier')}
+            />
+          )}
+          {tab === 'mgmt' && (
+            <ManagerOwnerWorkspace
+              sales={sales}
+              approvals={approvals}
+              onApprove={id => void runCmd(() => client().request('POST', `${prefix}/approvals/${id}/decide`, { commandId: `mob-ap-${Crypto.randomUUID()}`, decision: 'APPROVED' }).then(() => {}), 'Permintaan disetujui.', 'mgmt')}
+              onReject={id => void runCmd(() => client().request('POST', `${prefix}/approvals/${id}/decide`, { commandId: `mob-rj-${Crypto.randomUUID()}`, decision: 'REJECTED' }).then(() => {}), 'Permintaan ditolak.', 'mgmt')}
+            />
+          )}
         </>
       )}
     </SafeAreaView>
   );
 }
 
-const styles = StyleSheet.create({
+const s = StyleSheet.create({
   screen: { flex: 1, backgroundColor: tokens.canvas },
-  header: { backgroundColor: tokens.barBg, paddingHorizontal: 16, paddingVertical: 12 },
-  brand: { color: '#FFFFFF', fontSize: 22, fontWeight: '800' },
-  sub: { color: '#BBC6C5', fontSize: 11, marginTop: 2 },
-  pad: { padding: 14, gap: 12 },
-  card: { backgroundColor: tokens.surface, borderRadius: 12, borderWidth: 1, borderColor: tokens.line, padding: 14, gap: 10 },
-  h2: { fontSize: 16, fontWeight: '700', color: tokens.ink },
-  input: { borderWidth: 1, borderColor: '#CDD3D3', borderRadius: 8, paddingHorizontal: 12, minHeight: 46, color: tokens.ink, backgroundColor: '#FFFFFF' },
-  btn: { backgroundColor: tokens.primary, minHeight: 48, borderRadius: 10, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 14 },
-  btnTxt: { color: '#FFFFFF', fontWeight: '700', fontSize: 14 },
-  btnSec: { borderWidth: 1, borderColor: '#CDD3D3', minHeight: 46, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },
-  btnSecTxt: { color: tokens.ink, fontWeight: '600' },
-  tabs: { flexDirection: 'row', gap: 6, padding: 10, backgroundColor: '#FFFFFF', borderBottomWidth: 1, borderColor: tokens.line },
-  tab: { flex: 1, minHeight: 48, borderRadius: 8, alignItems: 'center', justifyContent: 'center', backgroundColor: '#F5F5F1' },
-  tabActive: { backgroundColor: '#FCEAE3' },
-  tabTxt: { fontSize: 12, fontWeight: '700', color: '#383A35' },
-  tabTxtActive: { color: '#8E2E1B' },
-  row: { paddingVertical: 8, borderTopWidth: 1, borderColor: '#ECEEE9', gap: 6 },
-  rowTxt: { color: tokens.ink, fontWeight: '600' },
-  ticket: { backgroundColor: tokens.kdsPaper, borderTopWidth: 5, borderTopColor: tokens.kdsBar, borderRadius: 10, padding: 12, gap: 4 },
-  errBox: { backgroundColor: tokens.dangerBg, padding: 10, marginHorizontal: 14, marginTop: 10, borderRadius: 8 },
-  errTxt: { color: tokens.dangerInk, fontWeight: '700' },
-  okBox: { backgroundColor: tokens.successBg, padding: 10, marginHorizontal: 14, marginTop: 10, borderRadius: 8 },
-  okTxt: { color: tokens.successInk, fontWeight: '700' },
+  loginHero: { backgroundColor: webTokens.ops.barBg, paddingHorizontal: 20, paddingVertical: 22, gap: 6 },
+  brand: { color: '#FFFFFF', fontSize: 26, fontWeight: '800', letterSpacing: -0.5 },
+  loginSub: { color: '#C6D4D0', fontSize: 13, lineHeight: 19 },
+  pad: { padding: 14, gap: 14 },
+  card: { backgroundColor: '#FFFFFF', borderRadius: 14, borderWidth: 1, borderColor: tokens.line, padding: 16, gap: 10 },
+  h2: { fontSize: 16, fontWeight: '800', color: tokens.ink },
+  muted: { fontSize: 13, color: tokens.muted },
+  pairedRow: { gap: 10 },
+  input: { minHeight: 48, borderWidth: 1, borderColor: tokens.line, borderRadius: 10, paddingHorizontal: 12, backgroundColor: '#FFFFFF', color: tokens.ink, fontSize: 15 },
+  btnPrimary: { minHeight: 48, borderRadius: 10, backgroundColor: webTokens.ops.primary, justifyContent: 'center', alignItems: 'center' },
+  btnWhiteTxt: { color: '#FFFFFF', fontWeight: '700', fontSize: 14 },
+  btnGhost: { minHeight: 44, borderRadius: 10, borderWidth: 1, borderColor: tokens.line, justifyContent: 'center', alignItems: 'center' },
+  btnGhostTxt: { color: tokens.ink, fontWeight: '700' },
+  errBox: { backgroundColor: tokens.dangerBg, paddingHorizontal: 14, paddingVertical: 10 },
+  errTxt: { color: tokens.dangerInk, fontWeight: '700', fontSize: 13 },
+  okBox: { backgroundColor: tokens.successBg, paddingHorizontal: 14, paddingVertical: 10 },
+  okTxt: { color: tokens.successInk, fontWeight: '700', fontSize: 13 },
 });

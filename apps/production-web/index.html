@@ -3,30 +3,34 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>TAVORA — Production Local Hub POS</title>
+  <title>TAVORA — Sistem Kasir &amp; Operasional Restoran</title>
   <link rel="stylesheet" href="/style.css" />
 </head>
 <body>
-  <div class="shell">
-    <aside class="opsbar" aria-label="Navigasi Utama">
-      <div class="brand">
-        <strong>tavora</strong>
-        <small>PRODUCTION LOCAL HUB</small>
+  <div id="app" class="shell">
+    <aside id="sidebar" class="opsbar" aria-label="Navigasi Utama" hidden>
+      <div class="brand-block">
+        <div class="brand-row"><span class="brand-dot" aria-hidden="true"></span><strong>tavora</strong></div>
+        <small id="sidebar-outlet">Restoran</small>
       </div>
-      <nav id="role-nav" class="opsnav" aria-label="Workspace">
-        <button data-view="auth" aria-current="page">Sesi & Onboarding</button>
-        <button data-view="catalog">Outlet & Katalog</button>
-        <button data-view="ops">Meja & Pesanan</button>
-        <button data-view="kds">Dapur (KDS)</button>
-        <button data-view="cashier">Kasir, Shift & Struk</button>
-        <button data-view="mgmt">Persetujuan, Inventori & Laporan</button>
+      <nav id="role-nav" class="opsnav" aria-label="Ruang Kerja">
+        <button data-view="owner">Dashboard Pemilik</button>
+        <button data-view="cashier">Kasir &amp; Shift</button>
+        <button data-view="waiter">Denah Meja &amp; Pelayan</button>
+        <button data-view="kds">Layar Dapur (KDS)</button>
+        <button data-view="customer">Katalog Dapur</button>
+        <button data-view="catalog">Menu &amp; Harga</button>
+        <button data-view="backoffice">Staf, Inventori &amp; Persetujuan</button>
       </nav>
-      <div id="conn-badge" class="pill" role="status">Memeriksa Hub...</div>
+      <div class="sidebar-foot">
+        <div id="conn-badge" class="status-pill" role="status">Terhubung</div>
+        <button id="btn-logout" class="btn-ghost" type="button">Keluar</button>
+      </div>
     </aside>
     <main id="app-main" class="main">
-      <div id="status-banner" class="banner" hidden role="alert"></div>
-      <div id="toast-banner" class="toast" hidden role="status"></div>
-      <section id="view-root" class="workspace"></section>
+      <div id="status-banner" class="banner-err" hidden role="alert"></div>
+      <div id="toast-banner" class="banner-ok" hidden role="status"></div>
+      <section id="view-root"></section>
     </main>
   </div>
   <script type="module" src="/app.js"></script>

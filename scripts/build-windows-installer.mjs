@@ -11,44 +11,70 @@ const repoRoot = resolve(fileURLToPath(new URL('..', import.meta.url)));
 
 const INSTALL_PS1 = `param(
   [string]$InstallDir = "$env:LOCALAPPDATA\\TAVORA-LocalHub",
-  [string]$DataDir = "$env:LOCALAPPDATA\\TAVORA-LocalHub-Data"
+  [switch]$NoShortcuts
 )
 $ErrorActionPreference = 'Stop'
+$PrivateParent = "$InstallDir-Private"
+$DataDir = Join-Path $PrivateParent 'Data'
 Write-Host "Installing TAVORA V1 Local Hub (UNSIGNED) to $InstallDir ..."
 New-Item -ItemType Directory -Force -Path $InstallDir | Out-Null
 
-# Non-destructive upgrade: copy app files only, NEVER touch DataDir business database!
+# Non-destructive upgrade: copy app files only, NEVER touch $PrivateParent\\Data business database!
 $src = Split-Path -Parent $MyInvocation.MyCommand.Path
-foreach ($item in @('apps','rc114','start-hub.cmd','diagnose-hub.cmd','backup-hub.cmd','PORTABLE_MANIFEST.json')) {
+foreach ($item in @('apps','rc114','TAVORA-POS.cmd','start-hub.cmd','diagnose-hub.cmd','backup-hub.cmd','PORTABLE_MANIFEST.json')) {
   $p = Join-Path $src $item
   if (Test-Path $p) { Copy-Item -Path $p -Destination $InstallDir -Recurse -Force }
 }
 
-# Create private ACL data directory if missing (never overwrite existing hub.sqlite)
-if (-not (Test-Path $DataDir)) {
-  New-Item -ItemType Directory -Force -Path $DataDir | Out-Null
-  $sid = [Security.Principal.WindowsIdentity]::GetCurrent().User
-  $acl = [IO.Directory]::GetAccessControl($DataDir)
-  $acl.SetOwner($sid)
-  $acl.SetAccessRuleProtection($true, $false)
-  foreach ($r in $acl.GetAccessRules($true, $true, [Security.Principal.SecurityIdentifier])) { $acl.RemoveAccessRuleAll($r) }
-  foreach ($id in @($sid, [Security.Principal.SecurityIdentifier]::new('S-1-5-18'), [Security.Principal.SecurityIdentifier]::new('S-1-5-32-544'))) {
-    $acl.AddAccessRule([Security.AccessControl.FileSystemAccessRule]::new($id, 'FullControl', 'ContainerInherit,ObjectInherit', 'None', 'Allow'))
+# Bind launcher wrapper to the exact installed sibling private data path.
+$cmdBody = "@echo off" + [Environment]::NewLine +
+  "where node >nul 2>nul || (echo Node.js 22+ diperlukan. Unduh dari https://nodejs.org & pause & exit /b 1)" + [Environment]::NewLine +
+  'node "%~dp0apps\\production-web\\launch.mjs" "' + $DataDir + '" %*' + [Environment]::NewLine
+Set-Content -Path (Join-Path $InstallDir 'TAVORA-POS.cmd') -Value $cmdBody -Encoding ASCII
+
+# P0 ACL FIX: Create dedicated protected sibling private parent ($InstallDir-Private) outside install/repo root without ever touching %LOCALAPPDATA%.
+# Store database inside $InstallDir-Private\\Data so both HUB_DATA_OUTSIDE_REPOSITORY_REQUIRED and HUB_PRIVATE_ACL_UNVERIFIED_INHERITANCE pass out of the box.
+if (-not (Test-Path $PrivateParent)) {
+  New-Item -ItemType Directory -Force -Path $PrivateParent | Out-Null
+}
+$sid = [Security.Principal.WindowsIdentity]::GetCurrent().User
+$acl = [IO.Directory]::GetAccessControl($PrivateParent)
+$acl.SetOwner($sid)
+$acl.SetAccessRuleProtection($true, $false)
+foreach ($r in $acl.GetAccessRules($true, $true, [Security.Principal.SecurityIdentifier])) { $acl.RemoveAccessRuleAll($r) }
+foreach ($id in @($sid, [Security.Principal.SecurityIdentifier]::new('S-1-5-18'), [Security.Principal.SecurityIdentifier]::new('S-1-5-32-544'))) {
+  $acl.AddAccessRule([Security.AccessControl.FileSystemAccessRule]::new($id, 'FullControl', 'ContainerInherit,ObjectInherit', 'None', 'Allow'))
+}
+[IO.Directory]::SetAccessControl($PrivateParent, $acl)
+
+if (-not $NoShortcuts) {
+  try {
+    $ws = New-Object -ComObject WScript.Shell
+    $startMenu = Join-Path $env:APPDATA 'Microsoft\\Windows\\Start Menu\\Programs\\TAVORA POS'
+    New-Item -ItemType Directory -Force -Path $startMenu | Out-Null
+    foreach ($dir in @($startMenu, [Environment]::GetFolderPath('Desktop'))) {
+      $sc = $ws.CreateShortcut((Join-Path $dir 'TAVORA POS.lnk'))
+      $sc.TargetPath = Join-Path $InstallDir 'TAVORA-POS.cmd'
+      $sc.WorkingDirectory = $InstallDir
+      $sc.Save()
+    }
+  } catch {
+    Write-Host "Shortcut creation skipped: $($_.Exception.Message)"
   }
-  [IO.Directory]::SetAccessControl($DataDir, $acl)
 }
 
 $manifest = @{
   product = 'TAVORA V1 Local Hub'
   installerSigned = $false
   installDir = $InstallDir
+  privateParent = $PrivateParent
   dataDir = $DataDir
   installedAt = (Get-Date).ToString('o')
   commercialGate = 'HOLD'
   productionGate = 'NO_GO'
 } | ConvertTo-Json -Depth 3
 Set-Content -Path (Join-Path $InstallDir 'INSTALL_MANIFEST.json') -Value $manifest -Encoding UTF8
-Write-Host "TAVORA Local Hub installed. Existing data preserved in $DataDir."
+Write-Host "TAVORA Local Hub installed. Private data path: $DataDir"
 `;
 
 export function buildWindowsInstaller(outDir) {

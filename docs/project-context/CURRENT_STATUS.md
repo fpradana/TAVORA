@@ -122,3 +122,22 @@
 - **Priority 3 (`scripts/build-windows-installer.mjs`):** Built real unsigned Windows self-extracting installer (`TAVORA-LocalHub-Setup-Unsigned.exe`, `262,144 B`, `iexpress.exe` + PowerShell private-ACL `install.ps1`) and verified clean install + non-destructive upgrade preserving `hub.sqlite` byte-for-byte. Code signing remains an external release blocker.
 - **Priority 5 (`.github/workflows/production-release.yml`):** Configured CI to build & upload `tavora-windows-installer-unsigned`, `tavora-portable-local-hub`, `tavora-android-production-apk`, and `tavora-android-qa-apk` with SHA-256 checksums.
 - **Frozen RC114 baseline:** Untouched (`git diff --exit-code HEAD -- rc114` clean). Commercial **HOLD**, Production **NO_GO**.
+
+
+## V1 Mandatory Product Restoration & Physical QA Remediation — 2026-12-29
+
+- **Branch:** `work/v1-iteration-02-local-hub` (base `8357d7a928eed40da0825a8d23a3a636d6ffdd04`; frozen `rc114/` byte-identical, `git diff --exit-code HEAD -- rc114` exit `0`).
+- **P0 Installer ACL Fix & One-Click Launcher (`PASS` on real `%LOCALAPPDATA%`):**
+  - `scripts/build-windows-installer.mjs` & `scripts/package-portable-hub.mjs`: Replaced inherited `%LOCALAPPDATA%\TAVORA-LocalHub-Data` with a dedicated protected sibling private parent (`%LOCALAPPDATA%\TAVORA-LocalHub-Private`, owner = current user, `SetAccessRuleProtection($true, $false)`, FullControl only for current user + SYSTEM + Administrators; `%LOCALAPPDATA%` untouched) and nested database path `TAVORA-LocalHub-Private\Data` (outside install/repo root).
+  - `apps/production-web/launch.mjs` + `TAVORA-POS.cmd` + Start Menu/Desktop shortcuts: One-click startup with first-run auto-init (in-memory bootstrap token only), health check, browser launch, controlled shutdown, and non-secret outlet scope persistence (`web-scope.json` in protected parent). Verified clean install, guided onboarding, restart, and non-destructive upgrade on Windows without PowerShell steps.
+- **Restored RC114 Production Web UI & Guided Onboarding (`PASS`, 0 console/page errors, 0 overflow):**
+  - `apps/production-web/{server.mjs,index.html,style.css,app.js}`: Restored original RC114 visual identity (editorial split onboarding/login without plaintext tokens or UUIDs, auto-login to `#203D35` Owner Business Dashboard, dark `#202829` sidebar, Dapur by TAVORA `#233D32` hero + `.webp` food photography from `rc114/app/apps/unified-lab/menu-images/`, EA11 Denah Meja visual floor plan, EA15 dark `#182325` two-lane KDS, Cashier shift/payment/receipt, Menu & Harga CRUD, Back Office approvals/inventory/staff). Strict `style-src 'self'` CSP preserved with zero inline styles.
+  - Verified live Playwright Chromium E2E (onboarding → financial draft → Back Office staff/inventory → 5 menu items → 4 tables → photo catalog & cart → Denah Meja → KDS multi-station KITCHEN+BAR → Serve → Bill → Cashier shift open/payment/immutable receipt `RCP-00001` → Owner Dashboard reconciled `Rp57.750` / `1 TRANSAKSI LUNAS`), 0 console errors, 0 page errors, 0 horizontal overflow across `1280x800`, `768x1024`, and `360x800`.
+- **Restored RC114 Production Native Mobile (`PASS` unit/config/transport checks):**
+  - `apps/production-mobile/{assets/menu/*,src/tokens.ts,src/menu-assets.ts,src/components.tsx,src/workspaces.tsx,app/index.tsx}`: Restored all 6 role workspaces (Customer Dapur catalog, Waiter Denah Meja `TableGraphic`, Kitchen two-lane KDS, Cashier shift/formatted `CurrencyInput`, Manager/Owner financial breakdown & approvals) wired to pure RN `src/transport.ts` + `expo-secure-store` (zero Node imports, zero QA role switcher/auto-cash in production).
+- **Distinct Automated Test Results (Windows Node `v26.14.0`):**
+  - Local Hub consolidated suite (`hub`, `core`, `sprint2`, `sprint3`): **38/38 PASS**.
+  - Production Mobile unit/config/transport suite (`mobile.test.mjs`): **3/3 PASS**.
+  - Windows installer build + clean install + ACL + onboarding + controlled shutdown + non-destructive upgrade: **PASS**.
+  - Playwright Chromium live E2E + 13 side-by-side RC114 vs production screenshots: **PASS** (visual acceptance remains pending owner review).
+- **Still `NOT_RUN` / External Blockers:** Physical owner re-QA of installer & restored UI, physical Android APK QA, physical thermal printer & multi-device LAN acceptance, Windows code signing (installer remains explicitly unsigned), accountant-approved production financial policy, independent security review, and 66 independent human UAT cases. **Commercial HOLD · Production NO_GO.**
