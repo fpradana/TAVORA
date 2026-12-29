@@ -55,28 +55,72 @@ jobs:
       - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444
         with:
           node-version: '22'
-      - uses: actions/setup-java@c5195efecf7bdfc987ee8bae7a71cb8b11521c00
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
         with:
           distribution: temurin
           java-version: '17'
+      - uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-prod-mobile-${{ runner.os }}-${{ hashFiles('apps/production-mobile/package-lock.json') }}
+          restore-keys: gradle-prod-mobile-${{ runner.os }}-
+      - name: Configure official Android SDK (platform 37, build-tools 35.0.0)
+        run: |
+          set -euo pipefail
+          SDK_ROOT="$(realpath "${ANDROID_HOME:-/usr/local/lib/android/sdk}")"
+          echo "ANDROID_HOME=$SDK_ROOT" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$SDK_ROOT" >> "$GITHUB_ENV"
+          SDKMANAGER="$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -x "$SDKMANAGER" ]; then
+            SDKMANAGER="$(find "$SDK_ROOT" -name sdkmanager -type f | head -n 1)"
+          fi
+          yes | "$SDKMANAGER" --sdk_root="$SDK_ROOT" --licenses >/dev/null || true
+          "$SDKMANAGER" --sdk_root="$SDK_ROOT" "platform-tools" "build-tools;35.0.0" "platforms;android-36" "platforms;android-37.0"
+          if [ ! -f "$SDK_ROOT/platforms/android-37/android.jar" ]; then
+            rm -rf "$SDK_ROOT/platforms/android-37"
+            cp -a "$SDK_ROOT/platforms/android-37.0" "$SDK_ROOT/platforms/android-37"
+          fi
+          test -f "$SDK_ROOT/platforms/android-37/android.jar"
       - name: Install production-mobile dependencies & verify
         working-directory: apps/production-mobile
         env:
           TAVORA_BUILD_PROFILE: ${{ matrix.profile }}
         run: |
-          npm install --no-audit --no-fund
+          set -euo pipefail
+          npm ci --no-audit --no-fund --registry=https://registry.npmjs.org
+          npx --no-install expo install --check
           npm run typecheck
           node --experimental-strip-types --test tests/mobile.test.mjs
-          npx expo export --platform android --output-dir "$RUNNER_TEMP/expo-export-${{ matrix.profile }}"
-          npx expo prebuild --platform android --no-install
+          npx --no-install expo export --platform android --output-dir "$RUNNER_TEMP/expo-export-${{ matrix.profile }}"
+          npx --no-install expo prebuild --platform android --no-install
       - name: Assemble Android Release APK
         working-directory: apps/production-mobile/android
+        env:
+          TAVORA_BUILD_PROFILE: ${{ matrix.profile }}
+          ORG_GRADLE_PROJECT_reactNativeArchitectures: arm64-v8a
         run: |
+          set -euo pipefail
+          # Read WORKLETS_STABLE_API_TARGET from installed react-native-worklets (same proven CP50 mechanism).
+          mkdir -p "$HOME/.gradle/init.d"
+          cp "$GITHUB_WORKSPACE/.github/gradle/worklets-stable-api.init.gradle" "$HOME/.gradle/init.d/"
           ./gradlew :app:assembleRelease --no-daemon --stacktrace
-          sha256sum app/build/outputs/apk/release/app-release.apk > app/build/outputs/apk/release/SHA256SUMS.txt
+          APK="app/build/outputs/apk/release/app-release.apk"
+          test -f "$APK"
+          if [ "${{ matrix.profile }}" = "production" ]; then
+            AAPT="$ANDROID_HOME/build-tools/35.0.0/aapt"
+            if "$AAPT" dump xmltree "$APK" AndroidManifest.xml | grep -q "usesCleartextTraffic.*0xffffffff"; then
+              echo "FAIL: Blanket usesCleartextTraffic=true found in production APK!"
+              exit 1
+            fi
+          fi
+          (cd app/build/outputs/apk/release && sha256sum app-release.apk > SHA256SUMS.txt && cat SHA256SUMS.txt)
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: tavora-android-${{ matrix.profile }}-apk
+          if-no-files-found: error
           path: |
             apps/production-mobile/android/app/build/outputs/apk/release/app-release.apk
             apps/production-mobile/android/app/build/outputs/apk/release/SHA256SUMS.txt
+            apps/production-mobile/package-lock.json
