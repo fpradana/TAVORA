@@ -104,3 +104,12 @@
 - **Execution E (`printing.mjs`):** Durable `hub_printers` & `hub_print_jobs` queues, `commandId` deduplication, `DELIVERED`/`UNCERTAIN`/`FAILED` states, authorized `REPRINT`, `CASH_DRAWER` control, simulated printer adapter (physical printers `NOT_RUN`).
 - **Execution F (`backup.mjs`):** Consistent `VACUUM INTO` snapshot, AES-256-GCM + scrypt encryption with AAD manifest integrity, preflight wrong-key/tamper rejection (`BACKUP_AUTH_FAILED`), isolated empty-directory restore with SQLite integrity & count reconciliation.
 - **Frozen RC114 baseline:** Untouched (`git diff --exit-code HEAD -- rc114` clean). Commercial **HOLD**, Production **NO_GO**.
+
+
+## Mega-Sprint 3 — Final Product Completion & Release Candidate (`work/v1-iteration-02-local-hub`, 2026-12-29)
+
+- **Mega-Sprint 2 CI (`52531273588`):** `local-hub (windows-latest)` & `local-hub (ubuntu-latest)` both **SUCCESS** on Node 22.
+- **Execution A (Security Audit Remediation):** Fixed XSS escaping (`esc()`) in `apps/production-web/app.js`; replaced shared mutable client with per-request `createHubClient` + strict CSP, `X-Frame-Options: DENY`, Host & CSRF Origin guards in `apps/production-web/server.mjs`; hardened `financial.mjs` so `NODE_ENV=production` rejects `SYNTHETIC_TEST_ONLY` even if flag passed; extended `run.mjs` CLI with `backup`, `restore-preflight`, `restore`, `diagnose`, and TLS env support.
+- **Execution B (`apps/production-web/`):** Complete interactive multi-role POS web UI (Onboarding/Login, Outlet/Catalog/Financial/Pairing, Tables & Orders, KDS, Cashier/Shift/Receipts, Approvals/Inventory/Reports/Audit). Real Playwright Chromium E2E **PASS** across `360x800`, `768x1024`, `1280x800` (0 overflow, `min_button_px >= 44`, 0 console errors).
+- **Execution D, F & G:** Portable package builder (`scripts/package-portable-hub.mjs` — `PORTABLE_ONLY_NO_MSI`, SHA-256 manifest, zero embedded secrets), canonical 67-requirement / 186-case release gate matrix (`docs/project-context/RELEASE_GATE_MATRIX_V1.md`), updated `.github/workflows/local-hub.yml` covering all production apps.
+- **Frozen RC114 baseline:** Untouched (`git diff --exit-code HEAD -- rc114` clean). Commercial **HOLD**, Production **NO_GO**.

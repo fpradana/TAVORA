@@ -3,25 +3,32 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>TAVORA — Production Local Hub Console</title>
+  <title>TAVORA — Production Local Hub POS</title>
   <link rel="stylesheet" href="/style.css" />
 </head>
 <body>
-  <header class="opsbar">
-    <div class="brand"><strong>tavora</strong><small>PRODUCTION LOCAL HUB</small></div>
-    <nav id="role-nav" class="opsnav" aria-label="Workspace">
-      <button data-view="auth" aria-current="page">Sesi & Setup</button>
-      <button data-view="ops">Meja & Pesanan</button>
-      <button data-view="kds">Dapur (KDS)</button>
-      <button data-view="cashier">Kasir & Shift</button>
-      <button data-view="mgmt">Inventori & Laporan</button>
-    </nav>
-    <div id="conn-badge" class="pill" role="status">Memeriksa Hub...</div>
-  </header>
-  <main id="app-main">
-    <div id="status-banner" class="banner" hidden role="alert"></div>
-    <section id="view-root" class="workspace"></section>
-  </main>
+  <div class="shell">
+    <aside class="opsbar" aria-label="Navigasi Utama">
+      <div class="brand">
+        <strong>tavora</strong>
+        <small>PRODUCTION LOCAL HUB</small>
+      </div>
+      <nav id="role-nav" class="opsnav" aria-label="Workspace">
+        <button data-view="auth" aria-current="page">Sesi & Onboarding</button>
+        <button data-view="catalog">Outlet & Katalog</button>
+        <button data-view="ops">Meja & Pesanan</button>
+        <button data-view="kds">Dapur (KDS)</button>
+        <button data-view="cashier">Kasir, Shift & Struk</button>
+        <button data-view="mgmt">Persetujuan, Inventori & Laporan</button>
+      </nav>
+      <div id="conn-badge" class="pill" role="status">Memeriksa Hub...</div>
+    </aside>
+    <main id="app-main" class="main">
+      <div id="status-banner" class="banner" hidden role="alert"></div>
+      <div id="toast-banner" class="toast" hidden role="status"></div>
+      <section id="view-root" class="workspace"></section>
+    </main>
+  </div>
   <script type="module" src="/app.js"></script>
 </body>
 </html>

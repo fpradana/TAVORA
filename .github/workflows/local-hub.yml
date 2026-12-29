@@ -5,10 +5,16 @@ on:
     branches: ['work/**']
     paths:
       - 'apps/production-local-hub/**'
+      - 'apps/production-web/**'
+      - 'apps/production-mobile-adapter/**'
+      - 'scripts/package-portable-hub.mjs'
       - '.github/workflows/local-hub.yml'
   pull_request:
     paths:
       - 'apps/production-local-hub/**'
+      - 'apps/production-web/**'
+      - 'apps/production-mobile-adapter/**'
+      - 'scripts/package-portable-hub.mjs'
       - '.github/workflows/local-hub.yml'
 permissions:
   contents: read

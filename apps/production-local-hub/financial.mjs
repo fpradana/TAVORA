@@ -336,7 +336,7 @@ export function createFinancialGovernance(now, audit, { allowSyntheticPolicyActi
       );
       require(approval, 'FINANCIAL_APPROVAL_REQUIRED', 409);
       require(approval.approver_id !== latest.created_by, 'SELF_APPROVAL_DENIED', 403);
-      if (approval.evidence_type === 'SYNTHETIC_TEST_ONLY' && !allowSyntheticPolicyActivation) {
+      if (approval.evidence_type === 'SYNTHETIC_TEST_ONLY' && (!allowSyntheticPolicyActivation || process.env.NODE_ENV === 'production')) {
         throw new AuthError('PRODUCTION_POLICY_APPROVAL_REQUIRED', 409);
       }
       const at = now();

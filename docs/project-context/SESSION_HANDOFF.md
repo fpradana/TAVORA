@@ -220,3 +220,12 @@ Commercial **HOLD**, Production **NO_GO**, release_authorized false.
   - **Execution G (`tests/sprint2.test.mjs`):** Full 21-step E2E product proof across TLS Hub + Web BFF + Mobile Adapter + Print Queue + Encrypted Backup/Restore.
 - **Verification:** 16 runtime `.mjs` syntax checks PASS; **35/35 distinct tests PASS** (`tests/hub.test.mjs` 29 + `tests/core.test.mjs` 4 + `tests/sprint2.test.mjs` 2) on Windows Node v26.14.0.
 - **Remaining blockers (Mega-Sprint 3 release consolidation):** Production accountant-signed financial policy activation, real CA/LAN certificate provisioning UX, physical Android APK/device QA, physical ESC/POS thermal printer & cash drawer hardware acceptance, physical LAN partition testing, independent security/accounting/privacy sign-off, human UAT. Commercial **HOLD**, Production **NO_GO**.
+
+
+## 2026-12-29 — Mega-Sprint 3: Release Candidate Consolidation (`work/v1-iteration-02-local-hub`)
+
+- **Base:** `c0a884b1ce20064aae790b66a1b714b5570b8b2c` (Mega-Sprint 2 CI `52531273588`: Windows + Ubuntu Node 22 **SUCCESS**). Frozen `rc114/` untouched.
+- **Security fixes:** XSS escaping (`app.js`), per-request BFF auth isolation + CSP + `X-Frame-Options: DENY` + CSRF Origin/Host guards (`production-web/server.mjs`), `NODE_ENV=production` synthetic-policy lock (`financial.mjs`), CLI `backup`/`restore-preflight`/`restore`/`diagnose` (`run.mjs`).
+- **Product & packaging:** Full interactive Production Web POS (`apps/production-web/`), portable package builder (`scripts/package-portable-hub.mjs`, `PORTABLE_ONLY_NO_MSI`), formal release gate matrix (`docs/project-context/RELEASE_GATE_MATRIX_V1.md`), CI workflow expanded (`.github/workflows/local-hub.yml`).
+- **Verified locally:** 17 runtime `.mjs` syntax checks PASS; **38/38 distinct Node tests PASS** (`hub.test.mjs` 29 + `core.test.mjs` 4 + `sprint2.test.mjs` 2 + `sprint3.test.mjs` 3) on Windows Node v26.14.0; real Playwright Chromium live onboarding/login/responsive check (`360x800`, `768x1024`, `1280x800`) **PASS** (0 overflow, `min_button_px: 44`, 0 console errors).
+- **Incomplete / external blockers:** Native React Native Android TLS pinning & production Expo APK wiring (`PARTIAL`/`NOT_RUN`), signed Windows MSI installer (`NOT_RUN`, portable package delivered), physical Android/ESC-POS printer/cash-drawer/LAN partition acceptance (`NOT_RUN`), accountant-signed financial policy (`PENDING`), independent security/accounting review & 66-case human UAT (`0/66`). Commercial **HOLD**, Production **NO_GO**.
