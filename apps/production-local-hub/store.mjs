@@ -52,7 +52,7 @@ CREATE TRIGGER hub_auth_audit_delete BEFORE DELETE ON auth_audit BEGIN SELECT RA
 
 export function assertSupportedNode() {
   const [major, minor] = process.versions.node.split('.').map(Number);
-  if (major !== 22 || minor < 13) throw Error('HUB_NODE_22_REQUIRED');
+  if (major < 22 || (major === 22 && minor < 13)) throw Error('HUB_NODE_22_REQUIRED');
 }
 
 function dataPath(dir, create = false) {
@@ -203,13 +203,13 @@ export async function initializeHub(dir, { now = Date.now } = {}) {
   assertSupportedNode();
   const root = dataPath(dir, true);
   const release = acquire(root);
-  let db;
+  let db, claimSidecars;
   try {
     if (readdirSync(root).some(name => name !== lockName)) throw Error('HUB_INITIALIZATION_REQUIRES_EMPTY_DIRECTORY');
     const path = join(root, databaseName);
     closeSync(openSync(path, 'wx', 0o600));
     claimNewWindowsPaths([path]);
-    const claimSidecars = sidecarOwner(root);
+    claimSidecars = sidecarOwner(root);
     db = new DatabaseSync(path);
     configure(db);
     const clock = clockFrom(now);
@@ -224,7 +224,7 @@ export async function initializeHub(dir, { now = Date.now } = {}) {
     } catch (error) { db.exec('ROLLBACK'); throw error; }
     claimSidecars();
     return { token: boot.token, expiresAt: boot.expiresAt };
-  } finally { try { db?.close(); } finally { release(); } }
+  } finally { try { db?.close(); } finally { try { claimSidecars?.(); } catch {} release(); } }
 }
 
 export function openHubStore(dir) {
@@ -248,7 +248,7 @@ export function openHubStore(dir) {
       catch(error){db.exec('ROLLBACK');throw error;}
     }
     const store = transactionAdapter(db, claimSidecars);
-    return { tx: store.tx, async close() { await store.close(); release(); } };
+    return { tx: store.tx, async close() { try { await store.close(); } finally { claimSidecars(); release(); } } };
   } catch (error) { try { db?.close(); } finally { release(); } throw error; }
 }
 
@@ -273,12 +273,12 @@ export function readHubScope(dir) {
   const root = dataPath(dir);
   const release = acquire(root);
   let db;
+  const claimSidecars = sidecarOwner(root);
   try {
-    const claimSidecars = sidecarOwner(root);
     db = new DatabaseSync(join(root, databaseName), { readOnly: true });
     try { verifyProfile(db); } finally { claimSidecars(); }
     const current = db.prepare('SELECT tenant_id,outlet_id FROM hub_profile WHERE singleton=1').get();
     claimSidecars();
     return current.tenant_id ? { identityReady: true, tenantId: current.tenant_id, outletId: current.outlet_id } : { identityReady: false };
-  } finally { try { db?.close(); } finally { release(); } }
+  } finally { try { db?.close(); } finally { claimSidecars(); release(); } }
 }

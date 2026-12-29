@@ -10,7 +10,7 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { initializeHub, rotateBootstrap, readHubScope, bootstrapTtl } from '../store.mjs';
 import { startHub } from '../server.mjs';
-import { validateWindowsAcl } from '../windows-acl.mjs';
+import { validateWindowsAcl, claimNewWindowsPaths } from '../windows-acl.mjs';
 import { digest } from '../../../rc114/app/packages/auth-core/index.js';
 
 const pw = 'Synthetic-Only-Owner-93!';
@@ -20,6 +20,18 @@ const bootBody = token => ({ token, name: 'Fixture restaurant', outletName: 'Fix
 const path = scope => `/api/v1/tenants/${scope.tenantId}/outlets/${scope.outletId}`;
 const auth = token => ({ Authorization: `Bearer ${token}` });
 const proof = device => ({ 'X-Tavora-Device-Id': device.id, 'X-Tavora-Device-Secret': device.secret });
+
+const claimSidecarsFor = dir => {
+  const names = ['hub.sqlite', 'hub.sqlite-wal', 'hub.sqlite-shm', 'hub.sqlite-journal'];
+  claimNewWindowsPaths(names.map(n => join(dir, n)).filter(p => existsSync(p)));
+};
+function openFixtureDb(dir, opts) {
+  const path = join(dir, 'hub.sqlite');
+  const db = opts ? new DatabaseSync(path, opts) : new DatabaseSync(path);
+  const origClose = db.close.bind(db);
+  db.close = () => { try { origClose(); } finally { claimSidecarsFor(dir); } };
+  return db;
+}
 
 function protectFixtureParent(path) {
   if (process.platform !== 'win32') return;
@@ -85,7 +97,7 @@ async function fixture(t, { start = true } = {}) {
       assert.equal(r.status, 201, JSON.stringify(r.data));
       return r.data;
     },
-    db() { return new DatabaseSync(join(dir, 'hub.sqlite'), { readOnly: true }); },
+    db() { return openFixtureDb(dir, { readOnly: true }); },
   };
   if (start) await f.start();
   return f;
@@ -155,12 +167,12 @@ test('two concurrent bootstrap requests consume token exactly once and leave one
 
 test('bootstrap transaction rollback preserves token and does not leave half-created identities', async t => {
   const f = await fixture(t, { start: false });
-  const inject = new DatabaseSync(join(f.dir, 'hub.sqlite'));
+  const inject = openFixtureDb(f.dir);
   inject.exec("CREATE TRIGGER fixture_failure BEFORE UPDATE ON hub_profile BEGIN SELECT RAISE(ABORT,'FIXTURE_FAILURE'); END"); inject.close();
   await f.start();
   denied(await f.post('/api/v1/bootstrap', bootBody(f.boot.token)), 503, 'HUB_UNAVAILABLE');
   await f.stop();
-  const db = new DatabaseSync(join(f.dir, 'hub.sqlite'));
+  const db = openFixtureDb(f.dir);
   try {
     assert.equal(db.prepare('SELECT count(*) n FROM tenants').get().n, 0);
     assert.equal(db.prepare('SELECT bootstrap_hash FROM hub_profile').get().bootstrap_hash, digest(f.boot.token));
@@ -347,11 +359,11 @@ test('exclusive authority lock, stale lock preservation and refusal of foreign d
   const f = await fixture(t);
   await assert.rejects(startHub({ dataDir:f.dir, port:0, now:f.now }), /HUB_ALREADY_RUNNING/);
   await f.stop();
-  const lock = join(f.dir, 'HUB_RUNNING.lock'); writeFileSync(lock, 'stale evidence', { mode:0o600 });
+  const lock = join(f.dir, 'HUB_RUNNING.lock'); writeFileSync(lock, 'stale evidence', { mode:0o600 }); claimNewWindowsPaths([lock]);
   await assert.rejects(startHub({ dataDir:f.dir, port:0, now:f.now }), /HUB_ALREADY_RUNNING/);
   assert.equal(readFileSync(lock,'utf8'), 'stale evidence'); rmSync(lock);
   const foreign = join(f.parent, 'foreign'); mkdirSync(foreign,{mode:0o700});
-  const sentinel=join(foreign,'control.sqlite'); writeFileSync(sentinel,'foreign data',{mode:0o600});
+  const sentinel=join(foreign,'control.sqlite'); writeFileSync(sentinel,'foreign data',{mode:0o600}); claimNewWindowsPaths([foreign, sentinel]);
   await assert.rejects(initializeHub(foreign), /HUB_FOREIGN_DATA_DIRECTORY/);
   await assert.rejects(startHub({ dataDir:foreign,port:0 }), /HUB_FOREIGN_DATA_DIRECTORY/);
   assert.equal(readFileSync(sentinel,'utf8'),'foreign data'); assert(!existsSync(join(foreign,'hub.sqlite')));
@@ -372,7 +384,7 @@ test('CLI bootstrap token delivered only through explicit captured output; no de
   const dir=join(f.parent,'cli-hub');
   const result=spawnSync(process.execPath,[cli,'init',dir],{encoding:'utf8'});
   assert.equal(result.status,0,result.stderr); const issued=JSON.parse(result.stdout); assert.match(issued.token,/^[a-f0-9]{64}$/);
-  const db=new DatabaseSync(join(dir,'hub.sqlite'),{readOnly:true});
+  const db=openFixtureDb(dir,{readOnly:true});
   try { assert.equal(db.prepare('SELECT bootstrap_hash FROM hub_profile').get().bootstrap_hash,digest(issued.token)); }
   finally { db.close(); }
   const runtime=await startHub({dataDir:dir,port:0});
@@ -385,7 +397,7 @@ test('CLI bootstrap token delivered only through explicit captured output; no de
 
 test('unsafe storage permissions fail before issuing a bootstrap token or opening an authority database', async t => {
   const f = await fixture(t, { start:false });
-  const empty = join(f.parent,'insecure-empty'); mkdirSync(empty,{mode:0o700});
+  const empty = join(f.parent,'insecure-empty'); mkdirSync(empty,{mode:0o700}); claimNewWindowsPaths([empty]);
   if(process.platform==='win32'){
     // An empty synthetic fixture deliberately has an additional untrusted read ACE.
     const script=`$ErrorActionPreference='Stop';[Console]::InputEncoding=[Text.UTF8Encoding]::new($false);$path=[Console]::In.ReadToEnd();$acl=[IO.Directory]::GetAccessControl($path);$rule=[Security.AccessControl.FileSystemAccessRule]::new([Security.Principal.SecurityIdentifier]::new('S-1-1-0'),'ReadAndExecute','Allow');$acl.AddAccessRule($rule);[IO.Directory]::SetAccessControl($path,$acl)`;
@@ -403,6 +415,7 @@ test('a foreign SQLite database renamed hub.sqlite is rejected without migration
   const f=await fixture(t,{start:false});const dir=join(f.parent,'foreign-profile');mkdirSync(dir,{mode:0o700});
   const file=join(dir,'hub.sqlite');writeFileSync(file,'',{mode:0o600});
   const db=new DatabaseSync(file);db.exec('CREATE TABLE fixture_data(id INTEGER); INSERT INTO fixture_data VALUES(42)');db.close();
+  claimNewWindowsPaths([dir]); claimSidecarsFor(dir);
   const bytes=readFileSync(file);
   await assert.rejects(startHub({dataDir:dir,port:0}),/HUB_DATABASE_PROFILE_MISMATCH/);
   assert.deepEqual(readFileSync(file),bytes);assert(!existsSync(join(dir,'HUB_RUNNING.lock')));
@@ -520,14 +533,14 @@ test('financial profiles are explicit immutable effective-dated drafts, with no 
 
 test('v1 identity migration is additive, transactional and preserves credentials, scope and audit',async t=>{
   const f=await fixture(t);const s=await f.bootstrap();const owner=await f.owner();const device=await f.enroll(owner);await f.stop();
-  const file=join(f.dir,'hub.sqlite');const db=new DatabaseSync(file);
+  const file=join(f.dir,'hub.sqlite');const db=openFixtureDb(f.dir);
   try{
     // Recreate the exact v1 table inventory in this synthetic fixture. No user/pilot data is involved.
     db.exec('DROP TABLE hub_outlet_details; DROP TABLE hub_catalog_versions; DROP TABLE hub_financial_drafts; PRAGMA user_version=1; CREATE TABLE hub_financial_drafts(conflict TEXT)');
     const before=db.prepare('SELECT password_hash FROM auth_users').get().password_hash;
     db.close();
     await assert.rejects(startHub({dataDir:f.dir,port:0,now:f.now}));
-    const check=new DatabaseSync(file);try{assert.equal(check.prepare('PRAGMA user_version').get().user_version,1);assert.equal(check.prepare("SELECT count(*) n FROM sqlite_master WHERE name='hub_outlet_details'").get().n,0);assert.equal(check.prepare('SELECT password_hash FROM auth_users').get().password_hash,before);check.exec('DROP TABLE hub_financial_drafts');}finally{check.close();}
+    const check=openFixtureDb(f.dir);try{assert.equal(check.prepare('PRAGMA user_version').get().user_version,1);assert.equal(check.prepare("SELECT count(*) n FROM sqlite_master WHERE name='hub_outlet_details'").get().n,0);assert.equal(check.prepare('SELECT password_hash FROM auth_users').get().password_hash,before);check.exec('DROP TABLE hub_financial_drafts');}finally{check.close();}
   }catch(error){try{db.close();}catch{}throw error;}
   await f.start();denied(await f.call(path(s)+'/me',{headers:auth(owner)}),401,'UNAUTHENTICATED');const fresh=await f.owner();
   assert.equal((await f.call(path(s)+'/devices',{headers:auth(fresh)})).data[0].id,device.id);
@@ -537,7 +550,7 @@ test('v1 identity migration is additive, transactional and preserves credentials
 });
 
 test('outlet, catalog and financial writes roll back when atomic audit insert fails',async t=>{
-  const f=await fixture(t);await f.bootstrap();await f.stop();const file=join(f.dir,'hub.sqlite');const db=new DatabaseSync(file);db.exec("CREATE TRIGGER fixture_catalog_audit_failure BEFORE INSERT ON auth_audit WHEN NEW.action IN ('CATALOG_PUBLISHED','OUTLET_CONFIG_UPDATED','FINANCIAL_DRAFT_CREATED') BEGIN SELECT RAISE(ABORT,'FIXTURE_FAILURE'); END");db.close();
+  const f=await fixture(t);await f.bootstrap();await f.stop();const db=openFixtureDb(f.dir);db.exec("CREATE TRIGGER fixture_catalog_audit_failure BEFORE INSERT ON auth_audit WHEN NEW.action IN ('CATALOG_PUBLISHED','OUTLET_CONFIG_UPDATED','FINANCIAL_DRAFT_CREATED') BEGIN SELECT RAISE(ABORT,'FIXTURE_FAILURE'); END");db.close();
   await f.start();const owner=await f.owner();denied(await f.post(path(f.scope)+'/catalog',{expectedVersion:0,catalog:menuFixture()},auth(owner)),503,'HUB_UNAVAILABLE');
   assert.equal((await f.call(path(f.scope)+'/catalog',{headers:auth(owner)})).data.version,0);
   denied(await f.post(path(f.scope)+'/outlet',outletFixture(),auth(owner)),503,'HUB_UNAVAILABLE');
