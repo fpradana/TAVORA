@@ -366,6 +366,11 @@ export class QaRestaurantEngine implements RestaurantSimEngine {
   async decideApproval(input: { actorRole: SimRole; approvalId: string; approve: boolean }): Promise<SimApproval> {
     const app = this.approvals.find(a => a.id === input.approvalId);
     if (!app) throw new Error('APPROVAL_NOT_FOUND');
+    if (app.requestedBy === input.actorRole) throw new Error('SELF_APPROVAL_FORBIDDEN');
+    const ord = this.orders.find(o => o.id === app.orderId);
+    if (input.approve && ord && (ord.status === 'PAID' || ord.status === 'CANCELLED')) {
+      throw new Error('ORDER_LOCKED');
+    }
     app.status = input.approve ? 'APPROVED' : 'REJECTED';
     app.decidedBy = input.actorRole;
     app.decidedAt = Date.now();

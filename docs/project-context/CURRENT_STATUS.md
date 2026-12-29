@@ -154,7 +154,9 @@
   - Verified locally: clean `npm ci` (552 pkgs, 0 ERESOLVE warnings), `expo install --check` (`Dependencies are up to date`), `tsc --noEmit` PASS, `mobile.test.mjs` 4/4 PASS, `mobile-integration.test.mjs` 1/1 PASS (real `startHub` lifecycle, `WAIT` RBAC rejection, `Rp43.890` reconciliation, restart persistence), `expo export --platform android` PASS for both `production` and `qa` (1,168 modules, 2.8 MB `.hbc`, 36 assets). Native Android rendered screenshots: `NOT_RUN` locally (no Android emulator/device); Gradle APK builds triggered in CI (`PENDING_CI`).
 
 
-## V1 Mega-Sprint 4 — Full Product Parity & Release Recovery — 2026-12-30
+## V1 Mega-Sprint 4 — Cumulative Product Reconciliation & Regression Closure — 2026-12-30
+
+- **Remediation Preservation Matrix:** `docs/project-context/REMEDIATION_PRESERVATION_MATRIX.csv` (12/12 remediation gates `PRESERVED`, reconciled against `V1_PRODUCT_PARITY_MATRIX.csv`; confirmed `2fc5c0e0` mobile source has 0 diff vs `origin/work/cp36-cp40-ui-sync`, removed hardcoded `500/1000` display bps from `hub-engine.ts`, enforced `SELF_APPROVAL_FORBIDDEN` + `ORDER_LOCKED` in `qa-engine.ts`, and added manual cash-tendered input in Web Cashier).
 
 - **Branch:** `work/v1-iteration-02-local-hub` (base `0f668ac0c0cbaf6221deab1306f08ab1550b41e9`; frozen `rc114/`, `apps/production-mobile/package.json`, and `apps/production-mobile/package-lock.json` untouched).
 - **Parity Matrix:** Created `docs/project-context/V1_PRODUCT_PARITY_MATRIX.csv` (30 requirements audited across RC114 / CP50 / V1). Pre-MS4: `10 FULL`, `9 PARTIAL`, `5 MISSING`, `6 REGRESSED`. Post-MS4: `30 FULL` engineering parity (with explicit external hardware/policy/UAT gates remaining `NOT_RUN`).

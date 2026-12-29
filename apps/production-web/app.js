@@ -913,7 +913,10 @@ async function loadView(view) {
             <div class="panel panel-green"><h2>Tagihan Menunggu Pembayaran (${unpaid.length})</h2>
               ${unpaid.length ? unpaid.map(o => `<div class="row">
                 <div><strong>${esc(o.order_code)}</strong> · ${esc(o.status)}<div class="dark-total dark-total-sm"><strong>${formatIdr(o.grand_total_idr)}</strong></div></div>
-                <div class="actions"><button class="btn" data-pay="${esc(o.id)}" data-due="${o.grand_total_idr}">Terima Tunai Pas</button></div>
+                <div class="actions">
+                  <input class="cash-in" type="number" min="0" data-cash-for="${esc(o.id)}" value="${o.grand_total_idr}" aria-label="Kas diterima untuk ${esc(o.order_code)}" />
+                  <button class="btn" data-pay="${esc(o.id)}" data-due="${o.grand_total_idr}">Bayar Tunai</button>
+                </div>
               </div>`).join('') : '<div class="empty">Tidak ada tagihan menunggu pembayaran.</div>'}
             </div>
             <div class="panel"><h2>Struk Terbit (${receipts.length})</h2>
@@ -936,7 +939,18 @@ async function loadView(view) {
       if (bOpen) bOpen.onclick = async () => { try { await api('/hub/scoped/shifts/open', { method: 'POST', body: { commandId: cmdId('shf'), openingFloatIdr: Number(document.getElementById('c-float').value) } }); setToast('Shift kasir dibuka.'); loadView('cashier'); } catch (e) { setBanner(friendlyError(e.message)); } };
       const bClose = document.getElementById('btn-close-shift');
       if (bClose) bClose.onclick = async () => { try { const r = await api(`/hub/scoped/shifts/${openShift.id}/close`, { method: 'POST', body: { commandId: cmdId('cls'), actualCashIdr: Number(document.getElementById('c-actual').value), varianceReason: document.getElementById('c-reason').value.trim() || undefined } }); setToast(`Shift ditutup. Selisih ${formatIdr(r.varianceIdr)}.`); loadView('cashier'); } catch (e) { setBanner(friendlyError(e.message)); } };
-      root.querySelectorAll('[data-pay]').forEach(b => { b.onclick = async () => { try { const r = await api(`/hub/scoped/orders/${b.dataset.pay}/pay`, { method: 'POST', body: { commandId: cmdId('pay'), tenders: [{ method: 'CASH', amountIdr: Number(b.dataset.due) }] } }); state.selectedReceipt = r.receipt; setToast(`Pembayaran lunas · Struk ${r.receipt.receiptNumber}.`); loadView('cashier'); } catch (e) { setBanner(friendlyError(e.message)); } }; });
+      root.querySelectorAll('[data-pay]').forEach(b => {
+        b.onclick = async () => {
+          try {
+            const cashInput = root.querySelector(`input[data-cash-for="${b.dataset.pay}"]`);
+            const amountIdr = cashInput ? Number(cashInput.value) : Number(b.dataset.due);
+            const r = await api(`/hub/scoped/orders/${b.dataset.pay}/pay`, { method: 'POST', body: { commandId: cmdId('pay'), tenders: [{ method: 'CASH', amountIdr }] } });
+            state.selectedReceipt = r.receipt;
+            setToast(`Pembayaran lunas · Struk ${r.receipt.receiptNumber} · Kembali ${formatIdr(r.receipt.snapshot.changeIdr)}.`);
+            loadView('cashier');
+          } catch (e) { setBanner(friendlyError(e.message)); }
+        };
+      });
       root.querySelectorAll('[data-rcp]').forEach(b => { b.onclick = async () => { try { state.selectedReceipt = await api(`/hub/scoped/receipts/${b.dataset.rcp}`); loadView('cashier'); } catch (e) { setBanner(friendlyError(e.message)); } }; });
     }
   } catch (e) {

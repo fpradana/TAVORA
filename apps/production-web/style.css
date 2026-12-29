@@ -175,3 +175,4 @@ input,select{width:100%;min-height:44px;padding:9px 12px;border:1px solid #CDD3D
 .desc-txt { font-size: 12px; color: var(--muted); margin: 4px 0 0; line-height: 1.4; }
 .mono-box { font-family: ui-monospace, Consolas, monospace; font-size: 12px; background: #F4F5F2; border: 1px solid var(--line); border-radius: 10px; padding: 10px; word-break: break-all; }
 .logo-thumb { width: 42px; height: 42px; border-radius: 10px; object-fit: contain; background: #fff; padding: 2px; }
+.cash-in { width: 130px; margin: 0; }

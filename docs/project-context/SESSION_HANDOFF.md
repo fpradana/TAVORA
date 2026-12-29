@@ -259,7 +259,9 @@ Commercial **HOLD**, Production **NO_GO**, release_authorized false.
 - **P0 Mobile Product Restoration:** Directly ported all 10 CP50 (`2fc5c0e0`) screens/components into `apps/production-mobile/src/` (frozen `rc114/` & known-good `package-lock.json` untouched). Wired `LocalHubEngine` (live API), `QaRestaurantEngine` (QA-only), and branded guided `OnboardingScreen` (readable Android contrast, `tavora-pair://` parser, connection diagnostics). Verified clean `npm ci`, `expo install --check`, `tsc --noEmit`, `mobile.test.mjs` (4/4), live `mobile-integration.test.mjs` (1/1), and `expo export --platform android` (`production` & `qa`). Native emulator screenshots: `NOT_RUN` locally. Android APKs remain `PENDING_CI` until CI builds and uploads both artifacts with `SHA256SUMS.txt`.
 
 
-## V1 Mega-Sprint 4 — Full Product Parity & Release Recovery — 2026-12-30
+## V1 Mega-Sprint 4 — Cumulative Product Reconciliation & Regression Closure — 2026-12-30
+
+- **Remediation Preservation:** `docs/project-context/REMEDIATION_PRESERVATION_MATRIX.csv` (12/12 gates `PRESERVED`, reconciled with `V1_PRODUCT_PARITY_MATRIX.csv`).
 
 - **Branch:** `work/v1-iteration-02-local-hub` (frozen `rc114/` and mobile lockfile untouched).
 - **Deliverables:** `V1_PRODUCT_PARITY_MATRIX.csv` (30 requirements: 10→30 engineering FULL), Schema v5 `media.mjs` (SQLite BLOB Image Studio + item metadata + branding), browser Canvas flat background remover (`image-studio-client.js`), 5-tab Catalog editor (Menu+Studio Foto, Categories, Variants, Modifiers, CSV import), 4-tab Back Office (Approvals, Inventory+Recipes+Waste, Staff+`tavora-pair://`, Outlet+Branding+Printers), Customer Variant/Modifier Picker with real uploaded `blob:` photos, and permanent existing-DB detection + `hub.sqlite` authoritative scope recovery (zero manual `web-scope.json`).
