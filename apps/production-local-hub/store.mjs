@@ -274,9 +274,11 @@ export function readHubScope(dir) {
   const release = acquire(root);
   let db;
   try {
+    const claimSidecars = sidecarOwner(root);
     db = new DatabaseSync(join(root, databaseName), { readOnly: true });
-    verifyProfile(db);
+    try { verifyProfile(db); } finally { claimSidecars(); }
     const current = db.prepare('SELECT tenant_id,outlet_id FROM hub_profile WHERE singleton=1').get();
+    claimSidecars();
     return current.tenant_id ? { identityReady: true, tenantId: current.tenant_id, outletId: current.outlet_id } : { identityReady: false };
   } finally { try { db?.close(); } finally { release(); } }
 }
