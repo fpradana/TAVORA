@@ -161,3 +161,17 @@ input,select{width:100%;min-height:44px;padding:9px 12px;border:1px solid #CDD3D
 .panel-green { border-top: 4px solid #537E6D; }
 .panel-terra { border-top: 4px solid #BD462F; }
 .dark-total-sm { padding: 8px 12px; margin: 4px 0; }
+
+/* Phase B/C: Sub-tabs, Image Studio checkerboard preview, variant/modifier pickers */
+.subtabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.subtab { min-height: 40px; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--ink); font-weight: 700; cursor: pointer; }
+.subtab[aria-pressed="true"] { background: var(--primary); color: #fff; border-color: var(--primary); }
+.studio-box { border: 1px dashed #B9C4BC; border-radius: 14px; padding: 12px; background: #F8FAF7; display: grid; gap: 10px; margin-bottom: 12px; }
+.studio-preview { width: 180px; height: 180px; border-radius: 12px; border: 1px solid var(--line); object-fit: contain; background: repeating-conic-gradient(#EAECE8 0% 25%, #FFFFFF 0% 50%) 50% / 16px 16px; }
+.check-grid { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 10px; }
+.check-chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 10px; border: 1px solid var(--line); background: #fff; font-size: 13px; cursor: pointer; }
+.check-chip input { width: auto; min-height: auto; margin: 0; }
+.picker-card { border: 2px solid var(--primary); border-radius: 16px; background: #fff; padding: 16px; margin-bottom: 14px; display: grid; gap: 10px; }
+.desc-txt { font-size: 12px; color: var(--muted); margin: 4px 0 0; line-height: 1.4; }
+.mono-box { font-family: ui-monospace, Consolas, monospace; font-size: 12px; background: #F4F5F2; border: 1px solid var(--line); border-radius: 10px; padding: 10px; word-break: break-all; }
+.logo-thumb { width: 42px; height: 42px; border-radius: 10px; object-fit: contain; background: #fff; padding: 2px; }

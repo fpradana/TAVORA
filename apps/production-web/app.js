@@ -1,29 +1,10 @@
-// Execution A/D/E: Restored original RC114 TAVORA visual experience wired 100% live to Production Local Hub.
-// Zero localStorage business DB, zero UUIDs in primary UI, zero internal labels, XSS-safe rendering.
+// Mega-Sprint 4: Full RC114/CP50 product parity wired 100% live to Production Local Hub.
+// Includes: Image Studio (framing + local flat background remover + durable SQLite BLOBs),
+// full Catalog CRUD (categories, items, descriptions, variants, modifier groups/options, CSV import),
+// full Back Office (approvals, inventory/recipes/waste/stock-count, staff/pairing, outlet/branding/printers),
+// and complete Customer/Waiter/KDS/Cashier/Owner operational workflows. Zero inline styles (strict CSP).
 
-const MENU_PHOTOS = [
-  { key: 'rice.webp', label: 'Nasi Goreng / Nasi' },
-  { key: 'geprek.webp', label: 'Ayam Geprek' },
-  { key: 'satay.webp', label: 'Sate Ayam' },
-  { key: 'noodles.webp', label: 'Mie Goreng' },
-  { key: 'tea.webp', label: 'Es Teh' },
-  { key: 'orange.webp', label: 'Es Jeruk' },
-  { key: 'coffee.webp', label: 'Kopi Susu' },
-  { key: 'banana.webp', label: 'Pisang Goreng' },
-];
-
-function photoForItem(item) {
-  const n = `${item.id || ''} ${item.name || ''}`.toLowerCase();
-  if (n.includes('sate') || n.includes('satay')) return '/assets/menu/satay.webp';
-  if (n.includes('nasi') || n.includes('rice')) return '/assets/menu/rice.webp';
-  if (n.includes('geprek') || n.includes('ayam') || n.includes('soto')) return '/assets/menu/geprek.webp';
-  if (n.includes('mie') || n.includes('noodle')) return '/assets/menu/noodles.webp';
-  if (n.includes('teh') || n.includes('tea')) return '/assets/menu/tea.webp';
-  if (n.includes('jeruk') || n.includes('orange')) return '/assets/menu/orange.webp';
-  if (n.includes('kopi') || n.includes('coffee')) return '/assets/menu/coffee.webp';
-  if (n.includes('pisang') || n.includes('banana')) return '/assets/menu/banana.webp';
-  return item.categoryId === 'drinks' ? '/assets/menu/drink-placeholder.svg' : '/assets/menu/food-placeholder.svg';
-}
+import { processImageLocally } from '/image-studio-client.js';
 
 const ROLE_LABELS = { OWN: 'Pemilik', MGR: 'Manajer', CASH: 'Kasir', WAIT: 'Pelayan', KIT: 'Dapur' };
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -37,10 +18,48 @@ const state = {
   deviceId: '',
   deviceSecret: '',
   view: 'owner',
+  catalogTab: 'items',
+  backofficeTab: 'approvals',
   cart: [],
   activeCat: 'all',
+  pickingItemId: null,
+  editingItemId: null,
+  studioDraft: null,
+  lastPairing: null,
   selectedReceipt: null,
 };
+
+const blobCache = new Map();
+
+function placeholderForItem(item) {
+  return item.categoryId === 'drinks' ? '/assets/menu/drink-placeholder.svg' : '/assets/menu/food-placeholder.svg';
+}
+
+async function resolveMediaUrl(key) {
+  if (!key) return null;
+  if (blobCache.has(key)) return blobCache.get(key);
+  const headers = {};
+  if (state.token) headers.Authorization = `Bearer ${state.token}`;
+  if (state.deviceId && state.deviceSecret) {
+    headers['X-Tavora-Device-Id'] = state.deviceId;
+    headers['X-Tavora-Device-Secret'] = state.deviceSecret;
+  }
+  const res = await fetch(`/hub/scoped/media/${encodeURIComponent(key)}`, { headers });
+  if (!res.ok) return null;
+  const url = URL.createObjectURL(await res.blob());
+  blobCache.set(key, url);
+  return url;
+}
+
+async function hydrateMediaImages(root) {
+  const imgs = root.querySelectorAll('img[data-media-key]');
+  await Promise.all([...imgs].map(async img => {
+    const key = img.dataset.mediaKey;
+    if (!key) return;
+    const url = await resolveMediaUrl(key).catch(() => null);
+    if (url) img.src = url;
+  }));
+}
 
 async function api(path, { method = 'GET', body } = {}) {
   const headers = {};
@@ -68,6 +87,9 @@ const friendlyError = code => ({
   KITCHEN_ITEMS_INCOMPLETE: 'Tandai semua item pada tiket sebagai siap sebelum menyelesaikan tiket.',
   UNDERPAYMENT: 'Nominal pembayaran kurang dari total tagihan.',
   FORBIDDEN: 'Peran Anda tidak memiliki izin untuk tindakan ini.',
+  ARCHIVE_REQUIRED: 'Item yang sudah dipublikasikan tidak boleh dihapus permanen; gunakan status Nonaktif/Arsip.',
+  INVALID_IMAGE: 'Format gambar tidak valid. Gunakan PNG, JPEG, atau WebP minimal 32x32 piksel.',
+  AI_MODEL_NOT_READY: 'Model AI lokal belum terpasang di perangkat ini. Gunakan mode Hapus Latar Otomatis (Flat).',
 }[code] || `Terjadi kendala (${code}).`);
 
 function setBanner(msg) { const el = document.getElementById('status-banner'); el.hidden = !msg; el.textContent = msg || ''; }
@@ -192,6 +214,447 @@ function renderAuth() {
   };
 }
 
+async function renderCatalogView(root) {
+  const [cat, meta, mediaInfo] = await Promise.all([
+    api('/hub/scoped/catalog'),
+    api('/hub/scoped/catalog/meta'),
+    api('/hub/scoped/media'),
+  ]);
+  const c = cat.catalog;
+  const tab = state.catalogTab;
+  const subtabs = [
+    ['items', `Menu & Studio Foto (${c.items.length})`],
+    ['categories', `Kategori (${c.categories.length})`],
+    ['variants', `Varian (${c.variants.length})`],
+    ['modifiers', `Modifier & Opsi (${c.groups.length}/${c.options.length})`],
+    ['csv', 'Import CSV'],
+  ];
+
+  let bodyHtml = '';
+  if (tab === 'items') {
+    const editing = state.editingItemId ? c.items.find(i => i.id === state.editingItemId) : null;
+    const editMeta = editing ? (meta[editing.id] || {}) : {};
+    const activePreviewKey = state.studioDraft?.uploadedKey || editMeta.imageKey || '';
+    const activePreviewUrl = state.studioDraft?.previewUrl || '';
+
+    bodyHtml = `<div class="split-2">
+      <div class="panel"><h2>Daftar Menu (${c.items.length})</h2>
+        ${c.items.length ? `<div class="menu-grid">${c.items.map(i => {
+          const im = meta[i.id] || {};
+          const vCount = c.variants.filter(v => v.itemId === i.id && v.active).length;
+          return `<article class="food-card">
+            <div class="food-stage ${i.categoryId === 'drinks' ? 'drink' : ''}">
+              <img src="${placeholderForItem(i)}" ${im.imageKey ? `data-media-key="${esc(im.imageKey)}"` : ''} alt="${esc(i.name)}" />
+            </div>
+            <h3>${esc(i.name)} ${i.active ? '' : '<span class="pill-tag warn">Arsip</span>'}</h3>
+            ${im.description ? `<p class="desc-txt">${esc(im.description)}</p>` : ''}
+            <small>${esc(i.sku)} · ${vCount} varian · ${i.groupIds.length} grup modifier</small>
+            <div class="food-foot"><span class="food-price">${formatIdr(i.price)}</span><button class="btn secondary btn-xs" data-edit-item="${esc(i.id)}">Edit</button></div>
+          </article>`;
+        }).join('')}</div>` : '<div class="empty">Belum ada menu. Buat hidangan pertama beserta foto, varian, dan modifier di sebelah kanan.</div>'}
+      </div>
+      <div class="panel">
+        <div class="row row-plain"><h2>${editing ? `Edit Menu: ${esc(editing.name)}` : 'Tambah Hidangan Baru'}</h2>${editing ? '<button id="btn-cancel-edit" class="btn secondary btn-xs">Baru</button>' : ''}</div>
+        <label for="m-name">Nama Hidangan</label><input id="m-name" value="${esc(editing?.name || '')}" placeholder="Contoh: Nasi Goreng Spesial" />
+        <div class="grid">
+          <div><label for="m-sku">Kode SKU</label><input id="m-sku" value="${esc(editing?.sku || '')}" placeholder="Contoh: NG01" /></div>
+          <div><label for="m-price">Harga Dasar (IDR)</label><input id="m-price" type="number" min="0" value="${editing ? editing.price : 35000}" /></div>
+        </div>
+        <div class="grid">
+          <div><label for="m-cat">Kategori</label><select id="m-cat">
+            ${c.categories.length ? c.categories.map(x => `<option value="${esc(x.id)}" ${editing?.categoryId === x.id ? 'selected' : ''}>${esc(x.name)}</option>`).join('') : '<option value="food">Makanan</option><option value="drinks">Minuman</option>'}
+          </select></div>
+          <div><label for="m-active">Status Ketersediaan</label><select id="m-active"><option value="1" ${editing?.active !== false ? 'selected' : ''}>Aktif (Dijual)</option><option value="0" ${editing?.active === false ? 'selected' : ''}>Arsip / Nonaktif</option></select></div>
+        </div>
+        <label for="m-desc">Deskripsi Menu</label><input id="m-desc" value="${esc(editMeta.description || '')}" placeholder="Deskripsi singkat hidangan untuk pelanggan" />
+        <label>Grup Modifier / Add-on Terpasang</label>
+        <div class="check-grid">
+          ${c.groups.length ? c.groups.map(g => `<label class="check-chip"><input type="checkbox" class="m-grp" value="${esc(g.id)}" ${editing?.groupIds.includes(g.id) ? 'checked' : ''} /> ${esc(g.name)} (${g.min}–${g.max})</label>`).join('') : '<small>Belum ada grup modifier. Buat di tab Modifier &amp; Opsi.</small>'}
+        </div>
+
+        <div class="studio-box">
+          <strong>Studio Foto Produk (${mediaInfo.usage.count}/${mediaInfo.usage.maxCount} aset)</strong>
+          <small>Proses lokal tanpa layanan berbayar · Foto tersimpan aman di SQLite Local Hub.</small>
+          <input id="img-file" type="file" accept="image/png,image/jpeg,image/webp" />
+          <div class="grid">
+            <div><label for="img-mode">Mode Pemrosesan</label><select id="img-mode">
+              <option value="flat">Hapus Latar Otomatis (Flat Cutout)</option>
+              <option value="original">Foto Asli Terbingkai (768px WebP)</option>
+              <option value="ai" ${mediaInfo.engine?.ai === 'READY' ? '' : 'disabled'}>AI Cutout Lokal (${mediaInfo.engine?.ai === 'READY' ? 'Siap' : 'Model Belum Terpasang'})</option>
+            </select></div>
+            <div><label for="img-scale">Skala (50–90%)</label><input id="img-scale" type="number" min="50" max="90" value="86" /></div>
+          </div>
+          <div class="grid">
+            <div><label for="img-x">Geser X (-30..30)</label><input id="img-x" type="number" min="-30" max="30" value="0" /></div>
+            <div><label for="img-y">Geser Y (-30..30)</label><input id="img-y" type="number" min="-30" max="30" value="0" /></div>
+          </div>
+          <label class="check-chip"><input id="img-shadow" type="checkbox" checked /> Tambahkan bayangan halus pada cutout</label>
+          <div class="actions">
+            <button id="btn-process-img" class="btn secondary" type="button">Proses &amp; Unggah Foto</button>
+            ${activePreviewKey ? `<button id="btn-clear-img" class="btn secondary" type="button">Lepas Foto</button>` : ''}
+          </div>
+          ${(activePreviewUrl || activePreviewKey) ? `<img id="studio-preview-img" class="studio-preview" src="${activePreviewUrl || '/assets/menu/food-placeholder.svg'}" ${(!activePreviewUrl && activePreviewKey) ? `data-media-key="${esc(activePreviewKey)}"` : ''} alt="Pratinjau Studio Foto" />` : ''}
+        </div>
+
+        <button id="btn-save-item" class="btn w-full">${editing ? 'Simpan Perubahan Menu' : 'Terbitkan Menu ke Katalog'}</button>
+      </div>
+    </div>`;
+  } else if (tab === 'categories') {
+    bodyHtml = `<div class="split-2">
+      <div class="panel"><h2>Daftar Kategori (${c.categories.length})</h2>
+        ${c.categories.map(x => `<div class="row"><div><strong>${esc(x.name)}</strong> <small>(${esc(x.id)} · Urutan ${x.sortOrder})</small></div><span class="pill-tag ${x.active ? '' : 'warn'}">${x.active ? 'Aktif' : 'Arsip'}</span></div>`).join('') || '<div class="empty">Belum ada kategori.</div>'}
+      </div>
+      <div class="panel"><h2>Tambah Kategori</h2>
+        <label for="cat-id">Kode Kategori</label><input id="cat-id" placeholder="Contoh: snacks" />
+        <label for="cat-name">Nama Kategori</label><input id="cat-name" placeholder="Contoh: Camilan" />
+        <label for="cat-sort">Urutan Tampil</label><input id="cat-sort" type="number" min="0" value="${c.categories.length + 1}" />
+        <button id="btn-save-cat" class="btn w-full">Simpan Kategori</button>
+      </div>
+    </div>`;
+  } else if (tab === 'variants') {
+    bodyHtml = `<div class="split-2">
+      <div class="panel"><h2>Daftar Varian Produk (${c.variants.length})</h2>
+        ${c.variants.map(v => {
+          const item = c.items.find(i => i.id === v.itemId);
+          return `<div class="row"><div><strong>${esc(v.name)}</strong> · ${esc(item?.name || v.itemId)}<br><small>${formatIdr(v.price)}</small></div><span class="pill-tag ${v.active ? '' : 'warn'}">${v.active ? 'Aktif' : 'Arsip'}</span></div>`;
+        }).join('') || '<div class="empty">Belum ada varian produk.</div>'}
+      </div>
+      <div class="panel"><h2>Tambah Varian Produk</h2>
+        <label for="v-item">Pilih Menu</label><select id="v-item">${c.items.map(i => `<option value="${esc(i.id)}">${esc(i.name)}</option>`).join('')}</select>
+        <label for="v-name">Nama Varian</label><input id="v-name" placeholder="Contoh: Porsi Jumbo / Dingin" />
+        <label for="v-price">Harga Varian (IDR)</label><input id="v-price" type="number" min="0" value="42000" />
+        <button id="btn-save-var" class="btn w-full" ${c.items.length ? '' : 'disabled'}>Simpan Varian</button>
+      </div>
+    </div>`;
+  } else if (tab === 'modifiers') {
+    bodyHtml = `<div class="grid">
+      <div class="panel"><h2>Grup Modifier (${c.groups.length})</h2>
+        ${c.groups.map(g => {
+          const opts = c.options.filter(o => o.groupId === g.id);
+          return `<div class="row"><div><strong>${esc(g.name)}</strong> <small>(Min ${g.min} · Maks ${g.max} · ${opts.length} opsi)</small><br><small>${opts.map(o => `${esc(o.name)} (+${formatIdr(o.price)})`).join(', ') || 'Belum ada opsi'}</small></div></div>`;
+        }).join('') || '<div class="empty">Belum ada grup modifier.</div>'}
+        <h3 class="mt-12">Tambah Grup Modifier</h3>
+        <label for="g-name">Nama Grup</label><input id="g-name" placeholder="Contoh: Level Pedas / Topping" />
+        <div class="grid">
+          <div><label for="g-min">Minimal Pilih (0=Opsional)</label><input id="g-min" type="number" min="0" max="20" value="0" /></div>
+          <div><label for="g-max">Maksimal Pilih</label><input id="g-max" type="number" min="1" max="20" value="2" /></div>
+        </div>
+        <button id="btn-save-grp" class="btn w-full">Simpan Grup Modifier</button>
+      </div>
+      <div class="panel"><h2>Tambah Opsi Modifier</h2>
+        <label for="o-grp">Grup Modifier</label><select id="o-grp">${c.groups.map(g => `<option value="${esc(g.id)}">${esc(g.name)}</option>`).join('')}</select>
+        <label for="o-name">Nama Opsi</label><input id="o-name" placeholder="Contoh: Extra Telur Mata Sapi" />
+        <label for="o-price">Tambahan Harga (IDR)</label><input id="o-price" type="number" min="0" value="6000" />
+        <label class="check-chip"><input id="o-def" type="checkbox" /> Jadikan pilihan bawaan (default)</label>
+        <button id="btn-save-opt" class="btn w-full" ${c.groups.length ? '' : 'disabled'}>Simpan Opsi Modifier</button>
+      </div>
+    </div>`;
+  } else if (tab === 'csv') {
+    bodyHtml = `<div class="panel"><h2>Import Massal Menu CSV</h2>
+      <p class="desc-txt">Format kolom wajib: <code>id,sku,name,categoryId,price,active</code>. Seluruh batch divalidasi secara atomik.</p>
+      <label for="csv-text">Isi CSV</label>
+      <textarea id="csv-text" rows="7" placeholder="id,sku,name,categoryId,price,active&#10;mie-goreng,MG01,Mie Goreng Jawa,food,32000,true"></textarea>
+      <button id="btn-import-csv" class="btn mt-10">Validasi &amp; Import CSV</button>
+    </div>`;
+  }
+
+  root.innerHTML = `
+    <div class="page-head"><div><h1>Katalog, Varian, Modifier &amp; Studio Foto (v${cat.version})</h1><p>Kelola seluruh struktur menu, harga integer IDR, dan foto produk secara terpusat.</p></div></div>
+    <div class="subtabs">${subtabs.map(([k, l]) => `<button class="subtab" data-ctab="${k}" aria-pressed="${tab === k}">${l}</button>`).join('')}</div>
+    ${bodyHtml}`;
+
+  root.querySelectorAll('[data-ctab]').forEach(b => { b.onclick = () => { state.catalogTab = b.dataset.ctab; state.studioDraft = null; loadView('catalog'); }; });
+  await hydrateMediaImages(root);
+
+  if (tab === 'items') {
+    root.querySelectorAll('[data-edit-item]').forEach(b => { b.onclick = () => { state.editingItemId = b.dataset.editItem; state.studioDraft = null; loadView('catalog'); }; });
+    const cancelEdit = document.getElementById('btn-cancel-edit');
+    if (cancelEdit) cancelEdit.onclick = () => { state.editingItemId = null; state.studioDraft = null; loadView('catalog'); };
+
+    const clearImg = document.getElementById('btn-clear-img');
+    if (clearImg) clearImg.onclick = () => { state.studioDraft = { cleared: true, uploadedKey: null, originalKey: null, previewUrl: '' }; loadView('catalog'); };
+
+    document.getElementById('btn-process-img').onclick = async () => {
+      setBanner('');
+      const file = document.getElementById('img-file').files?.[0];
+      if (!file) { setBanner('Pilih file gambar PNG, JPEG, atau WebP terlebih dahulu.'); return; }
+      try {
+        const mode = document.getElementById('img-mode').value;
+        const framing = {
+          scale: Number(document.getElementById('img-scale').value) || 86,
+          x: Number(document.getElementById('img-x').value) || 0,
+          y: Number(document.getElementById('img-y').value) || 0,
+          shadow: document.getElementById('img-shadow').checked,
+        };
+        const processed = await processImageLocally(file, { mode, framing });
+        const up = await api('/hub/scoped/media/upload', {
+          method: 'POST',
+          body: {
+            mode,
+            framing,
+            base64: processed.originalBase64,
+            photoBase64: processed.photoBase64,
+            ...(processed.cutoutBase64 ? { cutoutBase64: processed.cutoutBase64 } : {}),
+          },
+        });
+        state.studioDraft = {
+          uploadedKey: up.cutoutKey || up.originalKey,
+          originalKey: up.originalKey,
+          previewUrl: processed.previewUrl,
+          cleared: false,
+        };
+        setToast(processed.bgWarning || `Foto berhasil diproses (${up.method}) dan disimpan ke Local Hub.`);
+        loadView('catalog');
+      } catch (e) { setBanner(friendlyError(e.message)); }
+    };
+
+    document.getElementById('btn-save-item').onclick = async () => {
+      setBanner('');
+      try {
+        const next = structuredClone(c);
+        const catId = document.getElementById('m-cat').value;
+        if (!next.categories.some(x => x.id === catId)) {
+          next.categories.push({ id: catId, name: catId === 'drinks' ? 'Minuman' : 'Makanan', active: true, parentId: null, sortOrder: next.categories.length + 1 });
+        }
+        const name = document.getElementById('m-name').value.trim();
+        const sku = document.getElementById('m-sku').value.trim().toUpperCase();
+        const price = Number(document.getElementById('m-price').value);
+        const active = document.getElementById('m-active').value === '1';
+        const groupIds = [...root.querySelectorAll('.m-grp:checked')].map(el => el.value);
+        const itemId = state.editingItemId || `${catId}-${Date.now()}`;
+        const record = { id: itemId, name, active, sku, categoryId: catId, price, groupIds, taxClass: 'standard' };
+        const idx = next.items.findIndex(x => x.id === itemId);
+        if (idx >= 0) next.items[idx] = record; else next.items.push(record);
+
+        await api('/hub/scoped/catalog', { method: 'POST', body: { expectedVersion: cat.version, catalog: next } });
+        const desc = document.getElementById('m-desc').value.trim();
+        const existingMeta = meta[itemId] || {};
+        const imageKey = state.studioDraft?.cleared ? null : (state.studioDraft?.uploadedKey || existingMeta.imageKey || null);
+        const originalImageKey = state.studioDraft?.cleared ? null : (state.studioDraft?.originalKey || existingMeta.originalImageKey || null);
+        await api('/hub/scoped/catalog/meta', {
+          method: 'POST',
+          body: { itemId, description: desc, imageKey, originalImageKey },
+        });
+        state.editingItemId = null;
+        state.studioDraft = null;
+        setToast(`Menu ${name} berhasil disimpan ke katalog.`);
+        loadView('catalog');
+      } catch (e) { setBanner(friendlyError(e.message)); }
+    };
+  } else if (tab === 'categories') {
+    document.getElementById('btn-save-cat').onclick = async () => {
+      try {
+        const next = structuredClone(c);
+        const id = document.getElementById('cat-id').value.trim().toLowerCase();
+        next.categories.push({ id, name: document.getElementById('cat-name').value.trim(), active: true, parentId: null, sortOrder: Number(document.getElementById('cat-sort').value) || 0 });
+        await api('/hub/scoped/catalog', { method: 'POST', body: { expectedVersion: cat.version, catalog: next } });
+        setToast('Kategori disimpan.');
+        loadView('catalog');
+      } catch (e) { setBanner(friendlyError(e.message)); }
+    };
+  } else if (tab === 'variants') {
+    document.getElementById('btn-save-var').onclick = async () => {
+      try {
+        const next = structuredClone(c);
+        const itemId = document.getElementById('v-item').value;
+        next.variants.push({ id: `var-${Date.now()}`, itemId, name: document.getElementById('v-name').value.trim(), price: Number(document.getElementById('v-price').value), active: true });
+        await api('/hub/scoped/catalog', { method: 'POST', body: { expectedVersion: cat.version, catalog: next } });
+        setToast('Varian produk disimpan.');
+        loadView('catalog');
+      } catch (e) { setBanner(friendlyError(e.message)); }
+    };
+  } else if (tab === 'modifiers') {
+    document.getElementById('btn-save-grp').onclick = async () => {
+      try {
+        const next = structuredClone(c);
+        next.groups.push({ id: `grp-${Date.now()}`, name: document.getElementById('g-name').value.trim(), active: true, min: Number(document.getElementById('g-min').value), max: Number(document.getElementById('g-max').value), defaultOptionIds: [] });
+        await api('/hub/scoped/catalog', { method: 'POST', body: { expectedVersion: cat.version, catalog: next } });
+        setToast('Grup modifier disimpan.');
+        loadView('catalog');
+      } catch (e) { setBanner(friendlyError(e.message)); }
+    };
+    document.getElementById('btn-save-opt').onclick = async () => {
+      try {
+        const next = structuredClone(c);
+        const groupId = document.getElementById('o-grp').value;
+        const optId = `opt-${Date.now()}`;
+        next.options.push({ id: optId, groupId, name: document.getElementById('o-name').value.trim(), price: Number(document.getElementById('o-price').value), active: true });
+        if (document.getElementById('o-def').checked) {
+          const g = next.groups.find(x => x.id === groupId);
+          if (g && g.defaultOptionIds.length < g.max) g.defaultOptionIds.push(optId);
+        }
+        await api('/hub/scoped/catalog', { method: 'POST', body: { expectedVersion: cat.version, catalog: next } });
+        setToast('Opsi modifier disimpan.');
+        loadView('catalog');
+      } catch (e) { setBanner(friendlyError(e.message)); }
+    };
+  } else if (tab === 'csv') {
+    document.getElementById('btn-import-csv').onclick = async () => {
+      try {
+        const r = await api('/hub/scoped/catalog/import-csv', { method: 'POST', body: { expectedVersion: cat.version, csv: document.getElementById('csv-text').value } });
+        setToast(`Berhasil import ${r.importedCount} menu ke katalog v${r.version}.`);
+        state.catalogTab = 'items';
+        loadView('catalog');
+      } catch (e) { setBanner(friendlyError(e.message)); }
+    };
+  }
+}
+
+async function renderBackOfficeView(root) {
+  const tab = state.backofficeTab;
+  const subtabs = [
+    ['approvals', 'Persetujuan'],
+    ['inventory', 'Inventori & Resep'],
+    ['staff', 'Staf & Pairing Perangkat'],
+    ['settings', 'Outlet, Branding & Printer'],
+  ];
+
+  let html = '';
+  if (tab === 'approvals') {
+    const approvals = await api('/hub/scoped/approvals?status=PENDING');
+    html = `<div class="panel"><h2>Antrean Persetujuan (${approvals.length})</h2>
+      ${approvals.length ? approvals.map(a => `<div class="row"><div><strong>${esc(a.kind)}</strong> · ${formatIdr(a.amount_idr)}<br><small>${esc(a.reason)}</small></div><div class="actions"><button class="btn secondary" data-app="${esc(a.id)}" data-ok="0">Tolak</button><button class="btn" data-app="${esc(a.id)}" data-ok="1">Setujui</button></div></div>`).join('') : '<div class="empty">Tidak ada permintaan persetujuan menunggu.</div>'}
+    </div>`;
+  } else if (tab === 'inventory') {
+    const [inv, cat] = await Promise.all([api('/hub/scoped/reports/inventory'), api('/hub/scoped/catalog')]);
+    html = `<div class="grid">
+      <div class="panel"><h2>Bahan Baku (${inv.ingredients.length})</h2>
+        ${inv.ingredients.map(i => `<div class="row"><span>${esc(i.name)} (${esc(i.id)})</span><strong>${i.balance} ${esc(i.unit)}</strong></div>`).join('') || '<div class="empty">Belum ada bahan baku.</div>'}
+        <div class="mt-10"><input id="i-id" placeholder="Kode bahan (mis: beras)" /><input id="i-name" placeholder="Nama bahan" /><div class="grid"><input id="i-unit" value="g" /><input id="i-qty" type="number" min="0" value="1000" placeholder="Stok awal" /></div><button id="btn-add-ing" class="btn secondary w-full">Tambah Bahan Baku</button></div>
+      </div>
+      <div class="panel"><h2>Resep Menu (Pemotongan Stok)</h2>
+        <label for="r-item">Menu</label><select id="r-item">${cat.catalog.items.map(i => `<option value="${esc(i.id)}">${esc(i.name)}</option>`).join('')}</select>
+        <label for="r-ing">Bahan Baku</label><select id="r-ing">${inv.ingredients.map(i => `<option value="${esc(i.id)}">${esc(i.name)} (${esc(i.unit)})</option>`).join('')}</select>
+        <label for="r-qty">Takaran per Porsi</label><input id="r-qty" type="number" min="1" value="150" />
+        <button id="btn-save-recipe" class="btn w-full" ${(cat.catalog.items.length && inv.ingredients.length) ? '' : 'disabled'}>Simpan Resep</button>
+        <h3 class="mt-12">Catat Waste / Stok Opname</h3>
+        <label for="w-ing">Bahan</label><select id="w-ing">${inv.ingredients.map(i => `<option value="${esc(i.id)}">${esc(i.name)}</option>`).join('')}</select>
+        <div class="grid"><input id="w-qty" type="number" min="1" value="50" placeholder="Jumlah waste" /><input id="w-reason" placeholder="Alasan waste" /></div>
+        <button id="btn-save-waste" class="btn secondary w-full" ${inv.ingredients.length ? '' : 'disabled'}>Catat Waste</button>
+      </div>
+    </div>`;
+  } else if (tab === 'staff') {
+    const devices = await api('/hub/scoped/devices');
+    html = `<div class="grid">
+      <div class="panel"><h2>Tambah Akun Staf</h2>
+        <label for="s-user">Username Staf</label><input id="s-user" placeholder="Username staf baru" />
+        <label for="s-name">Nama Lengkap</label><input id="s-name" placeholder="Nama staf" />
+        <label for="s-pass">Kata Sandi (min 12 karakter, huruf besar/kecil/angka/simbol)</label><input id="s-pass" type="password" placeholder="Kata sandi staf" />
+        <label for="s-role">Peran</label><select id="s-role"><option value="CASH">Kasir</option><option value="WAIT">Pelayan</option><option value="KIT">Dapur</option><option value="MGR">Manajer</option></select>
+        <button id="btn-add-staff" class="btn w-full">Tambah Staf</button>
+      </div>
+      <div class="panel"><h2>Perangkat &amp; Pairing Android (${devices.length})</h2>
+        ${devices.map(d => `<div class="row"><span>${esc(d.name)} (${esc(d.kind)})</span><span class="pill-tag">${esc(d.status)}</span></div>`).join('') || '<div class="empty">Belum ada perangkat terdaftar.</div>'}
+        <div class="mt-10"><label for="p-name">Nama Perangkat</label><input id="p-name" placeholder="Contoh: Tablet Kasir 1" />
+        <label for="p-kind">Jenis Perangkat</label><select id="p-kind"><option value="TERMINAL">Terminal Kasir</option><option value="WAITER">Tablet Pelayan</option><option value="KDS">Layar Dapur (KDS)</option></select>
+        <button id="btn-issue-pair" class="btn secondary w-full">Terbitkan Kode Pairing Sekali Pakai</button></div>
+        ${state.lastPairing ? `<div class="mono-box mt-10"><strong>Kode Pairing:</strong> ${esc(state.lastPairing.code)}<br><strong>Tautan Android:</strong> tavora-pair://127.0.0.1:4320?t=${esc(state.session.tenantId)}&amp;o=${esc(state.session.outletId)}&amp;c=${esc(state.lastPairing.code)}</div>` : ''}
+      </div>
+    </div>`;
+  } else if (tab === 'settings') {
+    const [outlet, branding, printers] = await Promise.all([
+      api('/hub/scoped/outlet'),
+      api('/hub/scoped/branding'),
+      api('/hub/scoped/printers'),
+    ]);
+    html = `<div class="grid">
+      <div class="panel"><h2>Pengaturan Outlet (v${outlet.version})</h2>
+        <label for="o-name">Nama Outlet</label><input id="o-name" value="${esc(outlet.name)}" />
+        <div class="grid">
+          <div><label for="o-code">Kode Outlet</label><input id="o-code" value="${esc(outlet.code)}" /></div>
+          <div><label for="o-tz">Zona Waktu</label><select id="o-tz">${['Asia/Jakarta', 'Asia/Makassar', 'Asia/Jayapura'].map(z => `<option value="${z}" ${outlet.timezone === z ? 'selected' : ''}>${z}</option>`).join('')}</select></div>
+        </div>
+        <label for="o-mode">Mode Layanan</label><select id="o-mode"><option value="FULL" ${outlet.mode === 'FULL' ? 'selected' : ''}>FULL (Meja + Dapur)</option><option value="QUICK" ${outlet.mode === 'QUICK' ? 'selected' : ''}>QUICK (Konter Cepat)</option></select>
+        <label for="o-addr">Alamat Outlet</label><input id="o-addr" value="${esc(outlet.address || '')}" placeholder="Jl. Kemang Raya No. 12" />
+        <label for="o-hours">Jam Operasional</label><input id="o-hours" value="${esc(outlet.businessHours || '08:00-22:00')}" />
+        <button id="btn-save-outlet" class="btn w-full">Simpan Pengaturan Outlet</button>
+      </div>
+      <div class="panel"><h2>Branding Restoran &amp; Struk</h2>
+        ${branding.logoKey ? `<img class="logo-thumb" src="/assets/menu/food-placeholder.svg" data-media-key="${esc(branding.logoKey)}" alt="Logo restoran" />` : ''}
+        <label for="br-logo">Unggah Logo Restoran (PNG/WebP)</label><input id="br-logo" type="file" accept="image/png,image/jpeg,image/webp" />
+        <label for="br-tag">Tagline</label><input id="br-tag" value="${esc(branding.tagline || '')}" placeholder="Masakan Nusantara Segar" />
+        <label for="br-head">Header Struk</label><input id="br-head" value="${esc(branding.receiptHeader || '')}" placeholder="Nama Usaha & Alamat Struk" />
+        <label for="br-foot">Footer Struk</label><input id="br-foot" value="${esc(branding.receiptFooter || '')}" placeholder="Terima kasih telah berkunjung." />
+        <button id="btn-save-branding" class="btn secondary w-full">Simpan Branding &amp; Struk</button>
+      </div>
+      <div class="panel"><h2>Printer Struk &amp; Dapur (${printers.length})</h2>
+        ${printers.map(p => `<div class="row"><span>${esc(p.name)} (${esc(p.station)})</span><span class="pill-tag">${esc(p.driver)}</span></div>`).join('') || '<div class="empty">Belum ada printer dikonfigurasi.</div>'}
+        <div class="mt-10"><input id="pr-id" placeholder="ID printer (mis: kasir-1)" /><input id="pr-name" placeholder="Nama printer" /><div class="grid"><select id="pr-station"><option value="RECEIPT">Struk Kasir</option><option value="KITCHEN">Dapur</option><option value="BAR">Bar</option></select><select id="pr-driver"><option value="SIMULATED">Simulasi QA</option><option value="ESC_POS_TCP">ESC/POS LAN TCP</option></select></div><button id="btn-save-printer" class="btn secondary w-full">Simpan Printer</button></div>
+      </div>
+    </div>`;
+  }
+
+  root.innerHTML = `
+    <div class="page-head"><div><h1>Back Office · Staf, Inventori, Persetujuan &amp; Pengaturan</h1><p>Kelola operasional restoran, resep stok, perangkat, branding, dan printer.</p></div></div>
+    <div class="subtabs">${subtabs.map(([k, l]) => `<button class="subtab" data-btab="${k}" aria-pressed="${tab === k}">${l}</button>`).join('')}</div>
+    ${html}`;
+
+  root.querySelectorAll('[data-btab]').forEach(b => { b.onclick = () => { state.backofficeTab = b.dataset.btab; loadView('backoffice'); }; });
+  await hydrateMediaImages(root);
+
+  if (tab === 'approvals') {
+    root.querySelectorAll('[data-app]').forEach(b => { b.onclick = async () => { try { await api(`/hub/scoped/approvals/${b.dataset.app}/decide`, { method: 'POST', body: { approve: b.dataset.ok === '1' } }); setToast('Keputusan persetujuan dicatat.'); loadView('backoffice'); } catch (e) { setBanner(friendlyError(e.message)); } }; });
+  } else if (tab === 'inventory') {
+    document.getElementById('btn-add-ing').onclick = async () => { try { await api('/hub/scoped/inventory/ingredients', { method: 'POST', body: { id: document.getElementById('i-id').value.trim(), name: document.getElementById('i-name').value.trim(), unit: document.getElementById('i-unit').value.trim(), openingQty: Number(document.getElementById('i-qty').value) } }); setToast('Bahan baku disimpan.'); loadView('backoffice'); } catch (e) { setBanner(friendlyError(e.message)); } };
+    const bRec = document.getElementById('btn-save-recipe');
+    if (bRec) bRec.onclick = async () => { try { await api('/hub/scoped/inventory/recipes', { method: 'POST', body: { itemId: document.getElementById('r-item').value, lines: [{ ingredientId: document.getElementById('r-ing').value, qty: Number(document.getElementById('r-qty').value) }] } }); setToast('Resep menu disimpan.'); } catch (e) { setBanner(friendlyError(e.message)); } };
+    const bWaste = document.getElementById('btn-save-waste');
+    if (bWaste) bWaste.onclick = async () => { try { await api('/hub/scoped/inventory/waste', { method: 'POST', body: { commandId: cmdId('wst'), ingredientId: document.getElementById('w-ing').value, qty: Number(document.getElementById('w-qty').value), reason: document.getElementById('w-reason').value.trim() || 'Waste operasional' } }); setToast('Waste dicatat ke buku besar stok.'); loadView('backoffice'); } catch (e) { setBanner(friendlyError(e.message)); } };
+  } else if (tab === 'staff') {
+    document.getElementById('btn-add-staff').onclick = async () => { try { await api('/hub/scoped/users', { method: 'POST', body: { username: document.getElementById('s-user').value.trim(), name: document.getElementById('s-name').value.trim(), password: document.getElementById('s-pass').value, role: document.getElementById('s-role').value } }); setToast('Staf baru berhasil ditambahkan.'); loadView('backoffice'); } catch (e) { setBanner(friendlyError(e.message)); } };
+    document.getElementById('btn-issue-pair').onclick = async () => { try { const r = await api('/hub/scoped/pairing/issue', { method: 'POST', body: { name: document.getElementById('p-name').value.trim() || 'Perangkat Baru', kind: document.getElementById('p-kind').value } }); state.lastPairing = r; setToast('Kode pairing sekali pakai diterbitkan.'); loadView('backoffice'); } catch (e) { setBanner(friendlyError(e.message)); } };
+  } else if (tab === 'settings') {
+    const [outlet, branding] = await Promise.all([api('/hub/scoped/outlet'), api('/hub/scoped/branding')]);
+    document.getElementById('btn-save-outlet').onclick = async () => {
+      try {
+        await api('/hub/scoped/outlet', {
+          method: 'POST',
+          body: {
+            expectedVersion: outlet.version,
+            name: document.getElementById('o-name').value.trim(),
+            code: document.getElementById('o-code').value.trim().toUpperCase(),
+            timezone: document.getElementById('o-tz').value,
+            mode: document.getElementById('o-mode').value,
+            address: document.getElementById('o-addr').value.trim(),
+            businessHours: document.getElementById('o-hours').value.trim(),
+          },
+        });
+        setToast('Pengaturan outlet disimpan.');
+        loadView('backoffice');
+      } catch (e) { setBanner(friendlyError(e.message)); }
+    };
+    document.getElementById('btn-save-branding').onclick = async () => {
+      try {
+        let logoKey = branding.logoKey || null;
+        const logoFile = document.getElementById('br-logo').files?.[0];
+        if (logoFile) {
+          const proc = await processImageLocally(logoFile, { mode: 'logo' });
+          const up = await api('/hub/scoped/media/upload', { method: 'POST', body: { mode: 'logo', base64: proc.originalBase64, photoBase64: proc.photoBase64 } });
+          logoKey = up.originalKey;
+        }
+        await api('/hub/scoped/branding', {
+          method: 'POST',
+          body: {
+            logoKey,
+            tagline: document.getElementById('br-tag').value.trim(),
+            receiptHeader: document.getElementById('br-head').value.trim(),
+            receiptFooter: document.getElementById('br-foot').value.trim(),
+          },
+        });
+        setToast('Branding restoran & format struk disimpan.');
+        loadView('backoffice');
+      } catch (e) { setBanner(friendlyError(e.message)); }
+    };
+    document.getElementById('btn-save-printer').onclick = async () => {
+      try {
+        await api('/hub/scoped/printers', { method: 'POST', body: { id: document.getElementById('pr-id').value.trim(), name: document.getElementById('pr-name').value.trim(), station: document.getElementById('pr-station').value, driver: document.getElementById('pr-driver').value, address: '127.0.0.1:9100' } });
+        setToast('Printer berhasil disimpan.');
+        loadView('backoffice');
+      } catch (e) { setBanner(friendlyError(e.message)); }
+    };
+  }
+}
+
 async function loadView(view) {
   state.view = view;
   updateChrome();
@@ -200,6 +663,9 @@ async function loadView(view) {
   root.innerHTML = `<div class="empty">Memuat data aktual dari Local Hub…</div>`;
 
   try {
+    if (view === 'catalog') return await renderCatalogView(root);
+    if (view === 'backoffice') return await renderBackOfficeView(root);
+
     if (view === 'owner') {
       const [outlet, sales, shifts, fin, audit] = await Promise.all([
         api('/hub/scoped/outlet'),
@@ -260,44 +726,89 @@ async function loadView(view) {
         } catch (e) { setBanner(friendlyError(e.message)); }
       };
     } else if (view === 'customer') {
-      const [cat, tables] = await Promise.all([api('/hub/scoped/catalog'), api('/hub/scoped/tables')]);
-      const items = cat.catalog.items.filter(i => i.active && (state.activeCat === 'all' || i.categoryId === state.activeCat));
-      const cartTotal = state.cart.reduce((s, l) => s + l.price * l.qty, 0);
+      const [cat, meta, tables] = await Promise.all([
+        api('/hub/scoped/catalog'),
+        api('/hub/scoped/catalog/meta'),
+        api('/hub/scoped/tables'),
+      ]);
+      const c = cat.catalog;
+      const items = c.items.filter(i => i.active && (state.activeCat === 'all' || i.categoryId === state.activeCat));
+      const cartTotal = state.cart.reduce((s, l) => s + l.unitTotal * l.qty, 0);
+      const picking = state.pickingItemId ? c.items.find(i => i.id === state.pickingItemId) : null;
+      const pickVars = picking ? c.variants.filter(v => v.itemId === picking.id && v.active) : [];
+      const pickGroups = picking ? c.groups.filter(g => picking.groupIds.includes(g.id) && g.active) : [];
+
       root.innerHTML = `
         <div class="dapur-hero">
-          <div><p class="eyebrow">DAPUR BY TAVORA</p><h1>Makan enak,<br>pilih sesukamu<span>.</span></h1><p class="hero-copy">Katalog foto menu langsung dari data katalog outlet Anda.</p></div>
+          <div><p class="eyebrow">DAPUR BY TAVORA</p><h1>Makan enak,<br>pilih sesukamu<span>.</span></h1><p class="hero-copy">Katalog menu aktual dengan foto, varian, dan modifier langsung dari Local Hub.</p></div>
           <img src="/assets/menu/rice.webp" alt="Hidangan unggulan" />
         </div>
         <div class="cat-tabs">
-          <button class="cat-pill" data-cat="all" aria-pressed="${state.activeCat === 'all'}">Semua (${cat.catalog.items.filter(i => i.active).length})</button>
-          ${cat.catalog.categories.filter(c => c.active).map(c => `<button class="cat-pill" data-cat="${esc(c.id)}" aria-pressed="${state.activeCat === c.id}"><img src="${c.id === 'drinks' ? '/assets/menu/tea.webp' : '/assets/menu/rice.webp'}" alt="" />${esc(c.name)}</button>`).join('')}
+          <button class="cat-pill" data-cat="all" aria-pressed="${state.activeCat === 'all'}">Semua (${c.items.filter(i => i.active).length})</button>
+          ${c.categories.filter(x => x.active).map(x => `<button class="cat-pill" data-cat="${esc(x.id)}" aria-pressed="${state.activeCat === x.id}">${esc(x.name)}</button>`).join('')}
         </div>
+        ${picking ? `<div class="picker-card">
+          <div class="row row-plain"><strong>Atur Varian &amp; Modifier: ${esc(picking.name)}</strong><button id="btn-close-pick" class="btn secondary btn-xs">Tutup</button></div>
+          ${pickVars.length ? `<div><label for="pick-var">Pilih Varian</label><select id="pick-var"><option value="">Standar (${formatIdr(picking.price)})</option>${pickVars.map(v => `<option value="${esc(v.id)}">${esc(v.name)} (${formatIdr(v.price)})</option>`).join('')}</select></div>` : ''}
+          ${pickGroups.map(g => {
+            const opts = c.options.filter(o => o.groupId === g.id && o.active);
+            return `<div><strong>${esc(g.name)}</strong> <small>(${g.min > 0 ? `Wajib min ${g.min}` : 'Opsional'}, maks ${g.max})</small>
+              <div class="check-grid">${opts.map(o => `<label class="check-chip"><input type="checkbox" class="pick-opt" data-grp="${esc(g.id)}" value="${esc(o.id)}" ${g.defaultOptionIds.includes(o.id) ? 'checked' : ''} /> ${esc(o.name)} (+${formatIdr(o.price)})</label>`).join('')}</div>
+            </div>`;
+          }).join('')}
+          <button id="btn-confirm-pick" class="btn">Tambahkan ke Keranjang</button>
+        </div>` : ''}
         <div class="split-2">
           <div>
-            ${items.length ? `<div class="menu-grid">${items.map(i => `<article class="food-card">
-              <div class="food-stage ${i.categoryId === 'drinks' ? 'drink' : ''}"><img src="${photoForItem(i)}" alt="${esc(i.name)}" /></div>
-              <h3>${esc(i.name)}</h3>
-              <div class="food-foot"><span class="food-price">${formatIdr(i.price)}</span><button class="btn-plus" data-add="${esc(i.id)}" aria-label="Tambah ${esc(i.name)}">+</button></div>
-            </article>`).join('')}</div>` : `<div class="empty">Katalog menu masih kosong. Tambahkan menu terlebih dahulu di halaman <strong>Menu &amp; Harga</strong>.</div>`}
+            ${items.length ? `<div class="menu-grid">${items.map(i => {
+              const im = meta[i.id] || {};
+              const hasOpts = c.variants.some(v => v.itemId === i.id && v.active) || i.groupIds.length > 0;
+              return `<article class="food-card">
+                <div class="food-stage ${i.categoryId === 'drinks' ? 'drink' : ''}"><img src="${placeholderForItem(i)}" ${im.imageKey ? `data-media-key="${esc(im.imageKey)}"` : ''} alt="${esc(i.name)}" /></div>
+                <h3>${esc(i.name)}</h3>
+                ${im.description ? `<p class="desc-txt">${esc(im.description)}</p>` : ''}
+                ${hasOpts ? '<small>Tersedia pilihan varian / modifier</small>' : ''}
+                <div class="food-foot"><span class="food-price">${formatIdr(i.price)}</span><button class="btn-plus" data-add="${esc(i.id)}" aria-label="Tambah ${esc(i.name)}">+</button></div>
+              </article>`;
+            }).join('')}</div>` : `<div class="empty">Katalog menu masih kosong. Tambahkan menu di halaman <strong>Menu &amp; Harga</strong>.</div>`}
           </div>
           <aside class="panel"><h2>Keranjang Pesanan (${state.cart.reduce((s, l) => s + l.qty, 0)} item)</h2>
-            ${state.cart.length ? state.cart.map((l, idx) => `<div class="row"><span>${esc(l.qty)}× ${esc(l.name)}</span><strong>${formatIdr(l.price * l.qty)} <button class="btn secondary btn-xs" data-rm="${idx}">×</button></strong></div>`).join('') : '<div class="empty">Pilih hidangan di sebelah kiri.</div>'}
+            ${state.cart.length ? state.cart.map((l, idx) => `<div class="row"><div><span>${esc(l.qty)}× ${esc(l.label)}</span></div><strong>${formatIdr(l.unitTotal * l.qty)} <button class="btn secondary btn-xs" data-rm="${idx}">×</button></strong></div>`).join('') : '<div class="empty">Pilih hidangan di sebelah kiri.</div>'}
             <label for="c-table" class="mt-10">Pilih Meja</label>
             <select id="c-table"><option value="">Bawa Pulang (Takeaway)</option>${tables.map(t => `<option value="${esc(t.id)}">${esc(t.name)} (${t.capacity} kursi · ${esc(t.status)})</option>`).join('')}</select>
             <div class="row"><span>Subtotal Estimasi</span><strong>${formatIdr(cartTotal)}</strong></div>
             <button id="btn-submit-cart" class="btn w-full" ${state.cart.length ? '' : 'disabled'}>Buat Pesanan Sekarang</button>
           </aside>
         </div>`;
+
+      await hydrateMediaImages(root);
       root.querySelectorAll('[data-cat]').forEach(b => { b.onclick = () => { state.activeCat = b.dataset.cat; loadView('customer'); }; });
       root.querySelectorAll('[data-add]').forEach(b => {
         b.onclick = () => {
-          const item = cat.catalog.items.find(x => x.id === b.dataset.add);
+          const item = c.items.find(x => x.id === b.dataset.add);
           if (!item) return;
-          const ex = state.cart.find(c => c.itemId === item.id);
-          if (ex) ex.qty += 1; else state.cart.push({ itemId: item.id, name: item.name, price: item.price, qty: 1 });
+          const hasOpts = c.variants.some(v => v.itemId === item.id && v.active) || item.groupIds.length > 0;
+          if (hasOpts) { state.pickingItemId = item.id; loadView('customer'); return; }
+          const ex = state.cart.find(x => x.itemId === item.id && !x.variantId && x.optionIds.length === 0);
+          if (ex) ex.qty += 1;
+          else state.cart.push({ itemId: item.id, label: item.name, variantId: undefined, optionIds: [], unitTotal: item.price, qty: 1 });
           loadView('customer');
         };
       });
+      const closePick = document.getElementById('btn-close-pick');
+      if (closePick) closePick.onclick = () => { state.pickingItemId = null; loadView('customer'); };
+      const confPick = document.getElementById('btn-confirm-pick');
+      if (confPick && picking) confPick.onclick = () => {
+        const varId = document.getElementById('pick-var')?.value || undefined;
+        const chosenVar = varId ? pickVars.find(v => v.id === varId) : null;
+        const optionIds = [...root.querySelectorAll('.pick-opt:checked')].map(el => el.value);
+        const chosenOpts = c.options.filter(o => optionIds.includes(o.id));
+        const unitTotal = (chosenVar ? chosenVar.price : picking.price) + chosenOpts.reduce((s, o) => s + o.price, 0);
+        const suffix = [chosenVar?.name, ...chosenOpts.map(o => o.name)].filter(Boolean).join(', ');
+        state.cart.push({ itemId: picking.id, label: suffix ? `${picking.name} (${suffix})` : picking.name, variantId: varId, optionIds, unitTotal, qty: 1 });
+        state.pickingItemId = null;
+        loadView('customer');
+      };
       root.querySelectorAll('[data-rm]').forEach(b => { b.onclick = () => { state.cart.splice(Number(b.dataset.rm), 1); loadView('customer'); }; });
       const subBtn = document.getElementById('btn-submit-cart');
       if (subBtn) subBtn.onclick = async () => {
@@ -309,7 +820,12 @@ async function loadView(view) {
               commandId: cmdId('ord'),
               orderType: tId ? 'DINE_IN' : 'TAKEAWAY',
               ...(tId ? { tableId: tId } : {}),
-              items: state.cart.map(c => ({ itemId: c.itemId, qty: c.qty })),
+              items: state.cart.map(l => ({
+                itemId: l.itemId,
+                qty: l.qty,
+                ...(l.variantId ? { variantId: l.variantId } : {}),
+                ...(l.optionIds.length ? { optionIds: l.optionIds } : {}),
+              })),
             },
           });
           state.cart = [];
@@ -422,65 +938,6 @@ async function loadView(view) {
       if (bClose) bClose.onclick = async () => { try { const r = await api(`/hub/scoped/shifts/${openShift.id}/close`, { method: 'POST', body: { commandId: cmdId('cls'), actualCashIdr: Number(document.getElementById('c-actual').value), varianceReason: document.getElementById('c-reason').value.trim() || undefined } }); setToast(`Shift ditutup. Selisih ${formatIdr(r.varianceIdr)}.`); loadView('cashier'); } catch (e) { setBanner(friendlyError(e.message)); } };
       root.querySelectorAll('[data-pay]').forEach(b => { b.onclick = async () => { try { const r = await api(`/hub/scoped/orders/${b.dataset.pay}/pay`, { method: 'POST', body: { commandId: cmdId('pay'), tenders: [{ method: 'CASH', amountIdr: Number(b.dataset.due) }] } }); state.selectedReceipt = r.receipt; setToast(`Pembayaran lunas · Struk ${r.receipt.receiptNumber}.`); loadView('cashier'); } catch (e) { setBanner(friendlyError(e.message)); } }; });
       root.querySelectorAll('[data-rcp]').forEach(b => { b.onclick = async () => { try { state.selectedReceipt = await api(`/hub/scoped/receipts/${b.dataset.rcp}`); loadView('cashier'); } catch (e) { setBanner(friendlyError(e.message)); } }; });
-    } else if (view === 'catalog') {
-      const cat = await api('/hub/scoped/catalog');
-      root.innerHTML = `
-        <div class="page-head"><div><h1>Kelola Menu &amp; Harga (Revisi v${cat.version})</h1><p>Tambahkan kategori dan hidangan dengan harga integer IDR yang tervalidasi.</p></div></div>
-        <div class="split-2">
-          <div class="panel"><h2>Daftar Menu Aktif (${cat.catalog.items.length})</h2>
-            ${cat.catalog.items.length ? `<div class="menu-grid">${cat.catalog.items.map(i => `<article class="food-card">
-              <div class="food-stage ${i.categoryId === 'drinks' ? 'drink' : ''}"><img src="${photoForItem(i)}" alt="${esc(i.name)}" /></div>
-              <h3>${esc(i.name)}</h3>
-              <div class="food-foot"><span class="food-price">${formatIdr(i.price)}</span><small>${esc(i.sku)}</small></div>
-            </article>`).join('')}</div>` : '<div class="empty">Belum ada menu. Gunakan formulir di kanan untuk menambahkan hidangan pertama.</div>'}
-          </div>
-          <div class="panel"><h2>Tambah Hidangan Baru</h2>
-            <label for="m-name">Nama Hidangan</label><input id="m-name" placeholder="Contoh: Nasi Goreng Spesial" />
-            <label for="m-sku">Kode SKU</label><input id="m-sku" placeholder="Contoh: NG01" />
-            <label for="m-cat">Kategori</label><select id="m-cat"><option value="food">Makanan</option><option value="drinks">Minuman</option></select>
-            <label for="m-price">Harga Jual (IDR)</label><input id="m-price" type="number" min="0" value="35000" />
-            <button id="btn-save-item" class="btn w-full">Terbitkan Menu ke Katalog</button>
-          </div>
-        </div>`;
-      document.getElementById('btn-save-item').onclick = async () => {
-        try {
-          const next = structuredClone(cat.catalog);
-          const catId = document.getElementById('m-cat').value;
-          if (!next.categories.some(c => c.id === catId)) {
-            next.categories.push({ id: catId, name: catId === 'drinks' ? 'Minuman' : 'Makanan', active: true, parentId: null, sortOrder: next.categories.length + 1 });
-          }
-          const name = document.getElementById('m-name').value.trim();
-          const sku = document.getElementById('m-sku').value.trim().toUpperCase();
-          next.items.push({ id: `${catId}-${Date.now()}`, name, active: true, sku, categoryId: catId, price: Number(document.getElementById('m-price').value), groupIds: [], taxClass: 'standard' });
-          await api('/hub/scoped/catalog', { method: 'POST', body: { expectedVersion: cat.version, catalog: next } });
-          setToast(`Menu ${name} berhasil diterbitkan.`);
-          loadView('catalog');
-        } catch (e) { setBanner(friendlyError(e.message)); }
-      };
-    } else if (view === 'backoffice') {
-      const [approvals, inv, devices] = await Promise.all([
-        api('/hub/scoped/approvals?status=PENDING'),
-        api('/hub/scoped/reports/inventory'),
-        api('/hub/scoped/devices'),
-      ]);
-      root.innerHTML = `
-        <div class="page-head"><div><h1>Staf, Inventori &amp; Persetujuan</h1><p>Kontrol manajer untuk antrean persetujuan, bahan baku, dan perangkat terdaftar.</p></div></div>
-        <div class="grid">
-          <div class="panel"><h2>Antrean Persetujuan (${approvals.length})</h2>
-            ${approvals.length ? approvals.map(a => `<div class="row"><div><strong>${esc(a.kind)}</strong> · ${formatIdr(a.amount_idr)}<br><small>${esc(a.reason)}</small></div><div class="actions"><button class="btn secondary" data-app="${esc(a.id)}" data-ok="0">Tolak</button><button class="btn" data-app="${esc(a.id)}" data-ok="1">Setujui</button></div></div>`).join('') : '<div class="empty">Tidak ada permintaan persetujuan menunggu.</div>'}
-          </div>
-          <div class="panel"><h2>Stok Bahan Baku (${inv.ingredients.length})</h2>
-            ${inv.ingredients.map(i => `<div class="row"><span>${esc(i.name)}</span><strong>${i.balance} ${esc(i.unit)}</strong></div>`).join('') || '<div class="empty">Belum ada bahan baku.</div>'}
-            <div class="mt-10"><input id="i-id" placeholder="Kode bahan (mis: beras)" /><input id="i-name" placeholder="Nama bahan" /><div class="grid"><input id="i-unit" value="g" /><input id="i-qty" type="number" min="0" value="1000" placeholder="Stok awal" /></div><button id="btn-add-ing" class="btn secondary w-full">Tambah Bahan Baku</button></div>
-          </div>
-          <div class="panel"><h2>Staf &amp; Perangkat (${devices.length})</h2>
-            ${devices.map(d => `<div class="row"><span>${esc(d.name)} (${esc(d.kind)})</span><span class="pill-tag">${esc(d.status)}</span></div>`).join('') || '<div class="empty">Belum ada perangkat terdaftar.</div>'}
-            <div class="mt-10"><input id="s-user" placeholder="Username staf baru" /><input id="s-name" placeholder="Nama staf" /><input id="s-pass" type="password" placeholder="Kata sandi staf (min 12 karakter)" /><select id="s-role"><option value="CASH">Kasir</option><option value="WAIT">Pelayan</option><option value="KIT">Dapur</option><option value="MGR">Manajer</option></select><button id="btn-add-staff" class="btn w-full">Tambah Staf</button></div>
-          </div>
-        </div>`;
-      root.querySelectorAll('[data-app]').forEach(b => { b.onclick = async () => { try { await api(`/hub/scoped/approvals/${b.dataset.app}/decide`, { method: 'POST', body: { approve: b.dataset.ok === '1' } }); setToast('Keputusan persetujuan dicatat.'); loadView('backoffice'); } catch (e) { setBanner(friendlyError(e.message)); } }; });
-      document.getElementById('btn-add-ing').onclick = async () => { try { await api('/hub/scoped/inventory/ingredients', { method: 'POST', body: { id: document.getElementById('i-id').value.trim(), name: document.getElementById('i-name').value.trim(), unit: document.getElementById('i-unit').value.trim(), openingQty: Number(document.getElementById('i-qty').value) } }); setToast('Bahan baku disimpan.'); loadView('backoffice'); } catch (e) { setBanner(friendlyError(e.message)); } };
-      document.getElementById('btn-add-staff').onclick = async () => { try { await api('/hub/scoped/users', { method: 'POST', body: { username: document.getElementById('s-user').value.trim(), name: document.getElementById('s-name').value.trim(), password: document.getElementById('s-pass').value, role: document.getElementById('s-role').value } }); setToast('Staf baru berhasil ditambahkan.'); loadView('backoffice'); } catch (e) { setBanner(friendlyError(e.message)); } };
     }
   } catch (e) {
     if (e.status === 401) { state.token = ''; state.session = null; renderAuth(); setBanner('Sesi berakhir. Silakan masuk kembali.'); return; }

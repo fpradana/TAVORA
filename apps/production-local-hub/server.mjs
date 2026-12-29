@@ -10,6 +10,7 @@ import { createOperations } from './operations.mjs';
 import { createInventoryAndReports } from './inventory.mjs';
 import { certFingerprintSha256, createLanPairing } from './lan.mjs';
 import { createPrinting } from './printing.mjs';
+import { createMedia, mediaKeyPattern } from './media.mjs';
 
 const loopback = '127.0.0.1';
 const maxBody = 8192;
@@ -49,10 +50,23 @@ function requestBoundary(req, port, { tlsEnabled = false, allowedHosts = null } 
   if (req.method === 'GET') require(!req.headers['transfer-encoding'] && (!req.headers['content-length'] || req.headers['content-length'] === '0'), 'UNEXPECTED_BODY');
 }
 
-function readJson(req) {
+function respondBinary(res, status, bytes, contentType) {
+  if (res.destroyed || res.writableEnded) return;
+  res.writeHead(status, {
+    'Content-Type': contentType,
+    'Content-Length': bytes.length,
+    'Cache-Control': 'private, max-age=3600',
+    'X-Content-Type-Options': 'nosniff',
+    'Content-Security-Policy': "default-src 'none'; frame-ancestors 'none'",
+    'Connection': 'close',
+  });
+  res.end(bytes);
+}
+
+function readJson(req, limit = maxBody) {
   require(/^application\/json(?:;\s*charset=utf-8)?$/i.test(req.headers['content-type'] ?? '') && !req.headers['content-encoding'], 'JSON_REQUIRED', 415);
   const length = req.headers['content-length'];
-  require(length === undefined || /^\d+$/.test(length) && Number(length) <= maxBody, 'BODY_TOO_LARGE', 413);
+  require(length === undefined || /^\d+$/.test(length) && Number(length) <= limit, 'BODY_TOO_LARGE', 413);
   return new Promise((resolve, reject) => {
     let bytes = 0;
     const chunks = [];
@@ -60,7 +74,7 @@ function readJson(req) {
     const aborted = () => { cleanup(); reject(new AuthError('REQUEST_ABORTED')); };
     const data = chunk => {
       bytes += chunk.length;
-      if (bytes > maxBody) {
+      if (bytes > limit) {
         cleanup(); req.pause(); reject(new AuthError('BODY_TOO_LARGE', 413)); return;
       }
       chunks.push(chunk);
@@ -115,6 +129,7 @@ export async function startHub({ dataDir, port = 4320, host = loopback, lan = fa
   const inventory = createInventoryAndReports(clock, identity.auditMutation);
   const lanPairing = createLanPairing(clock, identity.auditMutation, fingerprintSha256);
   const printing = createPrinting(clock, identity.auditMutation, printerAdapter);
+  const media = createMedia(clock, identity.auditMutation);
   const requests = rateLimiter(120, clock);
   const credentials = rateLimiter(12, clock);
   const inFlight = new Set();
@@ -193,6 +208,14 @@ export async function startHub({ dataDir, port = 4320, host = loopback, lan = fa
         if (action === 'print-jobs') return respond(res, 200, await scoped((q, s) => printing.listJobs(q, s, { status: queryParams.get('status'), printerId: queryParams.get('printerId') })));
         if (action === 'kitchen/tickets') return respond(res, 200, await scoped((q, s) => operations.listKitchenTickets(q, s, queryParams.get('station'))));
         if (action === 'inventory/ingredients') return respond(res, 200, await scoped((q, s) => inventory.listIngredients(q, s)));
+        if (action === 'media') return respond(res, 200, await scoped((q, s) => media.listMedia(q, s)));
+        if (action === 'catalog/meta') return respond(res, 200, await scoped((q, s) => media.listItemMeta(q, s)));
+        if (action === 'branding') return respond(res, 200, await scoped((q, s) => media.readBranding(q, s)));
+        const mediaRead = /^media\/([a-z0-9-]+)$/.exec(action);
+        if (mediaRead && mediaKeyPattern.test(mediaRead[1])) {
+          const img = await scoped((q, s) => media.readImage(q, s, mediaRead[1]));
+          return respondBinary(res, 200, img.bytes, img.contentType);
+        }
         const receiptRead = new RegExp(`^receipts/(${uuid})$`).exec(action);
         if (receiptRead) return respond(res, 200, await scoped((q, s) => operations.readReceipt(q, s, receiptRead[1])));
         const orderRead = new RegExp(`^orders/(${uuid})$`).exec(action);
@@ -207,7 +230,11 @@ export async function startHub({ dataDir, port = 4320, host = loopback, lan = fa
         const mutations = {
           outlet: configuration.saveOutlet,
           catalog: configuration.saveCatalog,
+          'catalog/import-csv': configuration.importCatalogCsv,
           'catalog/quote': configuration.quoteCatalog,
+          'catalog/meta': media.saveItemMeta,
+          branding: media.saveBranding,
+          'media/upload': media.uploadImage,
           'financial-config': configuration.saveFinancial,
           'financial-config/approve': financial.approveFinancial,
           'financial-config/activate': financial.activateFinancialWithApproval,
@@ -224,8 +251,14 @@ export async function startHub({ dataDir, port = 4320, host = loopback, lan = fa
           'print-jobs': printing.queueJob,
         };
         if (Object.hasOwn(mutations, action)) {
-          const body = await readJson(req);
+          const limit = action === 'media/upload' ? 12 * 1024 * 1024 : (action === 'catalog' || action === 'catalog/import-csv') ? 262144 : maxBody;
+          const body = await readJson(req, limit);
           return respond(res, 200, await scoped((q, s) => mutations[action](q, s, body)));
+        }
+        const mediaDel = new RegExp(`^media/(${uuid})/delete$`).exec(action);
+        if (mediaDel) {
+          await readJson(req);
+          return respond(res, 200, await scoped((q, s) => media.deleteImage(q, s, mediaDel[1])));
         }
         const shiftAction = new RegExp(`^shifts/(${uuid})/(cash-movement|handover|close)$`).exec(action);
         if (shiftAction) {
@@ -352,6 +385,12 @@ export async function startHub({ dataDir, port = 4320, host = loopback, lan = fa
     return {
       base: `${tlsEnabled ? 'https' : 'http'}://${host === '0.0.0.0' ? loopback : host}:${boundPort}`,
       fingerprintSha256,
+      async getScope() {
+        return store.tx(null, async q => {
+          const p = await q.get('SELECT tenant_id,outlet_id FROM hub_profile WHERE singleton=1');
+          return p?.tenant_id ? { identityReady: true, tenantId: p.tenant_id, outletId: p.outlet_id } : { identityReady: false };
+        });
+      },
       close() {
         closing ??= (async () => {
           await new Promise((resolve, reject) => server.close(error => error ? reject(error) : resolve()));

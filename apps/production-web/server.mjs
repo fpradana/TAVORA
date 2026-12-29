@@ -18,21 +18,22 @@ const assets = {
   '/': { type: 'text/html; charset=utf-8', body: readFileSync(new URL('./index.html', import.meta.url), 'utf8') },
   '/style.css': { type: 'text/css; charset=utf-8', body: readFileSync(new URL('./style.css', import.meta.url), 'utf8') },
   '/app.js': { type: 'application/javascript; charset=utf-8', body: readFileSync(new URL('./app.js', import.meta.url), 'utf8') },
+  '/image-studio-client.js': { type: 'application/javascript; charset=utf-8', body: readFileSync(new URL('./image-studio-client.js', import.meta.url), 'utf8') },
 };
 
 const secHeaders = {
   'Cache-Control': 'no-store',
   'X-Content-Type-Options': 'nosniff',
   'X-Frame-Options': 'DENY',
-  'Content-Security-Policy': "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; frame-ancestors 'none'; base-uri 'none'",
+  'Content-Security-Policy': "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; object-src 'none'; frame-ancestors 'none'; base-uri 'none'",
 };
 
-async function readJsonBody(req) {
+async function readJsonBody(req, limit = maxBody) {
   let total = 0;
   const chunks = [];
   for await (const c of req) {
     total += c.length;
-    if (total > maxBody) {
+    if (total > limit) {
       const err = new Error('BODY_TOO_LARGE');
       err.status = 413;
       throw err;
@@ -50,12 +51,15 @@ export async function startProductionWeb({
   dataDir = null,
   firstRunBootstrapToken = null,
   initialScope = null,
+  resolveScope = null,
 } = {}) {
   if (!hubUrl) throw Error('WEB_HUB_URL_REQUIRED');
   let boundPort = port;
   let pendingBootToken = firstRunBootstrapToken;
   const scopeFile = dataDir ? join(dirname(dataDir), 'web-scope.json') : null;
-  let knownScope = initialScope ? { tenantId: initialScope.tenantId, outletId: initialScope.outletId } : null;
+  let knownScope = initialScope?.tenantId && initialScope?.outletId
+    ? { tenantId: initialScope.tenantId, outletId: initialScope.outletId }
+    : null;
   if (!knownScope && scopeFile && existsSync(scopeFile)) {
     try {
       const parsed = JSON.parse(readFileSync(scopeFile, 'utf8'));
@@ -67,6 +71,20 @@ export async function startProductionWeb({
     if (scopeFile) {
       try { writeFileSync(scopeFile, JSON.stringify(scope), 'utf8'); } catch {}
     }
+  };
+  const ensureScope = async () => {
+    if (resolveScope) {
+      try {
+        const live = await resolveScope();
+        if (live?.identityReady && live.tenantId && live.outletId) {
+          if (!knownScope || knownScope.tenantId !== live.tenantId || knownScope.outletId !== live.outletId) {
+            persistScope({ tenantId: live.tenantId, outletId: live.outletId });
+          }
+          return knownScope;
+        }
+      } catch {}
+    }
+    return knownScope;
   };
 
   const makeClient = () => createHubClient({ baseUrl: hubUrl, caPem, pinnedFingerprintSha256 });
@@ -101,11 +119,12 @@ export async function startProductionWeb({
       // Friendly context endpoint: never exposes bootstrap token or internal transport jargon.
       if (req.method === 'GET' && url.pathname === '/app/context') {
         const h = await makeClient().get('/api/v1/health');
+        const resolved = await ensureScope();
         return send(200, {
           online: h.status === 200,
           bootstrapped: Boolean(h.data?.identityReady),
           hasGuidedBootstrap: Boolean(pendingBootToken),
-          hasScope: Boolean(knownScope),
+          hasScope: Boolean(resolved),
         });
       }
 
@@ -136,11 +155,12 @@ export async function startProductionWeb({
         return send(201, { bootstrapped: true, scope: knownScope, autoLogin: true, token: loginRes.data.token, session: loginRes.data.session });
       }
 
-      // Friendly login: resolves scope automatically when known (no UUID fields required for ordinary users).
+      // Friendly login: resolves scope automatically from hub.sqlite (no UUID fields or manual web-scope.json required).
       if (req.method === 'POST' && url.pathname === '/app/login') {
         const body = await readJsonBody(req);
-        const tId = knownScope?.tenantId || body.tenantId;
-        const oId = knownScope?.outletId || body.outletId;
+        const resolved = await ensureScope();
+        const tId = resolved?.tenantId || body.tenantId;
+        const oId = resolved?.outletId || body.outletId;
         if (!tId || !oId) return send(400, { code: 'OUTLET_SCOPE_REQUIRED' });
         const loginBody = { username: body.username, password: body.password };
         if (body.deviceId && body.deviceSecret) {
@@ -152,13 +172,16 @@ export async function startProductionWeb({
         return send(r.status, r.status === 200 ? { ...r.data, scope: knownScope } : r.data);
       }
 
-      // Scoped authoritative Hub proxy (auto-resolves knownScope for /hub/scoped/*).
+      // Scoped authoritative Hub proxy (auto-resolves scope from hub.sqlite for /hub/scoped/* & supports binary media).
       if (url.pathname.startsWith('/hub/scoped/') || url.pathname.startsWith('/hub/api/v1/')) {
         const client = makeClient();
         let hubPath;
+        let tail = '';
         if (url.pathname.startsWith('/hub/scoped/')) {
-          if (!knownScope) return send(400, { code: 'OUTLET_SCOPE_REQUIRED' });
-          hubPath = `/api/v1/tenants/${knownScope.tenantId}/outlets/${knownScope.outletId}/${url.pathname.slice('/hub/scoped/'.length)}${url.search}`;
+          const resolved = await ensureScope();
+          if (!resolved) return send(400, { code: 'OUTLET_SCOPE_REQUIRED' });
+          tail = url.pathname.slice('/hub/scoped/'.length);
+          hubPath = `/api/v1/tenants/${resolved.tenantId}/outlets/${resolved.outletId}/${tail}${url.search}`;
         } else {
           hubPath = url.pathname.slice(4) + url.search;
         }
@@ -166,8 +189,16 @@ export async function startProductionWeb({
         const devId = req.headers['x-tavora-device-id'];
         const devSec = req.headers['x-tavora-device-secret'];
         client.setAuth(token, devId && devSec ? { deviceId: String(devId), deviceSecret: String(devSec) } : null);
-        const body = req.method === 'POST' ? await readJsonBody(req) : undefined;
+        const limit = (tail === 'media/upload' || hubPath.includes('/media/upload'))
+          ? 12 * 1024 * 1024
+          : (tail.startsWith('catalog') || hubPath.includes('/catalog'))
+            ? 262144
+            : maxBody;
+        const body = req.method === 'POST' ? await readJsonBody(req, limit) : undefined;
         const upstream = req.method === 'GET' ? await client.get(hubPath) : await client.post(hubPath, body);
+        if (upstream.contentType && upstream.contentType.startsWith('image/') && upstream.rawBuffer) {
+          return send(upstream.status || 200, upstream.rawBuffer, upstream.contentType);
+        }
         return send(upstream.status || 502, upstream.data ?? { code: 'HUB_BAD_GATEWAY' });
       }
 

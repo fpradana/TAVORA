@@ -30,6 +30,7 @@ export function buildPortablePackage(outputDir) {
     ['rc114/app/packages/catalog-core', 'rc114/app/packages/catalog-core'],
     ['rc114/app/apps/unified-lab/customer.css', 'rc114/app/apps/unified-lab/customer.css'],
     ['rc114/app/apps/unified-lab/menu-images', 'rc114/app/apps/unified-lab/menu-images'],
+    ['rc114/app/scripts/image-studio.py', 'rc114/app/scripts/image-studio.py'],
     ['rc114/app/apps/ops-lab/style.css', 'rc114/app/apps/ops-lab/style.css'],
     ['rc114/app/apps/owner-lab/style.css', 'rc114/app/apps/owner-lab/style.css'],
   ];

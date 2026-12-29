@@ -56,9 +56,13 @@ export function createHubClient({ baseUrl, caPem = null, pinnedFingerprintSha256
         const chunks = [];
         res.on('data', c => chunks.push(c));
         res.on('end', () => {
+          const buf = Buffer.concat(chunks);
+          const contentType = res.headers['content-type'] || '';
           let data = null;
-          try { data = JSON.parse(Buffer.concat(chunks).toString('utf8')); } catch {}
-          resolve({ status: res.statusCode ?? 0, data });
+          if (contentType.includes('application/json') || !contentType.startsWith('image/')) {
+            try { data = JSON.parse(buf.toString('utf8')); } catch {}
+          }
+          resolve({ status: res.statusCode ?? 0, data, rawBuffer: buf, contentType });
         });
       });
       req.on('timeout', () => { req.destroy(new HubClientError('HUB_TIMEOUT', 0)); });

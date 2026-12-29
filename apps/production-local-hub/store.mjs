@@ -11,9 +11,11 @@ import { operationsSchema } from './operations.mjs';
 import { inventorySchema } from './inventory.mjs';
 import { lanSchema } from './lan.mjs';
 import { printingSchema } from './printing.mjs';
+import { mediaSchema } from './media.mjs';
 
 const v3Schema = financialSchema + operationsSchema + inventorySchema;
 const v4Schema = lanSchema + printingSchema;
+const v5Schema = mediaSchema;
 
 const repo = fileURLToPath(new URL('../../', import.meta.url));
 const identitySchema = readFileSync(new URL('../../rc114/app/packages/auth-core/lab.sql', import.meta.url), 'utf8');
@@ -21,7 +23,7 @@ const databaseName = 'hub.sqlite';
 const lockName = 'HUB_RUNNING.lock';
 const files = new Set([databaseName, databaseName + '-wal', databaseName + '-shm', databaseName + '-journal', lockName]);
 const applicationId = 0x54415648;
-const version = 4;
+const version = 5;
 export const bootstrapTtl = 15 * 60_000;
 const tokenPattern = /^[a-f0-9]{64}$/;
 
@@ -227,7 +229,7 @@ export async function initializeHub(dir, { now = Date.now } = {}) {
     db.exec('BEGIN IMMEDIATE');
     try {
       claimSidecars();
-      db.exec(identitySchema + schema + configurationSchema + v3Schema + v4Schema + `PRAGMA application_id=${applicationId}; PRAGMA user_version=${version};`);
+      db.exec(identitySchema + schema + configurationSchema + v3Schema + v4Schema + v5Schema + `PRAGMA application_id=${applicationId}; PRAGMA user_version=${version};`);
       db.prepare('INSERT INTO hub_profile(singleton,bootstrap_hash,issued_ms,expires_ms) VALUES(1,?,?,?)').run(digest(boot.token), boot.issued, boot.expiresAt);
       db.prepare('INSERT INTO hub_security_audit(id,at_ms,event) VALUES(?,?,?)').run(randomUUID(), clock(), 'BOOTSTRAP_ISSUED');
       db.exec('COMMIT');
@@ -259,6 +261,7 @@ export function openHubStore(dir) {
         if(storedVersion<2) db.exec(configurationSchema);
         if(storedVersion<3) db.exec(v3Schema);
         if(storedVersion<4) db.exec(v4Schema);
+        if(storedVersion<5) db.exec(v5Schema);
         db.exec(`PRAGMA user_version=${version};`);
         db.exec('COMMIT');
       } catch(error){db.exec('ROLLBACK');throw error;}

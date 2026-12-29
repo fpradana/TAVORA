@@ -300,7 +300,12 @@ export class LocalHubEngine implements RestaurantSimEngine {
         orderType: input.tableId ? 'DINE_IN' : 'TAKEAWAY',
         ...(input.tableId ? { tableId: input.tableId } : {}),
         ...(input.note ? { note: input.note } : {}),
-        items: input.selections.map(s => ({ itemId: s.itemId, qty: s.qty })),
+        items: input.selections.map(s => ({
+          itemId: s.itemId,
+          qty: s.qty,
+          ...(s.variantId ? { variantId: s.variantId } : {}),
+          ...(s.optionIds?.length ? { optionIds: s.optionIds } : {}),
+        })),
       },
     );
     if (input.sendToKitchen) {

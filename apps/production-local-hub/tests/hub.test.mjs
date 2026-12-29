@@ -546,7 +546,7 @@ test('v1 identity migration is additive, transactional and preserves credentials
   assert.equal((await f.call(path(s)+'/devices',{headers:auth(fresh)})).data[0].id,device.id);
   assert.equal((await f.call(path(s)+'/catalog',{headers:auth(fresh)})).data.version,0);
   assert((await f.call(path(s)+'/audit',{headers:auth(fresh)})).data.identity.some(x=>x.action==='DEVICE_ENROLLED'));
-  await f.stop();const migrated=f.db();try{assert.equal(migrated.prepare('PRAGMA user_version').get().user_version,4);assert.equal(migrated.prepare('SELECT count(*) n FROM tenants').get().n,1);}finally{migrated.close();}
+  await f.stop();const migrated=f.db();try{assert.equal(migrated.prepare('PRAGMA user_version').get().user_version,5);assert.equal(migrated.prepare('SELECT count(*) n FROM tenants').get().n,1);}finally{migrated.close();}
 });
 
 test('outlet, catalog and financial writes roll back when atomic audit insert fails',async t=>{

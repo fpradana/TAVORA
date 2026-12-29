@@ -1,5 +1,5 @@
 import { AuthError } from './auth.mjs';
-import { CatalogError, emptyCatalog, validateCatalog, quote } from '../../rc114/app/packages/catalog-core/index.js';
+import { CatalogError, emptyCatalog, validateCatalog, parseItemCSV, quote } from '../../rc114/app/packages/catalog-core/index.js';
 
 export const configurationSchema = `
 CREATE TABLE hub_outlet_details (
@@ -125,6 +125,27 @@ export function createConfiguration(now,audit) {
       await q.run('INSERT INTO hub_catalog_versions VALUES(?,?,?,?,?,?)',...scope(s),version,JSON.stringify(catalog),s.userId,publishedAt);
       await audit(q,s,'CATALOG_PUBLISHED',`${s.outletId}:${version}`);
       return {version,catalog,publishedAt};
+    },
+    async importCatalogCsv(q,s,input){
+      manager(s);exact(input,['expectedVersion','csv']);const previous=await latestCatalog(q,s);versionGuard(input.expectedVersion,previous.version);
+      require(typeof input.csv==='string' && input.csv.length>0 && input.csv.length<=200000,'INVALID_CSV');
+      let parsed;
+      try { parsed=parseItemCSV(input.csv); } catch(error){ if(error instanceof CatalogError) throw new AuthError(error.code); throw error; }
+      const next=structuredClone(previous.catalog);
+      for(const row of parsed){
+        if(!next.categories.some(c=>c.id===row.categoryId)){
+          next.categories.push({id:row.categoryId,name:row.categoryId,active:true,parentId:null,sortOrder:next.categories.length+1});
+        }
+        const idx=next.items.findIndex(i=>i.id===row.id);
+        const item={id:row.id,sku:row.sku,name:row.name,categoryId:row.categoryId,price:row.price,active:row.active,groupIds:idx>=0?next.items[idx].groupIds:[],taxClass:idx>=0?next.items[idx].taxClass:'standard'};
+        if(idx>=0) next.items[idx]=item; else next.items.push(item);
+      }
+      const catalog=validatedCatalog(next);
+      const version=previous.version+1,publishedAt=now();
+      require(previous.publishedAt===null || publishedAt>=previous.publishedAt,'CLOCK_CONFLICT',409);
+      await q.run('INSERT INTO hub_catalog_versions VALUES(?,?,?,?,?,?)',...scope(s),version,JSON.stringify(catalog),s.userId,publishedAt);
+      await audit(q,s,'CATALOG_CSV_IMPORTED',`${s.outletId}:${version}:${parsed.length}`);
+      return {version,catalog,publishedAt,importedCount:parsed.length};
     },
     async quoteCatalog(q,s,input){
       catalogReader(s);exact(input,['expectedVersion','itemId','qty'],['variantId','optionIds']);

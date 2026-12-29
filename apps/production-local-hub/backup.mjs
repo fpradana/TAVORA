@@ -96,7 +96,7 @@ export async function createEncryptedBackup(dataDir, backupFile, passphrase, { n
 /**
  * Preflight & decrypt backup in memory without touching any live or target directory.
  */
-export function preflightRestore(backupFile, passphrase, { maxSupportedSchema = 4 } = {}) {
+export function preflightRestore(backupFile, passphrase, { maxSupportedSchema = 5 } = {}) {
   let bundle;
   try {
     bundle = JSON.parse(readFileSync(resolve(backupFile), 'utf8'));

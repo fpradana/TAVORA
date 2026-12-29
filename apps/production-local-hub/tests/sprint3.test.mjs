@@ -85,7 +85,7 @@ test('Execution D/G: CLI diagnose/backup/restore-preflight/restore and portable 
   assert.equal(spawnSync(process.execPath, [cli, 'init', dir], { encoding: 'utf8', env }).status, 0);
   const diag = spawnSync(process.execPath, [cli, 'diagnose', dir], { encoding: 'utf8', env });
   assert.equal(diag.status, 0, diag.stderr);
-  assert.equal(JSON.parse(diag.stdout).schemaVersion, 4);
+  assert.equal(JSON.parse(diag.stdout).schemaVersion, 5);
 
   assert.equal(spawnSync(process.execPath, [cli, 'backup', dir, bkpFile], { encoding: 'utf8', env }).status, 0);
   const pre = spawnSync(process.execPath, [cli, 'restore-preflight', bkpFile], { encoding: 'utf8', env });
