@@ -1,0 +1,144 @@
+// Priority 3: Real unsigned Windows self-extracting installer builder via built-in iexpress.exe.
+// Preserves existing hub.sqlite data on upgrade; never embeds credentials; labels artifact UNSIGNED.
+import { createHash } from 'node:crypto';
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import { buildPortablePackage } from './package-portable-hub.mjs';
+
+const repoRoot = resolve(fileURLToPath(new URL('..', import.meta.url)));
+
+const INSTALL_PS1 = `param(
+  [string]$InstallDir = "$env:LOCALAPPDATA\\TAVORA-LocalHub",
+  [string]$DataDir = "$env:LOCALAPPDATA\\TAVORA-LocalHub-Data"
+)
+$ErrorActionPreference = 'Stop'
+Write-Host "Installing TAVORA V1 Local Hub (UNSIGNED) to $InstallDir ..."
+New-Item -ItemType Directory -Force -Path $InstallDir | Out-Null
+
+# Non-destructive upgrade: copy app files only, NEVER touch DataDir business database!
+$src = Split-Path -Parent $MyInvocation.MyCommand.Path
+foreach ($item in @('apps','rc114','start-hub.cmd','diagnose-hub.cmd','backup-hub.cmd','PORTABLE_MANIFEST.json')) {
+  $p = Join-Path $src $item
+  if (Test-Path $p) { Copy-Item -Path $p -Destination $InstallDir -Recurse -Force }
+}
+
+# Create private ACL data directory if missing (never overwrite existing hub.sqlite)
+if (-not (Test-Path $DataDir)) {
+  New-Item -ItemType Directory -Force -Path $DataDir | Out-Null
+  $sid = [Security.Principal.WindowsIdentity]::GetCurrent().User
+  $acl = [IO.Directory]::GetAccessControl($DataDir)
+  $acl.SetOwner($sid)
+  $acl.SetAccessRuleProtection($true, $false)
+  foreach ($r in $acl.GetAccessRules($true, $true, [Security.Principal.SecurityIdentifier])) { $acl.RemoveAccessRuleAll($r) }
+  foreach ($id in @($sid, [Security.Principal.SecurityIdentifier]::new('S-1-5-18'), [Security.Principal.SecurityIdentifier]::new('S-1-5-32-544'))) {
+    $acl.AddAccessRule([Security.AccessControl.FileSystemAccessRule]::new($id, 'FullControl', 'ContainerInherit,ObjectInherit', 'None', 'Allow'))
+  }
+  [IO.Directory]::SetAccessControl($DataDir, $acl)
+}
+
+$manifest = @{
+  product = 'TAVORA V1 Local Hub'
+  installerSigned = $false
+  installDir = $InstallDir
+  dataDir = $DataDir
+  installedAt = (Get-Date).ToString('o')
+  commercialGate = 'HOLD'
+  productionGate = 'NO_GO'
+} | ConvertTo-Json -Depth 3
+Set-Content -Path (Join-Path $InstallDir 'INSTALL_MANIFEST.json') -Value $manifest -Encoding UTF8
+Write-Host "TAVORA Local Hub installed. Existing data preserved in $DataDir."
+`;
+
+export function buildWindowsInstaller(outDir) {
+  const out = resolve(outDir);
+  mkdirSync(out, { recursive: true });
+  const stage = join(out, 'portable-stage');
+  const portableManifest = buildPortablePackage(stage);
+  writeFileSync(join(stage, 'install.ps1'), INSTALL_PS1, 'utf8');
+
+  const zipPath = join(out, 'tavora-local-hub-payload.zip');
+  if (existsSync(zipPath)) rmSync(zipPath, { force: true });
+
+  // Package payload ZIP via PowerShell Compress-Archive (Windows) or skip EXE on non-Windows.
+  if (process.platform !== 'win32') {
+    return { status: 'PORTABLE_ONLY_NON_WINDOWS', stage, portableManifest };
+  }
+
+  const psZip = spawnSync('powershell.exe', [
+    '-NoProfile', '-NonInteractive', '-Command',
+    `Compress-Archive -Path '${stage}\\*' -DestinationPath '${zipPath}' -Force`,
+  ], { encoding: 'utf8', timeout: 60000 });
+  if (psZip.status !== 0) throw Error(`ZIP_FAILED: ${psZip.stderr}`);
+
+  const setupCmd = join(out, 'run-install.cmd');
+  writeFileSync(
+    setupCmd,
+    '@echo off\r\npowershell -NoProfile -ExecutionPolicy Bypass -Command "Expand-Archive -Path \'%~dp0tavora-local-hub-payload.zip\' -DestinationPath \'%TEMP%\\tavora-setup-extract\' -Force; & \'%TEMP%\\tavora-setup-extract\\install.ps1\'"\r\n',
+    'utf8',
+  );
+
+  const exePath = join(out, 'TAVORA-LocalHub-Setup-Unsigned.exe');
+  const sedPath = join(out, 'tavora-setup.sed');
+  const sed = `[Version]
+Class=IEXPRESS
+SEDVersion=3
+[Options]
+PackagePurpose=InstallApp
+ShowInstallProgramWindow=0
+HideExtractAnimation=1
+UseLongFileName=1
+InsideCompressed=0
+CAB_FixedSize=0
+CAB_ResvCodeSigning=0
+RebootMode=N
+InstallPrompt=
+DisplayLicense=
+FinishMessage=TAVORA Local Hub (UNSIGNED) installation complete.
+TargetName=${exePath}
+FriendlyName=TAVORA Local Hub Setup (Unsigned)
+AppLaunched=cmd /c run-install.cmd
+PostInstallCmd=<None>
+AdminQuietInstCmd=cmd /c run-install.cmd
+UserQuietInstCmd=cmd /c run-install.cmd
+SourceFiles=SourceFiles
+[Strings]
+FILE0="tavora-local-hub-payload.zip"
+FILE1="run-install.cmd"
+[SourceFiles]
+SourceFiles0=${out}\\
+[SourceFiles0]
+%FILE0%=
+%FILE1%=
+`;
+  writeFileSync(sedPath, sed, 'utf8');
+
+  const iex = spawnSync(join(process.env.SystemRoot, 'System32', 'iexpress.exe'), ['/N', '/Q', sedPath], {
+    encoding: 'utf8',
+    timeout: 60000,
+    windowsHide: true,
+  });
+  if (iex.status !== 0 || !existsSync(exePath)) {
+    throw Error(`IEXPRESS_FAILED (${iex.status}): ${iex.stderr || iex.stdout}`);
+  }
+  const exeBytes = readFileSync(exePath);
+  const sha256 = createHash('sha256').update(exeBytes).digest('hex');
+  const meta = {
+    artifact: 'TAVORA-LocalHub-Setup-Unsigned.exe',
+    signed: false,
+    bytes: exeBytes.length,
+    sha256,
+    portableFileCount: portableManifest.fileCount,
+    commercialGate: 'HOLD',
+    productionGate: 'NO_GO',
+  };
+  writeFileSync(join(out, 'INSTALLER_CHECKSUM.json'), JSON.stringify(meta, null, 2) + '\n', 'utf8');
+  return { status: 'BUILT_UNSIGNED_INSTALLER', exePath, meta };
+}
+
+if (process.argv[1] && resolve(process.argv[1]) === resolve(fileURLToPath(import.meta.url))) {
+  const target = process.argv[2] || join(repoRoot, 'dist', 'windows-installer');
+  const res = buildWindowsInstaller(target);
+  process.stdout.write(JSON.stringify(res, null, 2) + '\n');
+}

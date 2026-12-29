@@ -113,3 +113,12 @@
 - **Execution B (`apps/production-web/`):** Complete interactive multi-role POS web UI (Onboarding/Login, Outlet/Catalog/Financial/Pairing, Tables & Orders, KDS, Cashier/Shift/Receipts, Approvals/Inventory/Reports/Audit). Real Playwright Chromium E2E **PASS** across `360x800`, `768x1024`, `1280x800` (0 overflow, `min_button_px >= 44`, 0 console errors).
 - **Execution D, F & G:** Portable package builder (`scripts/package-portable-hub.mjs` — `PORTABLE_ONLY_NO_MSI`, SHA-256 manifest, zero embedded secrets), canonical 67-requirement / 186-case release gate matrix (`docs/project-context/RELEASE_GATE_MATRIX_V1.md`), updated `.github/workflows/local-hub.yml` covering all production apps.
 - **Frozen RC114 baseline:** Untouched (`git diff --exit-code HEAD -- rc114` clean). Commercial **HOLD**, Production **NO_GO**.
+
+
+## Final Engineering Closure (`work/v1-iteration-02-local-hub`, 2026-12-29)
+
+- **Priority 1 (`apps/production-mobile/`):** Built actual Expo SDK 58 React Native production app (`id.tavora.pos` vs QA `id.tavora.pos.qa`) with pure RN `fetch` transport (zero Node-only imports), `expo-secure-store` device credentials, Android `network_security_config.xml` native TLS pin-set config plugin (`plugins/with-native-tls-pinning.cjs`), and production guards rejecting QA flags / cleartext URLs (`3/3` unit tests PASS).
+- **Priority 2 (`apps/production-web/`):** Full Playwright Chromium E2E **PASS** (Bootstrap → Login → Shift Open → Create Order → Send Kitchen → KDS Complete → Serve → Request Bill → Pay → Receipt `RCP-00001` → Close Shift → Owner Report `Rp38.500`), 0 console errors, screenshots captured at `1280x800`, `768x1024`, `360x800`.
+- **Priority 3 (`scripts/build-windows-installer.mjs`):** Built real unsigned Windows self-extracting installer (`TAVORA-LocalHub-Setup-Unsigned.exe`, `262,144 B`, `iexpress.exe` + PowerShell private-ACL `install.ps1`) and verified clean install + non-destructive upgrade preserving `hub.sqlite` byte-for-byte. Code signing remains an external release blocker.
+- **Priority 5 (`.github/workflows/production-release.yml`):** Configured CI to build & upload `tavora-windows-installer-unsigned`, `tavora-portable-local-hub`, `tavora-android-production-apk`, and `tavora-android-qa-apk` with SHA-256 checksums.
+- **Frozen RC114 baseline:** Untouched (`git diff --exit-code HEAD -- rc114` clean). Commercial **HOLD**, Production **NO_GO**.

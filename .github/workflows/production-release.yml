@@ -1,0 +1,82 @@
+name: TAVORA V1 Production Release Artifacts
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ['work/**']
+    paths:
+      - 'apps/production-local-hub/**'
+      - 'apps/production-web/**'
+      - 'apps/production-mobile/**'
+      - 'scripts/package-portable-hub.mjs'
+      - 'scripts/build-windows-installer.mjs'
+      - '.github/workflows/production-release.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  windows-installer-and-portable:
+    name: Windows Unsigned Installer & Portable Package
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444
+        with:
+          node-version: '22'
+      - name: Build portable package & unsigned Windows installer
+        run: |
+          node scripts/package-portable-hub.mjs "$env:RUNNER_TEMP\tavora-portable"
+          node scripts/build-windows-installer.mjs "$env:RUNNER_TEMP\tavora-installer"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: tavora-windows-installer-unsigned
+          path: |
+            ${{ runner.temp }}/tavora-installer/TAVORA-LocalHub-Setup-Unsigned.exe
+            ${{ runner.temp }}/tavora-installer/INSTALLER_CHECKSUM.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: tavora-portable-local-hub
+          path: |
+            ${{ runner.temp }}/tavora-installer/tavora-local-hub-payload.zip
+            ${{ runner.temp }}/tavora-portable/PORTABLE_MANIFEST.json
+
+  android-production-and-qa-apk:
+    name: Android APK (${{ matrix.profile }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [production, qa]
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444
+        with:
+          node-version: '22'
+      - uses: actions/setup-java@c5195efecf7bdfc987ee8bae7a71cb8b11521c00
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Install production-mobile dependencies & verify
+        working-directory: apps/production-mobile
+        env:
+          TAVORA_BUILD_PROFILE: ${{ matrix.profile }}
+        run: |
+          npm install --no-audit --no-fund
+          npm run typecheck
+          node --experimental-strip-types --test tests/mobile.test.mjs
+          npx expo export --platform android --output-dir "$RUNNER_TEMP/expo-export-${{ matrix.profile }}"
+          npx expo prebuild --platform android --no-install
+      - name: Assemble Android Release APK
+        working-directory: apps/production-mobile/android
+        run: |
+          ./gradlew :app:assembleRelease --no-daemon --stacktrace
+          sha256sum app/build/outputs/apk/release/app-release.apk > app/build/outputs/apk/release/SHA256SUMS.txt
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: tavora-android-${{ matrix.profile }}-apk
+          path: |
+            apps/production-mobile/android/app/build/outputs/apk/release/app-release.apk
+            apps/production-mobile/android/app/build/outputs/apk/release/SHA256SUMS.txt
