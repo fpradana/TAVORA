@@ -1,36 +1,40 @@
-// RC114 food photography resolver for Production Mobile (copied read-only from rc114/app/apps/mobile/assets/menu).
+// Static offline-bundled food photography and category visuals reused from rc114/app/apps/unified-lab/menu-images/.
+// All assets are compiled directly into the native bundle (works in airplane mode, zero remote dependencies).
+
 import type { ImageSourcePropType } from 'react-native';
 
-const ASSETS = {
+export const MENU_IMAGES: Record<string, ImageSourcePropType> = {
   rice: require('../assets/menu/rice.webp'),
   tea: require('../assets/menu/tea.webp'),
   noodles: require('../assets/menu/noodles.webp'),
   orange: require('../assets/menu/orange.webp'),
+  omelette: require('../assets/menu/omelette.png'),
+  mineral: require('../assets/menu/mineral.png'),
   satay: require('../assets/menu/satay.webp'),
   geprek: require('../assets/menu/geprek.webp'),
   coffee: require('../assets/menu/coffee.webp'),
   banana: require('../assets/menu/banana.webp'),
-  mineral: require('../assets/menu/mineral.png'),
-  omelette: require('../assets/menu/omelette.png'),
-} as const;
+};
 
-export function getMenuImage(name: string, code = ''): ImageSourcePropType {
-  const key = `${name} ${code}`.toLowerCase();
-  if (/kopi|coffee|latte|espresso|americano/.test(key)) return ASSETS.coffee;
-  if (/teh|tea|matcha/.test(key)) return ASSETS.tea;
-  if (/jeruk|orange|jus|juice/.test(key)) return ASSETS.orange;
-  if (/mineral|air/.test(key)) return ASSETS.mineral;
-  if (/mie|bakmi|noodle|kwetiau/.test(key)) return ASSETS.noodles;
-  if (/sate|satay/.test(key)) return ASSETS.satay;
-  if (/geprek|ayam|chicken/.test(key)) return ASSETS.geprek;
-  if (/pisang|banana|snack|gorengan|kentang/.test(key)) return ASSETS.banana;
-  if (/telur|omelet/.test(key)) return ASSETS.omelette;
-  return ASSETS.rice;
+export const CATEGORY_IMAGES: Record<string, ImageSourcePropType> = {
+  food: MENU_IMAGES.rice!,
+  drink: MENU_IMAGES.orange!,
+  snack: MENU_IMAGES.banana!,
+};
+
+export const HERO_FOOD_IMAGE: ImageSourcePropType = MENU_IMAGES.rice!;
+
+export function getMenuImage(itemId: string): ImageSourcePropType {
+  return MENU_IMAGES[itemId] ?? MENU_IMAGES.rice!;
 }
 
-export function getCategoryStageBg(category = ''): string {
-  const c = category.toLowerCase();
-  if (/minum|drink|kopi|teh|bev/.test(c)) return '#EAF0E5';
-  if (/camil|snack|dessert/.test(c)) return '#F5E9DC';
-  return '#F1EEE5';
+export function getCategoryStageBg(categoryId: string): string {
+  switch (categoryId) {
+    case 'drink':
+      return '#EAF0E5'; // customer.css EA25 .item[data-category=drink] .item-media
+    case 'snack':
+      return '#F5E9DC'; // customer.css EA25 .item[data-category=snack] .item-media
+    default:
+      return '#F1EEE5'; // customer.css EA25 .item-media
+  }
 }

@@ -71,3 +71,29 @@ test('Priority 1: RN transport enforces HTTPS in production, role isolation, ret
   assert.deepEqual(res, { ok: true });
   assert.equal(calls, 2);
 });
+
+test('P0 Mobile Restoration: all 6 CP50 workspaces & design system are directly reused without stubs', () => {
+  const required = [
+    'src/design-system.tsx',
+    'src/menu-assets.ts',
+    'src/sim-catalog.ts',
+    'src/sim-customer.tsx',
+    'src/sim-waiter.tsx',
+    'src/sim-kitchen.tsx',
+    'src/sim-cashier.tsx',
+    'src/sim-manager.tsx',
+    'src/sim-owner.tsx',
+    'src/sim-item-modal.tsx',
+    'src/hub-engine.ts',
+    'src/onboarding.tsx',
+  ];
+  for (const rel of required) {
+    const text = readFileSync(join(root, rel), 'utf8');
+    assert(text.length > 500, `Expected full CP50 implementation in ${rel}`);
+  }
+  const indexSrc = readFileSync(join(root, 'app/index.tsx'), 'utf8');
+  assert(indexSrc.includes('!isProduction && qaStandaloneMode'), 'QA switcher must be strictly gated behind !isProduction');
+  const onboardingSrc = readFileSync(join(root, 'src/onboarding.tsx'), 'utf8');
+  assert(onboardingSrc.includes('placeholderTextColor="#69736A"'), 'Android inputs must declare readable placeholderTextColor');
+  assert(onboardingSrc.includes('parsePairingInput'), 'Guided onboarding must parse pairing links without manual UUIDs');
+});
