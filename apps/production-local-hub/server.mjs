@@ -4,6 +4,9 @@ import { AuthError } from './auth.mjs';
 import { assertSupportedNode, clockFrom, openHubStore } from './store.mjs';
 import { createIdentity } from './identity.mjs';
 import { createConfiguration } from './configuration.mjs';
+import { createFinancialGovernance } from './financial.mjs';
+import { createOperations } from './operations.mjs';
+import { createInventoryAndReports } from './inventory.mjs';
 
 const loopback = '127.0.0.1';
 const maxBody = 8192;
@@ -88,8 +91,8 @@ function tokenOf(req) {
   return auth.slice(7);
 }
 
-/** @param {{dataDir?:string,port?:number,host?:string,lan?:boolean,now?:()=>number}} options */
-export async function startHub({ dataDir, port = 4320, host = loopback, lan = false, now = Date.now } = {}) {
+/** @param {{dataDir?:string,port?:number,host?:string,lan?:boolean,now?:()=>number,allowSyntheticPolicyActivation?:boolean}} options */
+export async function startHub({ dataDir, port = 4320, host = loopback, lan = false, now = Date.now, allowSyntheticPolicyActivation = false } = {}) {
   // Certificates, trust provisioning and secure LAN discovery are not implemented in this iteration.
   if (host !== loopback || lan !== false) throw Error('HUB_LAN_DISABLED');
   if (!Number.isInteger(port) || port < 0 || port > 65535) throw Error('HUB_INVALID_PORT');
@@ -97,7 +100,10 @@ export async function startHub({ dataDir, port = 4320, host = loopback, lan = fa
   const clock = clockFrom(now);
   const store = openHubStore(dataDir);
   const identity = createIdentity(store, clock);
-  const configuration = createConfiguration(clock,identity.auditMutation);
+  const configuration = createConfiguration(clock, identity.auditMutation);
+  const financial = createFinancialGovernance(clock, identity.auditMutation, { allowSyntheticPolicyActivation });
+  const operations = createOperations(clock, identity.auditMutation);
+  const inventory = createInventoryAndReports(clock, identity.auditMutation);
   const requests = rateLimiter(120, clock);
   const credentials = rateLimiter(12, clock);
   const inFlight = new Set();
@@ -129,9 +135,11 @@ export async function startHub({ dataDir, port = 4320, host = loopback, lan = fa
         const body = fields(await readJson(req), ['token','name','outletName','username','displayName','password','timezone','mode']);
         return respond(res, 201, await identity.bootstrap(body));
       }
-      const route = scopedRoute.exec(req.url ?? '');
+      const [rawPath, rawQuery = ''] = (req.url ?? '').split('?');
+      const route = scopedRoute.exec(rawPath);
       if (!route) throw new AuthError('NOT_FOUND', 404);
       const [, tenant, outlet, action] = route;
+      const queryParams = new URLSearchParams(rawQuery);
       if (action === 'login' && req.method === 'POST') {
         denial = 'LOGIN_DENIED';
         if (!await enforceLimit(credentials, res)) return;
@@ -156,12 +164,79 @@ export async function startHub({ dataDir, port = 4320, host = loopback, lan = fa
         if (action === 'me') return respond(res, 200, session);
         if (action === 'devices') return respond(res, 200, await identity.devices(tenant, outlet, token));
         if (action === 'audit') return respond(res, 200, await identity.audit(tenant, outlet, token));
+        if (action === 'tables') return respond(res, 200, await scoped((q, s) => operations.listTables(q, s)));
+        if (action === 'kitchen/tickets') return respond(res, 200, await scoped((q, s) => operations.listKitchenTickets(q, s, queryParams.get('station'))));
+        if (action === 'inventory/ingredients') return respond(res, 200, await scoped((q, s) => inventory.listIngredients(q, s)));
+        const orderRead = new RegExp(`^orders/(${uuid})$`).exec(action);
+        if (orderRead) return respond(res, 200, await scoped((q, s) => operations.readOrder(q, s, orderRead[1])));
+        const reportRead = /^reports\/([a-z-]+)$/.exec(action);
+        if (reportRead) return respond(res, 200, await scoped((q, s) => inventory.report(q, s, reportRead[1])));
       }
       if (req.method === 'POST') {
-        const mutations={outlet:configuration.saveOutlet,catalog:configuration.saveCatalog,'catalog/quote':configuration.quoteCatalog,'financial-config':configuration.saveFinancial,'financial-config/activate':configuration.activateFinancial};
-        if(Object.hasOwn(mutations,action)){
-          const body=await readJson(req);
-          return respond(res,200,await scoped((q,s)=>mutations[action](q,s,body)));
+        const mutations = {
+          outlet: configuration.saveOutlet,
+          catalog: configuration.saveCatalog,
+          'catalog/quote': configuration.quoteCatalog,
+          'financial-config': configuration.saveFinancial,
+          'financial-config/approve': financial.approveFinancial,
+          'financial-config/activate': financial.activateFinancialWithApproval,
+          tables: operations.saveTable,
+          'shifts/open': operations.openShift,
+          orders: operations.createOrder,
+          'orders/merge': operations.mergeOrders,
+          'inventory/ingredients': inventory.saveIngredient,
+          'inventory/recipes': inventory.saveRecipe,
+          'inventory/waste': inventory.recordWaste,
+          'inventory/stock-count': inventory.recordStockCount,
+        };
+        if (Object.hasOwn(mutations, action)) {
+          const body = await readJson(req);
+          return respond(res, 200, await scoped((q, s) => mutations[action](q, s, body)));
+        }
+        const shiftAction = new RegExp(`^shifts/(${uuid})/(cash-movement|handover|close)$`).exec(action);
+        if (shiftAction) {
+          const body = await readJson(req);
+          const fn = shiftAction[2] === 'cash-movement' ? operations.cashMovement : shiftAction[2] === 'handover' ? operations.handoverShift : operations.closeShift;
+          return respond(res, 200, await scoped((q, s) => fn(q, s, shiftAction[1], body)));
+        }
+        const orderAction = new RegExp(`^orders/(${uuid})/(items|hold|recall|send-kitchen|serve|request-bill|approvals|split|pay|refund)$`).exec(action);
+        if (orderAction) {
+          const body = await readJson(req);
+          const [, oid, op] = orderAction;
+          const handlers = {
+            items: (q, s) => operations.addOrderItems(q, s, oid, body),
+            hold: (q, s) => operations.holdOrRecallOrder(q, s, oid, true),
+            recall: (q, s) => operations.holdOrRecallOrder(q, s, oid, false),
+            'send-kitchen': (q, s) => operations.sendToKitchen(q, s, oid, body),
+            serve: (q, s) => operations.serveOrder(q, s, oid),
+            'request-bill': (q, s) => operations.requestBill(q, s, oid),
+            approvals: (q, s) => operations.requestApproval(q, s, oid, body),
+            split: (q, s) => operations.splitOrder(q, s, oid, body),
+            pay: (q, s) => operations.settlePayment(q, s, oid, body),
+            refund: (q, s) => operations.executeRefund(q, s, oid, body),
+          };
+          return respond(res, 200, await scoped(handlers[op]));
+        }
+        const approveDecision = new RegExp(`^approvals/(${uuid})/decide$`).exec(action);
+        if (approveDecision) {
+          const body = await readJson(req);
+          return respond(res, 200, await scoped((q, s) => operations.decideApproval(q, s, approveDecision[1], body)));
+        }
+        const ticketAction = new RegExp(`^kitchen/tickets/(${uuid})/(start|complete)$`).exec(action);
+        if (ticketAction) {
+          await readJson(req);
+          const fn = ticketAction[2] === 'start' ? operations.startKitchenTicket : operations.completeKitchenTicket;
+          return respond(res, 200, await scoped((q, s) => fn(q, s, ticketAction[1])));
+        }
+        const ticketItemReady = new RegExp(`^kitchen/tickets/(${uuid})/items/(${uuid})/ready$`).exec(action);
+        if (ticketItemReady) {
+          await readJson(req);
+          return respond(res, 200, await scoped((q, s) => operations.markTicketItemReady(q, s, ticketItemReady[1], ticketItemReady[2])));
+        }
+        const invRev = new RegExp(`^inventory/movements/(${uuid})/reverse$`).exec(action);
+        if (invRev) {
+          const body = await readJson(req);
+          return respond(res, 200, await scoped((q, s) => inventory.reverseMovement(q, s, invRev[1], body)));
         }
         if (action === 'logout') {
           fields(await readJson(req), []);

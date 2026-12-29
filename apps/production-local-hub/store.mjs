@@ -6,6 +6,11 @@ import { dirname, isAbsolute, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { digest, validUUID } from './auth.mjs';
 import { configurationSchema } from './configuration.mjs';
+import { financialSchema } from './financial.mjs';
+import { operationsSchema } from './operations.mjs';
+import { inventorySchema } from './inventory.mjs';
+
+const v3Schema = financialSchema + operationsSchema + inventorySchema;
 
 const repo = fileURLToPath(new URL('../../', import.meta.url));
 const identitySchema = readFileSync(new URL('../../rc114/app/packages/auth-core/lab.sql', import.meta.url), 'utf8');
@@ -13,7 +18,7 @@ const databaseName = 'hub.sqlite';
 const lockName = 'HUB_RUNNING.lock';
 const files = new Set([databaseName, databaseName + '-wal', databaseName + '-shm', databaseName + '-journal', lockName]);
 const applicationId = 0x54415648;
-const version = 2;
+const version = 3;
 export const bootstrapTtl = 15 * 60_000;
 const tokenPattern = /^[a-f0-9]{64}$/;
 
@@ -125,8 +130,9 @@ function configure(db) {
 
 function verifyProfile(db) {
   const storedVersion=db.prepare('PRAGMA user_version').get().user_version;
-  if(db.prepare('PRAGMA application_id').get().application_id!==applicationId || ![1,version].includes(storedVersion))throw Error('HUB_DATABASE_PROFILE_MISMATCH');
-  if(storedVersion===version && db.prepare("SELECT count(*) n FROM sqlite_master WHERE type='table' AND name IN ('hub_outlet_details','hub_catalog_versions','hub_financial_drafts')").get().n!==3)throw Error('HUB_DATABASE_PROFILE_MISMATCH');
+  if(db.prepare('PRAGMA application_id').get().application_id!==applicationId || ![1,2,version].includes(storedVersion))throw Error('HUB_DATABASE_PROFILE_MISMATCH');
+  if(storedVersion>=2 && db.prepare("SELECT count(*) n FROM sqlite_master WHERE type='table' AND name IN ('hub_outlet_details','hub_catalog_versions','hub_financial_drafts')").get().n!==3)throw Error('HUB_DATABASE_PROFILE_MISMATCH');
+  if(storedVersion===version && db.prepare("SELECT count(*) n FROM sqlite_master WHERE type='table' AND name IN ('hub_financial_approvals','hub_orders','hub_shifts','hub_stock_movements')").get().n!==4)throw Error('HUB_DATABASE_PROFILE_MISMATCH');
   const profile = db.prepare('SELECT * FROM hub_profile WHERE singleton=1').get();
   if (!profile) throw Error('HUB_DATABASE_PROFILE_MISMATCH');
   const tenants = db.prepare('SELECT tenant_id FROM tenants').all();
@@ -217,7 +223,7 @@ export async function initializeHub(dir, { now = Date.now } = {}) {
     db.exec('BEGIN IMMEDIATE');
     try {
       claimSidecars();
-      db.exec(identitySchema + schema + configurationSchema + `PRAGMA application_id=${applicationId}; PRAGMA user_version=${version};`);
+      db.exec(identitySchema + schema + configurationSchema + v3Schema + `PRAGMA application_id=${applicationId}; PRAGMA user_version=${version};`);
       db.prepare('INSERT INTO hub_profile(singleton,bootstrap_hash,issued_ms,expires_ms) VALUES(1,?,?,?)').run(digest(boot.token), boot.issued, boot.expiresAt);
       db.prepare('INSERT INTO hub_security_audit(id,at_ms,event) VALUES(?,?,?)').run(randomUUID(), clock(), 'BOOTSTRAP_ISSUED');
       db.exec('COMMIT');
@@ -242,10 +248,14 @@ export function openHubStore(dir) {
     db = new DatabaseSync(path);
     configure(db);
     claimSidecars();
-    if(storedVersion===1){
+    if(storedVersion<version){
       db.exec('BEGIN IMMEDIATE');
-      try { claimSidecars(); db.exec(configurationSchema + `PRAGMA user_version=${version};`); db.exec('COMMIT'); }
-      catch(error){db.exec('ROLLBACK');throw error;}
+      try {
+        claimSidecars();
+        if(storedVersion===1) db.exec(configurationSchema);
+        db.exec(v3Schema + `PRAGMA user_version=${version};`);
+        db.exec('COMMIT');
+      } catch(error){db.exec('ROLLBACK');throw error;}
     }
     const store = transactionAdapter(db, claimSidecars);
     return { tx: store.tx, async close() { try { await store.close(); } finally { claimSidecars(); release(); } } };
