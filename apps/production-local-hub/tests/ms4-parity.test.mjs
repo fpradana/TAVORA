@@ -23,7 +23,7 @@ async function makeProtectedDir(prefix = 'tavora-ms4-') {
   const base = mkdtempSync(join(process.env.LOCALAPPDATA || tmpdir(), prefix));
   const priv = join(base, 'Private');
   const data = join(priv, 'Data');
-  mkdirSync(priv, { recursive: true });
+  mkdirSync(priv, { recursive: true, mode: 0o700 });
   if (process.platform === 'win32') {
     const { spawnSync } = await import('node:child_process');
     spawnSync('powershell.exe', [

@@ -131,6 +131,16 @@ export async function startHub({ dataDir, port = 4320, host = loopback, lan = fa
   const printing = createPrinting(clock, identity.auditMutation, printerAdapter);
   const media = createMedia(clock, identity.auditMutation);
   const requests = rateLimiter(120, clock);
+  const ceiling = rateLimiter(2400, clock);
+  const operational = new Map();
+  let operationalWindow = null;
+  function operationLimit(session, read) {
+    const time = clock();
+    if (operationalWindow === null || time >= operationalWindow + windowMs) { operationalWindow = time; operational.clear(); }
+    const key = (session.deviceId || session.userId) + (read ? ':read' : ':write');
+    if (!operational.has(key)) operational.set(key, rateLimiter(read ? 600 : 120, clock));
+    return operational.get(key);
+  }
   const credentials = rateLimiter(12, clock);
   const inFlight = new Set();
   let server;
@@ -145,9 +155,11 @@ export async function startHub({ dataDir, port = 4320, host = loopback, lan = fa
   }
 
   async function handle(req, res) {
-    let denial = 'REQUEST_DENIED', actor = null;
+    let denial = 'REQUEST_DENIED', actor = null, publicCounted = false;
     try {
-      if (!await enforceLimit(requests, res)) return;
+      if (!await enforceLimit(ceiling, res)) return;
+      const publicRequest = !req.headers.authorization || /\/(login|pairing\/claim)(?:\?|$)/.test(req.url ?? '') || req.url === '/api/v1/bootstrap' || ['/api/v1/health','/api/v1/ready'].includes(req.url);
+      if (publicRequest) { publicCounted = true; if (!await enforceLimit(requests, res)) return; }
       const allowedHosts = new Set([`${loopback}:${boundPort}`, `${host}:${boundPort}`]);
       requestBoundary(req, boundPort, { tlsEnabled, allowedHosts });
       if (req.method === 'GET' && ['/api/v1/health', '/api/v1/ready'].includes(req.url)) {
@@ -185,9 +197,14 @@ export async function startHub({ dataDir, port = 4320, host = loopback, lan = fa
       const proof = { id: req.headers['x-tavora-device-id'], secret: req.headers['x-tavora-device-secret'] };
       const session = await identity.authorize(tenant, outlet, token, proof);
       actor = session.userId;
+      if (!await enforceLimit(operationLimit(session, req.method === 'GET'), res)) return;
       const scoped = fn => identity.withScope(tenant,outlet,token,proof,fn);
       if (req.method === 'GET') {
         if(action==='outlet')return respond(res,200,await scoped((q,s)=>configuration.readOutlet(q,s)));
+        if(action==='customer-session')return respond(res,200,await scoped((q,s)=>operations.readCustomerSession(q,s)));
+        if(action==='service-requests')return respond(res,200,await scoped((q,s)=>operations.listWorkspaceRecords(q,s,'SERVICE')));
+        if(action==='held-carts')return respond(res,200,await scoped((q,s)=>operations.listWorkspaceRecords(q,s,'HELD')));
+        if(action==='display-outlet')return respond(res,200,await scoped((q,s)=>configuration.readDisplayOutlet(q,s)));
         if(action==='catalog')return respond(res,200,await scoped((q,s)=>configuration.readCatalog(q,s)));
         if(action==='financial-config')return respond(res,200,await scoped((q,s)=>configuration.readFinancial(q,s)));
         const revision=/^(catalog|financial-config)\/versions\/([1-9][0-9]{0,15})$/.exec(action);
@@ -232,6 +249,13 @@ export async function startHub({ dataDir, port = 4320, host = loopback, lan = fa
           catalog: configuration.saveCatalog,
           'catalog/import-csv': configuration.importCatalogCsv,
           'catalog/quote': configuration.quoteCatalog,
+          'orders/quote': operations.quoteOrder,
+          'customer-session': operations.updateCustomerSession,
+          'service-requests': operations.createServiceRequest,
+          'service-requests/resolve': (q,s,b)=>operations.finishWorkspaceRecord(q,s,b,'SERVICE','RESOLVED'),
+          'held-carts': (q,s,b)=>operations.holdWorkspaceCart(q,s,b),
+          'held-carts/recall': (q,s,b)=>operations.finishWorkspaceRecord(q,s,b,'HELD','RECALLED'),
+          'held-carts/discard': (q,s,b)=>operations.finishWorkspaceRecord(q,s,b,'HELD','DISCARDED'),
           'catalog/meta': media.saveItemMeta,
           branding: media.saveBranding,
           'media/upload': media.uploadImage,
@@ -276,7 +300,7 @@ export async function startHub({ dataDir, port = 4320, host = loopback, lan = fa
             recall: (q, s) => operations.holdOrRecallOrder(q, s, oid, false),
             'send-kitchen': (q, s) => operations.sendToKitchen(q, s, oid, body),
             serve: (q, s) => operations.serveOrder(q, s, oid),
-            'request-bill': (q, s) => operations.requestBill(q, s, oid),
+            'request-bill': (q, s) => operations.requestBill(q, s, oid, body),
             approvals: (q, s) => operations.requestApproval(q, s, oid, body),
             split: (q, s) => operations.splitOrder(q, s, oid, body),
             pay: (q, s) => operations.settlePayment(q, s, oid, body),
@@ -350,6 +374,7 @@ export async function startHub({ dataDir, port = 4320, host = loopback, lan = fa
     } catch (error) {
       // The response and audit never echo input, tokens, request URLs, credentials or stack traces.
       if (error instanceof AuthError) {
+        if (!actor && !publicCounted && !await enforceLimit(requests, res)) return;
         try { await identity.record(denial, actor); }
         catch { return respond(res, 503, { code: 'HUB_UNAVAILABLE' }); }
         return respond(res, error.status, { code: error.code });

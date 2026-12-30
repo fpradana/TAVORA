@@ -1,7 +1,7 @@
 // QA-ONLY in-memory restaurant simulation engine for id.tavora.pos.qa (TAVORA_BUILD_PROFILE=qa).
 // Strictly blocked from executing in production builds; preserves zero-extra-dependency lockfile.
 import {
-  SIM_TABLES,
+  SIM_TABLES, SIM_MENU, SIM_CATEGORIES, SIM_RESTAURANT,
   calculateOrderTotals,
   priceSelection,
   type CartSelectionInput,
@@ -403,6 +403,11 @@ export class QaRestaurantEngine implements RestaurantSimEngine {
     this.heldCarts = this.heldCarts.filter(h => h.id !== input.heldId);
   }
 
+  async quoteCart(selections: CartSelectionInput[]) {
+    const lines=selections.map(priceSelection);
+    return {lines,totals:calculateOrderTotals(lines)};
+  }
+
   async snapshot(): Promise<SimSnapshot> {
     const activeShift = this.shifts.find(s => s.status === 'OPEN') ?? null;
     const tables: SimTableStatus[] = SIM_TABLES.map(t => {
@@ -420,6 +425,7 @@ export class QaRestaurantEngine implements RestaurantSimEngine {
     const cancelled = this.orders.filter(o => o.status === 'CANCELLED');
     const gross = paid.reduce((s, o) => s + o.totals.total, 0);
     return {
+      catalog: {qa:true,name:SIM_RESTAURANT.name,categories:SIM_CATEGORIES,items:SIM_MENU,version:0},
       customerSession: this.customerSession,
       activeShift,
       shifts: [...this.shifts],

@@ -23,6 +23,35 @@ const canManage = s => require(!s.deviceId && ['OWN', 'MGR'].includes(s.role), '
 
 const TENDER_METHODS = new Set(['CASH', 'MANUAL_CARD', 'MANUAL_QRIS']);
 
+export const workspaceSchema = `
+CREATE TABLE hub_customer_sessions (
+ id TEXT PRIMARY KEY, tenant_id TEXT NOT NULL, outlet_id TEXT NOT NULL, actor_key TEXT NOT NULL,
+ table_id TEXT NOT NULL, customer_name TEXT NOT NULL, created_ms INTEGER NOT NULL, updated_ms INTEGER NOT NULL, active INTEGER NOT NULL,
+ FOREIGN KEY(tenant_id,outlet_id) REFERENCES outlets(tenant_id,id)
+);
+CREATE UNIQUE INDEX hub_customer_session_active ON hub_customer_sessions(tenant_id,outlet_id,actor_key) WHERE active=1;
+CREATE TABLE hub_customer_orders (
+ order_id TEXT PRIMARY KEY REFERENCES hub_orders(id), session_id TEXT NOT NULL REFERENCES hub_customer_sessions(id)
+);
+CREATE TABLE hub_workspace_records (
+ id TEXT PRIMARY KEY, tenant_id TEXT NOT NULL, outlet_id TEXT NOT NULL, actor_key TEXT NOT NULL,
+ kind TEXT NOT NULL CHECK(kind IN ('SERVICE','HELD')), status TEXT NOT NULL, body TEXT NOT NULL,
+ created_ms INTEGER NOT NULL, updated_ms INTEGER NOT NULL,
+ FOREIGN KEY(tenant_id,outlet_id) REFERENCES outlets(tenant_id,id)
+);
+`;
+const actorKey = s => s.userId + ':' + (s.deviceId ?? '');
+async function activeCustomer(q,s,id) {
+  const row=await q.get('SELECT * FROM hub_customer_sessions WHERE tenant_id=? AND outlet_id=? AND actor_key=? AND active=1',...scope(s),actorKey(s));
+  if(id!==undefined) require(row && row.id===id,'STALE_CUSTOMER_SESSION',409);
+  return row;
+}
+const customerView = row => row ? {sessionId:row.id,tableId:row.table_id,customerName:row.customer_name,createdAt:row.created_ms,updatedAt:row.updated_ms} : null;
+async function verifyTable(q,s,id) {
+  const row=await q.get('SELECT * FROM hub_tables WHERE tenant_id=? AND outlet_id=? AND id=?',...scope(s),id);
+  require(row,'TABLE_NOT_FOUND',404);
+  return row;
+}
 export const operationsSchema = `
 CREATE TABLE hub_idempotency (
  tenant_id TEXT NOT NULL, outlet_id TEXT NOT NULL, action TEXT NOT NULL, command_id TEXT NOT NULL,
@@ -252,12 +281,15 @@ async function loadOrder(q, s, orderId) {
   const order = await q.get('SELECT * FROM hub_orders WHERE id=? AND tenant_id=? AND outlet_id=?', orderId, ...scope(s));
   require(order, 'NOT_FOUND', 404);
   const items = await q.all('SELECT * FROM hub_order_items WHERE order_id=? ORDER BY id', orderId);
+  const historicalCatalog=(await getCatalogSnapshot(q,s,order.catalog_version)).catalog;
   const tickets = await q.all('SELECT * FROM hub_kitchen_tickets WHERE order_id=? ORDER BY created_at_ms ASC, id ASC', orderId);
   const payments = await q.all('SELECT * FROM hub_payments WHERE order_id=? ORDER BY at_ms ASC', orderId);
+  const customerLink = await q.get('SELECT session_id FROM hub_customer_orders WHERE order_id=?',orderId);
   const receipt = await q.get('SELECT * FROM hub_receipts WHERE order_id=?', orderId);
   return {
     id: order.id,
     orderCode: order.order_code,
+    customerSessionId: customerLink?.session_id ?? null,
     orderType: order.order_type,
     tableId: order.table_id,
     ownerUserId: order.owner_user_id,
@@ -278,12 +310,15 @@ async function loadOrder(q, s, orderId) {
       id: i.id,
       itemId: i.item_id,
       name: i.name,
+      sku:historicalCatalog.items.find(item=>item.id===i.item_id)?.sku??'',
       station: i.station,
       qty: i.qty,
       unitPriceIdr: i.unit_price_idr,
       modifierIdr: i.modifier_idr,
       variantId: i.variant_id,
+      variantName:historicalCatalog.variants.find(v=>v.id===i.variant_id)?.name??null,
       optionIds: JSON.parse(i.option_ids_json),
+      optionNames:JSON.parse(i.option_ids_json).map(id=>historicalCatalog.options.find(o=>o.id===id)?.name??id),
       grossLineIdr: i.gross_line_idr,
       kitchenStatus: i.kitchen_status,
       ticketId: i.ticket_id,
@@ -399,15 +434,109 @@ export function createOperations(now, audit) {
       });
     },
 
+    async readCustomerSession(q,s) {
+      canOrder(s); return customerView(await activeCustomer(q,s));
+    },
+    async updateCustomerSession(q,s,input) {
+      canOrder(s);
+      return withIdempotency(q,s,now,'CUSTOMER_SESSION_UPDATE',text(input.commandId,128),{actor:actorKey(s),input},async()=>{
+      const current=await activeCustomer(q,s);
+      const expected=input.expectedSessionId ?? null;
+      require((current?.id ?? null)===expected,'STALE_CUSTOMER_SESSION',409);
+      const tableId=text(input.tableId ?? current?.table_id,64);
+      await verifyTable(q,s,tableId);
+      const customerName=text(input.customerName ?? current?.customer_name ?? '',100,true);
+      const at=now();
+      if(!current || input.startNewSession || current.table_id!==tableId){
+        if(current) await q.run('UPDATE hub_customer_sessions SET active=0,updated_ms=? WHERE id=?',at,current.id);
+        const id=randomUUID();
+        await q.run('INSERT INTO hub_customer_sessions VALUES(?,?,?,?,?,?,?,?,1)',id,...scope(s),actorKey(s),tableId,customerName,at,at);
+      }else await q.run('UPDATE hub_customer_sessions SET customer_name=?,updated_ms=? WHERE id=?',customerName,at,current.id);
+      await audit(q,s,'CUSTOMER_SESSION_CHANGED',tableId);
+      return customerView(await activeCustomer(q,s));
+      });
+    },
+    async listWorkspaceRecords(q,s,kind) {
+      if(kind==='HELD') canCashier(s); else canOrder(s);
+      const rows=await q.all("SELECT body FROM hub_workspace_records WHERE tenant_id=? AND outlet_id=? AND kind=? AND (status='OPEN' OR (status='RECALLED' AND actor_key=?)) ORDER BY created_ms DESC,id DESC LIMIT 200",...scope(s),kind,actorKey(s));
+      return rows.map(r=>JSON.parse(r.body));
+    },
+    async createServiceRequest(q,s,input) {
+      canOrder(s);
+      const table=await verifyTable(q,s,text(input.tableId,64));
+      if(input.customerSessionId) {
+        const customer=await activeCustomer(q,s,input.customerSessionId);
+        require(customer.table_id===table.id,'STALE_CUSTOMER_SESSION',409);
+      }
+      let order=null;
+      if(input.orderId){
+        order=await q.get('SELECT * FROM hub_orders WHERE tenant_id=? AND outlet_id=? AND table_id=? AND id=?',...scope(s),table.id,input.orderId);
+        require(order,'ORDER_NOT_FOUND',404);
+        if(input.customerSessionId){
+          const linked=await q.get('SELECT session_id FROM hub_customer_orders WHERE order_id=?',order.id);
+          require(linked?.session_id===input.customerSessionId,'STALE_CUSTOMER_SESSION',409);
+        }
+      }
+      return withIdempotency(q,s,now,'WORKSPACE_SERVICE_CREATE',text(input.commandId,128),{actor:actorKey(s),input},async()=>{
+        const at=now(), id=randomUUID();
+        const record={id,tableId:table.id,tableName:table.name,orderId:order?.id??null,orderCode:order?.order_code??null,kind:'ASSISTANCE',note:text(input.note??'',200,true),status:'OPEN',createdAt:at,resolvedAt:null};
+        await q.run('INSERT INTO hub_workspace_records VALUES(?,?,?,?,?,?,?,?,?)',id,...scope(s),actorKey(s),'SERVICE','OPEN',JSON.stringify(record),at,at);
+        await audit(q,s,'SERVICE_REQUEST_CREATED',id);
+        return record;
+      });
+    },
+    async holdWorkspaceCart(q,s,input) {
+      canCashier(s);
+      if(input.tableId) await verifyTable(q,s,text(input.tableId,64));
+      return withIdempotency(q,s,now,'WORKSPACE_HELD_CREATE',text(input.commandId,128),{actor:actorKey(s),input},async()=>{
+        const quote=await this.quoteOrder(q,s,input);
+        const at=now(),id=input.heldCartId?text(input.heldCartId,64):randomUUID();
+        if(input.heldCartId){const row=await q.get('SELECT * FROM hub_workspace_records WHERE tenant_id=? AND outlet_id=? AND id=? AND kind=\'HELD\'',...scope(s),id);require(row?.status==='RECALLED'&&row.actor_key===actorKey(s),'HELD_CART_NOT_CLAIMED',409);}
+        const record={id,label:text(input.label,100),tableId:input.tableId??null,note:text(input.note??'',200,true),selections:input.items,quote,createdAt:at};
+        if(input.heldCartId) await q.run("UPDATE hub_workspace_records SET status='OPEN',body=?,updated_ms=? WHERE id=?",JSON.stringify(record),at,id);
+        else await q.run('INSERT INTO hub_workspace_records VALUES(?,?,?,?,?,?,?,?,?)',id,...scope(s),actorKey(s),'HELD','OPEN',JSON.stringify(record),at,at);
+        await audit(q,s,'CART_HELD',id);
+        return record;
+      });
+    },
+    async finishWorkspaceRecord(q,s,input,kind,action) {
+      if(kind==='HELD') canCashier(s); else canOrder(s);
+      return withIdempotency(q,s,now,'WORKSPACE_'+action,text(input.commandId,128),{actor:actorKey(s),input},async()=>{
+        const row=await q.get('SELECT * FROM hub_workspace_records WHERE tenant_id=? AND outlet_id=? AND id=? AND kind=?',...scope(s),input.id,kind);
+        require(row,'WORKSPACE_RECORD_NOT_FOUND',404);
+        const claimed=kind==='HELD'&&row.status==='RECALLED'&&row.actor_key===actorKey(s);
+        if(claimed&&action==='RECALLED') return JSON.parse(row.body);
+        require(row.status==='OPEN'||(claimed&&action==='DISCARDED'),'WORKSPACE_RECORD_ALREADY_HANDLED',409);
+        const at=now(),record=JSON.parse(row.body);
+        if(kind==='SERVICE'){record.status='RESOLVED';record.resolvedAt=at;}
+        await q.run('UPDATE hub_workspace_records SET status=?,body=?,updated_ms=?,actor_key=? WHERE id=?',action,JSON.stringify(record),at,action==='RECALLED'?actorKey(s):row.actor_key,row.id);
+        await audit(q,s,'WORKSPACE_'+action,row.id);
+        return record;
+      });
+    },
+
+    async quoteOrder(q, s, input) {
+      canOrder(s);
+      require(Array.isArray(input.items) && input.items.length > 0 && input.items.length <= 100, 'INVALID_ORDER_LINES');
+      const { version, catalog } = await getCatalogSnapshot(q, s);
+      require(input.expectedCatalogVersion === version, 'STALE_CATALOG_VERSION', 409);
+      const policy = await activeFinancialPolicy(q, s.tenantId, s.outletId, now());
+      require(policy, 'FINANCIAL_POLICY_NOT_ACTIVE', 409);
+      const items = input.items.map(item => priceOrderItem(catalog, item));
+      const totals = calculateFinancials(items.map(i => ({ itemId: i.itemId, qty: i.qty, unitPrice: i.unitPriceIdr, modifier: i.modifierIdr })), policy);
+      return { items, totals, catalogVersion: version };
+    },
+
     async createOrder(q, s, input) {
       canOrder(s);
       require(input && typeof input === 'object' && !Array.isArray(input), 'INVALID_FIELDS');
-      return withIdempotency(q, s, now, 'ORDER_CREATE', input.commandId, { orderType: input.orderType, tableId: input.tableId ?? null, items: input.items }, async () => {
+      return withIdempotency(q, s, now, 'ORDER_CREATE', input.commandId, { orderType: input.orderType, tableId: input.tableId ?? null, items: input.items, ...(input.customerSessionId ? {customerSessionId:input.customerSessionId}: {}), ...(input.expectedFinancialVersion!==undefined?{expectedFinancialVersion:input.expectedFinancialVersion,expectedCatalogVersion:input.expectedCatalogVersion}: {}), ...(input.heldCartId?{heldCartId:input.heldCartId,actor:actorKey(s)}:{}) }, async () => {
         require(['DINE_IN', 'TAKEAWAY'].includes(input.orderType), 'INVALID_ORDER_TYPE');
         require(Array.isArray(input.items) && input.items.length > 0 && input.items.length <= 100, 'INVALID_ORDER_LINES');
         const at = now();
         const policy = await activeFinancialPolicy(q, s.tenantId, s.outletId, at);
         require(policy, 'FINANCIAL_POLICY_NOT_ACTIVE', 409);
+        if(input.expectedFinancialVersion!==undefined) require(input.expectedFinancialVersion===policy.version,'STALE_FINANCIAL_VERSION',409);
         const { version: catVersion, catalog } = await getCatalogSnapshot(q, s);
         if (input.expectedCatalogVersion !== undefined) {
           require(input.expectedCatalogVersion === catVersion, 'STALE_CATALOG_VERSION', 409);
@@ -420,6 +549,8 @@ export function createOperations(now, audit) {
           require(tbl, 'TABLE_NOT_FOUND', 404);
         }
 
+        if(input.heldCartId){canCashier(s);const held=await q.get("SELECT * FROM hub_workspace_records WHERE tenant_id=? AND outlet_id=? AND id=? AND kind='HELD'",...scope(s),input.heldCartId);require(held?.status==='RECALLED'&&held.actor_key===actorKey(s),'HELD_CART_NOT_CLAIMED',409);}
+        if(input.customerSessionId){const customer=await activeCustomer(q,s,input.customerSessionId);require(customer.table_id===tableId,'STALE_CUSTOMER_SESSION',409);}
         const pricedItems = input.items.map(item => priceOrderItem(catalog, item));
         const calc = calculateFinancials(
           pricedItems.map(i => ({ itemId: i.itemId, qty: i.qty, unitPrice: i.unitPriceIdr, modifier: i.modifierIdr })),
@@ -436,6 +567,7 @@ export function createOperations(now, audit) {
           calc.subtotalIdr, calc.discountIdr, calc.netSalesIdr, calc.serviceIdr, calc.taxIdr, calc.grandTotalIdr,
           at, at,
         );
+        if(input.customerSessionId) await q.run('INSERT INTO hub_customer_orders VALUES(?,?)',orderId,input.customerSessionId);
         for (const item of pricedItems) {
           await q.run(
             "INSERT INTO hub_order_items VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,'PENDING',NULL)",
@@ -446,6 +578,7 @@ export function createOperations(now, audit) {
         if (tableId) {
           await q.run("UPDATE hub_tables SET status='OCCUPIED' WHERE tenant_id=? AND outlet_id=? AND id=?", ...scope(s), tableId);
         }
+        if(input.heldCartId){await q.run("UPDATE hub_workspace_records SET status='COMMITTED',updated_ms=? WHERE id=?",at,input.heldCartId);await audit(q,s,'HELD_CART_COMMITTED',input.heldCartId);}
         await audit(q, s, 'ORDER_CREATED', orderId);
         return loadOrder(q, s, orderId);
       });
@@ -630,7 +763,7 @@ export function createOperations(now, audit) {
       return loadOrder(q, s, orderId);
     },
 
-    async requestBill(q, s, orderId) {
+    async requestBill(q, s, orderId, input = {}) {
       canOrder(s);
       const order = await q.get('SELECT * FROM hub_orders WHERE id=? AND tenant_id=? AND outlet_id=?', orderId, ...scope(s));
       require(order, 'NOT_FOUND', 404);

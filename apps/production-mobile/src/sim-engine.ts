@@ -1,6 +1,6 @@
 // Shared CP50 POS domain contract & RestaurantSimEngine interface.
 // Implemented by LocalHubEngine (Production) and QaRestaurantEngine (QA-only).
-import type { CartSelectionInput, OrderTotals, PricedLine, SimRole } from './sim-catalog';
+import type { CartSelectionInput, OrderTotals, PricedLine, SimRole, SimCategory, SimMenuItem } from './sim-catalog';
 
 export type OrderStatus =
   | 'PENDING_CONFIRMATION'
@@ -220,7 +220,22 @@ export interface OwnerReport {
   shifts: SimShift[];
 }
 
+export interface WorkspaceCatalog {
+  qa: boolean;
+  name: string;
+  address?: string;
+  logo?: SimMenuItem['image'];
+  images?: Record<string,SimMenuItem['image']>;
+  tagline?: string;
+  receiptHeader?: string;
+  receiptFooter?: string;
+  categories: readonly SimCategory[];
+  items: readonly SimMenuItem[];
+  version: number;
+}
+export interface CartQuote { lines: PricedLine[]; totals: OrderTotals; }
 export interface SimSnapshot {
+  catalog: WorkspaceCatalog;
   customerSession: SimCustomerSession;
   activeShift: SimShift | null;
   shifts: SimShift[];
@@ -236,6 +251,7 @@ export interface SimSnapshot {
 }
 
 export interface RestaurantSimEngine {
+  quoteCart(selections: CartSelectionInput[]): Promise<CartQuote>;
   updateCustomerSession(input: { tableId?: string; customerName?: string; startNewSession?: boolean }): Promise<SimCustomerSession>;
   openShift(input: { actorRole: SimRole; openingCash: number; operatorName?: string; commandId?: string }): Promise<SimShift>;
   closeShift(input: { actorRole: SimRole; actualCash: number; reason: string; commandId?: string }): Promise<SimShift>;
@@ -248,6 +264,7 @@ export interface RestaurantSimEngine {
     note?: string;
     selections: CartSelectionInput[];
     discount?: number;
+    heldCartId?: string;
     sendToKitchen?: boolean;
     commandId?: string;
   }): Promise<SimOrder>;
@@ -257,15 +274,15 @@ export interface RestaurantSimEngine {
   markKitchenItemReady(input: { actorRole: SimRole; orderItemId: string }): Promise<SimKitchenTicket>;
   completeKitchenTicket(input: { actorRole: SimRole; ticketId: string }): Promise<SimKitchenTicket>;
   markOrderServed(input: { actorRole: SimRole; orderId: string }): Promise<SimOrder>;
-  requestAssistance(input: { actorRole: SimRole; tableId: string; orderId?: string | null; customerSessionId?: string | null; note?: string }): Promise<SimServiceRequest>;
+  requestAssistance(input: { actorRole: SimRole; tableId: string; orderId?: string | null; customerSessionId?: string | null; note?: string; commandId?:string }): Promise<SimServiceRequest>;
   requestBill(input: { actorRole: SimRole; orderId: string; customerSessionId?: string }): Promise<SimOrder>;
-  resolveServiceRequest(input: { actorRole: SimRole; requestId: string }): Promise<SimServiceRequest>;
+  resolveServiceRequest(input: { actorRole: SimRole; requestId: string; commandId?:string }): Promise<SimServiceRequest>;
   payOrder(input: { actorRole: SimRole; orderId: string; cashReceived: number; commandId?: string }): Promise<SimOrder>;
   cancelOrder(input: { actorRole: SimRole; orderId: string; reason: string; commandId?: string }): Promise<SimOrder>;
   requestApproval(input: { actorRole: SimRole; orderId: string; kind: ApprovalKind; amount: number; reason: string }): Promise<SimApproval>;
   decideApproval(input: { actorRole: SimRole; approvalId: string; approve: boolean }): Promise<SimApproval>;
-  holdCart(input: { actorRole: SimRole; label: string; tableId?: string | null; note?: string; selections: CartSelectionInput[] }): Promise<SimHeldCart>;
-  recallHeldCart(input: { actorRole: SimRole; heldId: string }): Promise<SimHeldCart>;
-  discardHeldCart(input: { actorRole: SimRole; heldId: string }): Promise<void>;
+  holdCart(input: { actorRole: SimRole; label: string; tableId?: string | null; note?: string; selections: CartSelectionInput[]; commandId?:string;heldCartId?:string }): Promise<SimHeldCart>;
+  recallHeldCart(input: { actorRole: SimRole; heldId: string; commandId?:string }): Promise<SimHeldCart>;
+  discardHeldCart(input: { actorRole: SimRole; heldId: string; commandId?:string }): Promise<void>;
   snapshot(): Promise<SimSnapshot>;
 }

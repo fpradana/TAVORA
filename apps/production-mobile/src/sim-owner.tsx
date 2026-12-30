@@ -86,7 +86,7 @@ export function OwnerWorkspace({
                 {rep.paidOrderCount} transaksi lunas · {rep.closedShiftCount} shift ditutup · {rep.activeShiftCount} shift aktif
               </Text>
               <Text style={{ color: '#A9C7B9', fontSize: 11, marginTop: 2 }}>
-                Mencakup penjualan produk, biaya layanan (QA), dan pajak dipungut (PBJT/PB1 simulasi QA).
+                Mencakup penjualan produk, biaya layanan, dan pajak dipungut.
               </Text>
             </View>
 
@@ -117,8 +117,8 @@ export function OwnerWorkspace({
                   <Text style={ds.sectionTitle}>Rincian Penerimaan & Kewajiban</Text>
                   {[
                     { label: 'Penjualan Produk (Subtotal)', value: rep.totalSubtotal, pct: Math.round((rep.totalSubtotal / Math.max(1, rep.grossReceipts)) * 100) },
-                    { label: 'Biaya Layanan (QA)', value: rep.totalService, pct: Math.round((rep.totalService / Math.max(1, rep.grossReceipts)) * 100) },
-                    { label: 'Pajak Dipungut PBJT/PB1 (Simulasi QA)', value: rep.totalTax, pct: Math.round((rep.totalTax / Math.max(1, rep.grossReceipts)) * 100) },
+                    { label: snapshot.catalog.qa ? 'Biaya Layanan (QA)' : 'Biaya Layanan', value: rep.totalService, pct: Math.round((rep.totalService / Math.max(1, rep.grossReceipts)) * 100) },
+                    { label: snapshot.catalog.qa ? 'Pajak Dipungut (Simulasi QA)' : 'Pajak Dipungut', value: rep.totalTax, pct: Math.round((rep.totalTax / Math.max(1, rep.grossReceipts)) * 100) },
                   ].map(row => (
                     <View key={row.label} style={{ gap: 4 }}>
                       <View style={ds.rowBetween}>

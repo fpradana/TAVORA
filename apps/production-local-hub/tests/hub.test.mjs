@@ -536,7 +536,7 @@ test('v1 identity migration is additive, transactional and preserves credentials
   const file=join(f.dir,'hub.sqlite');const db=openFixtureDb(f.dir);
   try{
     // Recreate the exact v1 table inventory in this synthetic fixture. No user/pilot data is involved.
-    db.exec('DROP TABLE hub_print_jobs; DROP TABLE hub_printers; DROP TABLE hub_pairing_codes; DROP TABLE hub_refunds; DROP TABLE hub_receipts; DROP TABLE hub_payments; DROP TABLE hub_approvals; DROP TABLE hub_kitchen_tickets; DROP TABLE hub_order_items; DROP TABLE hub_orders; DROP TABLE hub_cash_movements; DROP TABLE hub_shifts; DROP TABLE hub_tables; DROP TABLE hub_idempotency; DROP TABLE hub_stock_movements; DROP TABLE hub_recipes; DROP TABLE hub_ingredients; DROP TABLE hub_financial_activations; DROP TABLE hub_financial_approvals; DROP TABLE hub_outlet_details; DROP TABLE hub_catalog_versions; DROP TABLE hub_financial_drafts; PRAGMA user_version=1; CREATE TABLE hub_financial_drafts(conflict TEXT)');
+    db.exec('DROP TABLE hub_customer_orders; DROP TABLE hub_customer_sessions; DROP TABLE hub_workspace_records; DROP TABLE hub_catalog_item_meta; DROP TABLE hub_outlet_branding; DROP TABLE hub_product_images; DROP TABLE hub_print_jobs; DROP TABLE hub_printers; DROP TABLE hub_pairing_codes; DROP TABLE hub_refunds; DROP TABLE hub_receipts; DROP TABLE hub_payments; DROP TABLE hub_approvals; DROP TABLE hub_kitchen_tickets; DROP TABLE hub_order_items; DROP TABLE hub_orders; DROP TABLE hub_cash_movements; DROP TABLE hub_shifts; DROP TABLE hub_tables; DROP TABLE hub_idempotency; DROP TABLE hub_stock_movements; DROP TABLE hub_recipes; DROP TABLE hub_ingredients; DROP TABLE hub_financial_activations; DROP TABLE hub_financial_approvals; DROP TABLE hub_outlet_details; DROP TABLE hub_catalog_versions; DROP TABLE hub_financial_drafts; PRAGMA user_version=1; CREATE TABLE hub_financial_drafts(conflict TEXT)');
     const before=db.prepare('SELECT password_hash FROM auth_users').get().password_hash;
     db.close();
     await assert.rejects(startHub({dataDir:f.dir,port:0,now:f.now}));
@@ -546,7 +546,7 @@ test('v1 identity migration is additive, transactional and preserves credentials
   assert.equal((await f.call(path(s)+'/devices',{headers:auth(fresh)})).data[0].id,device.id);
   assert.equal((await f.call(path(s)+'/catalog',{headers:auth(fresh)})).data.version,0);
   assert((await f.call(path(s)+'/audit',{headers:auth(fresh)})).data.identity.some(x=>x.action==='DEVICE_ENROLLED'));
-  await f.stop();const migrated=f.db();try{assert.equal(migrated.prepare('PRAGMA user_version').get().user_version,5);assert.equal(migrated.prepare('SELECT count(*) n FROM tenants').get().n,1);}finally{migrated.close();}
+  await f.stop();const migrated=f.db();try{assert.equal(migrated.prepare('PRAGMA user_version').get().user_version,6);assert.equal(migrated.prepare('SELECT count(*) n FROM tenants').get().n,1);}finally{migrated.close();}
 });
 
 test('outlet, catalog and financial writes roll back when atomic audit insert fails',async t=>{
@@ -568,4 +568,33 @@ test('catalog and financial revision timestamps reject retroactive publication a
   denied(await f.post(route+'/financial-config',{...financialFixture(f.now()),expectedVersion:1},auth(token)),409,'CLOCK_CONFLICT');
   assert.equal((await f.call(route+'/catalog',{headers:auth(token)})).data.version,1);
   assert.equal((await f.call(route+'/financial-config',{headers:auth(token)})).data.version,1);
+});
+
+test('authenticated multi-role workload has independent budgets while public and credential abuse remain bounded', async t=>{
+  const f=await fixture(t); await f.bootstrap();
+  const owner=await f.owner(); await f.staff(owner,'WAIT');
+  const device=await f.enroll(owner,'Waiter workload','WAITER');
+  const waiter=(await f.login('staff-test',staffPassword,device)).data.token;
+  assert.ok(waiter);
+  const endpoint=path(f.scope)+'/me';
+  const waitHeaders={...auth(waiter),'X-Tavora-Device-Id':device.id,'X-Tavora-Device-Secret':device.secret};
+  // 160 legitimate reads in parallel across two distinct identities exceeded the former shared 120 cap.
+  for(let batch=0;batch<10;batch++){
+    const results=await Promise.all(Array.from({length:16},(_,i)=>f.call(path(f.scope)+['/tables','/catalog','/orders','/me'][i%4],{headers:i%2?auth(owner):waitHeaders})));
+    assert.ok(results.every(r=>r.status===200));
+  }
+  for(let batch=0;batch<26;batch++){
+    const results=await Promise.all(Array.from({length:20},()=>f.call(endpoint,{headers:auth(owner)})));
+    assert.ok(results.every(r=>r.status===200));
+  }
+  denied(await f.call(endpoint,{headers:auth(owner)}),429,'RATE_LIMITED');
+  assert.equal((await f.call(endpoint,{headers:waitHeaders})).status,200);
+  for(let batch=0;batch<6;batch++){
+    const results=await Promise.all(Array.from({length:20},()=>f.call('/api/v1/health')));
+    assert.ok(results.every(r=>[200,429].includes(r.status)));
+  }
+  denied(await f.call('/api/v1/health'),429,'RATE_LIMITED');
+  assert.equal((await f.call(endpoint,{headers:waitHeaders})).status,200);
+  f.advance(60000);
+  assert.equal((await f.call('/api/v1/health')).status,200);
 });

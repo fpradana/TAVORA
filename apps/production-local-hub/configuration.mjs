@@ -97,6 +97,7 @@ async function outlet(q,s) {
 export function createConfiguration(now,audit) {
   return {
     async readOutlet(q,s){manager(s);return outlet(q,s);},
+    async readDisplayOutlet(q,s){const current=await outlet(q,s);return {name:current.name,address:current.address};},
     async saveOutlet(q,s,input){
       manager(s);exact(input,['expectedVersion','name','code','timezone','mode','address','businessHours']);
       const current=await outlet(q,s);versionGuard(input.expectedVersion,current.version);

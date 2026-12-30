@@ -2,6 +2,11 @@
 // All assets are compiled directly into the native bundle (works in airplane mode, zero remote dependencies).
 
 import type { ImageSourcePropType } from 'react-native';
+import { createContext, useContext } from 'react';
+import type { WorkspaceCatalog } from './sim-engine';
+export const WorkspaceCatalogContext=createContext<WorkspaceCatalog>({qa:false,name:'',items:[],categories:[],version:0});
+export function useWorkspaceCatalog(){return useContext(WorkspaceCatalogContext);}
+export function useMenuImage(itemId:string):ImageSourcePropType|undefined{const c=useWorkspaceCatalog();return c.qa?getMenuImage(itemId):c.images?.[itemId]??c.items.find(i=>i.id===itemId)?.image;}
 
 export const MENU_IMAGES: Record<string, ImageSourcePropType> = {
   rice: require('../assets/menu/rice.webp'),

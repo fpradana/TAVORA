@@ -1,9 +1,8 @@
 // Production Local Hub Engine implementing the exact CP50 RestaurantSimEngine contract.
 // All mutations go directly to the authoritative Local Hub API with durable commandIds and TLS enforcement.
-import type { CartSelectionInput, SimRole } from './sim-catalog.ts';
-import { calculateOrderTotals, priceSelection } from './sim-catalog.ts';
+import type { CartSelectionInput, SimRole, SimMenuItem, PricedLine } from './sim-catalog.ts';
 import type {
-  ApprovalKind,
+  ApprovalKind, CartQuote, WorkspaceCatalog,
   ManagerOverview,
   OrderSource,
   OrderStatus,
@@ -107,9 +106,14 @@ interface HubRawOrder {
   }>;
 }
 
+type HubCatalogResponse = {version:number;catalog:{categories:Array<{id:string;name:string;active:boolean}>;items:Array<{id:string;sku:string;name:string;categoryId:string;price:number;active:boolean;groupIds:string[]}>;variants:Array<{id:string;itemId:string;name:string;price:number;active:boolean}>;groups:Array<{id:string;name:string;min:number;max:number;active:boolean;defaultOptionIds?:string[]}>;options:Array<{id:string;groupId:string;name:string;price:number;active:boolean;default?:boolean}>}};
+type HubQuote = {items:Array<{itemId:string;name:string;qty:number;unitPriceIdr:number;modifierIdr:number;variantId:string|null;optionIds:string[];grossLineIdr:number}>;totals:{subtotalIdr:number;discountIdr:number;netSalesIdr:number;serviceIdr:number;taxIdr:number;grandTotalIdr:number;policySnapshot:{serviceBps:number;taxBps:number;version:number}}};
+interface HubHeld {id:string;label:string;tableId:string|null;note:string;selections:CartSelectionInput[];quote:HubQuote;createdAt:number;}
 interface HubOrderDetail {
+  policySnapshot:{serviceBps:number;taxBps:number};
+  customerSessionId: string | null;
   totals: { subtotalIdr: number; discountIdr: number; netSalesIdr: number; serviceIdr: number; taxIdr: number; grandTotalIdr: number };
-  items: Array<{ id: string; itemId: string; name: string; qty: number; unitPriceIdr: number; modifierIdr: number; variantId: string | null; optionIds: string[]; grossLineIdr: number; kitchenStatus: string }>;
+  items: Array<{ id: string; itemId: string; name: string; sku:string; variantName:string|null; optionNames:string[]; qty: number; unitPriceIdr: number; modifierIdr: number; variantId: string | null; optionIds: string[]; grossLineIdr: number; kitchenStatus: string }>;
   payments: Array<{ id: string; method: 'CASH' | 'MANUAL_CARD' | 'MANUAL_QRIS'; amountIdr: number; changeIdr: number; shiftId: string; at: number }>;
   receipt: { receiptNumber: string; issuedAt: number } | null;
 }
@@ -193,13 +197,15 @@ export class LocalHubEngine implements RestaurantSimEngine {
   private readonly transport: ReturnType<typeof createMobileTransport>;
   private readonly prefix: string;
   private readonly role: string;
+  private readonly cfg: LocalHubEngineConfig;
+  private lastQuote: {key:string;catalogVersion:number;financialVersion:number}|null=null;
+  private catalog: WorkspaceCatalog = {qa:false,name:'',categories:[],items:[],version:0};
   private customerSession: SimCustomerSession;
-  private heldCarts: SimHeldCart[] = [];
-  private localServiceRequests: SimServiceRequest[] = [];
   private lastTickets: SimKitchenTicket[] = [];
   private lastShifts: SimShift[] = [];
 
   constructor(cfg: LocalHubEngineConfig) {
+    this.cfg=cfg;
     this.transport = createMobileTransport({
       hubUrl: cfg.hubUrl,
       isProduction: cfg.isProduction,
@@ -210,19 +216,21 @@ export class LocalHubEngine implements RestaurantSimEngine {
     this.role = cfg.role;
     const now = Date.now();
     this.customerSession = {
-      sessionId: `hub-sess-${now}`,
-      tableId: 'T1',
+      sessionId: '',
+      tableId: '',
       customerName: '',
       createdAt: now,
       updatedAt: now,
     };
   }
 
+  async logout():Promise<void>{await this.transport.request('POST',this.prefix+'/logout',{});this.transport.setSession(null,null,null);}
+
   private async safeGet<T>(path: string, fallback: T): Promise<T> {
     try {
       return await this.transport.request<T>('GET', `${this.prefix}${path}`);
     } catch (err) {
-      if (err instanceof MobileTransportError && (err.status === 403 || err.status === 404)) {
+      if (err instanceof MobileTransportError && err.status === 403) {
         return fallback;
       }
       throw err;
@@ -230,14 +238,7 @@ export class LocalHubEngine implements RestaurantSimEngine {
   }
 
   async updateCustomerSession(input: { tableId?: string; customerName?: string; startNewSession?: boolean }): Promise<SimCustomerSession> {
-    const now = Date.now();
-    this.customerSession = {
-      sessionId: input.startNewSession ? `hub-sess-${now}` : this.customerSession.sessionId,
-      tableId: input.tableId ?? this.customerSession.tableId,
-      customerName: input.customerName ?? this.customerSession.customerName,
-      createdAt: input.startNewSession ? now : this.customerSession.createdAt,
-      updatedAt: now,
-    };
+    this.customerSession=await this.transport.request<SimCustomerSession>('POST',this.prefix+'/customer-session',{...input,expectedSessionId:this.customerSession.sessionId||null,commandId:makeCmd('customer-session')});
     return this.customerSession;
   }
 
@@ -297,16 +298,24 @@ export class LocalHubEngine implements RestaurantSimEngine {
     note?: string;
     selections: CartSelectionInput[];
     discount?: number;
+    heldCartId?: string;
     sendToKitchen?: boolean;
     commandId?: string;
   }): Promise<SimOrder> {
     this.transport.assertAllowed('orders');
+    if(!this.catalog.version) await this.readCatalog();
+    if(this.lastQuote?.key!==JSON.stringify(input.selections)) await this.quoteCart(input.selections);
+    const commandId=makeCmd('mob-ord',input.commandId);
     const res = await this.transport.request<{ id: string; orderCode: string; totals?: { subtotalIdr?: number; serviceChargeIdr?: number; taxIdr?: number; grandTotalIdr?: number } }>(
       'POST',
       `${this.prefix}/orders`,
       {
-        commandId: makeCmd('mob-ord', input.commandId),
+        commandId,
         orderType: input.tableId ? 'DINE_IN' : 'TAKEAWAY',
+        ...(input.heldCartId?{heldCartId:input.heldCartId}:{}),
+        expectedCatalogVersion:this.lastQuote?.catalogVersion??this.catalog.version,
+        expectedFinancialVersion:this.lastQuote?.financialVersion,
+        ...(input.customerSessionId?{customerSessionId:input.customerSessionId}:{}),
         ...(input.tableId ? { tableId: input.tableId } : {}),
         ...(input.note ? { note: input.note } : {}),
         items: input.selections.map(s => ({
@@ -319,40 +328,13 @@ export class LocalHubEngine implements RestaurantSimEngine {
     );
     if (input.sendToKitchen) {
       await this.transport.request('POST', `${this.prefix}/orders/${res.id}/send-kitchen`, {
-        commandId: makeCmd('mob-kds'),
+        commandId,
       });
     }
     const snap = await this.snapshot();
     const found = snap.orders.find(o => o.id === res.id);
     if (found) return found;
-    const now = Date.now();
-    return {
-      id: res.id,
-      orderCode: res.orderCode,
-      shiftId: snap.activeShift?.id || '',
-      source: input.source,
-      tableId: input.tableId ?? null,
-      tableName: input.tableId ?? null,
-      customerName: input.customerName ?? null,
-      customerSessionId: input.customerSessionId ?? null,
-      note: input.note ?? '',
-      status: input.sendToKitchen ? 'IN_KITCHEN' : 'PENDING_CONFIRMATION',
-      totals: {
-        subtotal: res.totals?.subtotalIdr ?? 0,
-        discount: input.discount ?? 0,
-        net: Math.max(0, (res.totals?.subtotalIdr ?? 0) - (input.discount ?? 0)),
-        service: res.totals?.serviceChargeIdr ?? 0,
-        tax: res.totals?.taxIdr ?? 0,
-        total: res.totals?.grandTotalIdr ?? 0,
-        serviceBps: 0,
-        taxBps: 0,
-      },
-      items: [],
-      payment: null,
-      cancelReason: null,
-      createdAt: now,
-      updatedAt: now,
-    };
+    throw new MobileTransportError('ORDER_NOT_FOUND',404);
   }
 
   async confirmOrder(input: { actorRole: SimRole; orderId: string }): Promise<SimOrder> {
@@ -370,7 +352,7 @@ export class LocalHubEngine implements RestaurantSimEngine {
     this.transport.assertAllowed('orders');
     await this.transport.request('POST', `${this.prefix}/orders/${input.orderId}/items`, {
       commandId: makeCmd('mob-add-items'),
-      items: input.selections.map(s => ({ itemId: s.itemId, qty: s.qty })),
+      items: input.selections.map(s => ({ itemId: s.itemId, qty: s.qty, variantId:s.variantId,optionIds:s.optionIds })),
     });
     const snap = await this.snapshot();
     const ord = snap.orders.find(o => o.id === input.orderId);
@@ -412,38 +394,21 @@ export class LocalHubEngine implements RestaurantSimEngine {
     return ord;
   }
 
-  async requestAssistance(input: { actorRole: SimRole; tableId: string; orderId?: string | null; customerSessionId?: string | null; note?: string }): Promise<SimServiceRequest> {
-    const req: SimServiceRequest = {
-      id: `req-${Date.now()}`,
-      tableId: input.tableId,
-      tableName: input.tableId,
-      orderId: input.orderId ?? null,
-      orderCode: null,
-      kind: 'ASSISTANCE',
-      note: input.note || 'Tamu meminta bantuan di meja.',
-      status: 'OPEN',
-      createdAt: Date.now(),
-      resolvedAt: null,
-    };
-    this.localServiceRequests = [req, ...this.localServiceRequests];
-    return req;
+  async requestAssistance(input: { actorRole: SimRole; tableId: string; orderId?: string | null; customerSessionId?: string | null; note?: string; commandId?:string }): Promise<SimServiceRequest> {
+    return this.transport.request<SimServiceRequest>('POST',this.prefix+'/service-requests',{tableId:input.tableId,orderId:input.orderId??null,customerSessionId:input.customerSessionId??null,note:input.note??'',commandId:makeCmd('service', input.commandId)});
   }
 
   async requestBill(input: { actorRole: SimRole; orderId: string; customerSessionId?: string }): Promise<SimOrder> {
     this.transport.assertAllowed('order:bill');
-    await this.transport.request('POST', `${this.prefix}/orders/${input.orderId}/request-bill`, {});
+    await this.transport.request('POST', `${this.prefix}/orders/${input.orderId}/request-bill`, input.customerSessionId?{customerSessionId:input.customerSessionId}:{});
     const snap = await this.snapshot();
     const ord = snap.orders.find(o => o.id === input.orderId);
     if (!ord) throw new MobileTransportError('ORDER_NOT_FOUND', 404);
     return ord;
   }
 
-  async resolveServiceRequest(input: { actorRole: SimRole; requestId: string }): Promise<SimServiceRequest> {
-    const found = this.localServiceRequests.find(r => r.id === input.requestId);
-    if (!found) throw new MobileTransportError('SERVICE_REQUEST_NOT_FOUND', 404);
-    found.status = 'RESOLVED';
-    found.resolvedAt = Date.now();
-    return found;
+  async resolveServiceRequest(input: { actorRole: SimRole; requestId: string; commandId?:string }): Promise<SimServiceRequest> {
+    return this.transport.request<SimServiceRequest>('POST',this.prefix+'/service-requests/resolve',{id:input.requestId,commandId:makeCmd('service-resolve',input.commandId)});
   }
 
   async payOrder(input: { actorRole: SimRole; orderId: string; cashReceived: number; commandId?: string }): Promise<SimOrder> {
@@ -515,34 +480,65 @@ export class LocalHubEngine implements RestaurantSimEngine {
     };
   }
 
-  async holdCart(input: { actorRole: SimRole; label: string; tableId?: string | null; note?: string; selections: CartSelectionInput[] }): Promise<SimHeldCart> {
-    const lines = input.selections.map(priceSelection);
-    const held: SimHeldCart = {
-      id: `held-${Date.now()}`,
-      label: input.label || 'Keranjang Ditahan',
-      tableId: input.tableId ?? null,
-      note: input.note ?? '',
-      lines,
-      totals: calculateOrderTotals(lines, 0),
-      createdAt: Date.now(),
-    };
-    this.heldCarts = [held, ...this.heldCarts];
-    return held;
+  private mapHeld(record:HubHeld):SimHeldCart {
+    const quote=this.mapQuote(record.quote,record.selections);
+    return {id:record.id,label:record.label,tableId:record.tableId,note:record.note,createdAt:record.createdAt,...quote};
+  }
+  async holdCart(input: { actorRole: SimRole; label: string; tableId?: string | null; note?: string; selections: CartSelectionInput[]; commandId?:string;heldCartId?:string }): Promise<SimHeldCart> {
+    if(!this.catalog.version) await this.readCatalog();
+    const record=await this.transport.request<HubHeld>('POST',this.prefix+'/held-carts',{label:input.label,tableId:input.tableId??null,note:input.note??'',items:input.selections,heldCartId:input.heldCartId,expectedCatalogVersion:this.catalog.version,commandId:makeCmd('held',input.commandId)});
+    return this.mapHeld(record);
+  }
+  async recallHeldCart(input: { actorRole: SimRole; heldId: string; commandId?:string }): Promise<SimHeldCart> {
+    return this.mapHeld(await this.transport.request<HubHeld>('POST',this.prefix+'/held-carts/recall',{id:input.heldId,commandId:makeCmd('recall',input.commandId)}));
+  }
+  async discardHeldCart(input: { actorRole: SimRole; heldId: string; commandId?:string }): Promise<void> {
+    await this.transport.request('POST',this.prefix+'/held-carts/discard',{id:input.heldId,commandId:makeCmd('discard',input.commandId)});
   }
 
-  async recallHeldCart(input: { actorRole: SimRole; heldId: string }): Promise<SimHeldCart> {
-    const found = this.heldCarts.find(h => h.id === input.heldId);
-    if (!found) throw new MobileTransportError('HELD_CART_NOT_FOUND', 404);
-    this.heldCarts = this.heldCarts.filter(h => h.id !== input.heldId);
-    return found;
+  async readCatalog(): Promise<WorkspaceCatalog> {
+    const catalogRequest=this.role==='KIT' ? Promise.resolve({version:0,catalog:{categories:[],items:[],variants:[],groups:[],options:[]}} as HubCatalogResponse) : this.transport.request<HubCatalogResponse>('GET',this.prefix+'/catalog');
+    const [{name,address}, raw, meta, branding] = await Promise.all([
+      this.transport.request<{name:string;address:string}>('GET', this.prefix+'/display-outlet'),
+      catalogRequest,
+      this.transport.request<Record<string,{description:string;imageKey:string|null}>>('GET',this.prefix+'/catalog/meta'),
+      this.transport.request<{logoKey:string|null;tagline:string;receiptHeader:string;receiptFooter:string}>('GET',this.prefix+'/branding'),
+    ]);
+    const c=raw.catalog;
+    const categories=c.categories.filter(x=>x.active);
+    const headers:Record<string,string>={Authorization:'Bearer '+this.cfg.token};
+    if(this.cfg.device){headers['X-Tavora-Device-Id']=this.cfg.device.deviceId;headers['X-Tavora-Device-Secret']=this.cfg.device.deviceSecret;}
+    const image=(key:string|null|undefined)=>key?{uri:this.cfg.hubUrl.replace(/\/$/,'')+this.prefix+'/media/'+encodeURIComponent(key),headers}:undefined;
+    const items:SimMenuItem[]=c.items.filter(x=>x.active&&categories.some(cat=>cat.id===x.categoryId)).map(x=>{
+      const key=meta[x.id]?.imageKey;
+      return {...x,description:meta[x.id]?.description??'',prepMinutes:0,accentBg:'#F1EEE5',accentFg:'#203D35',monogram:x.name.slice(0,1),image:image(key),
+        variants:c.variants.filter(v=>v.active&&v.itemId===x.id),
+        modifierGroups:c.groups.filter(g=>g.active&&x.groupIds.includes(g.id)).map(g=>({...g,options:c.options.filter(o=>o.active&&o.groupId===g.id)}))};
+    });
+    this.catalog={qa:false,name,address,images:Object.fromEntries(Object.entries(meta).map(([id,m])=>[id,image(m.imageKey)])),logo:image(branding.logoKey),tagline:branding.tagline,receiptHeader:branding.receiptHeader,receiptFooter:branding.receiptFooter,categories,items,version:raw.version};
+    return this.catalog;
   }
 
-  async discardHeldCart(input: { actorRole: SimRole; heldId: string }): Promise<void> {
-    this.heldCarts = this.heldCarts.filter(h => h.id !== input.heldId);
+  async quoteCart(selections: CartSelectionInput[]): Promise<CartQuote> {
+    if(!this.catalog.version) await this.readCatalog();
+    const response=await this.transport.request<HubQuote>('POST',this.prefix+'/orders/quote',{expectedCatalogVersion:this.catalog.version,items:selections});
+    this.lastQuote={key:JSON.stringify(selections),catalogVersion:this.catalog.version,financialVersion:response.totals.policySnapshot.version};
+    return this.mapQuote(response,selections);
+  }
+
+  private mapQuote(response:HubQuote,selections:CartSelectionInput[]):CartQuote {
+    const lines:PricedLine[]=response.items.map((i,index)=>{
+      const menu=this.catalog.items.find(x=>x.id===i.itemId);
+
+      return {itemId:i.itemId,sku:menu?.sku??'',name:i.name,qty:i.qty,unitPrice:i.unitPriceIdr,modifierPrice:i.modifierIdr,variantId:i.variantId,variantName:menu?.variants.find(v=>v.id===i.variantId)?.name??null,optionIds:i.optionIds,optionNames:i.optionIds.map(id=>menu?.modifierGroups.flatMap(g=>g.options).find(o=>o.id===id)?.name??id),lineTotal:i.grossLineIdr,note:selections[index]?.note??''};
+    });
+    const t=response.totals;
+    return {lines,totals:{subtotal:t.subtotalIdr,discount:t.discountIdr,net:t.netSalesIdr,service:t.serviceIdr,tax:t.taxIdr,total:t.grandTotalIdr,serviceBps:t.policySnapshot.serviceBps,taxBps:t.policySnapshot.taxBps}};
   }
 
   async snapshot(): Promise<SimSnapshot> {
-    const [rawTables, rawOrders, rawTickets, rawShifts, rawApprovals, rawSales, rawAudit, rawPayments] = await Promise.all([
+    const catalog=await this.readCatalog();
+    const [rawTables, rawOrders, rawTickets, rawShifts, rawApprovals, rawSales, rawAudit, customerSession, heldRecords, serviceRequests, rawPayments] = await Promise.all([
       this.safeGet<HubRawTable[]>('/tables', []),
       this.safeGet<HubRawOrder[]>('/orders?details=true', []),
       this.safeGet<HubRawTicket[]>('/kitchen/tickets', []),
@@ -550,9 +546,13 @@ export class LocalHubEngine implements RestaurantSimEngine {
       this.safeGet<HubRawApproval[]>('/approvals', []),
       this.safeGet<HubRawSales | null>('/reports/sales', null),
       this.safeGet<{ identity?: Array<{ id?: number; action: string; at_ms: number; actor_role?: string }> }>('/reports/audit', { identity: [] }),
+      this.safeGet<SimCustomerSession|null>('/customer-session',null),
+      this.safeGet<HubHeld[]>('/held-carts',[]),
+      this.safeGet<SimServiceRequest[]>('/service-requests',[]),
       this.safeGet<{ byMethod: Array<{ method: string; count: number; tenderedIdr: number; changeIdr: number; netCollectedIdr: number }> } | null>('/reports/payments', null),
     ]);
 
+    this.customerSession=customerSession??{sessionId:'',tableId:'',customerName:'',createdAt:0,updatedAt:0};
     const tableNameById = new Map<string, string>();
     for (const t of rawTables) tableNameById.set(t.id, t.name || t.code || t.id);
 
@@ -589,12 +589,12 @@ export class LocalHubEngine implements RestaurantSimEngine {
         id: it.id,
         orderId: o.id,
         itemId: it.itemId,
-        sku: '',
+        sku: it.sku,
         name: it.name,
         variantId: it.variantId,
-        variantName: null,
+        variantName: it.variantName,
         optionIds: it.optionIds,
-        optionNames: [],
+        optionNames: it.optionNames,
         qty: it.qty,
         unitPrice: it.unitPriceIdr,
         modifierPrice: it.modifierIdr,
@@ -619,14 +619,14 @@ export class LocalHubEngine implements RestaurantSimEngine {
         id: o.id,
         orderCode: o.order_code,
         shiftId: payment?.shiftId ?? o.shift_id ?? activeShift?.id ?? '',
-        source: o.order_type === 'DINE_IN' ? 'WAITER' : 'CASHIER',
+        source: detail.customerSessionId ? 'CUSTOMER' : o.order_type === 'DINE_IN' ? 'WAITER' : 'CASHIER',
         tableId: o.table_id ?? null,
         tableName: o.table_id ? tableNameById.get(o.table_id) ?? o.table_id : null,
         customerName: o.customer_name ?? null,
-        customerSessionId: this.customerSession.sessionId,
+        customerSessionId: detail.customerSessionId,
         note: o.note ?? '',
         status,
-        totals: { subtotal: totals.subtotalIdr, discount: totals.discountIdr, net: totals.netSalesIdr, service: totals.serviceIdr, tax: totals.taxIdr, total: totals.grandTotalIdr, serviceBps: 0, taxBps: 0 },
+        totals: { subtotal: totals.subtotalIdr, discount: totals.discountIdr, net: totals.netSalesIdr, service: totals.serviceIdr, tax: totals.taxIdr, total: totals.grandTotalIdr, serviceBps: detail.policySnapshot.serviceBps, taxBps: detail.policySnapshot.taxBps },
         items,
         payment,
         cancelReason: null,
@@ -688,14 +688,10 @@ export class LocalHubEngine implements RestaurantSimEngine {
         occupied: t.status !== 'AVAILABLE' || activeForTable.length > 0,
         activeOrderCount: activeForTable.length,
         activeTotal: activeForTable.reduce((s, o) => s + o.totals.total, 0),
-        pendingRequests: this.localServiceRequests.filter(r => r.tableId === t.id && r.status === 'OPEN').length,
+        pendingRequests: serviceRequests.filter(r => r.tableId === t.id && r.status === 'OPEN').length,
         oldestActiveOrderAt: activeForTable.length ? Math.min(...activeForTable.map(o => o.createdAt)) : null,
       };
     });
-
-    if (tables.length && !tables.some(t => t.id === this.customerSession.tableId)) {
-      this.customerSession = { ...this.customerSession, tableId: tables[0]!.id };
-    }
 
     const approvals: SimApproval[] = rawApprovals.map(a => ({
       id: a.id,
@@ -740,7 +736,7 @@ export class LocalHubEngine implements RestaurantSimEngine {
       kitchenPreparing: tickets.filter(t => t.status === 'PREPARING').length,
       readyToServe: orders.filter(o => o.status === 'READY_TO_SERVE').length,
       billRequested: orders.filter(o => o.status === 'BILL_REQUESTED').length,
-      openServiceRequests: this.localServiceRequests.filter(r => r.status === 'OPEN').length,
+      openServiceRequests: serviceRequests.filter(r => r.status === 'OPEN').length,
       pendingApprovals: approvals.filter(a => a.status === 'PENDING').length,
       todayPaidOrders: paidCount,
       todayCancelledOrders: cancelledOrders.length,
@@ -770,14 +766,15 @@ export class LocalHubEngine implements RestaurantSimEngine {
     };
 
     return {
+      catalog,
       customerSession: this.customerSession,
       activeShift,
       shifts,
       tables,
       orders,
       tickets,
-      heldCarts: this.heldCarts,
-      serviceRequests: this.localServiceRequests,
+      heldCarts: heldRecords.map(r=>this.mapHeld(r)),
+      serviceRequests: serviceRequests,
       approvals,
       auditEvents,
       managerOverview,

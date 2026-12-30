@@ -3,8 +3,8 @@
 
 import React, { useEffect, useState } from 'react';
 import { Image, Pressable, Text, View } from 'react-native';
-import { formatRupiah, SIM_CATEGORIES, type CartSelectionInput, type SimMenuItem } from './sim-catalog';
-import { getMenuImage } from './menu-assets';
+import { formatRupiah, type CartSelectionInput, type SimMenuItem } from './sim-catalog';
+import { getMenuImage, useWorkspaceCatalog } from './menu-assets';
 import { ActionButton, ds, InputField, SheetModal, webTokens } from './design-system';
 
 export function ItemConfigModal({
@@ -16,6 +16,7 @@ export function ItemConfigModal({
   onClose: () => void;
   onAdd: (selection: CartSelectionInput) => void;
 }) {
+  const catalog=useWorkspaceCatalog();
   const [variantId, setVariantId] = useState<string | null>(null);
   const [optionIds, setOptionIds] = useState<string[]>([]);
   const [qty, setQty] = useState<number>(1);
@@ -24,7 +25,7 @@ export function ItemConfigModal({
   useEffect(() => {
     if (!item) return;
     setVariantId(item.variants[0]?.id ?? null);
-    setOptionIds([]);
+    setOptionIds(item.modifierGroups.flatMap(g=>g.defaultOptionIds??[]));
     setQty(1);
     setNote('');
   }, [item]);
@@ -36,7 +37,7 @@ export function ItemConfigModal({
   const allOptions = item.modifierGroups.flatMap(g => g.options);
   const modPrice = optionIds.reduce((s, id) => s + (allOptions.find(o => o.id === id)?.price ?? 0), 0);
   const total = qty * (basePrice + modPrice);
-  const categoryName = SIM_CATEGORIES.find(c => c.id === item.categoryId)?.name ?? 'Menu';
+  const categoryName = catalog.categories.find(c => c.id === item.categoryId)?.name ?? 'Menu';
 
   function toggleOption(groupId: string, optionId: string, max: number) {
     const group = item!.modifierGroups.find(g => g.id === groupId);
@@ -104,7 +105,7 @@ export function ItemConfigModal({
             padding: 12,
           }}
         >
-          <Image source={getMenuImage(item.id)} style={{ width: '100%', height: '100%' }} resizeMode="contain" />
+          <Image source={catalog.qa ? getMenuImage(item.id) : item.image} style={{ width: '100%', height: '100%' }} resizeMode="contain" />
         </View>
       </View>
 

@@ -25,7 +25,7 @@ import { StatusBar } from 'expo-status-bar';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { formatRupiah, SIM_RESTAURANT, SIM_ROLE_META, SIM_ROLES, type OrderTotals, type SimRole } from './sim-catalog';
 import type { OrderStatus, SimOrder } from './sim-engine';
-import { getCategoryStageBg, getMenuImage } from './menu-assets';
+import { getCategoryStageBg, useMenuImage, useWorkspaceCatalog } from './menu-assets';
 
 export const webTokens = {
   customer: {
@@ -582,6 +582,7 @@ export function FoodPhoto({
   size?: number;
   radius?: number;
 }) {
+  const image=useMenuImage(itemId);
   return (
     <View
       style={{
@@ -595,7 +596,7 @@ export function FoodPhoto({
         padding: 4,
       }}
     >
-      <Image source={getMenuImage(itemId)} style={{ width: '100%', height: '100%' }} resizeMode="contain" />
+      <Image source={image} style={{ width: '100%', height: '100%' }} resizeMode="contain" />
     </View>
   );
 }
@@ -744,6 +745,7 @@ export function TotalsBreakdown({
   darkGrand?: boolean;
   finalLabel?: string;
 }) {
+  const {qa}=useWorkspaceCatalog();
   const servicePct = String(totals.serviceBps / 100);
   const taxPct = String(totals.taxBps / 100);
   return (
@@ -799,14 +801,18 @@ export function TotalsBreakdown({
 }
 
 export function ReceiptPreview({ order }: { order: SimOrder }) {
-  const hubReceipt = order.payment?.authority === 'LOCAL_HUB';
+  const catalog=useWorkspaceCatalog();
+  const hubReceipt = !catalog.qa;
   const paidDate = order.payment
     ? new Date(order.payment.paidAt).toLocaleString('id-ID')
     : new Date(order.createdAt).toLocaleString('id-ID');
   return (
     <View style={[ds.panel, { gap: 10, borderStyle: 'dashed', borderColor: '#8C968E', backgroundColor: '#FFFFFF' }]}>
       <View style={{ alignItems: 'center', gap: 2 }}>
-        <Text style={{ fontSize: 18, fontWeight: '800', color: '#111111', letterSpacing: -0.4 }}>{hubReceipt ? 'TAVORA' : SIM_RESTAURANT.name}</Text>
+        <Text style={{ fontSize: 18, fontWeight: '800', color: '#111111', letterSpacing: -0.4 }}>{hubReceipt ? catalog.name : SIM_RESTAURANT.name}</Text>
+        {hubReceipt && catalog.logo && <Image source={catalog.logo} style={{width:64,height:48}} resizeMode="contain"/>}
+        {hubReceipt && !!catalog.address && <Text style={ds.muted}>{catalog.address}</Text>}
+        {hubReceipt && !!catalog.receiptHeader && <Text style={ds.muted}>{catalog.receiptHeader}</Text>}
         {!hubReceipt && <Text style={ds.muted}>{SIM_RESTAURANT.branch}</Text>}
         {!hubReceipt && <Text style={[ds.muted, { fontSize: 11, textAlign: 'center' }]}>{SIM_RESTAURANT.address}</Text>}
       </View>

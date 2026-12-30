@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { digest, validUUID } from './auth.mjs';
 import { configurationSchema } from './configuration.mjs';
 import { financialSchema } from './financial.mjs';
-import { operationsSchema } from './operations.mjs';
+import { operationsSchema, workspaceSchema } from './operations.mjs';
 import { inventorySchema } from './inventory.mjs';
 import { lanSchema } from './lan.mjs';
 import { printingSchema } from './printing.mjs';
@@ -23,7 +23,7 @@ const databaseName = 'hub.sqlite';
 const lockName = 'HUB_RUNNING.lock';
 const files = new Set([databaseName, databaseName + '-wal', databaseName + '-shm', databaseName + '-journal', lockName]);
 const applicationId = 0x54415648;
-const version = 5;
+const version = 6;
 export const bootstrapTtl = 15 * 60_000;
 const tokenPattern = /^[a-f0-9]{64}$/;
 
@@ -229,7 +229,7 @@ export async function initializeHub(dir, { now = Date.now } = {}) {
     db.exec('BEGIN IMMEDIATE');
     try {
       claimSidecars();
-      db.exec(identitySchema + schema + configurationSchema + v3Schema + v4Schema + v5Schema + `PRAGMA application_id=${applicationId}; PRAGMA user_version=${version};`);
+      db.exec(identitySchema + schema + configurationSchema + v3Schema + v4Schema + v5Schema + workspaceSchema + `PRAGMA application_id=${applicationId}; PRAGMA user_version=${version};`);
       db.prepare('INSERT INTO hub_profile(singleton,bootstrap_hash,issued_ms,expires_ms) VALUES(1,?,?,?)').run(digest(boot.token), boot.issued, boot.expiresAt);
       db.prepare('INSERT INTO hub_security_audit(id,at_ms,event) VALUES(?,?,?)').run(randomUUID(), clock(), 'BOOTSTRAP_ISSUED');
       db.exec('COMMIT');
@@ -262,6 +262,7 @@ export function openHubStore(dir) {
         if(storedVersion<3) db.exec(v3Schema);
         if(storedVersion<4) db.exec(v4Schema);
         if(storedVersion<5) db.exec(v5Schema);
+        if(storedVersion<6) db.exec(workspaceSchema);
         db.exec(`PRAGMA user_version=${version};`);
         db.exec('COMMIT');
       } catch(error){db.exec('ROLLBACK');throw error;}

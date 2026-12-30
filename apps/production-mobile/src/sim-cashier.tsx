@@ -9,15 +9,10 @@ import React, { useMemo, useRef, useState } from 'react';
 import { Image, Pressable, ScrollView, Text, TextInput, useWindowDimensions, View } from 'react-native';
 import * as Crypto from 'expo-crypto';
 import {
-  calculateOrderTotals,
   formatRupiah,
   parseCashAmount,
-  priceSelection,
   quickCashDenominations,
-  SIM_CATEGORIES,
-  SIM_MENU,
   SIM_RESTAURANT,
-  SIM_TABLES,
   type CartSelectionInput,
   type SimMenuItem,
 } from './sim-catalog';
@@ -45,6 +40,7 @@ import {
   TotalsBreakdown,
   webTokens,
 } from './design-system';
+import { useCartQuote } from './use-cart-quote';
 import { ItemConfigModal } from './sim-item-modal';
 
 type CashierTab = 'pos' | 'bills' | 'history' | 'shift';
@@ -54,8 +50,10 @@ export function CashierWorkspace({
   error,
   act,
   qaTrigger,
+  quoteCart,
 }: {
   snapshot: SimSnapshot;
+  quoteCart: RestaurantSimEngine['quoteCart'];
   error: string;
   act: <T>(work: (e: RestaurantSimEngine) => Promise<T>) => Promise<T | null>;
   qaTrigger: React.ReactNode;
@@ -69,6 +67,7 @@ export function CashierWorkspace({
   const [categoryId, setCategoryId] = useState<string>('all');
   const [query, setQuery] = useState<string>('');
   const [selectedTableId, setSelectedTableId] = useState<string | null>(null);
+  const [recalledHeldId,setRecalledHeldId]=useState<string|undefined>(undefined);
   const [cart, setCart] = useState<CartSelectionInput[]>([]);
   const [orderNote, setOrderNote] = useState<string>('');
   const [configItem, setConfigItem] = useState<SimMenuItem | null>(null);
@@ -78,8 +77,8 @@ export function CashierWorkspace({
   const [cashInput, setCashInput] = useState<string>('');
   const [cancelReason, setCancelReason] = useState<string>('');
   const [receiptOrder, setReceiptOrder] = useState<SimOrder | null>(null);
-  const [openingInput, setOpeningInput] = useState<string>('500000');
-  const [operatorName, setOperatorName] = useState<string>('Kasir QA');
+  const [openingInput, setOpeningInput] = useState<string>(snapshot.catalog.qa?'500000':'');
+  const [operatorName, setOperatorName] = useState<string>(snapshot.catalog.qa?'Kasir QA':'');
   const [closingCashInput, setClosingCashInput] = useState<string>('');
   const [closingReason, setClosingReason] = useState<string>('');
   const [toast, setToast] = useState<string>('');
@@ -128,12 +127,12 @@ export function CashierWorkspace({
 
   const filteredMenu = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return SIM_MENU.filter(item => {
+    return snapshot.catalog.items.filter(item => {
       if (categoryId !== 'all' && item.categoryId !== categoryId) return false;
       if (!q) return true;
       return item.name.toLowerCase().includes(q) || item.sku.toLowerCase().includes(q);
     });
-  }, [categoryId, query]);
+  }, [categoryId, query, snapshot.catalog.items]);
 
   const itemCountInCart = useMemo(() => {
     const map: Record<string, number> = {};
@@ -141,11 +140,9 @@ export function CashierWorkspace({
     return map;
   }, [cart]);
 
-  const pricedCart = useMemo(() => cart.map(priceSelection), [cart]);
-  const cartTotals = useMemo(
-    () => (pricedCart.length > 0 ? calculateOrderTotals(pricedCart, 0, SIM_RESTAURANT.serviceBps, SIM_RESTAURANT.taxBps) : null),
-    [pricedCart],
-  );
+  const quote = useCartQuote(cart,snapshot.catalog.version,quoteCart);
+  const pricedCart = quote.quote?.lines ?? [];
+  const cartTotals = quote.quote?.totals ?? null;
   const cartQty = cart.reduce((s, l) => s + l.qty, 0);
 
   function addToCart(sel: CartSelectionInput) {
@@ -166,6 +163,7 @@ export function CashierWorkspace({
   }
 
   async function submitPosOrder(goPay: boolean) {
+    if(!cartTotals) return;
     if (!cart.length) return;
     await runGuarded('pos-order', async () => {
       if (!orderCmdRef.current) orderCmdRef.current = Crypto.randomUUID();
@@ -176,18 +174,20 @@ export function CashierWorkspace({
           tableId: selectedTableId,
           note: orderNote,
           selections: cart,
+          heldCartId:recalledHeldId,
           sendToKitchen: !goPay,
           commandId: orderCmdRef.current!,
         }),
       );
       if (order) {
         orderCmdRef.current = null;
+        setRecalledHeldId(undefined);
         setCart([]);
         setOrderNote('');
         setCartSheetOpen(false);
         if (goPay) {
           setPayingOrder(order);
-          setCashInput(String(order.totals.total));
+          setCashInput(snapshot.catalog.qa?String(order.totals.total):'');
         } else {
           setToast(`Pesanan ${order.orderCode} dikirim ke dapur.`);
         }
@@ -200,7 +200,7 @@ export function CashierWorkspace({
     await runGuarded('hold-cart', async () => {
       const label =
         holdLabel.trim() ||
-        (selectedTableId ? SIM_TABLES.find(t => t.id === selectedTableId)?.name ?? 'Draft' : `Draft ${snapshot.heldCarts.length + 1}`);
+        (selectedTableId ? snapshot.tables.find(t => t.id === selectedTableId)?.name ?? 'Draft' : `Draft ${snapshot.heldCarts.length + 1}`);
       const held = await act(e =>
         e.holdCart({
           actorRole: 'cashier',
@@ -208,10 +208,12 @@ export function CashierWorkspace({
           tableId: selectedTableId,
           note: orderNote,
           selections: cart,
+          heldCartId:recalledHeldId,
         }),
       );
       if (held) {
         orderCmdRef.current = null;
+        setRecalledHeldId(undefined);
         setCart([]);
         setOrderNote('');
         setHoldLabel('');
@@ -229,6 +231,7 @@ export function CashierWorkspace({
     await runGuarded('recall-held', async () => {
       const recalled = await act(e => e.recallHeldCart({ actorRole: 'cashier', heldId }));
       if (recalled) {
+        setRecalledHeldId(snapshot.catalog.qa?undefined:recalled.id);
         orderCmdRef.current = null;
         setCart(
           recalled.lines.map(l => ({
@@ -254,7 +257,7 @@ export function CashierWorkspace({
         e.openShift({
           actorRole: 'cashier',
           openingCash: amount,
-          operatorName: operatorName.trim() || 'Kasir QA',
+          operatorName: operatorName.trim() || undefined,
           commandId: openShiftCmdRef.current!,
         }),
       );
@@ -269,7 +272,7 @@ export function CashierWorkspace({
   function requestOpenShift() {
     if (!/^\d+$/.test(openingInput.trim())) return;
     const amount = Number(openingInput.trim());
-    if (amount > SIM_RESTAURANT.largeOpeningWarningIdr) {
+    if (snapshot.catalog.qa && amount > SIM_RESTAURANT.largeOpeningWarningIdr) {
       setConfirmState({
         title: 'Konfirmasi Modal Awal Besar',
         message: `Modal awal ${formatRupiah(amount)} sangat besar. Pastikan nominal sesuai uang tunai di laci kasir.`,
@@ -480,7 +483,7 @@ export function CashierWorkspace({
                   </View>
 
                   <ScrollView horizontal showsHorizontalScrollIndicator contentContainerStyle={{ gap: 6 }}>
-                    {[{ id: 'all', name: 'Semua' }, ...SIM_CATEGORIES].map(cat => {
+                    {[{ id: 'all', name: 'Semua' }, ...snapshot.catalog.categories].map(cat => {
                       const sel = categoryId === cat.id;
                       return (
                         <Pressable
@@ -523,7 +526,7 @@ export function CashierWorkspace({
                         Bawa Pulang
                       </Text>
                     </Pressable>
-                    {SIM_TABLES.map(t => {
+                    {snapshot.tables.map(t => {
                       const sel = selectedTableId === t.id;
                       return (
                         <Pressable
@@ -591,7 +594,7 @@ export function CashierWorkspace({
                                 <Text style={{ color: '#FFFFFF', fontSize: 10, fontWeight: '800' }}>{inCart}×</Text>
                               </View>
                             )}
-                            <Image source={getMenuImage(item.id)} style={{ width: '92%', height: '92%' }} resizeMode="contain" />
+                            <Image source={snapshot.catalog.qa ? getMenuImage(item.id) : item.image} style={{ width: '92%', height: '92%' }} resizeMode="contain" />
                           </View>
                           <Text style={{ fontSize: 13, fontWeight: '700', color: webTokens.ops.ink }} numberOfLines={1}>
                             {item.name}
@@ -691,7 +694,7 @@ export function CashierWorkspace({
                         disabled={!activeShift}
                         onPress={() => {
                           setPayingOrder(order);
-                          setCashInput(String(order.totals.total));
+                          setCashInput(snapshot.catalog.qa?String(order.totals.total):'');
                           setCancelReason('');
                         }}
                       />
@@ -755,7 +758,7 @@ export function CashierWorkspace({
                           disabled={!activeShift}
                           onPress={() => {
                             setPayingOrder(order);
-                            setCashInput(String(order.totals.total));
+                            setCashInput(snapshot.catalog.qa?String(order.totals.total):'');
                             setCancelReason('');
                           }}
                         >
@@ -818,7 +821,7 @@ export function CashierWorkspace({
                   label="Nama Operator Kasir"
                   value={operatorName}
                   onChangeText={setOperatorName}
-                  placeholder="Kasir QA"
+                  placeholder="Nama kasir"
                   maxLength={60}
                 />
                 <CurrencyInput
@@ -828,7 +831,7 @@ export function CashierWorkspace({
                   placeholder="500000"
                   hint={openingInput ? `Nominal: ${formatRupiah(Number(openingInput))}` : 'Masukkan nominal rupiah bulat.'}
                 />
-                {/^\d+$/.test(openingInput) && Number(openingInput) > SIM_RESTAURANT.largeOpeningWarningIdr && (
+                {snapshot.catalog.qa && /^\d+$/.test(openingInput) && Number(openingInput) > SIM_RESTAURANT.largeOpeningWarningIdr && (
                   <View style={ds.bannerWarn}>
                     <Text style={{ color: webTokens.semantic.warning, fontSize: 12, fontWeight: '700' }}>
                       Nominal sangat besar ({formatRupiah(Number(openingInput))}). Konfirmasi tambahan akan muncul sebelum membuka shift.
@@ -894,7 +897,7 @@ export function CashierWorkspace({
                 />
 
                 {/* Expected-cash autofill strictly restricted to isolated standalone QA builds (CP22) */}
-                {standaloneProfile() && (
+                {snapshot.catalog.qa && standaloneProfile() && (
                   <ActionButton
                     label={`Isi Otomatis Sesuai Kas Diharapkan (Bantu QA)`}
                     variant="secondary"
@@ -954,6 +957,7 @@ export function CashierWorkspace({
         <SafeBottomSpacer extra={cartQty > 0 && tab === 'pos' ? 84 : 20} />
       </ScrollView>
 
+      {cartQty > 0 && quote.error ? <Text accessibilityRole="alert" style={ds.muted}>{quote.error}</Text> : null}
       {tab === 'pos' && activeShift && cartQty > 0 && cartTotals && (
         <StickyFooter>
           <Pressable
@@ -999,7 +1003,7 @@ export function CashierWorkspace({
             <InputField label="Tahan Keranjang (Referensi)" value={holdLabel} onChangeText={setHoldLabel} placeholder="Contoh: Tamu Meja 02" />
             <View style={ds.rowBetween}>
               <ActionButton label="Tahan Keranjang" variant="secondary" onPress={() => void handleHoldCart()} style={{ flex: 1 }} />
-              <ActionButton label="Kosongkan" variant="danger" onPress={() => { setCart([]); setCartSheetOpen(false); }} />
+              <ActionButton label="Kosongkan" variant="danger" onPress={() => { setCart([]); setRecalledHeldId(undefined); setCartSheetOpen(false); }} />
             </View>
           </>
         )}

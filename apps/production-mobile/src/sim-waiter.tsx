@@ -5,7 +5,7 @@
 
 import React, { useEffect, useMemo, useState } from 'react';
 import { AppState, Pressable, ScrollView, Text, useWindowDimensions, View } from 'react-native';
-import { formatRupiah, SIM_MENU, type SimMenuItem } from './sim-catalog';
+import { formatRupiah, type SimMenuItem } from './sim-catalog';
 import type { RestaurantSimEngine, SimOrder, SimSnapshot, SimTableStatus } from './sim-engine';
 import {
   ActionButton,
@@ -430,7 +430,7 @@ export function WaiterWorkspace({
       </SheetModal>
 
       <SheetModal visible={addMenuOpen} title="Pilih Menu Tambahan" onClose={() => setAddMenuOpen(false)}>
-        {SIM_MENU.map(item => (
+        {snapshot.catalog.items.map(item => (
           <Pressable
             key={item.id}
             onPress={() => {

@@ -37,10 +37,12 @@ export interface SimModifierGroup {
   min: number;
   max: number;
   options: SimModifierOption[];
+  defaultOptionIds?: string[];
 }
 
 export interface SimMenuItem {
   id: string;
+  image?: { uri: string; headers: Record<string,string> };
   sku: string;
   name: string;
   categoryId: string;

@@ -75,7 +75,7 @@ export function KitchenWorkspace({
     const isPreparing = ticket.status === 'PREPARING';
     const topBarColor = isPreparing ? webTokens.kds.ticketPrepBar : webTokens.kds.ticketQueuedBar;
     const totalWait = formatDuration(ticket.createdAt, ticket.readyAt ?? nowMs);
-    const overdue = (isQueued || isPreparing) && totalWait.seconds >= QA_OVERDUE_THRESHOLD_SEC;
+    const overdue = snapshot.catalog.qa && (isQueued || isPreparing) && totalWait.seconds >= QA_OVERDUE_THRESHOLD_SEC;
 
     return (
       <View

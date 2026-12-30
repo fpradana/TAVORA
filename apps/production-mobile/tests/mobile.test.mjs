@@ -97,3 +97,16 @@ test('P0 Mobile Restoration: all 6 CP50 workspaces & design system are directly 
   assert(onboardingSrc.includes('placeholderTextColor="#69736A"'), 'Android inputs must declare readable placeholderTextColor');
   assert(onboardingSrc.includes('parsePairingInput'), 'Guided onboarding must parse pairing links without manual UUIDs');
 });
+
+test('live workspaces consume scoped catalog and quote contracts; static assets stay QA-only', () => {
+  for (const name of ['sim-customer.tsx','sim-cashier.tsx','sim-waiter.tsx','sim-item-modal.tsx','sim-kitchen.tsx','sim-manager.tsx','sim-owner.tsx','hub-engine.ts']) {
+    const source=readFileSync(join(root,'src',name),'utf8');
+    assert(!/\b(?:SIM_MENU|SIM_TABLES|SIM_CATEGORIES)\b/.test(source), name);
+  }
+  const engine=readFileSync(join(root,'src','hub-engine.ts'),'utf8');
+  assert(!/\b(?:priceSelection|calculateOrderTotals)\b/.test(engine));
+  const cashier=readFileSync(join(root,'src','sim-cashier.tsx'),'utf8');
+  assert(cashier.includes('snapshot.catalog.qa && standaloneProfile()'));
+  const assets=readFileSync(join(root,'src','menu-assets.ts'),'utf8');
+  assert(assets.includes('c.qa?getMenuImage(itemId):'));
+});

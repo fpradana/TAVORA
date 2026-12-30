@@ -31,3 +31,7 @@
 ## MS5 independent gate update
 
 45 distinct Node tests pass on Windows Node 22; current exact formal automated evidence only 1/186 with 11 partial and 174 not run. 0/67 requirements fully verified and 0/66 independent human UAT. Native Android and physical printer/LAN testing remain NOT_RUN. Mobile static simulation data in live workspaces is a P0 release blocker. Additional open defects and local proof are recorded in MS5_QA_EVIDENCE.md. Starting-candidate Local Hub and artifact CI success is historical for this new candidate; fresh pipelines required. Production NO_GO, Commercial HOLD.
+
+## MS5.1 gate update
+
+Windows consolidated regression and focused live Hub/mobile retests PASS; mobile full TypeScript and production/QA Expo exports PASS. Merchant catalog/quote, held-cart and service request authority, authenticated traffic limits and private POSIX fixture corrected in MS5.1. Ubuntu verification requires the fresh Local Hub matrix; 3 moderate Expo fingerprint/minimatch findings remain without vendor-compatible fix. Formal acceptance counts remain unchanged and native/physical/external gates remain open. Commercial HOLD, Production NO_GO.

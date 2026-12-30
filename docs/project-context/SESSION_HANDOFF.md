@@ -274,3 +274,10 @@ Commercial **HOLD**, Production **NO_GO**, release_authorized false.
 - Windows Node 22 45/45 distinct tests, current strict engine TypeScript and syntax checks; real browser 35 viewport captures with guided onboarding, category CRUD, merchant item visibility and authentication. Installer staged clean setup and byte-identical database upgrade; insecure existing ACL rejected unchanged.
 - Remediation: immutable Hub receipt/tender/financial mappings, category edit/archive/restore, explicit financial draft rates, Windows ZIP build fallback and existing ACL fail-closed checks; MS4 + mobile-integration tests included in dedicated Hub CI.
 - Open: live mobile screens still use synthetic menu/table/policy data, local service/held cart persistence, rate-limit workload, audit 3 moderate findings, full exact formal/UAT/physical/accounting/security gates. No merge, no production release. Commercial HOLD, Production NO_GO.
+
+## MS5.1 handoff
+
+- Starting SHA a595dae6af8dbfffd8ee55532fe02d9536aa296d, branch work/v1-iteration-02-local-hub.
+- Windows 46/46 consolidated, 13/13 focused, additional mobile guard PASS (47 unique), full mobile TypeScript and two Expo exports PASS. Durable held cart recovery/atomic checkout, service request, scoped merchant quote/image/branding, stale customer/session and rate budget tests. Schema v6, no baseline or dependency lockfile changes.
+- MS5-09 remaining: Expo 58.1.5 / @expo/fingerprint 0.22.0 / minimatch 10.2.6; no vendor-compatible patched version. Ubuntu fixture 0700 correction pending fresh CI. No owner manual QA until automated blockers addressed.
+- Evidence and exact limitations in MS5_QA_EVIDENCE.md. Commercial HOLD, Production NO_GO; no main merge.

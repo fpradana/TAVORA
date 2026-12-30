@@ -9,12 +9,7 @@ import { Image, Pressable, ScrollView, Text, TextInput, useWindowDimensions, Vie
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import * as Crypto from 'expo-crypto';
 import {
-  calculateOrderTotals,
   formatRupiah,
-  priceSelection,
-  SIM_CATEGORIES,
-  SIM_MENU,
-  SIM_RESTAURANT,
   type CartSelectionInput,
   type SimMenuItem,
 } from './sim-catalog';
@@ -38,6 +33,7 @@ import {
   TotalsBreakdown,
   webTokens,
 } from './design-system';
+import { useCartQuote } from './use-cart-quote';
 import { ItemConfigModal } from './sim-item-modal';
 
 // Decorative bag mark; the enclosing controls provide accessible labels.
@@ -81,8 +77,10 @@ export function CustomerWorkspace({
   error,
   act,
   qaTrigger,
+  quoteCart,
 }: {
   snapshot: SimSnapshot;
+  quoteCart: RestaurantSimEngine['quoteCart'];
   error: string;
   act: <T>(work: (e: RestaurantSimEngine) => Promise<T>) => Promise<T | null>;
   qaTrigger: React.ReactNode;
@@ -134,7 +132,7 @@ export function CustomerWorkspace({
     }
   }, [customerSessionId]);
 
-  const selectedTable = snapshot.tables.find(t => t.id === tableId) ?? snapshot.tables[0]!;
+  const selectedTable = snapshot.tables.find(t => t.id === tableId) ?? {id:'',name:'Pilih meja',areaName:'',capacity:0};
 
   // Strictly scoped to this durable customer session on the selected table (CP23/CP26 session isolation).
   // Cancelled orders stay listed so the guest sees the outcome (web parity), but are never "active".
@@ -142,7 +140,7 @@ export function CustomerWorkspace({
     () =>
       snapshot.orders.filter(
         o =>
-          o.tableId === selectedTable.id &&
+          Boolean(customerSessionId) && o.tableId === selectedTable.id &&
           o.customerSessionId === customerSessionId,
       ),
     [snapshot.orders, selectedTable.id, customerSessionId],
@@ -153,12 +151,12 @@ export function CustomerWorkspace({
 
   const filteredMenu = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return SIM_MENU.filter(item => {
+    return snapshot.catalog.items.filter(item => {
       if (categoryId !== 'all' && item.categoryId !== categoryId) return false;
       if (!q) return true;
       return item.name.toLowerCase().includes(q) || item.description.toLowerCase().includes(q);
     });
-  }, [categoryId, query]);
+  }, [categoryId, query, snapshot.catalog.items]);
 
   const itemCountInCart = useMemo(() => {
     const map: Record<string, number> = {};
@@ -166,11 +164,9 @@ export function CustomerWorkspace({
     return map;
   }, [cart]);
 
-  const pricedCart = useMemo(() => cart.map(priceSelection), [cart]);
-  const cartTotals = useMemo(
-    () => (pricedCart.length > 0 ? calculateOrderTotals(pricedCart, 0, SIM_RESTAURANT.serviceBps, SIM_RESTAURANT.taxBps) : null),
-    [pricedCart],
-  );
+  const quote = useCartQuote(cart,snapshot.catalog.version,quoteCart);
+  const pricedCart = quote.quote?.lines ?? [];
+  const cartTotals = quote.quote?.totals ?? null;
   const cartQty = cart.reduce((s, l) => s + l.qty, 0);
 
   function addSelection(sel: CartSelectionInput, itemName: string) {
@@ -203,6 +199,7 @@ export function CustomerWorkspace({
   }
 
   async function handleSubmitOrder() {
+    if(!cartTotals || !selectedTable.id || !customerSessionId) {setToast('Pilih meja dan mulai sesi sebelum memesan.');return;}
     if (!cart.length) return;
     await runGuarded('submit-order', async () => {
       if (!submitCmdRef.current) {
@@ -305,12 +302,7 @@ export function CustomerWorkspace({
     });
   }
 
-  const categoryCounts: Record<string, number> = {
-    all: SIM_MENU.length,
-    food: SIM_MENU.filter(m => m.categoryId === 'food').length,
-    drink: SIM_MENU.filter(m => m.categoryId === 'drink').length,
-    snack: SIM_MENU.filter(m => m.categoryId === 'snack').length,
-  };
+  const categoryCounts: Record<string, number> = {all:snapshot.catalog.items.length,...Object.fromEntries(snapshot.catalog.categories.map(c=>[c.id,snapshot.catalog.items.filter(i=>i.categoryId===c.id).length]))};
 
   return (
     <View style={{ flex: 1, backgroundColor: webTokens.customer.canvas }}>
@@ -327,7 +319,7 @@ export function CustomerWorkspace({
           gap: 8,
         }}
       >
-        <DapurBrandMark subtitle="BY TAVORA" />
+        <DapurBrandMark subtitle={snapshot.catalog.qa?"BY TAVORA":snapshot.catalog.name} />
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
           {qaTrigger}
           <Pressable
@@ -396,7 +388,7 @@ export function CustomerWorkspace({
             }}
           />
           <Image
-            source={HERO_FOOD_IMAGE}
+            source={snapshot.catalog.qa ? HERO_FOOD_IMAGE : snapshot.catalog.logo}
             style={{
               position: 'absolute',
               right: -4,
@@ -411,7 +403,7 @@ export function CustomerWorkspace({
               MENU DINE-IN · {selectedTable.name.toUpperCase()}
             </Text>
             <Text style={{ color: '#FFFFFF', fontSize: isTablet ? 30 : 24, fontWeight: '800', lineHeight: isTablet ? 33 : 27, letterSpacing: -0.8 }}>
-              Makan enak,{'\n'}pilih sesukamu<Text style={{ color: webTokens.customer.heroDot }}>.</Text>
+              {snapshot.catalog.qa?'Makan enak,':snapshot.catalog.name}{'\n'}pilih sesukamu<Text style={{ color: webTokens.customer.heroDot }}>.</Text>
             </Text>
             <Text style={{ color: webTokens.customer.heroSub, fontSize: 12, lineHeight: 16 }}>
               Pesan langsung dari meja Anda.
@@ -575,9 +567,9 @@ export function CustomerWorkspace({
 
         {/* Pill Category Tabs with circular food thumbnails */}
         <ScrollView horizontal showsHorizontalScrollIndicator contentContainerStyle={{ gap: 7, paddingVertical: 2, paddingRight: 16 }}>
-          {[{ id: 'all', name: 'Semua' }, ...SIM_CATEGORIES].map(cat => {
+          {[{ id: 'all', name: 'Semua' }, ...snapshot.catalog.categories].map(cat => {
             const active = categoryId === cat.id;
-            const thumb = cat.id === 'all' ? null : CATEGORY_IMAGES[cat.id];
+            const thumb = cat.id === 'all' || !snapshot.catalog.qa ? null : CATEGORY_IMAGES[cat.id];
             return (
               <Pressable
                 key={cat.id}
@@ -644,7 +636,7 @@ export function CustomerWorkspace({
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
             {filteredMenu.map(item => {
               const inCart = itemCountInCart[item.id] ?? 0;
-              const catLabel = SIM_CATEGORIES.find(c => c.id === item.categoryId)?.name ?? '';
+              const catLabel = snapshot.catalog.categories.find(c => c.id === item.categoryId)?.name ?? '';
               return (
                 <Pressable
                   key={item.id}
@@ -688,7 +680,7 @@ export function CustomerWorkspace({
                         <Text style={{ color: '#FFFFFF', fontSize: 10, fontWeight: '800' }}>{inCart}×</Text>
                       </View>
                     )}
-                    <Image source={getMenuImage(item.id)} style={{ width: '92%', height: '92%' }} resizeMode="contain" />
+                    <Image source={snapshot.catalog.qa ? getMenuImage(item.id) : item.image} style={{ width: '92%', height: '92%' }} resizeMode="contain" />
                   </View>
 
                   <View style={{ gap: 2, paddingHorizontal: 2 }}>
@@ -748,6 +740,7 @@ export function CustomerWorkspace({
       </ScrollView>
 
       {/* Recognizable Shopping Bag Floating Cart Pill (CP24) */}
+      {cartQty > 0 && quote.error ? <Text accessibilityRole="alert" style={ds.muted}>{quote.error}</Text> : null}
       {cartQty > 0 && cartTotals && (
         <StickyFooter transparent>
           <Pressable
@@ -890,7 +883,7 @@ export function CustomerWorkspace({
             <StatusPill label={myOrders.length > 0 ? `${myOrders.length} pesanan` : 'Belum memesan'} tone="success" />
           </View>
           <Text style={ds.muted}>
-            Sesi ini tetap aktif saat berpindah peran QA atau setelah aplikasi dimulai ulang.
+            {snapshot.catalog.qa?'Sesi ini tetap aktif saat berpindah peran QA atau setelah aplikasi dimulai ulang.':'Sesi tersimpan pada Local Hub.'}
           </Text>
           <InputField
             label="Nama Pemesan (opsional)"

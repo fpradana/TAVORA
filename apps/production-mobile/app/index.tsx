@@ -20,6 +20,7 @@ import { WaiterWorkspace } from '../src/sim-waiter';
 import { KitchenWorkspace } from '../src/sim-kitchen';
 import { ManagerWorkspace } from '../src/sim-manager';
 import { OwnerWorkspace } from '../src/sim-owner';
+import { WorkspaceCatalogContext } from '../src/menu-assets';
 import { LocalHubEngine } from '../src/hub-engine';
 import { QaRestaurantEngine } from '../src/qa-engine';
 import { OnboardingScreen } from '../src/onboarding';
@@ -78,13 +79,16 @@ export default function TavoraMobileApp() {
   }, [isProduction, qaStandaloneMode, session]);
 
   const refresh = useCallback(async () => {
-    if (!engineRef.current) return;
+    const engine=engineRef.current;
+    if (!engine) return;
     setLoading(true);
     try {
-      const snap = await engineRef.current.snapshot();
+      const snap = await engine.snapshot();
+      if(engineRef.current!==engine) return;
       setSnapshot(snap);
       setError('');
     } catch (err) {
+      if(engineRef.current!==engine) return;
       const code = err instanceof MobileTransportError ? err.code : err instanceof Error ? err.message : 'HUB_DISCONNECTED';
       if (code === 'UNAUTHENTICATED') {
         setSession(null);
@@ -92,7 +96,7 @@ export default function TavoraMobileApp() {
       }
       setError(code);
     } finally {
-      setLoading(false);
+      if(engineRef.current===engine) setLoading(false);
     }
   }, []);
 
@@ -104,6 +108,7 @@ export default function TavoraMobileApp() {
       return;
     }
     if (session) {
+      setSnapshot(null);
       engineRef.current = new LocalHubEngine({
         hubUrl: session.hubUrl,
         tenantId: session.tenantId,
@@ -123,14 +128,18 @@ export default function TavoraMobileApp() {
   }, [isProduction, qaStandaloneMode, session, device, refresh]);
 
   const act = useCallback(async <T,>(work: (e: RestaurantSimEngine) => Promise<T>): Promise<T | null> => {
-    if (!engineRef.current) return null;
+    const engine=engineRef.current;
+    if (!engine) return null;
     setError('');
     try {
-      const result = await work(engineRef.current);
-      const next = await engineRef.current.snapshot();
+      const result = await work(engine);
+      if(engineRef.current!==engine) return null;
+      const next = await engine.snapshot();
+      if(engineRef.current!==engine) return null;
       setSnapshot(next);
       return result;
     } catch (err) {
+      if(engineRef.current!==engine) return null;
       const code = err instanceof MobileTransportError ? err.code : err instanceof Error ? err.message : 'ACTION_FAILED';
       if (code === 'UNAUTHENTICATED') {
         setSession(null);
@@ -140,6 +149,18 @@ export default function TavoraMobileApp() {
       return null;
     }
   }, []);
+
+  const logout=useCallback(async ()=>{
+    const engine=engineRef.current;
+    try {
+      if(engine instanceof LocalHubEngine) await engine.logout();
+      setSession(null);setSnapshot(null);
+    }catch(err){
+      if(err instanceof MobileTransportError && err.status===401){setSession(null);setSnapshot(null);}
+      else setError(err instanceof Error?err.message:'LOGOUT_FAILED');
+    }
+  },[]);
+  const quoteCart=useCallback((cart: Parameters<RestaurantSimEngine['quoteCart']>[0])=>{if(!engineRef.current)return Promise.reject(new Error('HUB_DISCONNECTED'));return engineRef.current.quoteCart(cart);},[]);
 
   // Production APK or QA Live-Hub mode: show branded guided onboarding/login until authenticated.
   if (isProduction || !qaStandaloneMode) {
@@ -182,10 +203,7 @@ export default function TavoraMobileApp() {
               <ActionButton
                 label="Keluar Sesi"
                 variant="secondary"
-                onPress={() => {
-                  setSession(null);
-                  setSnapshot(null);
-                }}
+                onPress={()=>void logout()}
               />
             )}
           </>
@@ -226,10 +244,7 @@ export default function TavoraMobileApp() {
         </Pressable>
       )}
       <Pressable
-        onPress={() => {
-          setSession(null);
-          setSnapshot(null);
-        }}
+        onPress={()=>void logout()}
         accessibilityRole="button"
         accessibilityLabel="Keluar sesi"
         style={{
@@ -249,10 +264,10 @@ export default function TavoraMobileApp() {
   );
 
   return (
-    <View style={{ flex: 1 }}>
+    <WorkspaceCatalogContext.Provider value={snapshot.catalog}><View style={{ flex: 1 }}>
       <ScreenStatusBar tone={role === 'customer' ? 'light-bg' : 'dark-bg'} />
-      {role === 'customer' && <CustomerWorkspace snapshot={snapshot} error={error} act={act} qaTrigger={headerControl} />}
-      {role === 'cashier' && <CashierWorkspace snapshot={snapshot} error={error} act={act} qaTrigger={headerControl} />}
+      {role === 'customer' && <CustomerWorkspace quoteCart={quoteCart} snapshot={snapshot} error={error} act={act} qaTrigger={headerControl} />}
+      {role === 'cashier' && <CashierWorkspace quoteCart={quoteCart} snapshot={snapshot} error={error} act={act} qaTrigger={headerControl} />}
       {role === 'waiter' && <WaiterWorkspace snapshot={snapshot} error={error} act={act} qaTrigger={headerControl} />}
       {role === 'kitchen' && <KitchenWorkspace snapshot={snapshot} error={error} act={act} qaTrigger={headerControl} />}
       {role === 'manager' && <ManagerWorkspace snapshot={snapshot} error={error} act={act} qaTrigger={headerControl} />}
@@ -266,6 +281,6 @@ export default function TavoraMobileApp() {
           onClose={() => setSwitcherOpen(false)}
         />
       )}
-    </View>
+    </View></WorkspaceCatalogContext.Provider>
   );
 }
