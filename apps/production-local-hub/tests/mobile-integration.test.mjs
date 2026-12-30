@@ -104,8 +104,21 @@ test('Execution D: LocalHubEngine live API lifecycle, RBAC enforcement, and hub 
     // 3) Owner/Cashier settles payment (38000 + 5% svc 1900 = 39900 + 10% tax 3990 = 43890)
     await eng.payOrder({ actorRole: 'cashier', orderId: ord.id, cashReceived: 50000 });
     const snapPaid = await eng.snapshot();
+    const paid = snapPaid.orders.find(o => o.id === ord.id);
+    const authoritative = (await req('GET', prefix + '/orders/' + ord.id, null, ownTok)).data;
+    assert.equal(paid.payment.authority, 'LOCAL_HUB');
+    assert.equal(paid.payment.receiptCode, authoritative.receipt.receiptNumber);
+    assert.equal(paid.payment.cashReceived, 50000);
+    assert.equal(paid.payment.changeAmount, 6110);
+    assert.equal(paid.totals.subtotal, 38000);
+    assert.equal(paid.totals.service, 1900);
+    assert.equal(paid.totals.tax, 3990);
+    assert.equal(paid.items.length, 1);
     assert.equal(snapPaid.ownerReport.paidOrderCount, 1);
     assert.equal(snapPaid.ownerReport.grossReceipts, 43890);
+    assert.equal(snapPaid.ownerReport.totalCashTendered, 50000);
+    assert.equal(snapPaid.ownerReport.totalChangeReturned, 6110);
+    assert.equal(snapPaid.ownerReport.totalRevenue, 38000);
 
     // 4) Hub restart persistence check
     await hub.close();

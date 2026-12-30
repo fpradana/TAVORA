@@ -24,6 +24,7 @@ const state = {
   activeCat: 'all',
   pickingItemId: null,
   editingItemId: null,
+  editingCategoryId: null,
   studioDraft: null,
   lastPairing: null,
   selectedReceipt: null,
@@ -300,14 +301,16 @@ async function renderCatalogView(root) {
       </div>
     </div>`;
   } else if (tab === 'categories') {
+    const editing = c.categories.find(x => x.id === state.editingCategoryId);
     bodyHtml = `<div class="split-2">
       <div class="panel"><h2>Daftar Kategori (${c.categories.length})</h2>
-        ${c.categories.map(x => `<div class="row"><div><strong>${esc(x.name)}</strong> <small>(${esc(x.id)} · Urutan ${x.sortOrder})</small></div><span class="pill-tag ${x.active ? '' : 'warn'}">${x.active ? 'Aktif' : 'Arsip'}</span></div>`).join('') || '<div class="empty">Belum ada kategori.</div>'}
+        ${c.categories.map(x => `<div class="row"><div><strong>${esc(x.name)}</strong> <small>(${esc(x.id)} · Urutan ${x.sortOrder})</small></div><span class="pill-tag ${x.active ? '' : 'warn'}">${x.active ? 'Aktif' : 'Arsip'}</span><button class="btn secondary btn-xs" data-edit-cat="${esc(x.id)}">Edit</button></div>`).join('') || '<div class="empty">Belum ada kategori.</div>'}
       </div>
-      <div class="panel"><h2>Tambah Kategori</h2>
-        <label for="cat-id">Kode Kategori</label><input id="cat-id" placeholder="Contoh: snacks" />
-        <label for="cat-name">Nama Kategori</label><input id="cat-name" placeholder="Contoh: Camilan" />
-        <label for="cat-sort">Urutan Tampil</label><input id="cat-sort" type="number" min="0" value="${c.categories.length + 1}" />
+      <div class="panel"><h2>${editing ? 'Edit Kategori' : 'Tambah Kategori'}</h2>${editing ? '<button id="btn-cancel-cat" class="btn secondary">Baru</button>' : ''}
+        <label for="cat-id">Kode Kategori</label><input id="cat-id" value="${esc(editing?.id || '')}" ${editing ? 'readonly' : ''} placeholder="Contoh: snacks" />
+        <label for="cat-name">Nama Kategori</label><input id="cat-name" value="${esc(editing?.name || '')}" placeholder="Contoh: Camilan" />
+        <label for="cat-sort">Urutan Tampil</label><input id="cat-sort" type="number" min="0" value="${editing?.sortOrder ?? c.categories.length + 1}" />
+        <label for="cat-active">Status</label><select id="cat-active"><option value="1" ${editing?.active !== false ? 'selected' : ''}>Aktif</option><option value="0" ${editing?.active === false ? 'selected' : ''}>Arsip</option></select>
         <button id="btn-save-cat" class="btn w-full">Simpan Kategori</button>
       </div>
     </div>`;
@@ -442,12 +445,19 @@ async function renderCatalogView(root) {
       } catch (e) { setBanner(friendlyError(e.message)); }
     };
   } else if (tab === 'categories') {
+    root.querySelectorAll('[data-edit-cat]').forEach(b => { b.onclick = () => { state.editingCategoryId = b.dataset.editCat; loadView('catalog'); }; });
+    const cancelCategory = document.getElementById('btn-cancel-cat');
+    if (cancelCategory) cancelCategory.onclick = () => { state.editingCategoryId = null; loadView('catalog'); };
     document.getElementById('btn-save-cat').onclick = async () => {
       try {
         const next = structuredClone(c);
         const id = document.getElementById('cat-id').value.trim().toLowerCase();
-        next.categories.push({ id, name: document.getElementById('cat-name').value.trim(), active: true, parentId: null, sortOrder: Number(document.getElementById('cat-sort').value) || 0 });
+        const index = next.categories.findIndex(x => x.id === state.editingCategoryId);
+        const record = { id, name: document.getElementById('cat-name').value.trim(), active: document.getElementById('cat-active').value === '1', parentId: index < 0 ? null : next.categories[index].parentId, sortOrder: Number(document.getElementById('cat-sort').value) || 0 };
+        if (index < 0) next.categories.push(record);
+        else next.categories[index] = record;
         await api('/hub/scoped/catalog', { method: 'POST', body: { expectedVersion: cat.version, catalog: next } });
+        state.editingCategoryId = null;
         setToast('Kategori disimpan.');
         loadView('catalog');
       } catch (e) { setBanner(friendlyError(e.message)); }
@@ -702,7 +712,7 @@ async function loadView(view) {
           <div class="panel"><h2>Status Kebijakan Pajak &amp; Layanan</h2>
             <div class="row"><span>Draf Saat Ini</span><strong>${fin.draft ? `${esc(fin.draft.name)} (Pajak ${fin.draft.taxBps / 100}%, Layanan ${fin.draft.serviceBps / 100}%)` : 'Belum dikonfigurasi'}</strong></div>
             <label for="f-name">Nama Kebijakan</label><input id="f-name" value="Kebijakan Pajak Outlet" />
-            <div class="grid"><input id="f-tax" type="number" min="0" max="10000" value="1000" placeholder="Pajak (bps, 1000=10%)" /><input id="f-svc" type="number" min="0" max="10000" value="500" placeholder="Layanan (bps, 500=5%)" /></div>
+            <div class="grid"><div><label for="f-tax">Pajak (basis poin)</label><input id="f-tax" type="number" min="0" max="10000" required value="${fin.draft?.taxBps ?? ''}" /></div><div><label for="f-svc">Layanan (basis poin)</label><input id="f-svc" type="number" min="0" max="10000" required value="${fin.draft?.serviceBps ?? ''}" /></div></div>
             <button id="btn-fin-draft" class="btn secondary">Simpan Draf Kebijakan (v${fin.version + 1})</button>
           </div>
           <div class="panel"><h2>Aktivitas Audit Terbaru (${audit.identity.length})</h2>
@@ -713,6 +723,9 @@ async function loadView(view) {
       document.getElementById('go-cashier').onclick = () => loadView('cashier');
       document.getElementById('btn-fin-draft').onclick = async () => {
         try {
+          const tax = document.getElementById('f-tax');
+          const service = document.getElementById('f-svc');
+          if (!tax.reportValidity() || !service.reportValidity()) return;
           await api('/hub/scoped/financial-config', {
             method: 'POST',
             body: {

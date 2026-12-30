@@ -34,18 +34,28 @@ Set-Content -Path (Join-Path $InstallDir 'TAVORA-POS.cmd') -Value $cmdBody -Enco
 
 # P0 ACL FIX: Create dedicated protected sibling private parent ($InstallDir-Private) outside install/repo root without ever touching %LOCALAPPDATA%.
 # Store database inside $InstallDir-Private\\Data so both HUB_DATA_OUTSIDE_REPOSITORY_REQUIRED and HUB_PRIVATE_ACL_UNVERIFIED_INHERITANCE pass out of the box.
-if (-not (Test-Path $PrivateParent)) {
-  New-Item -ItemType Directory -Force -Path $PrivateParent | Out-Null
-}
 $sid = [Security.Principal.WindowsIdentity]::GetCurrent().User
-$acl = [IO.Directory]::GetAccessControl($PrivateParent)
-$acl.SetOwner($sid)
-$acl.SetAccessRuleProtection($true, $false)
-foreach ($r in $acl.GetAccessRules($true, $true, [Security.Principal.SecurityIdentifier])) { $acl.RemoveAccessRuleAll($r) }
-foreach ($id in @($sid, [Security.Principal.SecurityIdentifier]::new('S-1-5-18'), [Security.Principal.SecurityIdentifier]::new('S-1-5-32-544'))) {
-  $acl.AddAccessRule([Security.AccessControl.FileSystemAccessRule]::new($id, 'FullControl', 'ContainerInherit,ObjectInherit', 'None', 'Allow'))
+$trusted = @($sid.Value, 'S-1-5-18', 'S-1-5-32-544')
+if (Test-Path -LiteralPath $PrivateParent) {
+  $existing = Get-Item -LiteralPath $PrivateParent -Force
+  if (-not $existing.PSIsContainer -or ($existing.Attributes -band [IO.FileAttributes]::ReparsePoint)) { throw 'HUB_PRIVATE_ACL_UNVERIFIED_REDIRECTED' }
+  $acl = [IO.Directory]::GetAccessControl($PrivateParent)
+  if ($acl.GetOwner([Security.Principal.SecurityIdentifier]).Value -ne $sid.Value) { throw 'HUB_PRIVATE_ACL_UNVERIFIED_OWNER' }
+  if (-not $acl.AreAccessRulesProtected) { throw 'HUB_PRIVATE_ACL_UNVERIFIED_INHERITANCE' }
+  foreach ($r in $acl.GetAccessRules($true, $true, [Security.Principal.SecurityIdentifier])) {
+    if ($r.AccessControlType -eq 'Allow' -and $r.IdentityReference.Value -notin $trusted) { throw 'HUB_PRIVATE_ACL_UNVERIFIED_PRINCIPAL' }
+  }
+} else {
+  New-Item -ItemType Directory -Path $PrivateParent | Out-Null
+  $acl = [IO.Directory]::GetAccessControl($PrivateParent)
+  $acl.SetOwner($sid)
+  $acl.SetAccessRuleProtection($true, $false)
+  foreach ($r in $acl.GetAccessRules($true, $true, [Security.Principal.SecurityIdentifier])) { $acl.RemoveAccessRuleAll($r) }
+  foreach ($id in $trusted) {
+    $acl.AddAccessRule([Security.AccessControl.FileSystemAccessRule]::new([Security.Principal.SecurityIdentifier]::new($id), 'FullControl', 'ContainerInherit,ObjectInherit', 'None', 'Allow'))
+  }
+  [IO.Directory]::SetAccessControl($PrivateParent, $acl)
 }
-[IO.Directory]::SetAccessControl($PrivateParent, $acl)
 
 if (-not $NoShortcuts) {
   try {
@@ -87,21 +97,21 @@ export function buildWindowsInstaller(outDir) {
   const zipPath = join(out, 'tavora-local-hub-payload.zip');
   if (existsSync(zipPath)) rmSync(zipPath, { force: true });
 
-  // Package payload ZIP via PowerShell Compress-Archive (Windows) or skip EXE on non-Windows.
+  // Package payload ZIP via Windows built-in .NET ZIP support or skip EXE on non-Windows.
   if (process.platform !== 'win32') {
     return { status: 'PORTABLE_ONLY_NON_WINDOWS', stage, portableManifest };
   }
 
   const psZip = spawnSync('powershell.exe', [
     '-NoProfile', '-NonInteractive', '-Command',
-    `Compress-Archive -Path '${stage}\\*' -DestinationPath '${zipPath}' -Force`,
-  ], { encoding: 'utf8', timeout: 60000 });
+    "$ErrorActionPreference='Stop'; Add-Type -AssemblyName System.IO.Compression.FileSystem; [IO.Compression.ZipFile]::CreateFromDirectory($env:TAVORA_ZIP_SOURCE,$env:TAVORA_ZIP_DEST)",
+  ], { encoding: 'utf8', timeout: 60000, env: { ...process.env, TAVORA_ZIP_SOURCE: stage, TAVORA_ZIP_DEST: zipPath } });
   if (psZip.status !== 0) throw Error(`ZIP_FAILED: ${psZip.stderr}`);
 
   const setupCmd = join(out, 'run-install.cmd');
   writeFileSync(
     setupCmd,
-    '@echo off\r\npowershell -NoProfile -ExecutionPolicy Bypass -Command "Expand-Archive -Path \'%~dp0tavora-local-hub-payload.zip\' -DestinationPath \'%TEMP%\\tavora-setup-extract\' -Force; & \'%TEMP%\\tavora-setup-extract\\install.ps1\'"\r\n',
+    '@echo off\r\nset "TAVORA_SETUP_PAYLOAD=%~dp0tavora-local-hub-payload.zip"\r\npowershell -NoProfile -ExecutionPolicy Bypass -Command "$ErrorActionPreference=\'Stop\'; Add-Type -AssemblyName System.IO.Compression.FileSystem; $dir=Join-Path ([IO.Path]::GetTempPath()) ([Guid]::NewGuid().ToString(\'N\')); [IO.Compression.ZipFile]::ExtractToDirectory($env:TAVORA_SETUP_PAYLOAD,$dir); & (Join-Path $dir \'install.ps1\')"\r\n',
     'utf8',
   );
 

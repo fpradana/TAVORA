@@ -78,6 +78,7 @@ interface HubRawTable {
 }
 
 interface HubRawOrder {
+  detail: HubOrderDetail;
   id: string;
   order_code: string;
   shift_id?: string | null;
@@ -104,6 +105,13 @@ interface HubRawOrder {
     kitchen_status?: string;
     note?: string;
   }>;
+}
+
+interface HubOrderDetail {
+  totals: { subtotalIdr: number; discountIdr: number; netSalesIdr: number; serviceIdr: number; taxIdr: number; grandTotalIdr: number };
+  items: Array<{ id: string; itemId: string; name: string; qty: number; unitPriceIdr: number; modifierIdr: number; variantId: string | null; optionIds: string[]; grossLineIdr: number; kitchenStatus: string }>;
+  payments: Array<{ id: string; method: 'CASH' | 'MANUAL_CARD' | 'MANUAL_QRIS'; amountIdr: number; changeIdr: number; shiftId: string; at: number }>;
+  receipt: { receiptNumber: string; issuedAt: number } | null;
 }
 
 interface HubRawTicket {
@@ -162,6 +170,7 @@ interface HubRawApproval {
 interface HubRawSales {
   grossReceiptsIdr?: number;
   productSalesIdr?: number;
+  netSalesIdr?: number;
   discountsIdr?: number;
   serviceChargeIdr?: number;
   taxIdr?: number;
@@ -533,14 +542,15 @@ export class LocalHubEngine implements RestaurantSimEngine {
   }
 
   async snapshot(): Promise<SimSnapshot> {
-    const [rawTables, rawOrders, rawTickets, rawShifts, rawApprovals, rawSales, rawAudit] = await Promise.all([
+    const [rawTables, rawOrders, rawTickets, rawShifts, rawApprovals, rawSales, rawAudit, rawPayments] = await Promise.all([
       this.safeGet<HubRawTable[]>('/tables', []),
-      this.safeGet<HubRawOrder[]>('/orders', []),
+      this.safeGet<HubRawOrder[]>('/orders?details=true', []),
       this.safeGet<HubRawTicket[]>('/kitchen/tickets', []),
       this.safeGet<HubRawShift[]>('/shifts', []),
       this.safeGet<HubRawApproval[]>('/approvals', []),
       this.safeGet<HubRawSales | null>('/reports/sales', null),
       this.safeGet<{ identity?: Array<{ id?: number; action: string; at_ms: number; actor_role?: string }> }>('/reports/audit', { identity: [] }),
+      this.safeGet<{ byMethod: Array<{ method: string; count: number; tenderedIdr: number; changeIdr: number; netCollectedIdr: number }> } | null>('/reports/payments', null),
     ]);
 
     const tableNameById = new Map<string, string>();
@@ -572,32 +582,43 @@ export class LocalHubEngine implements RestaurantSimEngine {
     const activeShift = shifts.find(s => s.status === 'OPEN') ?? null;
 
     const orders: SimOrder[] = rawOrders.map(o => {
+      const detail = o.detail;
       const status = mapHubOrderStatus(o.status);
-      const subtotal = o.subtotal_idr ?? o.grand_total_idr;
-      const discount = o.discount_idr ?? 0;
-      const service = o.service_charge_idr ?? 0;
-      const tax = o.tax_idr ?? 0;
-      const items: SimOrderItem[] = (o.items ?? []).map(it => ({
+      const totals = detail.totals;
+      const items: SimOrderItem[] = detail.items.map(it => ({
         id: it.id,
         orderId: o.id,
-        itemId: it.item_id ?? it.id,
-        sku: it.sku ?? '',
+        itemId: it.itemId,
+        sku: '',
         name: it.name,
-        variantId: null,
+        variantId: it.variantId,
         variantName: null,
-        optionIds: [],
+        optionIds: it.optionIds,
         optionNames: [],
         qty: it.qty,
-        unitPrice: it.unit_price_idr ?? 0,
-        modifierPrice: 0,
-        lineTotal: it.line_total_idr ?? (it.unit_price_idr ?? 0) * it.qty,
-        note: it.note ?? '',
-        kitchenStatus: it.kitchen_status === 'READY' ? 'READY' : it.kitchen_status === 'PREPARING' ? 'PREPARING' : 'PENDING',
+        unitPrice: it.unitPriceIdr,
+        modifierPrice: it.modifierIdr,
+        lineTotal: it.grossLineIdr,
+        note: '',
+        kitchenStatus: it.kitchenStatus === 'READY' ? 'READY' : it.kitchenStatus === 'PREPARING' ? 'PREPARING' : 'PENDING',
       }));
+      const cash = detail.payments.filter(p => p.method === 'CASH');
+      const payment = detail.receipt && detail.payments.length ? {
+        authority: 'LOCAL_HUB' as const,
+        id: detail.payments[0]!.id,
+        orderId: o.id,
+        shiftId: detail.payments[0]!.shiftId,
+        receiptCode: detail.receipt.receiptNumber,
+        method: detail.payments.length === 1 ? detail.payments[0]!.method : 'SPLIT' as const,
+        amountDue: totals.grandTotalIdr,
+        cashReceived: cash.reduce((sum, p) => sum + p.amountIdr, 0),
+        changeAmount: cash.reduce((sum, p) => sum + p.changeIdr, 0),
+        paidAt: detail.receipt.issuedAt,
+      } : null;
       return {
         id: o.id,
         orderCode: o.order_code,
-        shiftId: o.shift_id ?? activeShift?.id ?? '',
+        shiftId: payment?.shiftId ?? o.shift_id ?? activeShift?.id ?? '',
         source: o.order_type === 'DINE_IN' ? 'WAITER' : 'CASHIER',
         tableId: o.table_id ?? null,
         tableName: o.table_id ? tableNameById.get(o.table_id) ?? o.table_id : null,
@@ -605,19 +626,9 @@ export class LocalHubEngine implements RestaurantSimEngine {
         customerSessionId: this.customerSession.sessionId,
         note: o.note ?? '',
         status,
-        totals: { subtotal, discount, net: Math.max(0, subtotal - discount), service, tax, total: o.grand_total_idr, serviceBps: 0, taxBps: 0 },
+        totals: { subtotal: totals.subtotalIdr, discount: totals.discountIdr, net: totals.netSalesIdr, service: totals.serviceIdr, tax: totals.taxIdr, total: totals.grandTotalIdr, serviceBps: 0, taxBps: 0 },
         items,
-        payment: status === 'PAID' ? {
-          id: `pay-${o.id}`,
-          orderId: o.id,
-          shiftId: o.shift_id ?? '',
-          receiptCode: `RCP-${o.order_code}`,
-          method: 'CASH',
-          amountDue: o.grand_total_idr,
-          cashReceived: o.grand_total_idr,
-          changeAmount: 0,
-          paidAt: o.updated_at_ms ?? Date.now(),
-        } : null,
+        payment,
         cancelReason: null,
         createdAt: o.created_at_ms ?? Date.now(),
         updatedAt: o.updated_at_ms ?? Date.now(),
@@ -716,6 +727,8 @@ export class LocalHubEngine implements RestaurantSimEngine {
     const cancelledOrders = orders.filter(o => o.status === 'CANCELLED');
     const gross = rawSales?.grossReceiptsIdr ?? paidOrders.reduce((s, o) => s + o.totals.total, 0);
     const paidCount = rawSales?.paidOrderCount ?? paidOrders.length;
+    const cashReport = rawPayments?.byMethod.find(p => p.method === 'CASH');
+    const netSales = rawSales?.netSalesIdr ?? paidOrders.reduce((sum, o) => sum + o.totals.net, 0);
 
     const managerOverview: ManagerOverview = {
       businessDate: new Date().toISOString().slice(0, 10),
@@ -732,26 +745,26 @@ export class LocalHubEngine implements RestaurantSimEngine {
       todayPaidOrders: paidCount,
       todayCancelledOrders: cancelledOrders.length,
       todayGrossReceipts: gross,
-      todayRevenue: gross,
+      todayRevenue: netSales,
     };
 
     const ownerReport: OwnerReport = {
       grossReceipts: gross,
-      totalRevenue: gross,
+      totalRevenue: netSales,
       totalSubtotal: rawSales?.productSalesIdr ?? paidOrders.reduce((s, o) => s + o.totals.subtotal, 0),
       totalService: rawSales?.serviceChargeIdr ?? paidOrders.reduce((s, o) => s + o.totals.service, 0),
       totalTax: rawSales?.taxIdr ?? paidOrders.reduce((s, o) => s + o.totals.tax, 0),
       totalDiscount: rawSales?.discountsIdr ?? paidOrders.reduce((s, o) => s + o.totals.discount, 0),
-      netCashMovement: gross,
-      totalCashTendered: gross,
-      totalChangeReturned: 0,
+      netCashMovement: cashReport?.netCollectedIdr ?? 0,
+      totalCashTendered: cashReport?.tenderedIdr ?? 0,
+      totalChangeReturned: cashReport?.changeIdr ?? 0,
       paidOrderCount: paidCount,
       cancelledOrderCount: cancelledOrders.length,
       closedShiftCount: shifts.filter(s => s.status === 'CLOSED').length,
       activeShiftCount: shifts.filter(s => s.status === 'OPEN').length,
       averageOrderValue: paidCount > 0 ? Math.round(gross / paidCount) : 0,
-      cashPaymentTotal: gross,
-      cashPaymentCount: paidCount,
+      cashPaymentTotal: cashReport?.netCollectedIdr ?? 0,
+      cashPaymentCount: cashReport?.count ?? 0,
       bestSellers: [],
       shifts,
     };

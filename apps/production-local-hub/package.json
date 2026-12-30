@@ -7,6 +7,6 @@
   "scripts": {
     "start": "node run.mjs start",
     "check": "node --check configuration.mjs && node --check financial.mjs && node --check inventory.mjs && node --check operations.mjs && node --check lan.mjs && node --check printing.mjs && node --check backup.mjs && node --check client.mjs && node --check windows-acl.mjs && node --check auth.mjs && node --check store.mjs && node --check identity.mjs && node --check server.mjs && node --check run.mjs && node --check ../production-web/server.mjs && node --check ../production-mobile-adapter/index.mjs && node --check ../../scripts/package-portable-hub.mjs",
-    "test": "node --test tests/hub.test.mjs tests/core.test.mjs tests/sprint2.test.mjs tests/sprint3.test.mjs"
+    "test": "node --test tests/hub.test.mjs tests/core.test.mjs tests/sprint2.test.mjs tests/sprint3.test.mjs tests/ms4-parity.test.mjs tests/mobile-integration.test.mjs"
   }
 }

@@ -200,7 +200,7 @@ export async function startHub({ dataDir, port = 4320, host = loopback, lan = fa
         if (action === 'audit') return respond(res, 200, await identity.audit(tenant, outlet, token));
         if (action === 'catalog/versions') return respond(res, 200, await scoped((q, s) => configuration.listCatalogVersions(q, s)));
         if (action === 'tables') return respond(res, 200, await scoped((q, s) => operations.listTables(q, s)));
-        if (action === 'orders') return respond(res, 200, await scoped((q, s) => operations.listOrders(q, s, { status: queryParams.get('status'), tableId: queryParams.get('tableId') })));
+        if (action === 'orders') return respond(res, 200, await scoped((q, s) => operations.listOrders(q, s, { status: queryParams.get('status'), tableId: queryParams.get('tableId'), details: queryParams.get('details') === 'true' })));
         if (action === 'shifts') return respond(res, 200, await scoped((q, s) => operations.listShifts(q, s, { status: queryParams.get('status') })));
         if (action === 'approvals') return respond(res, 200, await scoped((q, s) => operations.listApprovals(q, s, { status: queryParams.get('status') })));
         if (action === 'receipts') return respond(res, 200, await scoped((q, s) => operations.listReceipts(q, s)));

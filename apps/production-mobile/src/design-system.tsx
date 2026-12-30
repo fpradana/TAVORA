@@ -799,15 +799,16 @@ export function TotalsBreakdown({
 }
 
 export function ReceiptPreview({ order }: { order: SimOrder }) {
+  const hubReceipt = order.payment?.authority === 'LOCAL_HUB';
   const paidDate = order.payment
     ? new Date(order.payment.paidAt).toLocaleString('id-ID')
     : new Date(order.createdAt).toLocaleString('id-ID');
   return (
     <View style={[ds.panel, { gap: 10, borderStyle: 'dashed', borderColor: '#8C968E', backgroundColor: '#FFFFFF' }]}>
       <View style={{ alignItems: 'center', gap: 2 }}>
-        <Text style={{ fontSize: 18, fontWeight: '800', color: '#111111', letterSpacing: -0.4 }}>{SIM_RESTAURANT.name}</Text>
-        <Text style={ds.muted}>{SIM_RESTAURANT.branch}</Text>
-        <Text style={[ds.muted, { fontSize: 11, textAlign: 'center' }]}>{SIM_RESTAURANT.address}</Text>
+        <Text style={{ fontSize: 18, fontWeight: '800', color: '#111111', letterSpacing: -0.4 }}>{hubReceipt ? 'TAVORA' : SIM_RESTAURANT.name}</Text>
+        {!hubReceipt && <Text style={ds.muted}>{SIM_RESTAURANT.branch}</Text>}
+        {!hubReceipt && <Text style={[ds.muted, { fontSize: 11, textAlign: 'center' }]}>{SIM_RESTAURANT.address}</Text>}
       </View>
       <View style={{ borderTopWidth: 1, borderStyle: 'dashed', borderColor: '#888', marginVertical: 4 }} />
       <View style={{ gap: 4 }}>
@@ -864,7 +865,7 @@ export function ReceiptPreview({ order }: { order: SimOrder }) {
         </>
       )}
       <Text style={[ds.muted, { textAlign: 'center', marginTop: 4, fontSize: 11 }]}>
-        Struk Simulasi QA · Tarif layanan & pajak bersifat sintetis
+        {hubReceipt ? 'Struk Local Hub' : 'Struk Simulasi QA · Tarif layanan & pajak bersifat sintetis'}
       </Text>
     </View>
   );

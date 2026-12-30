@@ -55,11 +55,12 @@ export interface SimOrderItem {
 }
 
 export interface SimPayment {
+  authority?: 'LOCAL_HUB';
   id: string;
   orderId: string;
   shiftId: string;
   receiptCode: string;
-  method: 'CASH';
+  method: 'CASH' | 'MANUAL_CARD' | 'MANUAL_QRIS' | 'SPLIT';
   amountDue: number;
   cashReceived: number;
   changeAmount: number;

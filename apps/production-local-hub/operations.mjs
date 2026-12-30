@@ -456,14 +456,16 @@ export function createOperations(now, audit) {
       return loadOrder(q, s, orderId);
     },
 
-    async listOrders(q, s, { status = null, tableId = null } = {}) {
+    async listOrders(q, s, { status = null, tableId = null, details = false } = {}) {
       canOrder(s);
       let sql = 'SELECT id,order_code,order_type,table_id,owner_user_id,status,version,grand_total_idr,created_at_ms,updated_at_ms FROM hub_orders WHERE tenant_id=? AND outlet_id=?';
       const args = [...scope(s)];
       if (status) { sql += ' AND status=?'; args.push(status); }
       if (tableId) { sql += ' AND table_id=?'; args.push(tableId); }
       sql += ' ORDER BY created_at_ms DESC, id DESC LIMIT 200';
-      return q.all(sql, ...args);
+      const rows = await q.all(sql, ...args);
+      if (!details) return rows;
+      return Promise.all(rows.map(async row => ({ ...row, detail: await loadOrder(q, s, row.id) })));
     },
 
     async listShifts(q, s, { status = null } = {}) {

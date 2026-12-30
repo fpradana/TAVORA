@@ -266,3 +266,11 @@ Commercial **HOLD**, Production **NO_GO**, release_authorized false.
 - **Branch:** `work/v1-iteration-02-local-hub` (frozen `rc114/` and mobile lockfile untouched).
 - **Deliverables:** `V1_PRODUCT_PARITY_MATRIX.csv` (30 requirements: 10→30 engineering FULL), Schema v5 `media.mjs` (SQLite BLOB Image Studio + item metadata + branding), browser Canvas flat background remover (`image-studio-client.js`), 5-tab Catalog editor (Menu+Studio Foto, Categories, Variants, Modifiers, CSV import), 4-tab Back Office (Approvals, Inventory+Recipes+Waste, Staff+`tavora-pair://`, Outlet+Branding+Printers), Customer Variant/Modifier Picker with real uploaded `blob:` photos, and permanent existing-DB detection + `hub.sqlite` authoritative scope recovery (zero manual `web-scope.json`).
 - **Verification:** Local Hub **41/41 PASS**, Mobile **4/4 PASS**, Playwright MS4 E2E **PASS** (0 console/page errors, 0 overflow). CI triggered on push for Windows installer, portable package, and `production` + `qa` Android APKs. **Commercial HOLD · Production NO_GO.**
+
+## Mega-Sprint 5 independent QA handoff
+
+- Start: 994ffde3083bea3ce08156c179d4e62aab4e0e7e; branch work/v1-iteration-02-local-hub.
+- Evidence: MS5_QA_EVIDENCE.md; V1_ACCEPTANCE_EVIDENCE_MS5.csv; independent columns in feature parity and remediation matrices.
+- Windows Node 22 45/45 distinct tests, current strict engine TypeScript and syntax checks; real browser 35 viewport captures with guided onboarding, category CRUD, merchant item visibility and authentication. Installer staged clean setup and byte-identical database upgrade; insecure existing ACL rejected unchanged.
+- Remediation: immutable Hub receipt/tender/financial mappings, category edit/archive/restore, explicit financial draft rates, Windows ZIP build fallback and existing ACL fail-closed checks; MS4 + mobile-integration tests included in dedicated Hub CI.
+- Open: live mobile screens still use synthetic menu/table/policy data, local service/held cart persistence, rate-limit workload, audit 3 moderate findings, full exact formal/UAT/physical/accounting/security gates. No merge, no production release. Commercial HOLD, Production NO_GO.

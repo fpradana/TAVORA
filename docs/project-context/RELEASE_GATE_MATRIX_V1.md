@@ -27,3 +27,7 @@
 - **Independent human UAT (66 cases):** `0/66` (`NOT_RUN`).
 - **Physical hardware (Android device, ESC/POS printer, cash drawer, physical LAN):** `NOT_RUN`.
 - **Accountant/tax/security/privacy sign-off:** `PENDING`.
+
+## MS5 independent gate update
+
+45 distinct Node tests pass on Windows Node 22; current exact formal automated evidence only 1/186 with 11 partial and 174 not run. 0/67 requirements fully verified and 0/66 independent human UAT. Native Android and physical printer/LAN testing remain NOT_RUN. Mobile static simulation data in live workspaces is a P0 release blocker. Additional open defects and local proof are recorded in MS5_QA_EVIDENCE.md. Starting-candidate Local Hub and artifact CI success is historical for this new candidate; fresh pipelines required. Production NO_GO, Commercial HOLD.

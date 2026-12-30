@@ -174,3 +174,7 @@
   - Production Mobile suite (`mobile.test.mjs`): **4/4 PASS**.
   - Playwright MS4 UI E2E (`ms4_web_e2e.py`): **PASS** (`0` console errors, `0` page errors, `0` overflow; verified Image Studio `flat-canvas` cutout, uploaded `blob:` photo on menu card, variant+modifier picker, server-authoritative `Rp55.440`, `tavora-pair://`, outlet settings).
 - **Remaining External Blockers (`NOT_RUN`):** Owner visual review of screenshots & physical re-QA of Windows installer + Android APKs, physical thermal printer & multi-device LAN QA, Windows code signing, accountant-approved production financial policy, independent security review, and 66 independent human UAT cases. **Commercial HOLD · Production NO_GO.**
+
+## Mega-Sprint 5 independent QA
+
+Starting candidate 994ffde3083bea3ce08156c179d4e62aab4e0e7e. Windows consolidated Node 22 suite 45/45 distinct; real Chromium guided bootstrap, catalog category CRUD and merchant item visibility, credentials/login and responsive views exercised. Independent parity claims revised in the MS5 columns; one exact formal case automated, eleven partial, 174 not run and 0/66 human UAT. Mobile receipt/cash mapping, Web category controls and draft inputs, local installer ZIP and existing ACL validation remediated. See MS5_QA_EVIDENCE.md and V1_ACCEPTANCE_EVIDENCE_MS5.csv. Open P0 synthetic mobile catalog wiring, rate-limiter workflow load, in-memory mobile workflows, dependencies, exact formal acceptance and external hardware/accounting/security/UAT gates. Commercial HOLD, Production NO_GO.
